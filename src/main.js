@@ -45,6 +45,7 @@ import {
   lockViewportScroll,
   resetBackgroundArt,
   setBackgroundForYearsAgo,
+  whenBackgroundReady,
 } from "./climatePlates.js";
 import { applyEraTheme } from "./theme.js";
 import { renderReveal } from "./ui/answerReveal12.js";
@@ -117,7 +118,22 @@ boot().catch((err) => {
   );
 });
 
+function endBootGate() {
+  document.documentElement.classList.remove("is-booting");
+}
+
 async function boot() {
+  // Hold UI briefly so the first backdrop plate can decode (esp. on phones).
+  document.documentElement.classList.add("is-booting");
+
+  try {
+    await bootInner();
+  } finally {
+    endBootGate();
+  }
+}
+
+async function bootInner() {
   // Mount plates first and strip any zombie .bg-art from stale cached modules.
   ensureBackgroundArt();
   lockViewportScroll();
@@ -127,6 +143,7 @@ async function boot() {
     fetchJson("./data/events.json"),
     fetchJson("./data/schedule.json"),
     loadCommittedOverrides(fetchJson),
+    whenBackgroundReady({ minMs: 400, timeoutMs: 2500 }),
   ]);
 
   const eventsById = buildEventsById(events, {

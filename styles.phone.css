@@ -1,0 +1,182 @@
+/**
+ * Phone-only presentation layer (narrow viewports).
+ * Desktop styles.css stays as the computer look; overrides live here.
+ *
+ * Breakpoint matches DevTools / phone-preview (~iPhone width).
+ */
+@media (max-width: 639px) {
+  /*
+   * iPhones often use system Dark Mode, which flipped game text to white and
+   * made the art wash muddy. Force the light “computer” ink palette on phone
+   * so prompts stay readable over period photos.
+   */
+  :root {
+    color-scheme: light;
+    --bg: #f3efe6;
+    --bg-accent: #e7dfd0;
+    --ink: #1c1915;
+    --muted: #3f3a33;
+    --line: #c9bfae;
+    --accent: #0f6b5c;
+    --accent-ink: #f7faf9;
+    --track: #d9d0c0;
+    --fill: #0f6b5c;
+    --handle: #1c1915;
+    --danger: #9b2c2c;
+    --shadow: 3px 3px 0 color-mix(in srgb, var(--ink) 22%, transparent);
+  }
+
+  html[data-era="prehistory"] {
+    --bg: #e7f0e3;
+    --bg-accent: #cfe0c6;
+    --ink: #1a2a18;
+    --muted: #3d5240;
+    --line: #a8c09c;
+    --accent: #2f6b3a;
+    --accent-ink: #f3faf4;
+    --track: #b9d0b0;
+    --fill: #2f6b3a;
+    --handle: #1a2a18;
+  }
+
+  html[data-era="ancient_early"] {
+    --bg: #f0e6d4;
+    --bg-accent: #e0d0b4;
+    --ink: #3a2e1f;
+    --muted: #5c4e3a;
+    --line: #c4b090;
+    --accent: #8a6a3d;
+    --accent-ink: #fbf6ec;
+    --track: #d4c4a4;
+    --fill: #8a6a3d;
+    --handle: #3a2e1f;
+  }
+
+  html[data-era="ancient_late"] {
+    --bg: #f3e5dc;
+    --bg-accent: #e5cfc0;
+    --ink: #3a2218;
+    --muted: #5e4034;
+    --line: #d0b09e;
+    --accent: #a0532e;
+    --accent-ink: #fff7f2;
+    --track: #dfc4b4;
+    --fill: #a0532e;
+    --handle: #3a2218;
+  }
+
+  html[data-era="postclassical_early"] {
+    --bg: #ebe6ef;
+    --bg-accent: #d9d0e0;
+    --ink: #2a2433;
+    --muted: #4a4356;
+    --line: #b8aec4;
+    --accent: #5c4a78;
+    --accent-ink: #f7f4fb;
+    --track: #cfc6d8;
+    --fill: #5c4a78;
+    --handle: #2a2433;
+  }
+
+  html[data-era="recent"] {
+    --bg: #e6eef4;
+    --bg-accent: #d0dde8;
+    --ink: #1a2430;
+    --muted: #3f4d5c;
+    --line: #a8b8c8;
+    --accent: #2f5f86;
+    --accent-ink: #f3f8fc;
+    --track: #b8c8d6;
+    --fill: #2f5f86;
+    --handle: #1a2430;
+  }
+
+  /* Keep body behind the art light so mid-crossfade never flashes black. */
+  html,
+  body {
+    background: #d8e4f0;
+    color: var(--ink);
+  }
+
+  /* Instant opacity swaps — CSS transitions made stacked fades go dark. */
+  .bg-art__layer {
+    transition: none;
+  }
+
+  .bg-art__wash {
+    background:
+      linear-gradient(
+        180deg,
+        rgba(255, 252, 245, 0.14) 0%,
+        rgba(255, 252, 245, 0.2) 45%,
+        rgba(243, 239, 230, 0.36) 100%
+      );
+  }
+
+  .site-header {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 0.2rem;
+    padding: 0.85rem 0.85rem 0.15rem;
+    max-width: none;
+  }
+
+  .brand {
+    font-size: clamp(2.05rem, 7.5vw, 2.55rem);
+    margin-top: 0.15rem;
+    -webkit-text-stroke: 0.45px currentColor;
+    text-shadow:
+      1px 0 0 currentColor,
+      -1px 0 0 currentColor,
+      0 1px 0 currentColor,
+      0 -1px 0 currentColor,
+      0 1px 2px rgba(255, 255, 255, 0.55);
+  }
+
+  .brand-tag {
+    max-width: none;
+    width: 100%;
+    text-align: left;
+    font-size: clamp(0.92rem, 3.5vw, 1.08rem);
+    line-height: 1.25;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
+  }
+
+  #app {
+    max-width: none;
+    padding-left: 0.85rem;
+    padding-right: 0.85rem;
+  }
+
+  .round-label,
+  .round-meta,
+  .round-event,
+  .round-hint,
+  .reveal-event,
+  .reveal-story {
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.55);
+  }
+
+  /* Hide chrome until the first backdrop plate is ready. */
+  html.is-booting .site-header,
+  html.is-booting #app {
+    visibility: hidden;
+  }
+
+  html.is-booting body::after {
+    content: "Loading…";
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: grid;
+    place-items: center;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: 0.06em;
+    color: #1c1915;
+    background: #d8e4f0;
+  }
+}

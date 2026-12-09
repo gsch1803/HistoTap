@@ -2,7 +2,7 @@
  * Reveal screen after lock-in — prompt, image, zoomed timeline, story.
  */
 
-import { nearestAxisScaleStep } from "../axisScale.js";
+import { axisSpanDivisor, nearestAxisScaleStep } from "../axisScale.js";
 import {
   TILE_GREEN,
   TILE_ORANGE,
@@ -478,7 +478,7 @@ function buildZoomTimeline(p) {
  */
 function buildContextTicks(leftYa, rightYa, presentYear, skipNear) {
   const span = Math.max(1, leftYa - rightYa);
-  const step = nearestAxisScaleStep(span / 5);
+  const step = nearestAxisScaleStep(span / axisSpanDivisor());
   const midYa = (leftYa + rightYa) / 2;
   const midFmt = axisTickFormatForYearsAgo(midYa);
   const snapFmt = snapFormatForAxis(midFmt);

@@ -116,7 +116,19 @@ let resizeBound = false;
 let presentYearCached = new Date().getFullYear();
 
 const MOON_IMAGE_X = 0.86;
+/** Narrow phones: pull moon left so it stays in the visible sky crop. */
+const MOON_IMAGE_X_PHONE = 0.58;
 const MOON_IMAGE_Y = 0.14;
+const PHONE_MQ = "(max-width: 639px)";
+
+function isPhoneLayout() {
+  if (typeof window === "undefined" || !window.matchMedia) return false;
+  try {
+    return window.matchMedia(PHONE_MQ).matches;
+  } catch {
+    return false;
+  }
+}
 
 rebuildSegments(presentYearCached);
 
@@ -372,9 +384,53 @@ export function layoutBackgroundStage() {
   );
   moonEl.style.width = `${moonSize}px`;
   moonEl.style.height = `${moonSize}px`;
-  moonEl.style.left = `${MOON_IMAGE_X * sw - moonSize / 2}px`;
+  const moonX = isPhoneLayout() ? MOON_IMAGE_X_PHONE : MOON_IMAGE_X;
+  moonEl.style.left = `${moonX * sw - moonSize / 2}px`;
   moonEl.style.top = `${MOON_IMAGE_Y * sh - moonSize / 2}px`;
   moonEl.style.right = "auto";
+}
+
+/**
+ * Resolve once the present-day (city) plate has decoded so the first paint
+ * does not flash an empty/dark frame on slow mobile networks.
+ * @param {{ timeoutMs?: number, minMs?: number }} [opts]
+ * @returns {Promise<void>}
+ */
+export function whenBackgroundReady(opts = {}) {
+  const timeoutMs = opts.timeoutMs ?? 2500;
+  const minMs = opts.minMs ?? 350;
+  ensureBackgroundArt();
+  const started = Date.now();
+  const src = srcById.get("city");
+
+  const waitImage = new Promise((resolve) => {
+    if (!src) {
+      resolve();
+      return;
+    }
+    const img = new Image();
+    let settled = false;
+    const done = () => {
+      if (settled) return;
+      settled = true;
+      resolve();
+    };
+    img.onload = done;
+    img.onerror = done;
+    img.src = src;
+    if (img.complete && img.naturalWidth > 0) done();
+  });
+
+  const waitTimeout = new Promise((resolve) => {
+    window.setTimeout(resolve, timeoutMs);
+  });
+
+  return Promise.race([waitImage, waitTimeout]).then(async () => {
+    const elapsed = Date.now() - started;
+    if (elapsed < minMs) {
+      await new Promise((r) => window.setTimeout(r, minMs - elapsed));
+    }
+  });
 }
 
 export function lockViewportScroll() {

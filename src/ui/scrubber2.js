@@ -14,7 +14,7 @@ import {
   yearsAgoToCalendar,
 } from "../dates.js";
 import { YA_DISPLAY_MIN } from "../config.js";
-import { nearestAxisScaleStep } from "../axisScale.js";
+import { axisSpanDivisor, nearestAxisScaleStep } from "../axisScale.js";
 import { snapStepForGuess } from "../scoring.js";
 
 /** Nice calendar ticks start from this year (not the live presentYear like 2026). */
@@ -393,7 +393,8 @@ export function createSlider(container, opts) {
 }
 
 /**
- * X-axis ticks: step = nearest SCALE_STEPS to (timelineLength / 5).
+ * X-axis ticks: step = nearest SCALE_STEPS to (timelineLength / N).
+ * N = 5 on desktop, 3 on phone (fewer labels).
  *
  * - left > 20k ya (or MYA/BYA): start at the true left end, step toward Today
  *   e.g. 1.2 BYA → step 200M → 1.2B, 1B, 800M … 200M, Today
@@ -409,12 +410,12 @@ function buildTicks(leftYearsAgo, presentYear) {
 }
 
 /**
- * Left-anchored walk for deep tracks (span ÷ 5 → step).
+ * Left-anchored walk for deep tracks (span ÷ N → step).
  * MYA/BYA: step in yearsAgo. Calendar (>20k ya): step in BC years.
  * Always includes the true left end, then Today (and 1 BC on calendar tracks).
  */
 function buildLeftAnchoredTicks(leftYearsAgo, presentYear) {
-  const step = nearestAxisScaleStep(leftYearsAgo / 5);
+  const step = nearestAxisScaleStep(leftYearsAgo / axisSpanDivisor());
   if (leftYearsAgo >= 1_000_000) {
     return buildDeepYearsAgoTicks(leftYearsAgo, presentYear, step);
   }
@@ -498,7 +499,7 @@ function buildDeepCalendarTicks(leftYearsAgo, presentYear, step) {
  * Otherwise walk back from year 2000 onto BC as before.
  */
 function buildModernAnchoredTicks(leftYearsAgo, presentYear) {
-  const step = nearestAxisScaleStep(leftYearsAgo / 5);
+  const step = nearestAxisScaleStep(leftYearsAgo / axisSpanDivisor());
   const ticks = [];
   const seen = new Set();
   const left = yearsAgoToCalendar(leftYearsAgo, presentYear);
