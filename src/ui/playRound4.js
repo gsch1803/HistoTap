@@ -8,7 +8,7 @@ import {
 } from "../climatePlates.js";
 import { answerToYearsAgo, precisionFromAnswer } from "../dates.js";
 import { difficultyLabel } from "../scoring.js";
-import { createSlider } from "./scrubber7.js";
+import { createSlider } from "./scrubber8.js";
 
 const TYPE_LABELS = {
   war: "War",

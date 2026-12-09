@@ -377,8 +377,9 @@ function buildZoomTimeline(p) {
     el.innerHTML = `<span class="reveal-zoom__tick-dash" aria-hidden="true"></span><span class="reveal-zoom__tick-label">${escapeHtml(
       t.label
     )}</span>`;
-    if (pct <= 2) el.classList.add("is-start");
-    if (pct >= 98) el.classList.add("is-end");
+    // Pin edge labels like the play scrubber (Today = is-end / left = is-start).
+    if (pct <= 8) el.classList.add("is-start");
+    else if (pct >= 92) el.classList.add("is-end");
     tickRow.append(el);
   }
 
@@ -447,7 +448,8 @@ function buildContextTicks(leftYa, rightYa, presentYear, skipNear) {
   const midYa = (leftYa + rightYa) / 2;
   const midFmt = axisTickFormatForYearsAgo(midYa);
   const snapFmt = snapFormatForAxis(midFmt);
-  const edgePad = span * 0.04;
+  // Keep a tiny air gap only; edge labels left/right-align instead of being dropped.
+  const edgePad = span * 0.012;
   /** @type {{ yearsAgo: number, label: string }[]} */
   const ticks = [];
   const seen = new Set();
@@ -628,7 +630,8 @@ function zoomWindow(guessYa, answerYa) {
   const span = leftYa - rightYa;
   const yaToPct = (ya) => {
     if (!(span > 0)) return 50;
-    return clamp(((leftYa - ya) / span) * 100, 4, 96);
+    // Stretch close to both track edges; edge labels use is-start / is-end.
+    return clamp(((leftYa - ya) / span) * 100, 1.25, 98.75);
   };
 
   return {

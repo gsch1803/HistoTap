@@ -1,2 +1,2 @@
 /** Compatibility shim. */
-export { createSlider } from "./scrubber7.js";
+export { createSlider } from "./scrubber8.js";

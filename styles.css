@@ -524,9 +524,14 @@ body {
      Pointer events live on the wrap so overhanging knob + side padding stay grabbable. */
   position: relative;
   overflow: visible;
-  padding: 0 1.15rem;
+  padding: 0 0.45rem;
   touch-action: none;
   cursor: pointer;
+}
+
+.reveal-zoom__slider.slider-main-wrap {
+  /* Result timeline can sit closer to the panel edges; labels pin with is-start/is-end. */
+  padding: 0 0.2rem;
 }
 
 .slider-main-wrap.is-scrubbing {
@@ -748,7 +753,7 @@ body {
 .reveal-zoom__panel {
   position: relative;
   z-index: 1;
-  padding: 0.7rem 0.65rem 0.55rem;
+  padding: 0.7rem 0.35rem 0.55rem;
   border: var(--pixel-border);
   border-radius: var(--radius);
   background: color-mix(in srgb, var(--bg) 70%, transparent);
