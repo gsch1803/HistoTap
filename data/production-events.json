@@ -1347,8 +1347,8 @@
   },
   {
     "id": "prod-life-of-jesus-beginning-of-christianity",
-    "event": "Date the birth of Jesus, traditionally marked as the start of the Common Era.",
-    "hint": "Scholarly estimate; a few years before 1 CE",
+    "event": "Date the birth of Jesus, the central figure of Christianity.",
+    "hint": "",
     "answer": {
       "amount": 4,
       "unit": "BCE",
@@ -1359,7 +1359,7 @@
     "type": "religion",
     "region": "Asia",
     "emoji": "✝️",
-    "story": "Most historians place Jesus's birth a few years before 1 CE, late in the reign of Herod the Great. That approximate date — often given as about 4 BCE — anchors the calendar era later named for him.",
+    "story": "Most historians place Jesus's birth a few years before 1 CE, late in the reign of Herod the Great. His life and teaching became the foundation of Christianity, a faith that remade empires, calendars, and moral imagination.",
     "source": {
       "title": "Date of birth of Jesus — Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Date_of_birth_of_Jesus"
@@ -1367,7 +1367,7 @@
     "status": "verified",
     "image": {
       "src": "media/events/evt-jesus-christianity.jpg",
-      "alt": "Date the birth of Jesus, traditionally marked as the start of the Common Era.",
+      "alt": "Date the birth of Jesus, the central figure of Christianity.",
       "credit": "Wikipedia — Jesus"
     },
     "importance": 5,

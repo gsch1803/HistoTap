@@ -69,7 +69,7 @@ function buildPleistoceneClimateBands() {
  * Ordered present → past. Each band spans from the previous olderEdge to its own.
  */
 export const PLATE_CATALOG = {
-  cacheTag: "20261210d",
+  cacheTag: "20261210w",
   fadeYearsRecent: 40,
   fadeYearsAntiquity: 100,
   fadeFracPaleo: 0.025,
@@ -92,7 +92,13 @@ export const PLATE_CATALOG = {
     { id: "paleogene", file: "paleogene.jpeg", olderEdge: { yearsAgo: 66_000_000 } },
     { id: "cretaceous", file: "cretaceous.jpeg", olderEdge: { yearsAgo: 201_000_000 } },
     { id: "triassic", file: "triassic.jpeg", olderEdge: { yearsAgo: 260_000_000 } },
-    { id: "modernWild", file: "modernWild.jpeg", olderEdge: null },
+    // Deep Paleozoic → Precambrian (file name keeps user's carbinoferous spelling)
+    { id: "carboniferous", file: "carbinoferous.jpeg", olderEdge: { yearsAgo: 359_000_000 } },
+    { id: "devonian", file: "devonian.jpeg", olderEdge: { yearsAgo: 541_000_000 } },
+    { id: "proterozoic", file: "proterozoic.jpeg", olderEdge: { yearsAgo: 2_500_000_000 } },
+    { id: "archean", file: "archean.jpeg", olderEdge: { yearsAgo: 4_000_000_000 } },
+    // Late Hadean + anything older (early Hadean / pre-Earth) until new art exists
+    { id: "lateHadean", file: "latehadean.jpeg", olderEdge: null },
   ],
 };
 

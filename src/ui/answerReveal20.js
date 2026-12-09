@@ -91,7 +91,9 @@ export function renderReveal(root, opts) {
     span,
     presentYear
   );
+  // Perfect score (incl. in-range / coarse mya snap) counts as exact for UI.
   const exactHit =
+    Number(baseScore) >= 100 ||
     errorDistance === "exact" ||
     Math.abs(guessYearsAgo - answerYearsAgo) < 0.5;
   const errorLabel = exactHit ? "Exact!" : `${errorDistance} off`;
@@ -102,7 +104,9 @@ export function renderReveal(root, opts) {
       ? ` <span class="reveal-zoom__callout-mult">(x${multiplier})</span>`
       : "";
   const scoreHtml = `<span class="reveal-zoom__callout-score"><span class="reveal-zoom__callout-tile" aria-hidden="true">${tile}</span><span class="reveal-zoom__callout-points">${baseScore}${multHtml}</span></span>`;
-  const comparisonQuip = errorComparisonQuip(errorYears);
+  const comparisonQuip = exactHit
+    ? "Not even a calendar page between you and the truth."
+    : errorComparisonQuip(errorYears);
 
   root.innerHTML = "";
   const screen = document.createElement("section");

@@ -269,10 +269,6 @@ export const ERROR_ANECDOTES = [
     "line": "about as long as from Rome's legendary founding to the fall of its western empire"
   },
   {
-    "years": 1404,
-    "line": "about as long as since the Hijra"
-  },
-  {
     "years": 1947,
     "line": "about as long as since Vesuvius buried Pompeii"
   },
@@ -389,4 +385,4 @@ export const ERROR_ANECDOTES = [
     "line": "about as long as the Sun has left before it swells into a red giant"
   }
 ];
-export const ERROR_ANECDOTE_COUNT = 97;
+export const ERROR_ANECDOTE_COUNT = 96;

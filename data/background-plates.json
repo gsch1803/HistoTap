@@ -1,5 +1,5 @@
 {
-  "cacheTag": "20261210d",
+  "cacheTag": "20261210w",
   "fadeYearsRecent": 40,
   "fadeYearsAntiquity": 100,
   "fadeFracPaleo": 0.025,
@@ -7,7 +7,7 @@
   "fadeYaMax": 2000000,
   "fadeYaMaxGlacial": 5000,
   "fadeFracGlacial": 0.01,
-  "comment": "Ordered present → past. Pleistocene (~10k–2.6M ya) alternates iceAge/eemian on MIS-inspired + ~41 kyr cycles (see buildPleistoceneClimateBands in plates.js).",
+  "comment": "Ordered present to past. Pleistocene iceAge/eemian cycles; deep time: carboniferous, devonían, proterozoic, archean, lateHadean (also used for anything older).",
   "bands": [
     {
       "id": "city",
@@ -843,8 +843,36 @@
       }
     },
     {
-      "id": "modernWild",
-      "file": "modernWild.jpeg",
+      "id": "carboniferous",
+      "file": "carbinoferous.jpeg",
+      "olderEdge": {
+        "yearsAgo": 359000000
+      }
+    },
+    {
+      "id": "devonian",
+      "file": "devonian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 541000000
+      }
+    },
+    {
+      "id": "proterozoic",
+      "file": "proterozoic.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2500000000
+      }
+    },
+    {
+      "id": "archean",
+      "file": "archean.jpeg",
+      "olderEdge": {
+        "yearsAgo": 4000000000
+      }
+    },
+    {
+      "id": "lateHadean",
+      "file": "latehadean.jpeg",
       "olderEdge": null
     }
   ]
