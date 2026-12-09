@@ -1,0 +1,453 @@
+# Production prompt anecdotes
+# One block per prompt: event prompt, then the reveal anecdote/story.
+# Blank line between entries.
+
+Date the death of Alexander the Great, which split his empire among rival generals.
+After campaigns that toppled the Achaemenid Persians and reached the Indus, Alexander fell ill in Babylon and died in his early thirties. His generals carved the conquests into Hellenistic kingdoms, spreading Greek cities, coinage, and culture across Egypt and western Asia in the centuries that followed his death.
+
+Date the start of the Hellenistic Age, when Greek rule and culture spread across Egypt and Asia.
+Alexander smashed Persia and planted Greek-speaking cities across Egypt and Asia. After his death the Hellenistic kingdoms kept that hybrid world humming with trade, science, and rival kings.
+
+Date the US Declaration of Independence, which separated the colonies from Britain.
+In 1776 colonists declared rights against a king and published a break-up letter to empire. The republic that followed became a template—and a warning—for later revolutions.
+
+Date the first clinical use of penicillin as a drug, which began the antibiotic era.
+Fleming's mold and wartime production lines yielded antibiotics. Childbed fever and infected wounds stopped being automatic death sentences for millions.
+
+Date the first crewed Moon landing, when humans first walked on another world.
+On 20 July 1969, Armstrong and Aldrin stepped onto the Sea of Tranquility while the world watched on television. Apollo 11 turned Cold War rivalry into footprints and a plaque on another world.
+
+Date the US Moon landing that won the Space Race against the USSR.
+On 20 July 1969, Neil Armstrong and Buzz Aldrin left the lunar module Eagle while Michael Collins orbited above in Columbia. Armstrong's first step and the planted flag became defining images of the Space Race's public climax for a worldwide television audience.
+
+Date Japan's attack on Pearl Harbor, which brought the US into World War II.
+Carrier aircraft struck the Pacific Fleet in Hawaii and shocked a nation into war. Germany's declaration followed, and American industry and armies became central to defeating the Axis. Congress declared war within a day, ending isolationist hesitation and binding American power to global coalition war.
+
+Date the Battle of Waterloo, Napoleon's final defeat, which ended the Napoleonic Wars.
+Wellington and Blücher stopped Napoleon's Hundred Days on a Belgian battlefield. Exile to Saint Helena followed, and Europe turned to congress diplomacy instead of French hegemony. The battlefield entered idiom as a final defeat, and the Congress system tried to freeze the post-Napoleonic map.
+
+Date the Chicxulub asteroid impact, which triggered the extinction of the dinosaurs.
+Geophysicists mapping gravity anomalies beneath the Yucatán found a round structure some 180 to 200 kilometers across. Later dating tied the buried Chicxulub crater to a worldwide iridium-rich clay layer at the Cretaceous–Paleogene boundary, linking the impact to a mass extinction that wiped out non-avian dinosaurs.
+
+Date Cleisthenes' reforms, which created Athenian democracy and citizen self-government.
+In Athens, male citizens debated war and law in the assembly. The experiment was narrow and slave-holding, yet it coined a political vocabulary—democracy, demagogue, ostracism—that never quite left the stage.
+
+Date the start of the Columbian Exchange, which linked the hemispheres through trade and disease.
+After 1492, crops, animals, people, and pathogens crossed the Atlantic both ways. Maize and potatoes remade Old World diets while disease devastated Indigenous Americas and silver juiced global trade.
+
+Date Columbus's first landfall in the Americas, which began lasting European contact.
+An Atlantic crossing opens sustained contact between Europe and the Americas.
+
+Date the crucifixion of Jesus, the central event of Christian faith.
+A Roman execution becomes the central event of Christian faith.
+
+Date the Cuban Missile Crisis, the closest the US and USSR came to nuclear war.
+Soviet missiles in Cuba triggered a U.S. naval quarantine and secret bargaining. After terrifying days, Khrushchev withdrew the weapons while Washington quietly pledged not to invade Cuba and later removed Jupiter missiles from Turkey. Hotlines and later arms-control talks grew from the scare, as leaders vowed never again to gamble so blindly.
+
+Date D-Day, the Allied Normandy invasion that opened the Western Front against Germany.
+Allied forces open the decisive Western front that helps crush Nazi Germany.
+
+Date the publication of Darwin's On the Origin of Species, which introduced natural selection.
+Natural selection becomes the central explanation for the diversity of life.
+
+Date Watson and Crick's published model of DNA's double helix, the base of modern genetics.
+Franklin's images and Watson and Crick's model showed DNA's double helix. Genetics gained a physical alphabet, and biotechnology soon learned to read and rewrite it.
+
+Date Earth's formation as a planet, the only known home of life.
+In the young solar system, colliding planetesimals built Earth through runaway accretion. Heat from impacts and radioactive decay left a molten world that later cooled a crust, oceans, and the long runway for chemistry that became life.
+
+Date Einstein's special relativity paper, which linked space and time and reshaped physics.
+Space and time become linked, remaking physics from light to energy.
+
+Date the first central power stations, which began electrifying cities and industry.
+Dynamos and grids pushed current into homes and factories. Night shifts, streetlights, and motors rewired daily life as thoroughly as steam had a century before.
+
+Date the Emancipation Proclamation, which made ending slavery a US Civil War aim.
+As a war measure, Lincoln declared enslaved people in Confederate areas free and welcomed Black enlistment. The order shifted Union aims toward abolition and undercut hopes of foreign recognition for the Confederacy. It did not free border-state slaves at once, yet it made abolition a Union war aim the world could see.
+
+Date the end of World War II, which began the UN era and the nuclear Cold War.
+Allied victory in 1945 crushed fascism and unveiled nuclear weapons. The United Nations and bipolar US-Soviet order framed the uneasy peace that followed.
+
+Date the end-Cretaceous mass extinction that killed the non-avian dinosaurs.
+Geophysicists mapping gravity anomalies beneath the Yucatán found a round structure some 180 to 200 kilometers across. Later dating tied the buried Chicxulub crater to a worldwide iridium-rich clay layer at the Cretaceous–Paleogene boundary, linking the impact to a mass extinction that wiped out non-avian dinosaurs.
+
+Date the peak of the Enlightenment, when reason and rights challenged absolute monarchy.
+Salons and pamphlets elevated reason, rights, and suspicion of absolute kings. Those ideas hopped the Atlantic into constitutions—and into revolutions that tested them violently.
+
+Date the fall of the Berlin Wall, which signaled the end of the Cold War in Europe.
+On 9 November 1989, spokesman Günter Schabowski suggested new travel rules were effective immediately. Crowds pressed East Berlin checkpoints until guards opened the gates; Berliners climbed and chipped the Wall in a night that symbolized the Cold War's end in Germany.
+
+Date the first circumnavigation of Earth, completed by Magellan's expedition.
+Though Magellan died in the Philippines, Juan Sebastián Elcano brought Victoria home westward. The voyage confirmed planetary scale, linked oceans into one system, and expanded European claims across the Pacific. Survivors' logs corrected the world's width and turned the Pacific from rumor into a charted imperial highway.
+
+Date Fleming's discovery of penicillin's antibacterial effect, which led to antibiotics.
+A mold’s antibacterial effect seeds the antibiotic age.
+
+Date the start of the French Revolution, which ended the monarchy and spread modern politics.
+Paris crowds and reformers toppled the Bourbon monarchy and proclaimed universal rights. Terror, Napoleon, and nationalism spilled from France across Europe for a generation.
+
+Date Galileo's first telescope observations, which supported a Sun-centered cosmos.
+Jupiter’s moons and lunar mountains help overturn an Earth-centered cosmos.
+
+Date Pasteur's work establishing germ theory, which proved microbes cause disease.
+Pasteur, Koch, and others proved microbes cause disease. Antisepsis, vaccines, and clean water followed, collapsing death rates that had seemed like fate.
+
+Date the start of the Great Depression, the global economic collapse of the 1930s.
+A U.S. stock crash cascaded into bank failures, trade collapse, and mass unemployment worldwide. Desperate politics empowered fascists and reformers alike, and economic orthodoxy never looked the same. Soup lines and dust bowls entered popular memory, while governments experimented with spending, tariffs, and planning.
+
+Date the start of Inca imperial expansion under Pachacuti, which unified the Andes.
+From Cuzco, Inca rulers knitted Andes valleys with roads, storehouses, and mit'a labor. Quipu cords kept accounts in a mountain empire without alphabetic writing.
+
+Date Indian independence and the Partition of British India into India and Pakistan.
+At midnight in 1947, British India became India and Pakistan amid Partition's migrations and massacres. The subcontinent's largest democracy was born in trauma and hope together.
+
+Date the start of the Industrial Revolution, when fossil-fueled machines transformed economies.
+Coal, steam, and factories turned Britain first into a workshop of the world. Cities swelled, clocks ruled labor, and fossil carbon began rewriting climate as well as wealth.
+
+Date the adoption of TCP/IP, the protocols that joined networks into the global Internet.
+Packet-switched networks and shared protocols linked labs, then the planet. Isolated computers became one commons of mail, web pages, and whatever we upload next.
+
+Date the widespread adoption of iron smelting, which made hard metal tools cheap.
+Bloomery furnaces made iron cheaper than bronze for common tools. Farmers and foot soldiers gained metal that elites could no longer fully monopolize.
+
+Date the assassination of US President John F. Kennedy.
+A US president’s murder shocks the world and scars American politics.
+
+Date the assassination of Julius Caesar, which led to the end of the Roman Republic.
+Senators kill Rome’s dictator, opening the path from Republic to Empire.
+
+Date the start of the Korean War, the first major hot war of the Cold War.
+North Korea invades the South, turning the Cold War hot and freezing a lasting peninsula division.
+
+Date the birth of Jesus, the central figure of Christianity.
+Most historians place Jesus's birth a few years before 1 CE, late in the reign of Herod the Great. His life and teaching became the foundation of Christianity, a faith that remade empires, calendars, and moral imagination.
+
+Date the Louisiana Purchase, when the US bought France's western territory and doubled in size.
+The United States buys a vast western territory from France in one stroke.
+
+Date Gutenberg's movable-type printing in Europe, which enabled mass-produced books.
+Gutenberg's movable metal type made books cheap enough to multiply. Pamphlets fueled the Reformation, scientific tables spread faster, and literacy stopped being a scribal monopoly.
+
+Date Napoleon's coronation as Emperor of the French, which ended the French Republic.
+A revolutionary general turns France into an empire that remakes Europe’s map.
+
+Date Hitler's appointment as German chancellor, which began the Nazi dictatorship.
+Conservatives thought they could control Hitler after his legal appointment. Within months the Reichstag Fire Decree and Enabling Act buried the republic, opening the path to dictatorship, war, and the Holocaust. Book burnings, camps, and racial laws followed quickly, converting electoral success into totalitarian terror.
+
+Date the publication of Newton's Principia, which set out the laws of motion and gravity.
+Newton's book derived celestial and earthly motion from shared laws and inverse-square gravity. It became the template for predictive mathematical physics for more than two centuries. Halley's comet and later orbital predictions showed the same equations ruling heavens and falling apples alike.
+
+Date Nixon's resignation over Watergate, the only resignation of a US president.
+A scandal forces a US president from office and tests constitutional limits.
+
+Date the first use of nuclear weapons in war, which began the atomic age.
+Humanity gains the means to destroy cities—and deter great-power war—with a single bomb.
+
+Date the start of the Nuremberg Trials, which prosecuted Nazi leaders and shaped international law.
+Allied tribunals tried major war criminals in occupied Germany with novel charges of aggressive war and crimes against humanity. Precedents from Nuremberg later shaped tribunals from Tokyo to The Hague. Film evidence and witness testimony entered the record, insisting that following orders would not erase guilt.
+
+Date the opening of the Panama Canal, which joined the Atlantic and Pacific for shipping.
+After a failed French try, U.S. engineers cut a lock canal through Panama. Voyages skipped Cape Horn, and control of the waterway became a pillar of American naval strategy. Yellow-fever control and massive earthworks made the shortcut possible, and U.S. zone authority lasted for generations.
+
+Date the founding of the People's Republic of China under Communist Party rule.
+Mao proclaimed the People's Republic from Tiananmen Gate. The world's most populous country entered a communist experiment that remade land, literacy, and global politics.
+
+Date the 'Year of Africa,' when 17 colonies gained independence in the decolonization wave.
+After 1945, Asian and African colonies forced Europe to let go. New flags rose amid partitions, Cold War meddling, and debates over what sovereignty would mean in practice.
+
+Date the first sustained powered airplane flight, which began the age of aviation.
+At Kitty Hawk the Wrights kept a powered flyer aloft. Air mail, bombers, and jetliners followed from that sandy twelve-second hop.
+
+Date Watt's steam engine entering commercial use, which powered factories, mines, and railways.
+Newcomen and Watt engines pumped mines then drove mills. Heat became rotary motion, and factories learned to run past the limits of muscle, wind, and water.
+
+Date the start of the Protestant Reformation, which split Western Christianity.
+Luther's protest against indulgences cracked Western Christendom. Wars, vernacular Bibles, and confessional states followed as Europe learned to live—and fight—with rival churches.
+
+Date Qin's unification of China, which created the first centralized imperial state.
+Qin armies crushed the Warring States and imposed one script, axle width, and legal code. The dynasty was brief, but its template of centralized empire haunted Chinese politics for two millennia.
+
+Date the Hijra, Muhammad's move to Medina, which began the Muslim community and calendar.
+In Arabia, Muhammad's community formed around revelation and the Hijra. Within decades, conquest and conversion built a faith and polity stretching far beyond the peninsula.
+
+Date Augustus becoming Rome's first emperor, which unified the Mediterranean under one system.
+Octavian ended civil war as Augustus and wrapped the Mediterranean in imperial peace. Roads, law, and legions outlasted him, leaving Europe and North Africa a Roman skeleton under later kingdoms.
+
+Date Rome's destruction of Carthage, which ended its main rival in the western Mediterranean.
+After three wars, Roman legions stormed Carthage, enslaved survivors, and annexed the hinterland. With its rival gone, Rome stood uncontested in the west and turned decisively toward Mediterranean empire. Salt-sown legends aside, the ruined city and new African province marked Rome's irreversible turn to overseas empire.
+
+Date the Russian Revolution that created the Soviet state, the first lasting Marxist government.
+In 1917 soviets and Bolsheviks overthrew the tsar and then the provisional government. The Soviet state that emerged exported a revolutionary model and a long Cold War rivalry.
+
+Date the announcement that Salk's polio vaccine worked, which began polio's decline.
+Jonas Salk's killed-virus vaccine passed massive field trials and entered public use. Case counts plunged, swimming pools reopened, and later oral vaccines pushed polio toward eradication. Church bells and factory whistles celebrated the trial results, and March of Dimes shifted from fear to prevention.
+
+Date the peak of the Scientific Revolution, which built modern science on math and evidence.
+From Copernicus to Newton, thinkers rebuilt nature on math and experiment. Telescopes, anatomy theaters, and royal societies challenged ancient authority with repeatable measurement.
+
+Date the WHO's declaration that smallpox was eradicated, the first disease wiped out by humans.
+Vaccination ends a disease that had killed humans for centuries.
+
+Date the dissolution of the Soviet Union into fifteen states, which ended the Cold War.
+After failed hard-liner coups and republic declarations, Gorbachev resigned and the red flag came down. The bipolar nuclear standoff gave way to a messy unipolar moment and new national borders. Nuclear arsenals stayed, yet the ideological contest that organized half a century of world politics was over.
+
+Date the launch of Sputnik 1, the first artificial satellite, which began the Space Age.
+In 1957 a Soviet beach-ball satellite beeped from orbit. The Space Age and a furious education-and-missile race began with that metal moon.
+
+Date Israel's declaration of statehood, which began the first Arab-Israeli war.
+David Ben-Gurion proclaimed independence as the British Mandate ended. Neighboring armies invaded, Palestinian displacement deepened, and the new state's founding reshaped Middle Eastern politics permanently. Armistice lines, refugee crises, and rival national claims from that founding war still structure the conflict today.
+
+Date the storming of the Bastille, the Paris uprising that symbolically began the French Revolution.
+A Paris crowd attacks a royal fortress, symbolically opening the French Revolution.
+
+Date the opening of the Suez Canal, which linked the Mediterranean and Red Seas.
+French-led engineering cut a sea-level waterway through Egypt's isthmus. Steamships suddenly skipped the Cape, tightening colonial timetables and making the canal a strategic chokepoint for great powers. Britain soon bought a controlling interest, treating the ditch as the lifeline of its Asian empire.
+
+Date the earliest wheeled vehicles, which transformed trade and warfare.
+A rotating disk under a load changed everything that needed moving. Carts, potter's wheels, and later gears turned the wheel into civilization's favorite shortcut.
+
+Date the ratification of the Thirteenth Amendment, which abolished slavery in the US.
+Congress and the states ratified a constitutional ban on slavery and involuntary servitude except as criminal punishment. Legal chattel slavery ended, though racial hierarchies and new labor coercions persisted. Juneteenth commemorations and Reconstruction battles show how legal freedom and lived equality remained far apart.
+
+Date the US Civil Rights Act, which banned segregation and discrimination by law.
+Federal law bans major forms of racial segregation and discrimination, remaking American civic life.
+
+Date Vasco da Gama's arrival in India, which opened a direct sea route from Europe to Asia.
+Rounding Africa, the Portuguese captain reached Calicut and proved Europe could bypass land empires for Indian Ocean trade. Armed follow-up fleets soon built a maritime empire on that route. Portuguese factories and fortresses soon dotted the Indian Ocean, beginning a European maritime scramble for Asia.
+
+Date the start of World War I, the industrial war that destroyed four empires.
+Assassination in Sarajevo pulled alliances into industrial slaughter. Empires cracked, women entered factories, and the short twentieth century of mass war and ideology began in the trenches.
+
+Date the Wright brothers' first controlled, powered airplane flight.
+On the Outer Banks dunes, Orville and Wilbur Wright flew a wood-and-fabric flyer in short hops that proved controlled powered flight was possible. The December flights at Kill Devil Hills launched the airplane age and turned two bicycle builders into symbols of American invention.
+
+Date the earliest writing, which enabled records, law, and administration.
+Accountants marking grain and silver invented lasting symbols. Writing let laws, debts, and stories outlive a single memory, and turned administration into something that could compound across generations.
+
+Date Cyrus the Great founding the Achaemenid Persian Empire, the first to span three continents.
+Cyrus and his heirs stitched peoples from the Indus to the Aegean under satraps and royal roads. The Achaemenid system showed how a multiethnic empire could tax, move armies, and still leave local customs standing.
+
+Date South Africa's first multiracial election, which ended apartheid and white minority rule.
+A racial caste system falls and a negotiated democracy replaces minority rule.
+
+Date Bell's first telephone demonstration, the start of electric voice communication.
+Speech sent by wire launches a new era of instant long-distance talk.
+
+Date the start of the Black Death in Afro-Eurasia, which transformed labor, faith, and states.
+Kills a huge share of Afro-Eurasia's population; transforms labor, faith, and states.
+
+Date the Bolshevik seizure of power in Petrograd, which ended Russia's provisional government.
+A communist government takes Russia out of the old imperial order.
+
+Date the spread of bronze metallurgy, which raised the power of early states.
+Mixing copper with tin made harder tools and brighter weapons. Bronze Age states rose on that metallurgical edge—and fell when trade in tin faltered.
+
+Date Charlemagne's coronation by the Pope, which revived a Western empire.
+In Old Saint Peter’s Basilica, the Frankish king Charles was crowned emperor by Pope Leo the Third, a ceremony later read as a rebirth of empire in the West. Charlemagne’s realm tied much of western and central Europe under one court, stimulating reforms in learning, law, and church administration.
+
+Date the fall of the Western Roman Empire, which ended ancient Roman rule in the West.
+Odoacer forced Romulus Augustulus from power in Ravenna and sent the imperial insignia east to Constantinople. Historians often use the moment as a convenient marker for the end of the Western Roman Empire, even as Roman institutions lingered inside new kingdoms.
+
+Date Confucius's teaching career, which founded the ethical system behind East Asian governance.
+Kongzi's sayings on ritual, family, and virtuous rule became a curriculum for officials. Confucian ethics stiffened East Asian government for centuries through exams, hierarchy, and moral rhetoric.
+
+Date the Edict of Milan, which legalized Christianity across the Roman Empire.
+Christianity moves from persecuted sect to imperial religion.
+
+Date Copernicus's publication of heliocentrism, which placed the Sun at the cosmic center.
+On his deathbed year, Copernicus's book argued that Earth orbits the Sun. The model simplified planetary motion and became a cornerstone of the scientific revolution that followed. Later observers with telescopes confirmed phases and motions that made a moving Earth impossible to dismiss.
+
+Date Darwin's theory of natural selection being published, reshaping biology and humanity's place in nature.
+Darwin's Origin offered natural selection as life's branching logic. Biology gained a unifying story, and humans had to rethink their place among the animals.
+
+Date the domestication of dogs, the first animal humans domesticated.
+Wolves that could stand human camps became dogs. The partnership sharpened hunts, guarded sleep, and left paw prints beside ours from the Ice Age onward.
+
+Date the unification of Upper and Lower Egypt, which founded pharaonic Egypt.
+Rulers from the south forged Upper and Lower Egypt into a single state along the Nile. Royal ideology, bureaucracy, and monumental culture followed, creating one of antiquity's longest-lived political traditions. Palette art and early tombs already advertise the dual crown ideology that later pyramid ages took for granted.
+
+Date the Crusader capture of Jerusalem, which created lasting Crusader states.
+Western armies answered papal calls, seized Antioch, and stormed Jerusalem. Crusader states followed, and the pattern of armed pilgrimage reshaped Mediterranean politics and memory for generations. Latin chronicles celebrated the bloodshed as liberation, while Muslim writers remembered a traumatic Frankish intrusion.
+
+Date Temüjin's proclamation as Genghis Khan, which united the Mongols and began their empire.
+Mongol unification begins an empire that will span Eurasia.
+
+Date the proclamation of the German Empire, which unified Germany under Prussia.
+After wars against Denmark, Austria, and France, German princes hailed Wilhelm I at Versailles. A unified Germany became a continental heavyweight whose rise unsettled the older concert of Europe. Industrial might and conscript armies behind the new Kaiser soon worried London, Paris, and St. Petersburg alike.
+
+Date the spread of gunpowder weapons, which ended the dominance of castles and knights.
+Chinese recipes for powder met European metalwork and castles cracked. Guns and artillery ended the knight's monopoly and forced states to master expensive firepower.
+
+Date the Gutenberg Bible's printing, the first major European book in movable type.
+In Mainz, a workshop combined movable metal type, oil-based ink, and a press to produce uniform Latin Bibles. Gutenberg’s project did not invent every piece of the technology, yet it proved print could scale books in Europe, accelerating literacy, scholarship, and the spread of Reformation ideas in later decades.
+
+Date Haiti's independence, the only successful slave revolt to found a state.
+Only successful large-scale slave revolt founding a state; shocks Atlantic slavery.
+
+Date the domestication of horses, which changed travel, war, and steppe societies.
+Steppe riders turned horses into engines of war and travel. Cavalry and carts shrank distances and raised empires that lived at the speed of a gallop.
+
+Date Jenner's first smallpox vaccination using cowpox, which founded modern vaccination.
+Cowpox inoculation against smallpox founds modern vaccination and saves countless lives later.
+
+Date Justinian's Corpus Juris Civilis, the Roman law code that shaped European law.
+Justinian's jurists combed centuries of Roman law into the Corpus Juris Civilis. Medieval universities and modern codes still drink from that compiled spring.
+
+Date Luther's Ninety-five Theses, the public challenge that sparked the Reformation.
+A public challenge to church practice sparks the Protestant Reformation.
+
+Date Magna Carta's reissue under Henry III, which entrenched limits on English kings.
+At Runnymede beside the Thames, rebel barons compelled King John to accept clauses on taxation, justice, and feudal rights. Though quickly annulled by the pope, Magna Carta's later reissues made it a lasting symbol of legal limits on monarchy in England.
+
+Date the Mayflower Pilgrims' landing in New England, an early lasting English colony.
+An early English colony plants a lasting foothold in northeastern North America.
+
+Date the Aztec Triple Alliance's formation, when Mexica power rose in central Mexico.
+The Mexica built Tenochtitlan on a lake and levied tribute across central Mexico. Their dense capital stunned the Spaniards who arrived on the eve of catastrophe.
+
+Date the main expansion of modern humans out of Africa, which peopled Eurasia.
+Genetic and archaeological evidence points to a major dispersal of Homo sapiens from Africa into Eurasia and beyond. That Out-of-Africa expansion underlies most non-African ancestry today and ranks among the defining demographic events of human prehistory. Timing and routes remain active research questions.
+
+Date the start of Mongol conquests, which built the largest contiguous land empire.
+Largest contiguous land empire; rewires Eurasian trade, violence, and exchange.
+
+Date the giant impact that formed the Moon, which stabilized Earth's climate and tides.
+A Mars-sized body likely smashed early Earth and flung debris into orbit. That debris became the Moon, whose pull still steadies Earth's tilt and drives the tides life evolved beside.
+
+Date Mount Tambora's eruption, the largest in recorded history, which caused global famine.
+The Indonesian volcano ejected so much ash and sulfur that global temperatures dropped. Harvests failed across Europe and North America, and 1816 entered memory as a year without a summer. Food riots and migration traced the volcanic winter, showing how one mountain could unsettle distant continents.
+
+Date the Norman Conquest of England, which reshaped its rulers, language, and ties to Europe.
+In 1066 William's Normans seized England at Hastings. A new aristocracy, Domesday survey, and French-tinged English remade the kingdom's language, land law, and ties to the Continent.
+
+Date the Ottoman capture of Constantinople, which ended the Byzantine Empire.
+After a fifty-three-day siege, Mehmed II's army entered Constantinople on 29 May 1453. Giant bronze cannons battered the Theodosian Walls, Emperor Constantine XI died in the fighting, and the captured city became the new Ottoman imperial capital for centuries afterward.
+
+Date the invention of paper in China, which made records and later printing cheap.
+Chinese artisans turned bark and rags into a light writing sheet. Paper rode west with trade, multiplying records long before European printing presses hummed.
+
+Date Vesuvius's eruption that buried Pompeii and Herculaneum, preserving Roman daily life.
+An eruption freezes Roman town life under ash for later rediscovery.
+
+Date the start of the Viking Age, when Norse raiders began hitting Europe's coasts.
+The sack of Lindisfarne announced Norse longships as a new threat to Christian Europe. Raids, trade, and colonies soon stretched from Ireland and Normandy to Iceland, Greenland, and beyond. Within generations, Norse settlers and traders reshaped politics from Dublin to Kiev and the North Atlantic islands.
+
+Date the start of the Younger Dryas, an abrupt cold snap during Ice Age warming.
+Just as climates were warming, temperatures plunged for more than a millennium. Glaciers paused their retreat, habitats shifted, and hunter-gatherers from the Near East to the Americas faced sudden stress before warmth returned. Ice cores and pollen records catch the jolt clearly, linking climate instability to the threshold of agriculture.
+
+Date the start of agriculture, which made villages, states, and cities possible.
+People began planting and herding instead of only foraging. Surpluses supported villages, specialists, and eventually states—the Neolithic turn that made dense civilization possible.
+
+Date the evolution of the amniotic egg, which let vertebrates breed on dry land.
+Eggs that hold water let vertebrates breed away from rivers and lakes, opening dry land.
+
+Date the earliest anatomically modern Homo sapiens, the ancestors of all living people.
+Fossils and genetics place the emergence of anatomically modern humans in Africa hundreds of thousands of years ago. From that origin our species later spread worldwide, meeting other hominins and eventually becoming the sole surviving human lineage on Earth. Dating continues to refine as new African fossils are described.
+
+Date the formation of the Antarctic ice sheet, which began Earth's modern icehouse climate.
+As Antarctica settled over the pole and ocean gateways shifted, ice piled into a lasting sheet. Sea levels fell, climates cooled, and the planet entered the icehouse regime that still frames today's glacial and interglacial swings. Deep-sea sediments and oxygen isotopes mark the shift, tying Antarctic glaciation to cooler global baselines ever since.
+
+Date when Antarctica first became permanently glaciated, locking water into ice and cooling Earth.
+As Antarctica settled over the pole and ocean gateways shifted, ice piled into a lasting sheet. Sea levels fell, climates cooled, and the planet entered the icehouse regime that still frames today's glacial and interglacial swings. Deep-sea sediments and oxygen isotopes mark the shift, tying Antarctic glaciation to cooler global baselines ever since.
+
+Date the Battle of Marathon, where Athens defeated Persia's first major invasion of Greece.
+During Darius the First’s punitive expedition against Greece, Persian troops landed near Marathon. Athenian and Plataean hoplites charged the beachhead and won a famous victory later embroidered with legends of a long-distance runner. The battle became a founding story of classical Athens and resistance to Achaemenid power.
+
+Date the Battle of Salamis, where Greek ships beat Persia's fleet and saved Greece.
+Outnumbered Greek ships lured Xerxes' fleet into narrow waters and won a crushing victory. Persian hopes of conquering Greece faded, and the Athenian-led world of classical politics and culture could flourish. Herodotus cast the fight as freedom against empire, and later Athenians treated the victory as their civic founding myth.
+
+Date the Battle of the Teutoburg Forest, where Germanic tribes destroyed three Roman legions.
+Ambush in dense woods wiped out Varus's army and shocked Augustus. Rome kept the Rhine as a lasting frontier, and Germania Magna largely stayed beyond permanent provincial rule. Years of revenge campaigns never restored a stable province, so the Rhine became Rome's practical northern limit.
+
+Date the Black Death's arrival in Europe, which killed roughly a third or more of its people.
+Plague kills a huge share of Europeans and reshapes labor and faith.
+
+Date the Buddha's teaching career, which founded Buddhism and shaped Asia.
+Siddhartha Gautama taught a path through suffering that disciples carried across Asia. Buddhism grew from a regional teaching into a world religion shaping art, politics, and daily practice for millions.
+
+Date the Cambrian explosion, when most major animal body plans first appeared.
+In a geologically short window of the Cambrian, the fossil record fills with trilobites, early arthropods, and other complex animals. The Cambrian explosion marks a pivotal radiation of animal body plans and remains a central puzzle for how evolution produced modern phyla so quickly in the seas. Burgess Shale fossils remain among its most famous windows.
+
+Date the end-Permian mass extinction, the largest die-off in Earth's history.
+Around the Permian–Triassic boundary, oceans and lands lost the majority of species in a catastrophe often linked to Siberian flood basalts and climate upheaval. The end-Permian extinction is the largest known mass dying, resetting ecosystems before dinosaurs and mammals later rose. Recovery of complex ecosystems took millions of years afterward.
+
+Date the end-Triassic mass extinction, which let dinosaurs come to dominate land.
+Volcanism tied to the opening Atlantic coincides with a sharp marine and terrestrial die-off. Competitors of early dinosaurs collapsed, and in the emptied ecosystems of the Jurassic, dinosaurs radiated into the roles that define the next era. Marine reptiles and many archosaur relatives also suffered, so the winners of the next age were not predetermined beforehand.
+
+Date the first vertebrates, animals with backbones that lead to fish and humans.
+Jawless then jawed fish hardened a backbone and skull. That vertebrate toolkit swam, walked, and flew its way into almost every niche on Earth.
+
+Date the Great Oxidation Event, when oxygen began accumulating permanently in the air.
+Cyanobacteria pumping oxygen into air and oceans tipped Earth’s chemistry toward an oxygen-rich atmosphere. The Great Oxidation Event remade climate and chemistry, doomed many anaerobic microbes, and set the stage for later complex life that depends on aerobic metabolism. It is among the sharpest chemical thresholds in planetary history.
+
+Date Göbekli Tepe's stone circles, monumental sites built by hunter-gatherers before farming.
+At Göbekli Tepe near Şanlıurfa, circular enclosures ring carved limestone pillars taller than a person, some bearing foxes, snakes, and birds in relief. Radiocarbon dating places the earliest exposed structures around 9500 BCE, reshaping debates about ritual gatherings before farming villages.
+
+Date the first industrial Haber–Bosch plant, which made synthetic fertilizer from air.
+High-pressure factories began fixing atmospheric nitrogen into ammonia at scale. Synthetic fertilizer multiplied yields—and munitions—so that twentieth-century populations and industrial wars both rested on that chemistry. Without that ammonia, historians argue, Earth's human population could not have reached today's billions.
+
+Date humans' earliest controlled use of fire for cooking, warmth, and light.
+Hearths let humans cook, ward off predators, and claim the night. Fire stretched diets and social hours, a technological edge no other ape matched.
+
+Date humans' first entry into the Americas, which peopled two continents.
+Late Ice Age migrants moved from northeast Asia into Beringia and beyond, then south through the Americas. Within millennia their descendants occupied coasts and interiors from the Arctic to Tierra del Fuego. Clovis and older sites still fuel debate over exact routes, but the hemispheric settlement itself is no longer in doubt.
+
+Date Jericho's early walled settlement, one of the earliest fortified towns.
+One of the earliest walled settlements rises in the Jordan Valley.
+
+Date the Ediacaran biota, the first large multicellular life forms.
+Before Cambrian shelly fossils, Ediacaran assemblages preserve quilted, frond-like, and disc-shaped organisms on ancient seafloors. They document an early experiment in large multicellular life, bridging the gap between microscopic worlds and the later explosion of recognizable animal lineages. Their place on the tree of life is still debated.
+
+Date the Late Bronze Age collapse, when palace states from Greece to the Levant fell.
+Within decades, Mycenaean palaces, Hittite power, and Levantine cities fell amid migrations, drought, and war. Trade routes snapped and literacy shrank, opening a darker age before new Iron Age kingdoms rose. Ugarit's last letters and burned Mycenaean palaces freeze the panic of a system unraveling within a human lifetime.
+
+Date King John's sealing of Magna Carta, the first written limit on English royal power.
+At Runnymede beside the Thames, rebel barons compelled King John to accept clauses on taxation, justice, and feudal rights. Though quickly annulled by the pope, Magna Carta's later reissues made it a lasting symbol of legal limits on monarchy in England.
+
+Date the first mammals, warm-blooded milk-feeding animals that later dominated land.
+Small, warm-blooded, furry creatures nursed young in the shadow of dinosaurs. When the big reptiles fell, mammals inherited the day shift and eventually produced primates—and us.
+
+Date the earliest Oldowan stone tools, the first known toolmaking by hominins.
+Hominins struck flakes from cores to cut meat and plants. These Oldowan-style tools mark the start of cumulative technology: sharp edges that expanded diet, scavenging, and later hunting far beyond what teeth and nails alone could do. Sites in East Africa preserve the chipped cores and flakes that archaeologists still treat as technology's deep starting line.
+
+Date the rise of the Olmec, Mesoamerica's first complex society and a model for later cultures.
+Along the Gulf coast, Olmec centers raised colossal heads and planned ceremonial precincts. Later Maya and other societies drew on Olmec-style symbolism, calendrics, and elite culture. Jade celts and were-jaguar motifs traveled widely, hinting at exchange networks that prefigured later Mesoamerican states.
+
+Date the origin of life on Earth, the source of all living things.
+Sometime after the planet cooled enough for liquid water, chemistry crossed into biology. Self-copying molecules and early cells left no neat fossils, but every living lineage today still traces back to that first living system.
+
+Date the Parthenon's completion, the Athenian temple that defined classical architecture.
+Athens crowns the Acropolis with a temple that defines classical architecture.
+
+Date the evolution of photosynthesis, which began producing oxygen from sunlight.
+Cells learned to catch sunlight and spit out oxygen. Over eons that waste gas rusted the planet and built the atmosphere that later animals would breathe.
+
+Date the domestication of the potato in the Andes, later a global staple crop.
+High-altitude farmers selected wild tubers into reliable potatoes suited to Andes climates. After the Columbian exchange, the crop fed European peasants and helped drive population growth far from its homeland. Freeze-dried chuño storage made Andean cities possible long before the tuber remade Ireland and northern Europe.
+
+Date the first primates, the tree-living mammal order that includes humans.
+Grasping hands, forward-facing eyes, and curious brains marked early primates in the trees. That lineage later produced monkeys, apes, and the bipedal experiment called humanity.
+
+Date the formation of Earth's ozone layer, which blocked UV and made land habitable.
+Oxygen from early photosynthesis slowly built a stratospheric ozone shield. Once ultraviolet extremes eased, plants and animals could colonize continents without the constant DNA damage that had confined complex life to shielded waters for so long. Without that shield, terrestrial DNA would have stayed under deadly radiation, delaying forests, insects, and land vertebrates for ages.
+
+Date the fall of the Sasanian Empire to Arab conquest, which ended pre-Islamic Persian rule.
+Exhausted by war with Byzantium, Sasanian Iran fell city by city to the caliphate. The ancient Persian imperial order ended, and the Middle East's political and religious map remade around Islam. Zoroastrian state cults lost their imperial patron, and Persian elites gradually entered a new Islamic order.
+
+Date the opening of the Silk Road networks, which linked Eurasia through trade, ideas, and disease.
+Caravans and ships linked Chang'an to the Mediterranean. Silk, spices, scriptures, and smallpox all rode those routes, tying Eurasia's fortunes together.
+
+Date the defeat of the Spanish Armada by England, which shifted naval power to Protestant states.
+Philip II's invasion fleet was harried up the Channel, scattered by fireships, and wrecked by storms on the return. England survived, and Spanish maritime dominance looked newly vulnerable. Protestant propaganda turned the storm-wracked retreat into a providential deliverance that boosted English confidence at sea.
+
+Date Tiktaalik, a fish with limb-like fins that shows the move toward land vertebrates.
+A fossil fish with limb-like fins records the move toward land vertebrates.
+
+Date Rome's traditional founding by Romulus, according to Roman legend.
+Roman legend dates the city’s birth to Romulus on the Tiber.
+
+Date the Treaty of Versailles, which ended WWI and punished Germany.
+Allied peacemakers imposed disarmament, reparations, and territorial losses on Germany while creating new states. Many Germans called it a diktat, and the bitterness fed politics that helped another war. New borders in Central Europe and colonial mandates redrew maps far beyond Germany's punished frontiers.
+
+Date tetrapods' move onto land, ancestors of amphibians, reptiles, birds, and mammals.
+Lobe-finned fish with sturdy limbs pushed into shallow swamps. Those early tetrapods did not leap into modern frogs overnight, but they founded the dynasty of amphibians, reptiles, birds, and mammals.

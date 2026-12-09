@@ -471,6 +471,20 @@ function buildContextTicks(leftYa, rightYa, presentYear, skipNear) {
   const ticks = [];
   const seen = new Set();
 
+  // Drop axis labels that would sit too close to Guess/Answer on the track.
+  const focusSkipPct = isPhoneLayout() ? 18 : 14;
+  const nearFocus = (ya) => {
+    const absMin = Math.max(step * 0.55, span * 0.08);
+    if (Math.abs(ya - skipNear.guessYearsAgo) < absMin) return true;
+    if (Math.abs(ya - skipNear.answerYearsAgo) < absMin) return true;
+    const pct = ((leftYa - ya) / span) * 100;
+    const gPct = ((leftYa - skipNear.guessYearsAgo) / span) * 100;
+    const aPct = ((leftYa - skipNear.answerYearsAgo) / span) * 100;
+    return (
+      Math.abs(pct - gPct) < focusSkipPct || Math.abs(pct - aPct) < focusSkipPct
+    );
+  };
+
   const tryPush = (rawYa) => {
     let ya = Number(rawYa);
     if (!(ya >= 0)) return;
@@ -483,8 +497,7 @@ function buildContextTicks(leftYa, rightYa, presentYear, skipNear) {
       }
     }
     if (ya < rightYa - 1e-6 || ya > leftYa + 1e-6) return;
-    if (Math.abs(ya - skipNear.guessYearsAgo) < step * 0.35) return;
-    if (Math.abs(ya - skipNear.answerYearsAgo) < step * 0.35) return;
+    if (nearFocus(ya)) return;
     if (ya - rightYa < edgePad || leftYa - ya < edgePad) return;
     const key = Math.round(ya);
     if (seen.has(key)) return;
