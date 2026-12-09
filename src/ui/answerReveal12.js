@@ -2,7 +2,11 @@
  * Reveal screen after lock-in — prompt, image, zoomed timeline, story.
  */
 
-import { axisSpanDivisor, nearestAxisScaleStep } from "../axisScale.js";
+import {
+  axisSpanDivisor,
+  nearestAxisScaleStep,
+  thinTicksByMinGap,
+} from "../axisScale.js";
 import {
   TILE_GREEN,
   TILE_ORANGE,
@@ -18,6 +22,21 @@ import {
   yearsAgoToCalendar,
 } from "../dates.js";
 import { difficultyLabel, tileForScore } from "../scoring.js";
+
+/** Compact guess/answer labels on the reveal timeline (avoid “years ago” wrap). */
+function revealPointLabel(yearsAgo, presentYear) {
+  const full = displayFormatForYearsAgo(yearsAgo);
+  if (full === "ya") {
+    return formatYearsAgoWithFormat(yearsAgo, "ya_short", presentYear);
+  }
+  if (full === "mya") {
+    return formatYearsAgoWithFormat(yearsAgo, "mya_short", presentYear);
+  }
+  if (full === "bya") {
+    return formatYearsAgoWithFormat(yearsAgo, "bya_short", presentYear);
+  }
+  return formatYearsAgoWithFormat(yearsAgo, "calendar_axis", presentYear);
+}
 
 /** CSS colors matching the Wordle-style score squares (🟨 ≈ bright gold). */
 function tileCssColor(baseScore) {
@@ -115,16 +134,8 @@ export function renderReveal(root, opts) {
     onNext,
   } = opts;
 
-  const answerLabel = formatYearsAgoWithFormat(
-    answerYearsAgo,
-    displayFormatForYearsAgo(answerYearsAgo),
-    presentYear
-  );
-  const guessLabel = formatYearsAgoWithFormat(
-    guessYearsAgo,
-    displayFormatForYearsAgo(guessYearsAgo),
-    presentYear
-  );
+  const answerLabel = revealPointLabel(answerYearsAgo, presentYear);
+  const guessLabel = revealPointLabel(guessYearsAgo, presentYear);
   const errorYears = Math.abs(guessYearsAgo - answerYearsAgo);
   const errorDistance = formatErrorDistance(
     guessYearsAgo,
@@ -156,9 +167,25 @@ export function renderReveal(root, opts) {
   }/5 · Result · ${escapeHtml(difficultyLabel(item.difficulty))}</p>`;
   screen.append(header);
 
+  // Order: prompt → timeline → wiki image/link → anecdote → next
   const eventText = document.createElement("h1");
   eventText.className = "reveal-event";
   eventText.textContent = item.event;
+  screen.append(eventText);
+
+  screen.append(
+    buildZoomTimeline({
+      guessYearsAgo,
+      answerYearsAgo,
+      guessLabel,
+      answerLabel,
+      errorLabel,
+      comparisonQuip,
+      scoreHtml,
+      tileColor,
+      presentYear,
+    })
+  );
 
   const sourceUrl = item.source?.url || "";
   const sourceTitle = item.source?.title || "Wikipedia";
@@ -178,7 +205,6 @@ export function renderReveal(root, opts) {
     if (sourceUrl) {
       const cap = document.createElement("figcaption");
       cap.className = "reveal-image-credit";
-      // One line: Wikipedia — Read more: <article title — Wikipedia>
       cap.innerHTML = `<span class="reveal-image-credit__lead">Wikipedia — Read more: </span><a class="reveal-image-credit__more" href="${escapeAttr(
         sourceUrl
       )}" target="_blank" rel="noopener noreferrer">${escapeHtml(
@@ -197,23 +223,6 @@ export function renderReveal(root, opts) {
     )}</a>`;
     screen.append(more);
   }
-
-  // Prompt sits between image/credit and the zoomed timeline.
-  screen.append(eventText);
-
-  screen.append(
-    buildZoomTimeline({
-      guessYearsAgo,
-      answerYearsAgo,
-      guessLabel,
-      answerLabel,
-      errorLabel,
-      comparisonQuip,
-      scoreHtml,
-      tileColor,
-      presentYear,
-    })
-  );
 
   const story = document.createElement("p");
   story.className = "reveal-story";
@@ -527,7 +536,11 @@ function buildContextTicks(leftYa, rightYa, presentYear, skipNear) {
   }
 
   ticks.sort((a, b) => b.yearsAgo - a.yearsAgo);
-  return ticks.slice(0, 6);
+  const span = Math.max(1, leftYa - rightYa);
+  const thinned = thinTicksByMinGap(ticks, leftYa);
+  // Phone gaps are larger; keep fewer labels so they don't collide.
+  const cap = span > 0 && thinned.length > 4 ? 4 : 5;
+  return thinned.slice(0, cap);
 }
 
 /** @param {string} axisFmt */

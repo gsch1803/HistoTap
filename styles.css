@@ -312,6 +312,14 @@ body {
   text-align: right;
 }
 
+.brand-tag__line {
+  display: inline;
+}
+
+.orient-lock {
+  display: none;
+}
+
 #app {
   flex: 1 1 auto;
   min-height: 0;

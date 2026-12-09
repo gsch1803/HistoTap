@@ -117,7 +117,7 @@ let presentYearCached = new Date().getFullYear();
 
 const MOON_IMAGE_X = 0.86;
 /** Narrow phones: pull moon left so it stays in the visible sky crop. */
-const MOON_IMAGE_X_PHONE = 0.58;
+const MOON_IMAGE_X_PHONE = 0.7;
 const MOON_IMAGE_Y = 0.14;
 const PHONE_MQ = "(max-width: 639px)";
 

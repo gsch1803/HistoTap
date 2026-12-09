@@ -18,11 +18,11 @@ export const PHONE_LAYOUT_MQ = "(max-width: 639px)";
 
 /** Min % of track from Today before placing a near-present tick. */
 export const MIN_NEAR_TODAY_PCT_DESKTOP = 9;
-export const MIN_NEAR_TODAY_PCT_PHONE = 18;
+export const MIN_NEAR_TODAY_PCT_PHONE = 24;
 
 /** Min % gap between neighboring axis labels (after Today is reserved). */
 export const MIN_TICK_GAP_PCT_DESKTOP = 7;
-export const MIN_TICK_GAP_PCT_PHONE = 14;
+export const MIN_TICK_GAP_PCT_PHONE = 22;
 
 /** @returns {boolean} */
 export function isPhoneLayout() {
