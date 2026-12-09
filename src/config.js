@@ -4,8 +4,8 @@
 
 export const GAME_NAME = "HistoTap";
 
-/** Placeholder — replace with your real production URL before sharing. */
-export const GAME_URL = "https://example.com/histotap";
+/** Production URL (Cloudflare Workers). */
+export const GAME_URL = "https://histotap.gschueller10.workers.dev";
 
 /** Local calendar date of puzzle #1 (YYYY-MM-DD components). */
 export const EPOCH_DATE = Object.freeze({ year: 2026, month: 12, day: 7 });
