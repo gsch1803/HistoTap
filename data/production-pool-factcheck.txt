@@ -1,0 +1,599 @@
+Event: Alexander the Great dies
+Prompt: Alexander the Great dies. An empire from Greece to India fractures after its founder’s death in Babylon.
+Date: 323 BCE
+
+Event: Alexander's conquests / Hellenistic world
+Prompt: Alexander's conquests create a Hellenistic world that spreads Greek political and cultural influence across Egypt and Asia.
+Date: 323 BCE
+
+Event: American Declaration of Independence
+Prompt: The American Declaration of Independence marks a republican break from empire and becomes a model text for later revolutions.
+Date: 1776 CE
+
+Event: Antibiotics enter medicine
+Prompt: Antibiotics enter medicine as drugs that kill bacteria turn once-fatal infections into treatable illnesses.
+Date: 1941 CE
+
+Event: Apollo 11 lands on the Moon
+Prompt: Apollo 11 lands on the Moon. Humans walk on another world for the first time.
+Date: 1969 CE
+
+Event: Apollo 11 Moon landing
+Prompt: Apollo 11 lands on the Moon, putting the first humans on another world at the peak of Cold War techno-politics.
+Date: 1969 CE
+
+Event: Attack on Pearl Harbor
+Prompt: Japan's attack on Pearl Harbor pulls the United States fully into World War II as a decisive Allied power.
+Date: 1941 CE
+
+Event: Battle of Waterloo
+Prompt: Battle of Waterloo. Allied armies end Napoleon’s return, closing a generation of European revolutionary wars.
+Date: 1815 CE
+
+Event: Chicxulub impact
+Prompt: Chicxulub impact. An asteroid strike helps end the non-avian dinosaurs’ reign.
+Date: 66 mya
+
+Event: Classical Athenian democracy
+Prompt: Classical Athenian democracy becomes an influential experiment in citizen self-rule and lasting political vocabulary.
+Date: 508 BCE
+
+Event: Columbian voyages / Atlantic exchange begins
+Prompt: Columbian voyages begin the Atlantic exchange that links the hemispheres as crops, people, silver, and disease remake the global economy.
+Date: 1492 CE
+
+Event: Columbus reaches the Caribbean
+Prompt: Columbus reaches the Caribbean. An Atlantic crossing opens sustained contact between Europe and the Americas.
+Date: 1492 CE
+
+Event: Crucifixion of Jesus
+Prompt: Crucifixion of Jesus. A Roman execution becomes the central event of Christian faith.
+Date: 30 CE
+
+Event: Cuban Missile Crisis
+Prompt: Cuban Missile Crisis. The US and USSR brink of nuclear war over missiles in Cuba becomes the Cold War’s closest call.
+Date: 1962 CE
+
+Event: D-Day Normandy landings
+Prompt: D-Day Normandy landings. Allied forces open the decisive Western front that helps crush Nazi Germany.
+Date: 1944 CE
+
+Event: Darwin publishes On the Origin of Species
+Prompt: Darwin publishes On the Origin of Species. Natural selection becomes the central explanation for the diversity of life.
+Date: 1859 CE
+
+Event: DNA's double helix is revealed
+Prompt: DNA's double helix is revealed, mapping the molecule of heredity and founding modern genetics and biotech.
+Date: 1953 CE
+
+Event: Earth accretes as a planet
+Prompt: Earth accretes as a planet, establishing the home world for all known life.
+Date: 4.54 bya
+
+Event: Einstein publishes special relativity
+Prompt: Einstein publishes special relativity. Space and time become linked, remaking physics from light to energy.
+Date: 1905 CE
+
+Event: Electric power enters daily life
+Prompt: Electric power enters daily life as generated electricity lights cities and runs motors, remaking work and night.
+Date: 1880 CE
+
+Event: Emancipation Proclamation
+Prompt: Emancipation Proclamation. Lincoln reframes the American Civil War as a fight against slavery and frees enslaved people in rebel states.
+Date: 1863 CE
+
+Event: End of World War II / UN order
+Prompt: World War II ends and the UN order begins as fascism is defeated and the nuclear US-Soviet age frames the late century.
+Date: 1945 CE
+
+Event: End-Cretaceous extinction (non-avian dinosaurs die)
+Prompt: End-Cretaceous extinction (non-avian dinosaurs die). Clears megafaunal niches; mammals and birds inherit the Cenozoic.
+Date: 66 million years ago
+
+Event: Enlightenment ideas challenge old authority
+Prompt: Enlightenment ideas challenge old authority as reason, rights, and skepticism of absolute rule reshape Atlantic politics and science.
+Date: 1750 CE
+
+Event: Fall of the Berlin Wall
+Prompt: The Berlin Wall falls, symbolizing and accelerating the end of the Cold War in Europe.
+Date: 1989 CE
+
+Event: First circumnavigation of Earth
+Prompt: Magellan's expedition completes the first circumnavigation, proving Earth can be sailed around as one ocean world.
+Date: 1522 CE
+
+Event: Fleming notices penicillin
+Prompt: Fleming notices penicillin. A mold’s antibacterial effect seeds the antibiotic age.
+Date: 1928 CE
+
+Event: French Revolution
+Prompt: The French Revolution overthrows the ancien regime and exports nationalism, rights talk, and modern politics.
+Date: 1789 CE
+
+Event: Galileo turns a telescope on the sky
+Prompt: Galileo turns a telescope on the sky. Jupiter’s moons and lunar mountains help overturn an Earth-centered cosmos.
+Date: 1609 CE
+
+Event: Germ theory remakes medicine
+Prompt: Germ theory remakes medicine by proving microbes cause disease and enabling hygiene, vaccines, and surgery that slash death rates.
+Date: 1860 CE
+
+Event: Great Depression begins
+Prompt: Great Depression begins. A global economic collapse destroys jobs and legitimacy, fueling extremism and new economic doctrines.
+Date: 1929 CE
+
+Event: Inca Empire unifies the Andes
+Prompt: The Inca Empire unifies the Andes into a vast state linked by roads, storehouses, and centralized rule without wheeled transport.
+Date: 1438 CE
+
+Event: India wins independence (and Partition)
+Prompt: India wins independence amid Partition as British rule ends and a new democracy is born with mass displacement and new borders.
+Date: 1947 CE
+
+Event: Industrial Revolution begins
+Prompt: The Industrial Revolution begins as fossil-fueled machines transform energy, cities, wealth, and the planet.
+Date: 1760 CE
+
+Event: Internet protocols connect computers worldwide
+Prompt: Internet protocols connect computers worldwide, turning isolated machines into a global information system.
+Date: 1983 CE
+
+Event: Iron smelting becomes widespread
+Prompt: Iron smelting becomes widespread, putting cheaper hard metal tools and weapons beyond scarce bronze elites.
+Date: 1200 BCE
+
+Event: John F. Kennedy assassinated
+Prompt: John F. Kennedy assassinated. A US president’s murder shocks the world and scars American politics.
+Date: 1963 CE
+
+Event: Julius Caesar is assassinated
+Prompt: Julius Caesar is assassinated. Senators kill Rome’s dictator, opening the path from Republic to Empire.
+Date: 44 BCE
+
+Event: Korean War begins
+Prompt: Korean War begins. North Korea invades the South, turning the Cold War hot and freezing a lasting peninsula division.
+Date: 1950 CE
+
+Event: Life of Jesus / beginning of Christianity
+Prompt: The life of Jesus begins Christianity, founding a world religion that remakes Europe, Africa, and global politics.
+Date: 30 CE
+
+Event: Louisiana Purchase
+Prompt: Louisiana Purchase. The United States buys a vast western territory from France in one stroke.
+Date: 1803 CE
+
+Event: Movable-type printing in Europe (Gutenberg)
+Prompt: Movable-type printing spreads in Europe with Gutenberg, accelerating the Reformation, science, and literacy through mass text reproduction.
+Date: 1455 CE
+
+Event: Napoleon crowns himself emperor
+Prompt: Napoleon crowns himself emperor. A revolutionary general turns France into an empire that remakes Europe’s map.
+Date: 1804 CE
+
+Event: Nazis seize power in Germany
+Prompt: Hitler is appointed German chancellor, beginning a Nazi dictatorship that unleashes genocide and world war.
+Date: 1933 CE
+
+Event: Newton publishes the Principia
+Prompt: Newton publishes the Principia, uniting motion and gravity in the mathematical frame of classical physics.
+Date: 1687 CE
+
+Event: Nixon resigns after Watergate
+Prompt: Nixon resigns after Watergate. A scandal forces a US president from office and tests constitutional limits.
+Date: 1974 CE
+
+Event: Nuclear weapons usher in the atomic age
+Prompt: Nuclear weapons usher in the atomic age. Humanity gains the means to destroy cities—and deter great-power war—with a single bomb.
+Date: 1945 CE
+
+Event: Nuremberg Trials begin
+Prompt: The Nuremberg Trials prosecute Nazi leaders for crimes against humanity, founding modern international criminal law.
+Date: 1945 CE
+
+Event: Panama Canal opens
+Prompt: The Panama Canal opens, joining Atlantic and Pacific shipping and projecting U.S. power across the isthmus.
+Date: 1914 CE
+
+Event: People's Republic of China is founded
+Prompt: The People's Republic of China is founded as the world's most populous country remakes itself under Communist Party rule.
+Date: 1949 CE
+
+Event: Postwar decolonization wave
+Prompt: A postwar decolonization wave ends formal European empires across Asia and Africa and remaps sovereignty.
+Date: 1960 CE
+
+Event: Powered airplane flight begins
+Prompt: Powered airplane flight begins as humans leave the ground under engine power, launching modern air travel and air war.
+Date: 1903 CE
+
+Event: Practical steam power takes off
+Prompt: Practical steam power takes off as engines that turn heat into motion unlock factories, mines, and railways.
+Date: 1775 CE
+
+Event: Protestant Reformation
+Prompt: The Protestant Reformation splits Western Christianity and fuels wars, literacy, and modern confessional states.
+Date: 1517 CE
+
+Event: Qin unifies China
+Prompt: Qin unifies China and creates the imperial Chinese state template of standardization and central rule.
+Date: 221 BCE
+
+Event: Rise of Islam (Hijra / early community)
+Prompt: Islam rises with the Hijra and early community, founding a world religion and a rapidly expanding political order.
+Date: 622 CE
+
+Event: Roman Empire under Augustus
+Prompt: Under Augustus, the Roman Empire brings the Mediterranean under one imperial system with a lasting legal and infrastructure legacy.
+Date: 27 BCE
+
+Event: Rome destroys Carthage
+Prompt: Rome destroys Carthage, ending its greatest rival and mastering the western Mediterranean.
+Date: 146 BCE
+
+Event: Russian Revolution / Soviet power
+Prompt: The Russian Revolution creates Soviet power, the first enduring Marxist state and a bipolar twentieth-century ideology.
+Date: 1917 CE
+
+Event: Salk polio vaccine succeeds
+Prompt: The Salk polio vaccine succeeds, beginning the end of a childhood paralysis epidemic that terrified parents.
+Date: 1955 CE
+
+Event: Scientific Revolution (Copernicus-Newton arc)
+Prompt: The Scientific Revolution from Copernicus to Newton remakes authority over nature through mathematical physics and empiricism.
+Date: 1687 CE
+
+Event: Smallpox declared eradicated
+Prompt: Smallpox declared eradicated. Vaccination ends a disease that had killed humans for centuries.
+Date: 1980 CE
+
+Event: Soviet Union dissolves
+Prompt: Soviet Union dissolves. The USSR collapses, ending the Cold War bipolar order and freeing fifteen new states.
+Date: 1991 CE
+
+Event: Sputnik opens the Space Age
+Prompt: Sputnik opens the Space Age as an artificial satellite proves spaceflight is real and triggers a global tech race.
+Date: 1957 CE
+
+Event: State of Israel declared
+Prompt: State of Israel declared. A Jewish state is founded after the Holocaust, immediately sparking regional war and a lasting conflict.
+Date: 1948 CE
+
+Event: Storming of the Bastille
+Prompt: Storming of the Bastille. A Paris crowd attacks a royal fortress, symbolically opening the French Revolution.
+Date: 1789 CE
+
+Event: Suez Canal opens
+Prompt: The Suez Canal opens, linking Mediterranean and Red Sea and remaking Europe–Asia empire logistics.
+Date: 1869 CE
+
+Event: The wheel is invented for transport
+Prompt: The wheel is invented for transport, and wheeled vehicles multiply the speed and scale of trade and armies.
+Date: 5.5 kya
+
+Event: Thirteenth Amendment abolishes slavery
+Prompt: Thirteenth Amendment abolishes slavery. The US constitutionally ends slavery nationwide after the Civil War.
+Date: 1865 CE
+
+Event: US Civil Rights Act passes
+Prompt: US Civil Rights Act passes. Federal law bans major forms of racial segregation and discrimination, remaking American civic life.
+Date: 1964 CE
+
+Event: Vasco da Gama reaches India
+Prompt: Vasco da Gama reaches India by sea, opening a direct Atlantic route to Asian spice wealth.
+Date: 1498 CE
+
+Event: World War I begins
+Prompt: World War I begins, destroying empires and birthing mass industrial war and the short twentieth century.
+Date: 1914 CE
+
+Event: Wright brothers’ first powered flight
+Prompt: Wright brothers’ first powered flight. A controlled airplane flight at Kitty Hawk opens the age of aviation.
+Date: 1903 CE
+
+Event: Writing is invented
+Prompt: Writing is invented, making records, law, literature, and lasting administration possible.
+Date: 3200 BCE
+
+Event: Achaemenid Persian Empire
+Prompt: The Achaemenid Persian Empire becomes the first super-regional empire spanning three continents and a model of imperial administration.
+Date: 550 BCE
+
+Event: Apartheid ends in South Africa
+Prompt: Apartheid ends in South Africa. A racial caste system falls and a negotiated democracy replaces minority rule.
+Date: 1994 CE
+
+Event: Bell demonstrates the telephone
+Prompt: Bell demonstrates the telephone. Speech sent by wire launches a new era of instant long-distance talk.
+Date: 1876 CE
+
+Event: Black Death pandemic
+Prompt: The Black Death kills a huge share of Afro-Eurasia's population and transforms labor, faith, and states.
+Date: 1347 CE
+
+Event: Bolsheviks seize power in Russia
+Prompt: Bolsheviks seize power in Russia. A communist government takes Russia out of the old imperial order.
+Date: 1917 CE
+
+Event: Bronze Age metallurgy spreads
+Prompt: Bronze Age metallurgy spreads as alloyed metal tools and weapons raise the productive and military ceiling of early states.
+Date: 5 kya
+
+Event: Charlemagne crowned emperor
+Prompt: Charlemagne is crowned emperor, rebooting the western imperial idea and shaping medieval European political geography.
+Date: 800 CE
+
+Event: Collapse of the Western Roman Empire
+Prompt: The Western Roman Empire collapses, ending classical Mediterranean political unity in the West as the medieval order begins.
+Date: 476 CE
+
+Event: Confucian tradition takes shape
+Prompt: The Confucian tradition takes shape as an ethical-political system that structures East Asian governance for millennia.
+Date: 500 BCE
+
+Event: Constantine and Christian Roman power
+Prompt: Constantine elevates Christian power in Rome, moving Christianity from a persecuted sect to an imperial religion.
+Date: 313 CE
+
+Event: Copernicus publishes heliocentrism
+Prompt: Copernicus publishes heliocentrism. Earth is displaced from the cosmic center, launching a revolution in how humans map the heavens.
+Date: 1543 CE
+
+Event: Darwin publishes evolution by natural selection
+Prompt: Darwin publishes evolution by natural selection, offering a unifying theory of life's diversity that reshapes biology and humanity's place in nature.
+Date: 1859 CE
+
+Event: Dogs are domesticated
+Prompt: Dogs are domesticated in the first animal partnership that reshapes hunting, guarding, and human societies.
+Date: 15 kya
+
+Event: Egypt unifies as one kingdom
+Prompt: Egypt unifies as one kingdom. Upper and Lower Egypt fuse into a durable Nile state that invents pharaonic kingship.
+Date: ~3100 BCE
+
+Event: First Crusade captures Jerusalem
+Prompt: First Crusade captures Jerusalem. Western armies seize the Holy City, launching centuries of crusading conflict between Latin and Muslim powers.
+Date: 1099 CE
+
+Event: Genghis Khan proclaimed
+Prompt: Genghis Khan proclaimed. Mongol unification begins an empire that will span Eurasia.
+Date: 1206 CE
+
+Event: German Empire is proclaimed
+Prompt: German Empire is proclaimed. Bismarck’s wars unify Germany into a new great power that remakes European balance.
+Date: 1871 CE
+
+Event: Gunpowder weapons remake warfare
+Prompt: Gunpowder weapons remake warfare as explosives and guns break the old castle-and-knight monopoly on military power.
+Date: 1300 CE
+
+Event: Gutenberg Bible printed
+Prompt: Gutenberg Bible printed. Movable-type printing spreads books far beyond monastery scriptoria.
+Date: 1455 CE
+
+Event: Haitian Revolution
+Prompt: Haitian Revolution. Only successful large-scale slave revolt founding a state; shocks Atlantic slavery.
+Date: 1804 CE independence
+
+Event: Horses are domesticated
+Prompt: Horses are domesticated, and riding and draft power transform travel, war, and steppe empires.
+Date: 5.5 kya
+
+Event: Jenner pioneers vaccination
+Prompt: Jenner pioneers vaccination. Cowpox inoculation against smallpox founds modern vaccination and saves countless lives later.
+Date: 1796 CE
+
+Event: Justinian’s law code compiled
+Prompt: Justinian’s law code compiled. Roman law is reorganized into a text that later shapes Europe.
+Date: 534 CE
+
+Event: Luther posts the Ninety-five Theses
+Prompt: Luther posts the Ninety-five Theses. A public challenge to church practice sparks the Protestant Reformation.
+Date: 1517 CE
+
+Event: Magna Carta reissued under Henry III
+Prompt: Magna Carta reissued under Henry III. The charter’s later confirmations entrench limits on English kings.
+Date: 1225 CE
+
+Event: Mayflower Pilgrims land in New England
+Prompt: Mayflower Pilgrims land in New England. An early English colony plants a lasting foothold in northeastern North America.
+Date: 1620 CE
+
+Event: Mexica/Aztec power peaks in central Mexico
+Prompt: Mexica power peaks in central Mexico as a dense Mesoamerican empire concentrates people, tribute, and ritual power before European contact.
+Date: 1428 CE
+
+Event: Modern humans expand out of Africa
+Prompt: Modern humans expand out of Africa in the founding migration that peoples Eurasia and beyond.
+Date: 70 kya
+
+Event: Mongol Empire expansions
+Prompt: Mongol expansions build the largest contiguous land empire and rewire Eurasian trade, violence, and exchange.
+Date: 1206 CE
+
+Event: Moon forms after a giant impact
+Prompt: The Moon forms after a giant impact, creating Earth's large satellite that stabilizes climate and tides for later life.
+Date: 4.5 bya
+
+Event: Mount Tambora erupts
+Prompt: Mount Tambora erupts. The largest historic eruption cools the climate into a ‘year without a summer’ and sparks famine.
+Date: 1815 CE
+
+Event: Norman Conquest of England
+Prompt: The Norman Conquest of England remakes the English state, its language elite, and its ties to continental Europe.
+Date: 1066 CE
+
+Event: Ottomans take Constantinople
+Prompt: The Ottomans take Constantinople, ending the Byzantine Empire and anchoring a new Eurasian imperial order.
+Date: 1453 CE
+
+Event: Paper is invented in China
+Prompt: Paper is invented in China as a cheap writing surface that multiplies record-keeping, exams, and later printing.
+Date: 100 CE
+
+Event: Vesuvius buries Pompeii
+Prompt: Vesuvius buries Pompeii. An eruption freezes Roman town life under ash for later rediscovery.
+Date: 79 CE
+
+Event: Viking Age raids begin
+Prompt: Viking Age raids begin as Norse seafarers strike coasts and link North Atlantic worlds by violence and settlement.
+Date: 793 CE
+
+Event: Younger Dryas cold snap
+Prompt: Younger Dryas cold snap. Abrupt near-glacial cooling interrupts warming and stresses late Ice Age human societies.
+Date: ~12,900 years ago
+
+Event: Agricultural revolution begins
+Prompt: The agricultural revolution begins as food production enables villages, states, and dense civilizations.
+Date: 10000 BCE
+
+Event: Amniotic egg evolves
+Prompt: Amniotic egg evolves. Eggs that hold water let vertebrates breed away from rivers and lakes, opening dry land.
+Date: ~310 million years ago
+
+Event: Anatomically modern Homo sapiens appear
+Prompt: Anatomically modern Homo sapiens appear in Africa, beginning our species and the ancestry of all living humans.
+Date: 300 kya
+
+Event: Antarctic ice sheet forms
+Prompt: Antarctic ice sheet forms. A permanent polar ice cap locks water and cools Earth into the modern icehouse climate.
+Date: ~34 million years ago
+
+Event: Antarctic ice sheet forms
+Prompt: A permanent Antarctic ice sheet forms, locking water into ice and cooling Earth into a modern icehouse climate.
+Date: 34 mya
+
+Event: Battle of Marathon
+Prompt: Battle of Marathon. Athenians stop a Persian landing and later mythologize the long run home.
+Date: 490 BCE
+
+Event: Battle of Salamis
+Prompt: Battle of Salamis. Greek fleets smash a Persian armada, saving independent city-states and shaping classical Greece.
+Date: 480 BCE
+
+Event: Battle of the Teutoburg Forest
+Prompt: Battle of the Teutoburg Forest. Germanic forces annihilate three Roman legions, freezing Rome’s permanent expansion east of the Rhine.
+Date: 9 CE
+
+Event: Black Death reaches Europe
+Prompt: Black Death reaches Europe. Plague kills a huge share of Europeans and reshapes labor and faith.
+Date: 1347 CE
+
+Event: Buddhism founded (Buddha's teaching career)
+Prompt: The Buddha's teaching career founds Buddhism, beginning a major world religion that reshapes Asia.
+Date: 500 BCE
+
+Event: Cambrian explosion of animal body plans
+Prompt: The Cambrian explosion fills the seas with most major animal body plans, founding animal diversity.
+Date: 540 mya
+
+Event: End-Permian mass extinction
+Prompt: The end-Permian mass extinction causes the largest known die-off and resets Earth life before dinosaurs and mammals rise.
+Date: 252 mya
+
+Event: End-Triassic mass extinction
+Prompt: End-Triassic mass extinction. A major die-off clears ecological space that dinosaurs later dominate.
+Date: ~201 million years ago
+
+Event: First vertebrates appear
+Prompt: The first vertebrates appear as animals with backbones, founding the lineage that leads to fish, tetrapods, and humans.
+Date: 500 mya
+
+Event: Great Oxidation Event
+Prompt: Great Oxidation Event. Oxygen becomes permanent in the air, enabling complex aerobic life and remaking climate chemistry.
+Date: ~2.4 billion years ago
+
+Event: Göbekli Tepe’s stone circles rise
+Prompt: Göbekli Tepe’s stone circles rise. Hunter-gatherers raise monumental carved pillars before farming villages.
+Date: 11.5 kya
+
+Event: Haber–Bosch process industrializes
+Prompt: Haber–Bosch process industrializes. Factories pull nitrogen from air for fertilizer, enabling modern population growth and industrial war.
+Date: ~1913 CE commercial scale
+
+Event: Humans control fire
+Prompt: Humans control fire, gaining cooked food, warmth, and night light as a lasting energy and safety advantage.
+Date: 400 kya
+
+Event: Humans enter the Americas
+Prompt: Humans enter the Americas, crossing into the Western Hemisphere and beginning to people two continents.
+Date: 16 kya
+
+Event: Jericho’s early fortifications
+Prompt: Jericho’s early fortifications. One of the earliest walled settlements rises in the Jordan Valley.
+Date: 10 kya
+
+Event: Large multicellular life (Ediacaran biota)
+Prompt: Large multicellular life appears in the Ediacaran, bridging earlier microbes to later animal ecosystems.
+Date: 575 mya
+
+Event: Late Bronze Age collapse
+Prompt: Late Bronze Age collapse. Palace states from Greece to the Levant fall together, ending an interconnected eastern Mediterranean order.
+Date: ~1200–1150 BCE
+
+Event: Magna Carta is sealed
+Prompt: Magna Carta is sealed. English barons force King John to accept a written limit on royal power at Runnymede.
+Date: 1215 CE
+
+Event: Mammals originate
+Prompt: Mammals originate as warm-blooded, milk-feeding vertebrates that later inherit the post-dinosaur world.
+Date: 210 mya
+
+Event: Oldowan stone tools appear
+Prompt: Oldowan stone tools appear. Simple flaked tools mark a leap in hominin technology.
+Date: 2.6 mya
+
+Event: Olmec civilization rises
+Prompt: Olmec civilization rises. Mesoamerica’s early complex society sets patterns of cities, ritual, and writing later cultures inherit.
+Date: ~1200 BCE
+
+Event: Origin of life on Earth
+Prompt: Life begins on Earth, and every organism afterward descends from that transition to biology.
+Date: 3.8 bya
+
+Event: Parthenon is completed
+Prompt: Parthenon is completed. Athens crowns the Acropolis with a temple that defines classical architecture.
+Date: 432 BCE
+
+Event: Photosynthesis evolves
+Prompt: Photosynthesis evolves as life learns to harvest sunlight and begins pumping oxygen into the atmosphere.
+Date: 3.4 bya
+
+Event: Potato is domesticated
+Prompt: Andean peoples domesticate the potato, later a global staple that transforms Eurasian diets and demography.
+Date: 5000 BCE
+
+Event: Primates appear
+Prompt: Primates appear as tree-living mammals with grasping hands and forward eyes, beginning the line that includes humans.
+Date: 55 mya
+
+Event: Protective ozone layer forms
+Prompt: Protective ozone layer forms. Blocks lethal UV and makes land surfaces habitable for complex life.
+Date: ~600 million years ago
+
+Event: Sasanian Empire collapses
+Prompt: Sasanian Empire collapses. Arab conquests end the last pre-Islamic Persian empire and remake the Middle East’s political map.
+Date: 651 CE
+
+Event: Silk Road networks link Eurasia
+Prompt: Silk Road networks link Eurasia as long-distance routes move goods, ideas, and diseases across continents.
+Date: 100 BCE
+
+Event: Spanish Armada fails
+Prompt: The Spanish Armada fails against England, shifting naval momentum toward the Protestant North.
+Date: 1588 CE
+
+Event: Tiktaalik bridges fish and tetrapods
+Prompt: Tiktaalik bridges fish and tetrapods. A fossil fish with limb-like fins records the move toward land vertebrates.
+Date: 375 mya
+
+Event: Traditional founding of Rome
+Prompt: Traditional founding of Rome. Roman legend dates the city’s birth to Romulus on the Tiber.
+Date: 753 BCE
+
+Event: Treaty of Versailles
+Prompt: The Treaty of Versailles settles World War I, punishing Germany and planting seeds of later European conflict.
+Date: 1919 CE
+
+Event: Vertebrates move onto land (tetrapods)
+Prompt: Tetrapods move onto land as limbed vertebrates leave full-time aquatic life, ancestral to amphibians, reptiles, birds, and mammals.
+Date: 375 mya
