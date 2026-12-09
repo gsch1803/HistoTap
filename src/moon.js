@@ -11,9 +11,9 @@ const REF_NEW_MOON_MS = Date.UTC(2000, 0, 6, 18, 14, 0);
 
 /**
  * When true, pick a stable random visible phase once per page load (demo).
- * Set to false for live sky timing.
+ * Production uses the real synodic phase for "today".
  */
-export const RANDOM_MOON_FOR_DEMO = true;
+export const RANDOM_MOON_FOR_DEMO = false;
 
 /** @type {number | null} phase 0–1, set once when randomizing */
 let demoPhase = null;

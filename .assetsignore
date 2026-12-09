@@ -26,6 +26,12 @@ tests
 tests/**
 *.test.mjs
 validate.mjs
+data/production-pool-ratings.json
+data/prompt-ratings.json
+data/prompt-difficulty-ratings.json
+data/event-candidate-ratings.json
+data/taste-ratings.json
+data/prompt-taste-profile.json
 
 # Config / meta
 .gitignore
