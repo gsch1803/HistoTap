@@ -536,10 +536,9 @@ function buildContextTicks(leftYa, rightYa, presentYear, skipNear) {
   }
 
   ticks.sort((a, b) => b.yearsAgo - a.yearsAgo);
-  const span = Math.max(1, leftYa - rightYa);
   const thinned = thinTicksByMinGap(ticks, leftYa);
   // Phone gaps are larger; keep fewer labels so they don't collide.
-  const cap = span > 0 && thinned.length > 4 ? 4 : 5;
+  const cap = thinned.length > 4 ? 4 : 5;
   return thinned.slice(0, cap);
 }
 
