@@ -140,6 +140,7 @@ export function renderReveal(root, opts) {
       scoreHtml,
       tileColor,
       presentYear,
+      exact: exactHit,
     })
   );
 
@@ -279,6 +280,7 @@ function formatLoose(years) {
  *   scoreHtml: string,
  *   tileColor: string,
  *   presentYear: number,
+ *   exact?: boolean,
  * }} p
  */
 function buildZoomTimeline(p) {
@@ -299,14 +301,17 @@ function buildZoomTimeline(p) {
   wrap.style.setProperty("--reveal-tile", tileColor);
   wrap.setAttribute(
     "aria-label",
-    `Answer ${answerLabel}, your guess ${guessLabel}, ${errorLabel}`
+    p.exact
+      ? `Exact answer ${answerLabel}`
+      : `Answer ${answerLabel}, your guess ${guessLabel}, ${errorLabel}`
   );
 
   const { leftYa, rightYa, answerPct, guessPct, yaToPct } = zoomWindow(
     guessYearsAgo,
     answerYearsAgo
   );
-  const exact = Math.abs(guessYearsAgo - answerYearsAgo) < 0.5;
+  const exact =
+    Boolean(p.exact) || Math.abs(guessYearsAgo - answerYearsAgo) < 0.5;
   if (exact) wrap.classList.add("is-exact");
   const windowSpan = leftYa - rightYa;
 
@@ -336,20 +341,23 @@ function buildZoomTimeline(p) {
     track.append(connector);
   }
 
-  const guessHandle = document.createElement("div");
-  guessHandle.className =
-    "slider-handle reveal-zoom__handle reveal-zoom__handle--guess";
-  guessHandle.style.left = `${guessPct}%`;
-  guessHandle.title = `Guess: ${guessLabel}`;
-  guessHandle.setAttribute("aria-hidden", "true");
-
   const answerHandle = document.createElement("div");
   answerHandle.className =
     "slider-handle reveal-zoom__handle reveal-zoom__handle--answer";
   answerHandle.style.left = `${answerPct}%`;
   answerHandle.title = `Answer: ${answerLabel}`;
   answerHandle.setAttribute("aria-hidden", "true");
-  track.append(guessHandle, answerHandle);
+  if (exact) {
+    track.append(answerHandle);
+  } else {
+    const guessHandle = document.createElement("div");
+    guessHandle.className =
+      "slider-handle reveal-zoom__handle reveal-zoom__handle--guess";
+    guessHandle.style.left = `${guessPct}%`;
+    guessHandle.title = `Guess: ${guessLabel}`;
+    guessHandle.setAttribute("aria-hidden", "true");
+    track.append(guessHandle, answerHandle);
+  }
 
   // Score callout: “XX years off” + score (no “longer thanΓÇª” quip).
   const callout = document.createElement("div");
@@ -383,14 +391,6 @@ function buildZoomTimeline(p) {
     tickRow.append(el);
   }
 
-  const guessTick = document.createElement("span");
-  guessTick.className =
-    "slider-tick reveal-zoom__focus-tick reveal-zoom__focus-tick--guess";
-  guessTick.style.left = `${guessPct}%`;
-  guessTick.innerHTML = `<span class="reveal-zoom__tick-dash" aria-hidden="true"></span><span class="reveal-zoom__focus-tag">Guess</span><span class="reveal-zoom__focus-year">${escapeHtml(
-    guessLabel
-  )}</span>`;
-
   const answerTick = document.createElement("span");
   answerTick.className =
     "slider-tick reveal-zoom__focus-tick reveal-zoom__focus-tick--answer";
@@ -399,24 +399,37 @@ function buildZoomTimeline(p) {
     answerLabel
   )}</span>`;
 
-  const sep = Math.abs(guessPct - answerPct);
-  // Long labels ("~15,000 years ago") need a wider no-overlap band.
-  if (!exact && sep < 36) {
-    if (sep < 14) {
-      // Very close: stack vertically so year text never overlaps.
-      guessTick.classList.add("stack-up");
-      answerTick.classList.add("stack-down");
-      tickRow.classList.add("is-stacked");
-    } else if (guessPct <= answerPct) {
-      guessTick.classList.add("nudge-left");
-      answerTick.classList.add("nudge-right");
-    } else {
-      guessTick.classList.add("nudge-right");
-      answerTick.classList.add("nudge-left");
-    }
-  }
+  if (exact) {
+    // Exact hit: one mark only — don't print a duplicate Guess time.
+    tickRow.append(answerTick);
+  } else {
+    const guessTick = document.createElement("span");
+    guessTick.className =
+      "slider-tick reveal-zoom__focus-tick reveal-zoom__focus-tick--guess";
+    guessTick.style.left = `${guessPct}%`;
+    guessTick.innerHTML = `<span class="reveal-zoom__tick-dash" aria-hidden="true"></span><span class="reveal-zoom__focus-tag">Guess</span><span class="reveal-zoom__focus-year">${escapeHtml(
+      guessLabel
+    )}</span>`;
 
-  tickRow.append(guessTick, answerTick);
+    const sep = Math.abs(guessPct - answerPct);
+    // Long labels ("~15,000 years ago") need a wider no-overlap band.
+    if (sep < 36) {
+      if (sep < 14) {
+        // Very close: stack vertically so year text never overlaps.
+        guessTick.classList.add("stack-up");
+        answerTick.classList.add("stack-down");
+        tickRow.classList.add("is-stacked");
+      } else if (guessPct <= answerPct) {
+        guessTick.classList.add("nudge-left");
+        answerTick.classList.add("nudge-right");
+      } else {
+        guessTick.classList.add("nudge-right");
+        answerTick.classList.add("nudge-left");
+      }
+    }
+
+    tickRow.append(guessTick, answerTick);
+  }
   mainWrap.append(tickRow);
 
   const flavorEl = document.createElement("p");
