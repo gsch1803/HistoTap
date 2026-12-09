@@ -1,0 +1,34 @@
+# Do not upload as public Worker assets (gitignore syntax).
+.git
+.git/**
+**/.git
+**/.git/**
+
+.cursor
+.cursor/**
+**/.cursor/**
+
+.wrangler
+.wrangler/**
+node_modules
+node_modules/**
+**/__pycache__/
+*.pyc
+*.pyo
+*.log
+.env
+.env.*
+
+# Dev / authoring tooling (not needed by players)
+scripts
+scripts/**
+tests
+tests/**
+*.test.mjs
+validate.mjs
+
+# Config / meta
+.gitignore
+.assetsignore
+wrangler.jsonc
+README.md
