@@ -895,13 +895,16 @@ body {
 }
 
 .reveal-zoom__ticks.slider-ticks {
-  /* Tall enough for stacked Guess/Answer year labels without hitting the quip */
-  height: 4.6rem;
-  /* Pull ticks up so dashes straddle the track bottom edge */
+  /* Compact by default; grows only when Guess/Answer stack vertically */
+  height: 3.15rem;
   margin-top: 0.05rem;
-  margin-bottom: 0.35rem;
+  margin-bottom: 0;
   font-size: 0.9rem;
   overflow: visible;
+}
+
+.reveal-zoom__ticks.slider-ticks.is-stacked {
+  height: 4.35rem;
 }
 
 .reveal-zoom__tick-dash {
@@ -969,7 +972,7 @@ body {
 }
 
 .reveal-zoom__flavor {
-  margin: 0.85rem 0.15rem 0.1rem;
+  margin: 0.28rem 0.15rem 0.05rem;
   font-family: var(--font-display);
   font-size: clamp(0.88rem, 2.5vh, 1.12rem);
   font-weight: 650;

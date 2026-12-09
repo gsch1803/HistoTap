@@ -3227,8 +3227,8 @@
     "emoji": "⚖️",
     "story": "After 1945, Asian and African colonies forced Europe to let go. New flags rose amid partitions, Cold War meddling, and debates over what sovereignty would mean in practice.",
     "source": {
-      "title": "Decolonization — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Decolonization"
+      "title": "Decolonisation of Africa — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Decolonisation_of_Africa"
     },
     "status": "draft",
     "promptTraits": {
@@ -3241,7 +3241,12 @@
       "yearLeak": false
     },
     "fromCandidate": "cand-decolonization",
-    "hint": "Date the mid-twentieth-century wave when most European colonies gained independence."
+    "hint": "Date the mid-twentieth-century wave when most European colonies gained independence.",
+    "image": {
+      "src": "media/events/evt-decolonization.jpg",
+      "alt": "A postwar decolonization wave ends formal European empires across Asia and Africa and remaps sovereignty.",
+      "credit": "Wikipedia — Decolonisation of Africa"
+    }
   },
   {
     "id": "evt-moon-landing",
@@ -4651,8 +4656,8 @@
     "emoji": "🌍",
     "story": "Franklin's images and Watson and Crick's model showed DNA's double helix. Genetics gained a physical alphabet, and biotechnology soon learned to read and rewrite it.",
     "source": {
-      "title": "Discovery of the structure of DNA — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Discovery_of_the_structure_of_DNA"
+      "title": "The Double Helix — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Double_Helix"
     },
     "status": "draft",
     "promptTraits": {
@@ -4664,7 +4669,12 @@
       "hook": "consequence",
       "yearLeak": false
     },
-    "fromCandidate": "cand-dna-structure"
+    "fromCandidate": "cand-dna-structure",
+    "image": {
+      "src": "media/events/evt-dna-structure.jpg",
+      "alt": "DNA's double helix is revealed, mapping the molecule of heredity and founding modern genetics and biotech.",
+      "credit": "Wikipedia — The Double Helix"
+    }
   },
   {
     "id": "evt-sputnik",
@@ -5058,7 +5068,12 @@
       "url": "https://en.wikipedia.org/wiki/Oldowan"
     },
     "status": "draft",
-    "fromCandidate": "cand2-stone-tools-oldowan"
+    "fromCandidate": "cand2-stone-tools-oldowan",
+    "image": {
+      "src": "media/events/evt-stone-tools-oldowan.jpg",
+      "alt": "The earliest stone tools appear, beginning a technological tradition that multiplies human ecological power.",
+      "credit": "Wikipedia — Oldowan"
+    }
   },
   {
     "id": "evt-neanderthals-appear",
@@ -5147,11 +5162,16 @@
     "emoji": "🗺️",
     "story": "Late Ice Age migrants moved from northeast Asia into Beringia and beyond, then south through the Americas. Within millennia their descendants occupied coasts and interiors from the Arctic to Tierra del Fuego. Clovis and older sites still fuel debate over exact routes, but the hemispheric settlement itself is no longer in doubt.",
     "source": {
-      "title": "Settlement of the Americas — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Settlement_of_the_Americas"
+      "title": "Peopling of the Americas — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Peopling_of_the_Americas"
     },
     "status": "draft",
-    "fromCandidate": "cand2-peopling-americas"
+    "fromCandidate": "cand2-peopling-americas",
+    "image": {
+      "src": "media/events/evt-peopling-americas.jpg",
+      "alt": "Humans enter the Americas, crossing into the Western Hemisphere and beginning to people two continents.",
+      "credit": "Wikipedia — Peopling of the Americas"
+    }
   },
   {
     "id": "evt-younger-dryas",
@@ -5175,7 +5195,12 @@
     },
     "status": "draft",
     "fromCandidate": "cand2-younger-dryas",
-    "hint": "Date the onset of the Younger Dryas cold snap."
+    "hint": "Date the onset of the Younger Dryas cold snap.",
+    "image": {
+      "src": "media/events/evt-younger-dryas.jpg",
+      "alt": "The Younger Dryas cold snap abruptly returns near-glacial conditions and stresses late Ice Age societies.",
+      "credit": "Wikipedia — Younger Dryas"
+    }
   },
   {
     "id": "evt-bantu-expansion",
@@ -5310,11 +5335,16 @@
     "emoji": "👑",
     "story": "Rulers from the south forged Upper and Lower Egypt into a single state along the Nile. Royal ideology, bureaucracy, and monumental culture followed, creating one of antiquity's longest-lived political traditions. Palette art and early tombs already advertise the dual crown ideology that later pyramid ages took for granted.",
     "source": {
-      "title": "Early Dynastic Period (Egypt) — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Early_Dynastic_Period_(Egypt)"
+      "title": "Early Dynastic Period of Egypt — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Early_Dynastic_Period_of_Egypt"
     },
     "status": "draft",
-    "fromCandidate": "cand2-egyptian-unification"
+    "fromCandidate": "cand2-egyptian-unification",
+    "image": {
+      "src": "media/events/evt-egyptian-unification.jpg",
+      "alt": "Egypt unifies as one Nile kingdom, inventing durable pharaonic kingship over Upper and Lower Egypt.",
+      "credit": "Wikipedia — Early Dynastic Period of Egypt"
+    }
   },
   {
     "id": "evt-indus-script",
@@ -5476,7 +5506,12 @@
       "url": "https://en.wikipedia.org/wiki/Battle_of_Salamis"
     },
     "status": "draft",
-    "fromCandidate": "cand2-battle-of-salamis"
+    "fromCandidate": "cand2-battle-of-salamis",
+    "image": {
+      "src": "media/events/evt-battle-of-salamis.jpg",
+      "alt": "Greek fleets smash a Persian armada at Salamis, saving independent city-states and shaping classical Greece.",
+      "credit": "Wikipedia — Battle of Salamis"
+    }
   },
   {
     "id": "evt-maurya-founded",
@@ -5568,7 +5603,12 @@
       "url": "https://en.wikipedia.org/wiki/Battle_of_the_Teutoburg_Forest"
     },
     "status": "draft",
-    "fromCandidate": "cand2-teutoburg-forest"
+    "fromCandidate": "cand2-teutoburg-forest",
+    "image": {
+      "src": "media/events/evt-teutoburg-forest.jpg",
+      "alt": "Germanic forces annihilate three Roman legions in the Teutoburg Forest, freezing Rome's permanent expansion east of the Rhine.",
+      "credit": "Wikipedia — Battle of the Teutoburg Forest"
+    }
   },
   {
     "id": "evt-council-of-nicaea",
@@ -5822,7 +5862,12 @@
       "url": "https://en.wikipedia.org/wiki/First_Crusade"
     },
     "status": "draft",
-    "fromCandidate": "cand2-first-crusade"
+    "fromCandidate": "cand2-first-crusade",
+    "image": {
+      "src": "media/events/evt-first-crusade.jpg",
+      "alt": "The First Crusade captures Jerusalem, launching centuries of crusading conflict between Latin and Muslim powers.",
+      "credit": "Wikipedia — First Crusade"
+    }
   },
   {
     "id": "evt-mansa-musa-hajj",
@@ -6031,7 +6076,12 @@
       "url": "https://en.wikipedia.org/wiki/Nicolaus_Copernicus"
     },
     "status": "draft",
-    "fromCandidate": "cand2-copernicus-heliocentrism"
+    "fromCandidate": "cand2-copernicus-heliocentrism",
+    "image": {
+      "src": "media/events/evt-copernicus-heliocentrism.jpg",
+      "alt": "Copernicus publishes heliocentrism, displacing Earth from the cosmic center and remapping the heavens.",
+      "credit": "Wikipedia — Nicolaus Copernicus"
+    }
   },
   {
     "id": "evt-spanish-armada",
@@ -6054,7 +6104,12 @@
       "url": "https://en.wikipedia.org/wiki/Spanish_Armada"
     },
     "status": "draft",
-    "fromCandidate": "cand2-spanish-armada"
+    "fromCandidate": "cand2-spanish-armada",
+    "image": {
+      "src": "media/events/evt-spanish-armada.jpg",
+      "alt": "The Spanish Armada fails against England, shifting naval momentum toward the Protestant North.",
+      "credit": "Wikipedia — Spanish Armada"
+    }
   },
   {
     "id": "evt-tokugawa-begins",
@@ -6146,7 +6201,12 @@
       "url": "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica"
     },
     "status": "draft",
-    "fromCandidate": "cand2-newton-principia"
+    "fromCandidate": "cand2-newton-principia",
+    "image": {
+      "src": "media/events/evt-newton-principia.jpg",
+      "alt": "Newton publishes the Principia, uniting motion and gravity in the mathematical frame of classical physics.",
+      "credit": "Wikipedia — Philosophiæ Naturalis Principia Mathematica"
+    }
   },
   {
     "id": "evt-seven-years-war",
@@ -6216,7 +6276,12 @@
       "url": "https://en.wikipedia.org/wiki/Suez_Canal"
     },
     "status": "draft",
-    "fromCandidate": "cand2-suez-canal-opens"
+    "fromCandidate": "cand2-suez-canal-opens",
+    "image": {
+      "src": "media/events/evt-suez-canal-opens.jpg",
+      "alt": "The Suez Canal opens, linking Mediterranean and Red Sea and remaking Europe–Asia empire logistics.",
+      "credit": "Wikipedia — Suez Canal"
+    }
   },
   {
     "id": "evt-battle-of-waterloo",
@@ -6239,7 +6304,12 @@
       "url": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
     },
     "status": "draft",
-    "fromCandidate": "cand2-battle-of-waterloo"
+    "fromCandidate": "cand2-battle-of-waterloo",
+    "image": {
+      "src": "media/events/evt-battle-of-waterloo.jpg",
+      "alt": "Allied armies defeat Napoleon at Waterloo, ending his return and closing a generation of European revolutionary wars.",
+      "credit": "Wikipedia — Battle of Waterloo"
+    }
   },
   {
     "id": "evt-congress-of-vienna",
@@ -6355,7 +6425,12 @@
       "url": "https://en.wikipedia.org/wiki/Emancipation_Proclamation"
     },
     "status": "draft",
-    "fromCandidate": "cand2-emancipation-proclamation"
+    "fromCandidate": "cand2-emancipation-proclamation",
+    "image": {
+      "src": "media/events/evt-emancipation-proclamation.jpg",
+      "alt": "Lincoln's Emancipation Proclamation reframes the Civil War against slavery and frees enslaved people in rebel states.",
+      "credit": "Wikipedia — Emancipation Proclamation"
+    }
   },
   {
     "id": "evt-german-unification",
@@ -6425,7 +6500,12 @@
     },
     "status": "draft",
     "fromCandidate": "cand2-haber-bosch",
-    "hint": "Date commercial-scale Haber–Bosch ammonia production."
+    "hint": "Date commercial-scale Haber–Bosch ammonia production.",
+    "image": {
+      "src": "media/events/evt-haber-bosch.jpg",
+      "alt": "The Haber–Bosch process industrializes, pulling nitrogen from air for fertilizer that enables modern population growth.",
+      "credit": "Wikipedia — Haber–Bosch process"
+    }
   },
   {
     "id": "evt-treaty-of-versailles",
@@ -6448,7 +6528,12 @@
       "url": "https://en.wikipedia.org/wiki/Treaty_of_Versailles"
     },
     "status": "draft",
-    "fromCandidate": "cand2-treaty-of-versailles"
+    "fromCandidate": "cand2-treaty-of-versailles",
+    "image": {
+      "src": "media/events/evt-treaty-of-versailles.jpg",
+      "alt": "The Treaty of Versailles settles World War I, punishing Germany and planting seeds of later European conflict.",
+      "credit": "Wikipedia — Treaty of Versailles"
+    }
   },
   {
     "id": "evt-great-depression",
@@ -6517,7 +6602,12 @@
       "url": "https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor"
     },
     "status": "draft",
-    "fromCandidate": "cand2-pearl-harbor"
+    "fromCandidate": "cand2-pearl-harbor",
+    "image": {
+      "src": "media/events/evt-pearl-harbor.jpg",
+      "alt": "Japan's attack on Pearl Harbor pulls the United States fully into World War II as a decisive Allied power.",
+      "credit": "Wikipedia — Attack on Pearl Harbor"
+    }
   },
   {
     "id": "evt-d-day",
@@ -6563,7 +6653,12 @@
       "url": "https://en.wikipedia.org/wiki/Panama_Canal"
     },
     "status": "draft",
-    "fromCandidate": "cand2-panama-canal"
+    "fromCandidate": "cand2-panama-canal",
+    "image": {
+      "src": "media/events/evt-panama-canal.jpg",
+      "alt": "The Panama Canal opens, joining Atlantic and Pacific shipping and projecting U.S. power across the isthmus.",
+      "credit": "Wikipedia — Panama Canal"
+    }
   },
   {
     "id": "evt-un-charter",
@@ -6678,7 +6773,12 @@
       "url": "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis"
     },
     "status": "draft",
-    "fromCandidate": "cand2-cuban-missile-crisis"
+    "fromCandidate": "cand2-cuban-missile-crisis",
+    "image": {
+      "src": "media/events/evt-cuban-missile-crisis.jpg",
+      "alt": "The Cuban Missile Crisis brings the United States and USSR to the brink of nuclear war.",
+      "credit": "Wikipedia — Cuban Missile Crisis"
+    }
   },
   {
     "id": "evt-civil-rights-act",
@@ -6885,7 +6985,12 @@
       "url": "https://en.wikipedia.org/wiki/1815_eruption_of_Mount_Tambora"
     },
     "status": "draft",
-    "fromCandidate": "cand2-tambora-eruption"
+    "fromCandidate": "cand2-tambora-eruption",
+    "image": {
+      "src": "media/events/evt-tambora-eruption.jpg",
+      "alt": "Mount Tambora erupts in the largest historic blast, cooling climate into a year without a summer and famine.",
+      "credit": "Wikipedia — 1815 eruption of Mount Tambora"
+    }
   },
   {
     "id": "evt-polio-vaccine",
@@ -6908,7 +7013,12 @@
       "url": "https://en.wikipedia.org/wiki/Polio_vaccine"
     },
     "status": "draft",
-    "fromCandidate": "cand2-polio-vaccine"
+    "fromCandidate": "cand2-polio-vaccine",
+    "image": {
+      "src": "media/events/evt-polio-vaccine.jpg",
+      "alt": "The Salk polio vaccine succeeds, beginning the end of a childhood paralysis epidemic that terrified parents.",
+      "credit": "Wikipedia — Polio vaccine"
+    }
   },
   {
     "id": "evt-container-shipping",
@@ -7002,7 +7112,12 @@
     },
     "status": "draft",
     "fromCandidate": "cand2-olmeca-rise",
-    "hint": "Date the rise of Olmec complex society in the Gulf lowlands."
+    "hint": "Date the rise of Olmec complex society in the Gulf lowlands.",
+    "image": {
+      "src": "media/events/evt-olmeca-rise.jpg",
+      "alt": "Olmec civilization rises in Mesoamerica, setting early patterns of cities, ritual, and iconography later cultures inherit.",
+      "credit": "Wikipedia — Olmecs"
+    }
   },
   {
     "id": "evt-potato-andes",
@@ -7025,7 +7140,12 @@
       "url": "https://en.wikipedia.org/wiki/Potato"
     },
     "status": "draft",
-    "fromCandidate": "cand2-potato-andes"
+    "fromCandidate": "cand2-potato-andes",
+    "image": {
+      "src": "media/events/evt-potato-andes.jpg",
+      "alt": "Andean peoples domesticate the potato, later a global staple that transforms Eurasian diets and demography.",
+      "credit": "Wikipedia — Potato"
+    }
   },
   {
     "id": "evt-mid-pleistocene-transition",
@@ -7095,7 +7215,12 @@
       "url": "https://en.wikipedia.org/wiki/Nuremberg_trials"
     },
     "status": "draft",
-    "fromCandidate": "cand2-nuremberg-trials"
+    "fromCandidate": "cand2-nuremberg-trials",
+    "image": {
+      "src": "media/events/evt-nuremberg-trials.jpg",
+      "alt": "The Nuremberg Trials prosecute Nazi leaders for crimes against humanity, founding modern international criminal law.",
+      "credit": "Wikipedia — Nuremberg trials"
+    }
   },
   {
     "id": "evt-berlin-airlift",
@@ -7372,9 +7497,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/attack-on-pearl-harbor.jpg",
+      "src": "media/events/prod-attack-on-pearl-harbor.jpg",
       "alt": "Date Japan's attack on Pearl Harbor, which brought the US into World War II.",
-      "credit": "Attack on Pearl Harbor — Wikipedia"
+      "credit": "Wikipedia — Attack on Pearl Harbor"
     },
     "importance": 5,
     "popularity": 5,
@@ -7406,9 +7531,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/battle-of-waterloo.jpg",
+      "src": "media/events/prod-battle-of-waterloo.jpg",
       "alt": "Date the Battle of Waterloo, Napoleon's final defeat, which ended the Napoleonic Wars.",
-      "credit": "Battle of Waterloo — Wikipedia"
+      "credit": "Wikipedia — Battle of Waterloo"
     },
     "importance": 5,
     "popularity": 5,
@@ -7544,7 +7669,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/columbus-reaches-the-caribbean.jpg",
+      "src": "media/events/columbus-1492.jpg",
       "alt": "Date Columbus's first landfall in the Americas, which began lasting European contact.",
       "credit": "Columbus reaches the Caribbean — Wikipedia"
     },
@@ -7580,7 +7705,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/crucifixion-of-jesus.jpg",
+      "src": "media/events/evt-jesus-christianity.jpg",
       "alt": "Date the crucifixion of Jesus, the central event of Christian faith.",
       "credit": "Crucifixion of Jesus — Wikipedia"
     },
@@ -7614,9 +7739,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/cuban-missile-crisis.jpg",
+      "src": "media/events/prod-cuban-missile-crisis.jpg",
       "alt": "Date the Cuban Missile Crisis, the closest the US and USSR came to nuclear war.",
-      "credit": "Cuban Missile Crisis — Wikipedia"
+      "credit": "Wikipedia — Cuban Missile Crisis"
     },
     "importance": 5,
     "popularity": 5,
@@ -7643,14 +7768,14 @@
     "emoji": "📜",
     "story": "Allied forces open the decisive Western front that helps crush Nazi Germany.",
     "source": {
-      "title": "D-Day Normandy landings — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/D-Day_Normandy_landings"
+      "title": "Normandy landings — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Normandy_landings"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/d-day-normandy-landings.jpg",
+      "src": "media/events/prod-d-day-normandy-landings.jpg",
       "alt": "Date D-Day, the Allied Normandy invasion that opened the Western Front against Germany.",
-      "credit": "D-Day Normandy landings — Wikipedia"
+      "credit": "Wikipedia — Normandy landings"
     },
     "importance": 5,
     "popularity": 5,
@@ -7684,7 +7809,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/darwin-publishes-on-the-origin-of-species.jpg",
+      "src": "media/events/evt-darwin-evolution.jpg",
       "alt": "Date the publication of Darwin's On the Origin of Species, which introduced natural selection.",
       "credit": "Darwin publishes On the Origin of Species — Wikipedia"
     },
@@ -7713,14 +7838,14 @@
     "emoji": "🌍",
     "story": "Franklin's images and Watson and Crick's model showed DNA's double helix. Genetics gained a physical alphabet, and biotechnology soon learned to read and rewrite it.",
     "source": {
-      "title": "Discovery of the structure of DNA — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Discovery_of_the_structure_of_DNA"
+      "title": "The Double Helix — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/The_Double_Helix"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/dna-s-double-helix-is-revealed.jpg",
+      "src": "media/events/prod-dna-s-double-helix-is-revealed.jpg",
       "alt": "Date Watson and Crick's published model of DNA's double helix, the base of modern genetics.",
-      "credit": "Discovery of the structure of DNA — Wikipedia"
+      "credit": "Wikipedia — The Double Helix"
     },
     "importance": 5,
     "popularity": 4,
@@ -7783,14 +7908,14 @@
     "emoji": "📜",
     "story": "Space and time become linked, remaking physics from light to energy.",
     "source": {
-      "title": "Einstein publishes special relativity — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Einstein_publishes_special_relativity"
+      "title": "Annus mirabilis papers — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Annus_mirabilis_papers"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/einstein-publishes-special-relativity.jpg",
+      "src": "media/events/prod-einstein-publishes-special-relativity.jpg",
       "alt": "Date Einstein's special relativity paper, which linked space and time and reshaped physics.",
-      "credit": "Einstein publishes special relativity — Wikipedia"
+      "credit": "Wikipedia — Annus mirabilis papers"
     },
     "importance": 5,
     "popularity": 5,
@@ -7856,9 +7981,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/emancipation-proclamation.jpg",
+      "src": "media/events/prod-emancipation-proclamation.jpg",
       "alt": "Date the Emancipation Proclamation, which made ending slavery a US Civil War aim.",
-      "credit": "Emancipation Proclamation — Wikipedia"
+      "credit": "Wikipedia — Emancipation Proclamation"
     },
     "importance": 5,
     "popularity": 5,
@@ -8026,7 +8151,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/first-circumnavigation-of-earth.jpg",
+      "src": "media/events/prod-first-circumnavigation-of-earth.jpg",
       "alt": "Date the first circumnavigation of Earth, completed by Magellan's expedition.",
       "credit": "Magellan expedition — Wikipedia"
     },
@@ -8062,7 +8187,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/fleming-notices-penicillin.jpg",
+      "src": "media/events/evt-penicillin.jpg",
       "alt": "Date Fleming's discovery of penicillin's antibacterial effect, which led to antibiotics.",
       "credit": "Fleming notices penicillin — Wikipedia"
     },
@@ -8127,14 +8252,14 @@
     "emoji": "📜",
     "story": "Jupiter’s moons and lunar mountains help overturn an Earth-centered cosmos.",
     "source": {
-      "title": "Galileo turns a telescope on the sky — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Galileo_turns_a_telescope_on_the_sky"
+      "title": "Galileo Galilei — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Galileo_Galilei"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/galileo-turns-a-telescope-on-the-sky.jpg",
+      "src": "media/events/prod-galileo-turns-a-telescope-on-the-sky.jpg",
       "alt": "Date Galileo's first telescope observations, which supported a Sun-centered cosmos.",
-      "credit": "Galileo turns a telescope on the sky — Wikipedia"
+      "credit": "Wikipedia — Galileo Galilei"
     },
     "importance": 5,
     "popularity": 5,
@@ -8200,7 +8325,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/great-depression-begins.jpg",
+      "src": "media/events/prod-great-depression-begins.jpg",
       "alt": "Date the start of the Great Depression, the global economic collapse of the 1930s.",
       "credit": "Great Depression — Wikipedia"
     },
@@ -8268,7 +8393,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/india-wins-independence-and-partition.jpg",
+      "src": "media/events/evt-india-independence.jpg",
       "alt": "Date Indian independence and the Partition of British India into India and Pakistan.",
       "credit": "Indian Independence Act 1947 — Wikipedia"
     },
@@ -8336,7 +8461,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/internet-protocols-connect-computers-worldwide.jpg",
+      "src": "media/events/evt-internet.jpg",
       "alt": "Date the adoption of TCP/IP, the protocols that joined networks into the global Internet.",
       "credit": "Internet — Wikipedia"
     },
@@ -8401,14 +8526,14 @@
     "emoji": "📜",
     "story": "A US president’s murder shocks the world and scars American politics.",
     "source": {
-      "title": "John F. Kennedy assassinated — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/John_F._Kennedy_assassinated"
+      "title": "Assassination of John F. Kennedy — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Assassination_of_John_F._Kennedy"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/john-f-kennedy-assassinated.jpg",
+      "src": "media/events/prod-john-f-kennedy-assassinated.jpg",
       "alt": "Date the assassination of US President John F. Kennedy.",
-      "credit": "John F. Kennedy assassinated — Wikipedia"
+      "credit": "Wikipedia — Assassination of John F. Kennedy"
     },
     "importance": 4,
     "popularity": 5,
@@ -8442,7 +8567,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/julius-caesar-is-assassinated.jpg",
+      "src": "media/events/caesar-assassination.jpg",
       "alt": "Date the assassination of Julius Caesar, which led to the end of the Roman Republic.",
       "credit": "Julius Caesar is assassinated — Wikipedia"
     },
@@ -8476,7 +8601,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/korean-war-begins.jpg",
+      "src": "media/events/prod-korean-war-begins.jpg",
       "alt": "Date the start of the Korean War, the first major hot war of the Cold War.",
       "credit": "Korean War begins — Wikipedia"
     },
@@ -8546,9 +8671,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/louisiana-purchase.jpg",
+      "src": "media/events/prod-louisiana-purchase.jpg",
       "alt": "Date the Louisiana Purchase, when the US bought France's western territory and doubled in size.",
-      "credit": "Louisiana Purchase — Wikipedia"
+      "credit": "Wikipedia — Louisiana Purchase"
     },
     "importance": 4,
     "popularity": 4,
@@ -8611,14 +8736,14 @@
     "emoji": "📜",
     "story": "A revolutionary general turns France into an empire that remakes Europe’s map.",
     "source": {
-      "title": "Napoleon crowns himself emperor — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Napoleon_crowns_himself_emperor"
+      "title": "Coronation of Napoleon — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Coronation_of_Napoleon"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/napoleon-crowns-himself-emperor.jpg",
+      "src": "media/events/prod-napoleon-crowns-himself-emperor.jpg",
       "alt": "Date Napoleon's coronation as Emperor of the French, which ended the French Republic.",
-      "credit": "Napoleon crowns himself emperor — Wikipedia"
+      "credit": "Wikipedia — Coronation of Napoleon"
     },
     "importance": 5,
     "popularity": 5,
@@ -8650,7 +8775,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/nazis-seize-power-in-germany.jpg",
+      "src": "media/events/prod-nazis-seize-power-in-germany.jpg",
       "alt": "Date Hitler's appointment as German chancellor, which began the Nazi dictatorship.",
       "credit": "Adolf Hitler's rise to power — Wikipedia"
     },
@@ -8684,9 +8809,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/newton-publishes-the-principia.jpg",
+      "src": "media/events/prod-newton-publishes-the-principia.jpg",
       "alt": "Date the publication of Newton's Principia, which set out the laws of motion and gravity.",
-      "credit": "Philosophiæ Naturalis Principia Mathematica — Wikipedia"
+      "credit": "Wikipedia — Philosophiæ Naturalis Principia Mathematica"
     },
     "importance": 5,
     "popularity": 4,
@@ -8715,14 +8840,14 @@
     "emoji": "📜",
     "story": "A scandal forces a US president from office and tests constitutional limits.",
     "source": {
-      "title": "Nixon resigns after Watergate — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Nixon_resigns_after_Watergate"
+      "title": "Presidency of Richard Nixon — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Presidency_of_Richard_Nixon"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/nixon-resigns-after-watergate.jpg",
+      "src": "media/events/prod-nixon-resigns-after-watergate.jpg",
       "alt": "Date Nixon's resignation over Watergate, the only resignation of a US president.",
-      "credit": "Nixon resigns after Watergate — Wikipedia"
+      "credit": "Wikipedia — Presidency of Richard Nixon"
     },
     "importance": 4,
     "popularity": 5,
@@ -8749,14 +8874,14 @@
     "emoji": "📜",
     "story": "Humanity gains the means to destroy cities—and deter great-power war—with a single bomb.",
     "source": {
-      "title": "Nuclear weapons usher in the atomic age — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Nuclear_weapons_usher_in_the_atomic_age"
+      "title": "Atomic bombings of Hiroshima and Nagasaki — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Atomic_bombings_of_Hiroshima_and_Nagasaki"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/nuclear-weapons-usher-in-the-atomic-age.jpg",
+      "src": "media/events/prod-nuclear-weapons-usher-in-the-atomic-age.jpg",
       "alt": "Date the first use of nuclear weapons in war, which began the atomic age.",
-      "credit": "Nuclear weapons usher in the atomic age — Wikipedia"
+      "credit": "Wikipedia — Atomic bombings of Hiroshima and Nagasaki"
     },
     "importance": 5,
     "popularity": 5,
@@ -8788,9 +8913,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/nuremberg-trials-begin.jpg",
+      "src": "media/events/prod-nuremberg-trials-begin.jpg",
       "alt": "Date the start of the Nuremberg Trials, which prosecuted Nazi leaders and shaped international law.",
-      "credit": "Nuremberg trials — Wikipedia"
+      "credit": "Wikipedia — Nuremberg trials"
     },
     "importance": 5,
     "popularity": 4,
@@ -8822,9 +8947,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/panama-canal-opens.jpg",
+      "src": "media/events/prod-panama-canal-opens.jpg",
       "alt": "Date the opening of the Panama Canal, which joined the Atlantic and Pacific for shipping.",
-      "credit": "Panama Canal — Wikipedia"
+      "credit": "Wikipedia — Panama Canal"
     },
     "importance": 5,
     "popularity": 4,
@@ -8856,7 +8981,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/people-s-republic-of-china-is-founded.jpg",
+      "src": "media/events/evt-prc-1949.jpg",
       "alt": "Date the founding of the People's Republic of China under Communist Party rule.",
       "credit": "Proclamation of the People's Republic of China — Wikipedia"
     },
@@ -8885,14 +9010,14 @@
     "emoji": "⚖️",
     "story": "After 1945, Asian and African colonies forced Europe to let go. New flags rose amid partitions, Cold War meddling, and debates over what sovereignty would mean in practice.",
     "source": {
-      "title": "Decolonization — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Decolonization"
+      "title": "Decolonisation of Africa — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Decolonisation_of_Africa"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/postwar-decolonization-wave.jpg",
+      "src": "media/events/prod-postwar-decolonization-wave.jpg",
       "alt": "Date the 'Year of Africa,' when 17 colonies gained independence in the decolonization wave.",
-      "credit": "Decolonization — Wikipedia"
+      "credit": "Wikipedia — Decolonisation of Africa"
     },
     "importance": 5,
     "popularity": 4,
@@ -8991,11 +9116,7 @@
       "url": "https://en.wikipedia.org/wiki/Reformation"
     },
     "status": "verified",
-    "image": {
-      "src": "media/events/protestant-reformation.jpg",
-      "alt": "Date the start of the Protestant Reformation, which split Western Christianity.",
-      "credit": "Reformation — Wikipedia"
-    },
+    "image": null,
     "importance": 5,
     "popularity": 5,
     "phrasing": "revised",
@@ -9128,7 +9249,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/rome-destroys-carthage.jpg",
+      "src": "media/events/prod-rome-destroys-carthage.jpg",
       "alt": "Date Rome's destruction of Carthage, which ended its main rival in the western Mediterranean.",
       "credit": "Third Punic War — Wikipedia"
     },
@@ -9196,9 +9317,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/salk-polio-vaccine-succeeds.jpg",
+      "src": "media/events/prod-salk-polio-vaccine-succeeds.jpg",
       "alt": "Date the announcement that Salk's polio vaccine worked, which began polio's decline.",
-      "credit": "Polio vaccine — Wikipedia"
+      "credit": "Wikipedia — Polio vaccine"
     },
     "importance": 5,
     "popularity": 4,
@@ -9261,14 +9382,14 @@
     "emoji": "📜",
     "story": "Vaccination ends a disease that had killed humans for centuries.",
     "source": {
-      "title": "Smallpox declared eradicated — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Smallpox_declared_eradicated"
+      "title": "Smallpox — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Smallpox"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/smallpox-declared-eradicated.jpg",
+      "src": "media/events/prod-smallpox-declared-eradicated.jpg",
       "alt": "Date the WHO's declaration that smallpox was eradicated, the first disease wiped out by humans.",
-      "credit": "Smallpox declared eradicated — Wikipedia"
+      "credit": "Wikipedia — Smallpox"
     },
     "importance": 5,
     "popularity": 4,
@@ -9300,7 +9421,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/soviet-union-dissolves.jpg",
+      "src": "media/events/prod-soviet-union-dissolves.jpg",
       "alt": "Date the dissolution of the Soviet Union into fifteen states, which ended the Cold War.",
       "credit": "Dissolution of the Soviet Union — Wikipedia"
     },
@@ -9334,7 +9455,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/sputnik-opens-the-space-age.jpg",
+      "src": "media/events/evt-sputnik.jpg",
       "alt": "Date the launch of Sputnik 1, the first artificial satellite, which began the Space Age.",
       "credit": "Sputnik 1 — Wikipedia"
     },
@@ -9367,11 +9488,7 @@
       "url": "https://en.wikipedia.org/wiki/Israeli_Declaration_of_Independence"
     },
     "status": "verified",
-    "image": {
-      "src": "media/events/state-of-israel-declared.jpg",
-      "alt": "Date Israel's declaration of statehood, which began the first Arab-Israeli war.",
-      "credit": "Israeli Declaration of Independence — Wikipedia"
-    },
+    "image": null,
     "importance": 5,
     "popularity": 4,
     "phrasing": "founding",
@@ -9404,7 +9521,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/storming-of-the-bastille.jpg",
+      "src": "media/events/evt-french-revolution.jpg",
       "alt": "Date the storming of the Bastille, the Paris uprising that symbolically began the French Revolution.",
       "credit": "Storming of the Bastille — Wikipedia"
     },
@@ -9438,9 +9555,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/suez-canal-opens.jpg",
+      "src": "media/events/prod-suez-canal-opens.jpg",
       "alt": "Date the opening of the Suez Canal, which linked the Mediterranean and Red Seas.",
-      "credit": "Suez Canal — Wikipedia"
+      "credit": "Wikipedia — Suez Canal"
     },
     "importance": 5,
     "popularity": 4,
@@ -9472,7 +9589,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/the-wheel-is-invented-for-transport.jpg",
+      "src": "media/events/evt-wheel.jpg",
       "alt": "Date the earliest wheeled vehicles, which transformed trade and warfare.",
       "credit": "Wheel — Wikipedia"
     },
@@ -9505,11 +9622,7 @@
       "url": "https://en.wikipedia.org/wiki/Thirteenth_Amendment_to_the_United_States_Constitution"
     },
     "status": "verified",
-    "image": {
-      "src": "media/events/thirteenth-amendment-abolishes-slavery.jpg",
-      "alt": "Date the ratification of the Thirteenth Amendment, which abolished slavery in the US.",
-      "credit": "Thirteenth Amendment to the United States Constitution — Wikipedia"
-    },
+    "image": null,
     "importance": 5,
     "popularity": 5,
     "phrasing": "decree_reform",
@@ -9535,14 +9648,14 @@
     "emoji": "📜",
     "story": "Federal law bans major forms of racial segregation and discrimination, remaking American civic life.",
     "source": {
-      "title": "US Civil Rights Act passes — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/US_Civil_Rights_Act_passes"
+      "title": "Civil Rights Act of 1964 — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Civil_Rights_Act_of_1964"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/us-civil-rights-act-passes.jpg",
+      "src": "media/events/prod-us-civil-rights-act-passes.jpg",
       "alt": "Date the US Civil Rights Act, which banned segregation and discrimination by law.",
-      "credit": "US Civil Rights Act passes — Wikipedia"
+      "credit": "Wikipedia — Civil Rights Act of 1964"
     },
     "importance": 5,
     "popularity": 4,
@@ -9573,11 +9686,7 @@
       "url": "https://en.wikipedia.org/wiki/Vasco_da_Gama"
     },
     "status": "verified",
-    "image": {
-      "src": "media/events/vasco-da-gama-reaches-india.jpg",
-      "alt": "Date Vasco da Gama's arrival in India, which opened a direct sea route from Europe to Asia.",
-      "credit": "Vasco da Gama — Wikipedia"
-    },
+    "image": null,
     "importance": 5,
     "popularity": 4,
     "phrasing": "revised",
@@ -9745,11 +9854,7 @@
       "url": "https://en.wikipedia.org/wiki/Apartheid_ends_in_South_Africa"
     },
     "status": "verified",
-    "image": {
-      "src": "media/events/apartheid-ends-in-south-africa.jpg",
-      "alt": "Date South Africa's first multiracial election, which ended apartheid and white minority rule.",
-      "credit": "Apartheid ends in South Africa — Wikipedia"
-    },
+    "image": null,
     "importance": 5,
     "popularity": 4,
     "phrasing": "revised",
@@ -9777,14 +9882,14 @@
     "emoji": "📜",
     "story": "Speech sent by wire launches a new era of instant long-distance talk.",
     "source": {
-      "title": "Bell demonstrates the telephone — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Bell_demonstrates_the_telephone"
+      "title": "Invention of the telephone — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Invention_of_the_telephone"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/bell-demonstrates-the-telephone.jpg",
+      "src": "media/events/prod-bell-demonstrates-the-telephone.jpg",
       "alt": "Date Bell's first telephone demonstration, the start of electric voice communication.",
-      "credit": "Bell demonstrates the telephone — Wikipedia"
+      "credit": "Wikipedia — Invention of the telephone"
     },
     "importance": 4,
     "popularity": 5,
@@ -9816,7 +9921,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/black-death-pandemic.jpg",
+      "src": "media/events/evt-black-death.jpg",
       "alt": "Date the start of the Black Death in Afro-Eurasia, which transformed labor, faith, and states.",
       "credit": "Black Death pandemic — Wikipedia"
     },
@@ -9852,7 +9957,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/bolsheviks-seize-power-in-russia.jpg",
+      "src": "media/events/evt-russian-revolution.jpg",
       "alt": "Date the Bolshevik seizure of power in Petrograd, which ended Russia's provisional government.",
       "credit": "Bolsheviks seize power in Russia — Wikipedia"
     },
@@ -10022,7 +10127,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/constantine-and-christian-roman-power.jpg",
+      "src": "media/events/evt-constantine-christian-empire.jpg",
       "alt": "Date the Edict of Milan, which legalized Christianity across the Roman Empire.",
       "credit": "Constantine and Christian Roman power — Wikipedia"
     },
@@ -10056,9 +10161,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/copernicus-publishes-heliocentrism.jpg",
+      "src": "media/events/prod-copernicus-publishes-heliocentrism.jpg",
       "alt": "Date Copernicus's publication of heliocentrism, which placed the Sun at the cosmic center.",
-      "credit": "Nicolaus Copernicus — Wikipedia"
+      "credit": "Wikipedia — Nicolaus Copernicus"
     },
     "importance": 5,
     "popularity": 4,
@@ -10153,14 +10258,14 @@
     "emoji": "👑",
     "story": "Rulers from the south forged Upper and Lower Egypt into a single state along the Nile. Royal ideology, bureaucracy, and monumental culture followed, creating one of antiquity's longest-lived political traditions. Palette art and early tombs already advertise the dual crown ideology that later pyramid ages took for granted.",
     "source": {
-      "title": "Early Dynastic Period (Egypt) — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Early_Dynastic_Period_(Egypt)"
+      "title": "Early Dynastic Period of Egypt — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Early_Dynastic_Period_of_Egypt"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/egypt-unifies-as-one-kingdom.jpg",
+      "src": "media/events/prod-egypt-unifies-as-one-kingdom.jpg",
       "alt": "Date the unification of Upper and Lower Egypt, which founded pharaonic Egypt.",
-      "credit": "Early Dynastic Period (Egypt) — Wikipedia"
+      "credit": "Wikipedia — Early Dynastic Period of Egypt"
     },
     "importance": 5,
     "popularity": 4,
@@ -10192,9 +10297,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/first-crusade-captures-jerusalem.jpg",
+      "src": "media/events/prod-first-crusade-captures-jerusalem.jpg",
       "alt": "Date the Crusader capture of Jerusalem, which created lasting Crusader states.",
-      "credit": "First Crusade — Wikipedia"
+      "credit": "Wikipedia — First Crusade"
     },
     "importance": 5,
     "popularity": 4,
@@ -10228,7 +10333,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/genghis-khan-proclaimed.jpg",
+      "src": "media/events/evt-mongol-empire.jpg",
       "alt": "Date Temüjin's proclamation as Genghis Khan, which united the Mongols and began their empire.",
       "credit": "Genghis Khan proclaimed — Wikipedia"
     },
@@ -10261,11 +10366,7 @@
       "url": "https://en.wikipedia.org/wiki/German_Empire"
     },
     "status": "verified",
-    "image": {
-      "src": "media/events/german-empire-is-proclaimed.jpg",
-      "alt": "Date the proclamation of the German Empire, which unified Germany under Prussia.",
-      "credit": "German Empire — Wikipedia"
-    },
+    "image": null,
     "importance": 5,
     "popularity": 4,
     "phrasing": "founding",
@@ -10365,11 +10466,7 @@
       "url": "https://en.wikipedia.org/wiki/Haitian_Revolution"
     },
     "status": "verified",
-    "image": {
-      "src": "media/events/haitian-revolution.jpg",
-      "alt": "Date Haiti's independence, the only successful slave revolt to found a state.",
-      "credit": "Haitian Revolution — Wikipedia"
-    },
+    "image": null,
     "importance": 5,
     "popularity": 3,
     "phrasing": "revised",
@@ -10399,11 +10496,7 @@
       "url": "https://en.wikipedia.org/wiki/Domestication_of_the_horse"
     },
     "status": "verified",
-    "image": {
-      "src": "media/events/horses-are-domesticated.jpg",
-      "alt": "Date the domestication of horses, which changed travel, war, and steppe societies.",
-      "credit": "Domestication of the horse — Wikipedia"
-    },
+    "image": null,
     "importance": 5,
     "popularity": 4,
     "phrasing": "revised",
@@ -10429,14 +10522,14 @@
     "emoji": "📜",
     "story": "Cowpox inoculation against smallpox founds modern vaccination and saves countless lives later.",
     "source": {
-      "title": "Jenner pioneers vaccination — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Jenner_pioneers_vaccination"
+      "title": "Edward Jenner — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Edward_Jenner"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/jenner-pioneers-vaccination.jpg",
+      "src": "media/events/prod-jenner-pioneers-vaccination.jpg",
       "alt": "Date Jenner's first smallpox vaccination using cowpox, which founded modern vaccination.",
-      "credit": "Jenner pioneers vaccination — Wikipedia"
+      "credit": "Wikipedia — Edward Jenner"
     },
     "importance": 5,
     "popularity": 4,
@@ -10501,14 +10594,14 @@
     "emoji": "📜",
     "story": "A public challenge to church practice sparks the Protestant Reformation.",
     "source": {
-      "title": "Luther posts the Ninety-five Theses — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Luther_posts_the_Ninety-five_Theses"
+      "title": "Ninety-five Theses — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Ninety-five_Theses"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/luther-posts-the-ninety-five-theses.jpg",
+      "src": "media/events/prod-luther-posts-the-ninety-five-theses.jpg",
       "alt": "Date Luther's Ninety-five Theses, the public challenge that sparked the Reformation.",
-      "credit": "Luther posts the Ninety-five Theses — Wikipedia"
+      "credit": "Wikipedia — Ninety-five Theses"
     },
     "importance": 5,
     "popularity": 5,
@@ -10577,11 +10670,7 @@
       "url": "https://en.wikipedia.org/wiki/Mayflower_Pilgrims_land_in_New_England"
     },
     "status": "verified",
-    "image": {
-      "src": "media/events/mayflower-pilgrims-land-in-new-england.jpg",
-      "alt": "Date the Mayflower Pilgrims' landing in New England, an early lasting English colony.",
-      "credit": "Mayflower Pilgrims land in New England — Wikipedia"
-    },
+    "image": null,
     "importance": 4,
     "popularity": 5,
     "phrasing": "revised",
@@ -10680,7 +10769,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/mongol-empire-expansions.jpg",
+      "src": "media/events/evt-mongol-empire.jpg",
       "alt": "Date the start of Mongol conquests, which built the largest contiguous land empire.",
       "credit": "Mongol Empire expansions — Wikipedia"
     },
@@ -10748,9 +10837,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/mount-tambora-erupts.jpg",
+      "src": "media/events/prod-mount-tambora-erupts.jpg",
       "alt": "Date Mount Tambora's eruption, the largest in recorded history, which caused global famine.",
-      "credit": "1815 eruption of Mount Tambora — Wikipedia"
+      "credit": "Wikipedia — 1815 eruption of Mount Tambora"
     },
     "importance": 5,
     "popularity": 3,
@@ -10886,7 +10975,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/vesuvius-buries-pompeii.jpg",
+      "src": "media/events/pompeii-eruption.jpg",
       "alt": "Date Vesuvius's eruption that buried Pompeii and Herculaneum, preserving Roman daily life.",
       "credit": "Vesuvius buries Pompeii — Wikipedia"
     },
@@ -10919,11 +11008,7 @@
       "url": "https://en.wikipedia.org/wiki/Viking_Age"
     },
     "status": "verified",
-    "image": {
-      "src": "media/events/viking-age-raids-begin.jpg",
-      "alt": "Date the start of the Viking Age, when Norse raiders began hitting Europe's coasts.",
-      "credit": "Viking Age — Wikipedia"
-    },
+    "image": null,
     "importance": 5,
     "popularity": 4,
     "phrasing": "revised",
@@ -10954,9 +11039,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/younger-dryas-cold-snap.jpg",
+      "src": "media/events/prod-younger-dryas-cold-snap.jpg",
       "alt": "Date the start of the Younger Dryas, an abrupt cold snap during Ice Age warming.",
-      "credit": "Younger Dryas — Wikipedia"
+      "credit": "Wikipedia — Younger Dryas"
     },
     "importance": 5,
     "popularity": 3,
@@ -11017,14 +11102,14 @@
     "emoji": "📜",
     "story": "Eggs that hold water let vertebrates breed away from rivers and lakes, opening dry land.",
     "source": {
-      "title": "Amniotic egg evolves — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Amniotic_egg_evolves"
+      "title": "Amniote — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Amniote"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/amniotic-egg-evolves.jpg",
+      "src": "media/events/prod-amniotic-egg-evolves.jpg",
       "alt": "Date the evolution of the amniotic egg, which let vertebrates breed on dry land.",
-      "credit": "Amniotic egg evolves — Wikipedia"
+      "credit": "Wikipedia — Amniote"
     },
     "importance": 5,
     "popularity": 3,
@@ -11089,11 +11174,7 @@
       "url": "https://en.wikipedia.org/wiki/Antarctic_ice_sheet"
     },
     "status": "verified",
-    "image": {
-      "src": "media/events/antarctic-ice-sheet-forms-1st-entry.jpg",
-      "alt": "Date the formation of the Antarctic ice sheet, which began Earth's modern icehouse climate.",
-      "credit": "Antarctic ice sheet — Wikipedia"
-    },
+    "image": null,
     "importance": 5,
     "popularity": 3,
     "phrasing": "revised",
@@ -11123,11 +11204,7 @@
       "url": "https://en.wikipedia.org/wiki/Antarctic_ice_sheet"
     },
     "status": "verified",
-    "image": {
-      "src": "media/events/antarctic-ice-sheet-forms-2nd-entry.jpg",
-      "alt": "Date when Antarctica first became permanently glaciated, locking water into ice and cooling Earth.",
-      "credit": "Antarctic ice sheet — Wikipedia"
-    },
+    "image": null,
     "importance": 5,
     "popularity": 3,
     "phrasing": "revised",
@@ -11194,9 +11271,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/battle-of-salamis.jpg",
+      "src": "media/events/prod-battle-of-salamis.jpg",
       "alt": "Date the Battle of Salamis, where Greek ships beat Persia's fleet and saved Greece.",
-      "credit": "Battle of Salamis — Wikipedia"
+      "credit": "Wikipedia — Battle of Salamis"
     },
     "importance": 5,
     "popularity": 4,
@@ -11228,9 +11305,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/battle-of-the-teutoburg-forest.jpg",
+      "src": "media/events/prod-battle-of-the-teutoburg-forest.jpg",
       "alt": "Date the Battle of the Teutoburg Forest, where Germanic tribes destroyed three Roman legions.",
-      "credit": "Battle of the Teutoburg Forest — Wikipedia"
+      "credit": "Wikipedia — Battle of the Teutoburg Forest"
     },
     "importance": 5,
     "popularity": 3,
@@ -11264,7 +11341,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/black-death-reaches-europe.jpg",
+      "src": "media/events/evt-black-death.jpg",
       "alt": "Date the Black Death's arrival in Europe, which killed roughly a third or more of its people.",
       "credit": "Black Death reaches Europe — Wikipedia"
     },
@@ -11400,7 +11477,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/end-triassic-mass-extinction.jpg",
+      "src": "media/events/end-permian-extinction.jpg",
       "alt": "Date the end-Triassic mass extinction, which let dinosaurs come to dominate land.",
       "credit": "Triassic–Jurassic extinction event — Wikipedia"
     },
@@ -11536,9 +11613,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/haber-bosch-process-industrializes.jpg",
+      "src": "media/events/prod-haber-bosch-process-industrializes.jpg",
       "alt": "Date the first industrial Haber–Bosch plant, which made synthetic fertilizer from air.",
-      "credit": "Haber–Bosch process — Wikipedia"
+      "credit": "Wikipedia — Haber–Bosch process"
     },
     "importance": 5,
     "popularity": 3,
@@ -11570,7 +11647,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/humans-control-fire.jpg",
+      "src": "media/events/evt-control-of-fire.jpg",
       "alt": "Date humans' earliest controlled use of fire for cooking, warmth, and light.",
       "credit": "Control of fire by early humans — Wikipedia"
     },
@@ -11599,14 +11676,14 @@
     "emoji": "🗺️",
     "story": "Late Ice Age migrants moved from northeast Asia into Beringia and beyond, then south through the Americas. Within millennia their descendants occupied coasts and interiors from the Arctic to Tierra del Fuego. Clovis and older sites still fuel debate over exact routes, but the hemispheric settlement itself is no longer in doubt.",
     "source": {
-      "title": "Settlement of the Americas — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Settlement_of_the_Americas"
+      "title": "Peopling of the Americas — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Peopling_of_the_Americas"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/humans-enter-the-americas.jpg",
+      "src": "media/events/prod-humans-enter-the-americas.jpg",
       "alt": "Date humans' first entry into the Americas, which peopled two continents.",
-      "credit": "Settlement of the Americas — Wikipedia"
+      "credit": "Wikipedia — Peopling of the Americas"
     },
     "importance": 5,
     "popularity": 4,
@@ -11633,14 +11710,14 @@
     "emoji": "📜",
     "story": "One of the earliest walled settlements rises in the Jordan Valley.",
     "source": {
-      "title": "Jericho's early fortifications — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Jericho's_early_fortifications"
+      "title": "Jericho — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Jericho"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/jericho-s-early-fortifications.jpg",
+      "src": "media/events/prod-jericho-s-early-fortifications.jpg",
       "alt": "Date Jericho's early walled settlement, one of the earliest fortified towns.",
-      "credit": "Jericho's early fortifications — Wikipedia"
+      "credit": "Wikipedia — Jericho"
     },
     "importance": 4,
     "popularity": 3,
@@ -11717,11 +11794,7 @@
       "url": "https://en.wikipedia.org/wiki/Late_Bronze_Age_collapse"
     },
     "status": "verified",
-    "image": {
-      "src": "media/events/late-bronze-age-collapse.jpg",
-      "alt": "Date the Late Bronze Age collapse, when palace states from Greece to the Levant fell.",
-      "credit": "Late Bronze Age collapse — Wikipedia"
-    },
+    "image": null,
     "importance": 5,
     "popularity": 3,
     "phrasing": "catastrophe",
@@ -11822,9 +11895,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/oldowan-stone-tools-appear.jpg",
+      "src": "media/events/prod-oldowan-stone-tools-appear.jpg",
       "alt": "Date the earliest Oldowan stone tools, the first known toolmaking by hominins.",
-      "credit": "Oldowan — Wikipedia"
+      "credit": "Wikipedia — Oldowan"
     },
     "importance": 4,
     "popularity": 3,
@@ -11856,9 +11929,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/olmec-civilization-rises.jpg",
+      "src": "media/events/prod-olmec-civilization-rises.jpg",
       "alt": "Date the rise of the Olmec, Mesoamerica's first complex society and a model for later cultures.",
-      "credit": "Olmecs — Wikipedia"
+      "credit": "Wikipedia — Olmecs"
     },
     "importance": 5,
     "popularity": 3,
@@ -11921,14 +11994,14 @@
     "emoji": "📜",
     "story": "Athens crowns the Acropolis with a temple that defines classical architecture.",
     "source": {
-      "title": "Parthenon is completed — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Parthenon_is_completed"
+      "title": "Parthenon — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Parthenon"
     },
     "status": "verified",
     "image": {
-      "src": "media/events/parthenon-is-completed.jpg",
+      "src": "media/events/prod-parthenon-is-completed.jpg",
       "alt": "Date the Parthenon's completion, the Athenian temple that defined classical architecture.",
-      "credit": "Parthenon is completed — Wikipedia"
+      "credit": "Wikipedia — Parthenon"
     },
     "importance": 4,
     "popularity": 5,
@@ -11994,9 +12067,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/potato-is-domesticated.jpg",
+      "src": "media/events/prod-potato-is-domesticated.jpg",
       "alt": "Date the domestication of the potato in the Andes, later a global staple crop.",
-      "credit": "Potato — Wikipedia"
+      "credit": "Wikipedia — Potato"
     },
     "importance": 5,
     "popularity": 4,
@@ -12061,11 +12134,7 @@
       "url": "https://en.wikipedia.org/wiki/Ozone_layer"
     },
     "status": "verified",
-    "image": {
-      "src": "media/events/protective-ozone-layer-forms.jpg",
-      "alt": "Date the formation of Earth's ozone layer, which blocked UV and made land habitable.",
-      "credit": "Ozone layer — Wikipedia"
-    },
+    "image": null,
     "importance": 5,
     "popularity": 3,
     "phrasing": "natural_origin",
@@ -12095,11 +12164,7 @@
       "url": "https://en.wikipedia.org/wiki/Muslim_conquest_of_Persia"
     },
     "status": "verified",
-    "image": {
-      "src": "media/events/sasanian-empire-collapses.jpg",
-      "alt": "Date the fall of the Sasanian Empire to Arab conquest, which ended pre-Islamic Persian rule.",
-      "credit": "Muslim conquest of Persia — Wikipedia"
-    },
+    "image": null,
     "importance": 5,
     "popularity": 3,
     "phrasing": "catastrophe",
@@ -12164,9 +12229,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/spanish-armada-fails.jpg",
+      "src": "media/events/prod-spanish-armada-fails.jpg",
       "alt": "Date the defeat of the Spanish Armada by England, which shifted naval power to Protestant states.",
-      "credit": "Spanish Armada — Wikipedia"
+      "credit": "Wikipedia — Spanish Armada"
     },
     "importance": 5,
     "popularity": 4,
@@ -12198,7 +12263,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/tiktaalik-bridges-fish-and-tetrapods.jpg",
+      "src": "media/events/tiktaalik-tetrapods.jpg",
       "alt": "Date Tiktaalik, a fish with limb-like fins that shows the move toward land vertebrates.",
       "credit": "Tiktaalik bridges fish and tetrapods — Wikipedia"
     },
@@ -12234,7 +12299,7 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/traditional-founding-of-rome.jpg",
+      "src": "media/events/rome-founding.jpg",
       "alt": "Date Rome's traditional founding by Romulus, according to Roman legend.",
       "credit": "Traditional founding of Rome — Wikipedia"
     },
@@ -12268,9 +12333,9 @@
     },
     "status": "verified",
     "image": {
-      "src": "media/events/treaty-of-versailles.jpg",
+      "src": "media/events/prod-treaty-of-versailles.jpg",
       "alt": "Date the Treaty of Versailles, which ended WWI and punished Germany.",
-      "credit": "Treaty of Versailles — Wikipedia"
+      "credit": "Wikipedia — Treaty of Versailles"
     },
     "importance": 5,
     "popularity": 4,

@@ -4,8 +4,8 @@
 
 import {
   axisSpanDivisor,
+  isPhoneLayout,
   nearestAxisScaleStep,
-  thinTicksByMinGap,
 } from "../axisScale3.js";
 import {
   TILE_GREEN,
@@ -156,6 +156,11 @@ export function renderReveal(root, opts) {
     img.alt = image.alt || item.event || "";
     img.loading = "lazy";
     img.decoding = "async";
+    img.addEventListener("error", () => {
+      // Missing/broken file: keep wiki link, drop the empty image frame.
+      img.remove();
+      if (!fig.querySelector("a")) fig.remove();
+    });
     fig.append(img);
 
     if (sourceUrl) {
@@ -400,6 +405,7 @@ function buildZoomTimeline(p) {
       // Very close: stack vertically so year text never overlaps.
       guessTick.classList.add("stack-up");
       answerTick.classList.add("stack-down");
+      tickRow.classList.add("is-stacked");
     } else if (guessPct <= answerPct) {
       guessTick.classList.add("nudge-left");
       answerTick.classList.add("nudge-right");
@@ -498,10 +504,39 @@ function buildContextTicks(leftYa, rightYa, presentYear, skipNear) {
   }
 
   ticks.sort((a, b) => b.yearsAgo - a.yearsAgo);
-  const thinned = thinTicksByMinGap(ticks, leftYa);
-  // Phone gaps are larger; keep fewer labels so they don't collide.
-  const cap = thinned.length > 4 ? 4 : 5;
+  // Reveal labels are large ("16,000 BC"); use a stricter gap than the play scrubber.
+  const thinned = thinRevealTicks(ticks, leftYa);
+  const cap = isPhoneLayout() ? 3 : 4;
   return thinned.slice(0, cap);
+}
+
+/**
+ * Thin reveal context labels with a higher min gap than the play timeline.
+ * @param {{ yearsAgo: number, label: string }[]} ticks
+ * @param {number} leftYearsAgo
+ */
+function thinRevealTicks(ticks, leftYearsAgo) {
+  if (!(leftYearsAgo > 0) || !ticks?.length) return ticks || [];
+  const minGap = isPhoneLayout() ? 38 : 22;
+  const nearToday = isPhoneLayout() ? 40 : 16;
+  const pctOf = (ya) => (1 - ya / leftYearsAgo) * 100;
+  /** @type {{ yearsAgo: number, label: string }[]} */
+  const kept = [];
+  for (const t of ticks) {
+    if (t.yearsAgo < 0.5) {
+      kept.push(t);
+      continue;
+    }
+    const p = pctOf(t.yearsAgo);
+    const clash = kept.some((k) => {
+      if (k.yearsAgo < 0.5) {
+        return Math.abs(100 - p) < nearToday;
+      }
+      return Math.abs(pctOf(k.yearsAgo) - p) < minGap;
+    });
+    if (!clash) kept.push(t);
+  }
+  return kept;
 }
 
 /** @param {string} axisFmt */
