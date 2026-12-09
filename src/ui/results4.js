@@ -33,6 +33,7 @@ import { renderHistogram } from "./histogram.js";
  *   }[],
  *   distribution: { buckets: number[], count: number } | null,
  *   presentYear: number,
+ *   onReplay?: () => void,
  * }} opts
  */
 export function renderResults(root, opts) {
@@ -42,6 +43,7 @@ export function renderResults(root, opts) {
     guesses,
     distribution,
     presentYear = new Date().getFullYear(),
+    onReplay,
   } = opts;
   const total = guesses.reduce((s, g, i) => {
     const mult = g?.multiplier ?? multiplierForDifficulty(items[i]?.difficulty);
@@ -153,7 +155,20 @@ export function renderResults(root, opts) {
     if (!ok) showFallback(footer, shareText);
   });
 
-  footer.append(shareBtn, shareStatus);
+  footer.append(shareBtn);
+
+  // TEMP testing: deal a fresh random 5-round game (wired from main via onReplay).
+  if (typeof onReplay === "function") {
+    const replayBtn = document.createElement("button");
+    replayBtn.type = "button";
+    replayBtn.className = "btn btn-secondary results-replay";
+    replayBtn.textContent = "Replay (new random)";
+    replayBtn.title = "Temporary test control — new random 5-question game";
+    replayBtn.addEventListener("click", () => onReplay());
+    footer.append(replayBtn);
+  }
+
+  footer.append(shareStatus);
   screen.append(scroll, footer);
   root.append(screen);
 

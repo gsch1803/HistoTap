@@ -50,7 +50,7 @@ import {
 } from "./climatePlates.js";
 import { applyEraTheme } from "./theme.js";
 import { renderReveal } from "./ui/answerReveal23.js";
-import { renderResults } from "./ui/results4.js";
+import { renderResults } from "./ui/results5.js";
 import { renderRound } from "./ui/playRound4.js";
 
 const params = new URLSearchParams(location.search);
@@ -357,6 +357,15 @@ async function showResults(items, state, puzzleNumber, presentYear) {
     guesses: state.guesses,
     distribution,
     presentYear: presentYear ?? new Date().getFullYear(),
+    // TEMP phone testing: new random 5-question deal.
+    onReplay() {
+      const url = new URL(location.href);
+      url.searchParams.set("reset", "1");
+      url.searchParams.set("random", "1");
+      url.searchParams.delete("puzzle");
+      url.searchParams.delete("seed");
+      location.assign(url.pathname + url.search + url.hash);
+    },
   });
 }
 
