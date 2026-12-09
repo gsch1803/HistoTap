@@ -42,15 +42,12 @@ export function renderRound(root, opts) {
 
   const header = document.createElement("header");
   header.className = "round-header";
-  header.innerHTML = `<p class="round-label">Round ${
-    roundIndex + 1
-  }/5 · ${escapeHtml(difficultyLabel(item.difficulty))}</p>`;
-
-  const meta = document.createElement("p");
-  meta.className = "round-meta";
-  // Category only — era would tip the time scale.
+  // Single line: Round · category · difficulty
   const type = TYPE_LABELS[item.type] || item.type || "";
-  meta.textContent = type;
+  const bits = [`Round ${roundIndex + 1}/5`];
+  if (type) bits.push(type);
+  bits.push(difficultyLabel(item.difficulty));
+  header.innerHTML = `<p class="round-label">${escapeHtml(bits.join(" · "))}</p>`;
 
   const eventText = document.createElement("h1");
   eventText.className = "round-event";
@@ -73,7 +70,7 @@ export function renderRound(root, opts) {
   lockBtn.textContent = "Lock in";
   lockBtn.disabled = false;
 
-  screen.append(header, meta, eventText);
+  screen.append(header, eventText);
   if (hintEl) screen.append(hintEl);
   screen.append(sliderHost, lockBtn);
   root.append(screen);

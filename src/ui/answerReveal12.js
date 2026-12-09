@@ -175,34 +175,22 @@ export function renderReveal(root, opts) {
     img.decoding = "async";
     fig.append(img);
 
-    const cap = document.createElement("figcaption");
-    cap.className = "reveal-image-credit";
-    const bits = [];
-    if (image.credit) {
-      bits.push(
-        `<span class="reveal-image-credit__ref">${escapeHtml(
-          image.credit
-        )}</span>`
-      );
-    }
     if (sourceUrl) {
-      bits.push(
-        `<span class="reveal-image-credit__lead">Read more: </span><a class="reveal-image-credit__more" href="${escapeAttr(
-          sourceUrl
-        )}" target="_blank" rel="noopener noreferrer">${escapeHtml(
-          sourceTitle
-        )}</a>`
-      );
+      const cap = document.createElement("figcaption");
+      cap.className = "reveal-image-credit";
+      // One line: Wikipedia — Read more: <article title — Wikipedia>
+      cap.innerHTML = `<span class="reveal-image-credit__lead">Wikipedia — Read more: </span><a class="reveal-image-credit__more" href="${escapeAttr(
+        sourceUrl
+      )}" target="_blank" rel="noopener noreferrer">${escapeHtml(
+        sourceTitle
+      )}</a>`;
+      fig.append(cap);
     }
-    cap.innerHTML = bits.join(
-      '<span class="reveal-image-credit__sep" aria-hidden="true"> · </span>'
-    );
-    if (bits.length) fig.append(cap);
     screen.append(fig);
   } else if (sourceUrl) {
     const more = document.createElement("p");
     more.className = "reveal-image-credit";
-    more.innerHTML = `<span class="reveal-image-credit__lead">Read more: </span><a class="reveal-image-credit__more" href="${escapeAttr(
+    more.innerHTML = `<span class="reveal-image-credit__lead">Wikipedia — Read more: </span><a class="reveal-image-credit__more" href="${escapeAttr(
       sourceUrl
     )}" target="_blank" rel="noopener noreferrer">${escapeHtml(
       sourceTitle
@@ -544,7 +532,7 @@ function buildContextTicks(leftYa, rightYa, presentYear, skipNear) {
 
 /** @param {string} axisFmt */
 function snapFormatForAxis(axisFmt) {
-  if (axisFmt === "calendar") return "calendar";
+  if (axisFmt === "calendar" || axisFmt === "calendar_axis") return "calendar";
   if (axisFmt === "mya" || axisFmt === "mya_short") return "mya";
   if (axisFmt === "bya" || axisFmt === "bya_short") return "bya";
   return "kya";

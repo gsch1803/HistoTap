@@ -15,6 +15,12 @@ const REF_NEW_MOON_MS = Date.UTC(2000, 0, 6, 18, 14, 0);
  */
 export const RANDOM_MOON_FOR_DEMO = false;
 
+/**
+ * Temporary: force a full moon so placement can be checked on phone.
+ * Set back to false when positioning looks right.
+ */
+export const FORCE_FULL_MOON = true;
+
 /** @type {number | null} phase 0–1, set once when randomizing */
 let demoPhase = null;
 
@@ -47,6 +53,7 @@ function phaseFromFraction(phase) {
  * @returns {{ phase: number, age: number, illuminated: number, waxing: boolean, name: string }}
  */
 export function moonPhaseInfo(date = new Date()) {
+  if (FORCE_FULL_MOON) return phaseFromFraction(0.5);
   if (RANDOM_MOON_FOR_DEMO) return demoMoonPhase();
   const days = (date.getTime() - REF_NEW_MOON_MS) / 86_400_000;
   const age = ((days % SYNODIC) + SYNODIC) % SYNODIC;

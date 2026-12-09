@@ -146,7 +146,7 @@ export function renderResults(root, opts) {
     if (sourceUrl) {
       const more = document.createElement("p");
       more.className = "results-detail-link";
-      more.innerHTML = `<span class="reveal-image-credit__lead">Read more: </span><a class="reveal-image-credit__more" href="${escapeAttr(
+      more.innerHTML = `<span class="reveal-image-credit__lead">Wikipedia — Read more: </span><a class="reveal-image-credit__more" href="${escapeAttr(
         sourceUrl
       )}" target="_blank" rel="noopener noreferrer">${escapeHtml(
         sourceTitle

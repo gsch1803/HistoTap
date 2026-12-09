@@ -112,7 +112,7 @@ export function displayFormatForYearsAgo(yearsAgo) {
 export function axisTickFormatForYearsAgo(yearsAgo) {
   if (yearsAgo >= 1e9) return "bya_short";
   if (yearsAgo >= MYA_AXIS_MIN) return "mya_short";
-  return yearsAgo >= YA_DISPLAY_MIN ? "ya_short" : "calendar";
+  return yearsAgo >= YA_DISPLAY_MIN ? "ya_short" : "calendar_axis";
 }
 
 /**
@@ -151,6 +151,13 @@ export function formatYearsAgoWithFormat(yearsAgo, format, presentYear = ERA_REF
       const yearStr = formatCalendarYearNumber(Math.round(year), era);
       if (era === "CE") return yearStr;
       return `${yearStr} BC`;
+    }
+    case "calendar_axis": {
+      // Number-line labels: no space before BC ("5000BC")
+      const { year, era } = yearsAgoToCalendar(y, presentYear);
+      const yearStr = formatCalendarYearNumber(Math.round(year), era);
+      if (era === "CE") return yearStr;
+      return `${yearStr}BC`;
     }
     case "ya": {
       // Live / current-point readout

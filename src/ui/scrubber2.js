@@ -14,18 +14,16 @@ import {
   yearsAgoToCalendar,
 } from "../dates.js";
 import { YA_DISPLAY_MIN } from "../config.js";
-import { axisSpanDivisor, nearestAxisScaleStep } from "../axisScale.js";
+import {
+  axisSpanDivisor,
+  minNearTodayPct,
+  nearestAxisScaleStep,
+  thinTicksByMinGap,
+} from "../axisScale.js";
 import { snapStepForGuess } from "../scoring.js";
 
 /** Nice calendar ticks start from this year (not the live presentYear like 2026). */
 const TICK_EPOCH_YEAR = 2000;
-
-/**
- * Min % of track from Today before we place a near-present tick (2000 / 1 BC).
- * Below this, labels collide with "Today". Kept modest so 2000↔BC aren't
- * pushed far apart on mixed CE/BC tracks.
- */
-const MIN_NEAR_TODAY_PCT = 9;
 
 const MAX_SPAN_FRACTION_PER_SEC = 0.333;
 const MAX_OFFSET_FOR_FULL_RATE = 0.5;
@@ -404,10 +402,11 @@ export function createSlider(container, opts) {
  *   land on 1 BC (not 1 CE), then older BC years.
  */
 function buildTicks(leftYearsAgo, presentYear) {
-  if (leftYearsAgo > YA_DISPLAY_MIN) {
-    return buildLeftAnchoredTicks(leftYearsAgo, presentYear);
-  }
-  return buildModernAnchoredTicks(leftYearsAgo, presentYear);
+  const raw =
+    leftYearsAgo > YA_DISPLAY_MIN
+      ? buildLeftAnchoredTicks(leftYearsAgo, presentYear)
+      : buildModernAnchoredTicks(leftYearsAgo, presentYear);
+  return thinTicksByMinGap(raw, leftYearsAgo);
 }
 
 /**
@@ -460,7 +459,7 @@ function buildDeepCalendarTicks(leftYearsAgo, presentYear, step) {
     const ya =
       era === "CE" ? presentYear - year : presentYear + year - 1;
     if (!(ya > 0.5) || ya > leftYearsAgo + 0.01) return;
-    const label = formatYearsAgoWithFormat(ya, "calendar", presentYear);
+    const label = formatYearsAgoWithFormat(ya, "calendar_axis", presentYear);
     if (seen.has(label)) return;
     seen.add(label);
     ticks.push({ yearsAgo: ya, label });
@@ -517,7 +516,7 @@ function buildModernAnchoredTicks(leftYearsAgo, presentYear) {
     if (era === "BCE" && year === 1 && !farEnoughFromToday(ya, leftYearsAgo)) {
       return;
     }
-    const label = formatYearsAgoWithFormat(ya, "calendar", presentYear);
+    const label = formatYearsAgoWithFormat(ya, "calendar_axis", presentYear);
     if (seen.has(label)) return;
     seen.add(label);
     ticks.push({ yearsAgo: ya, label });
@@ -567,7 +566,7 @@ function gridToCalendar(a) {
 /** True when a tick at yearsAgo sits far enough left of Today to avoid label overlap. */
 function farEnoughFromToday(yearsAgo, leftYearsAgo) {
   if (!(yearsAgo > 0.5) || !(leftYearsAgo > 0)) return false;
-  return (yearsAgo / leftYearsAgo) * 100 >= MIN_NEAR_TODAY_PCT;
+  return (yearsAgo / leftYearsAgo) * 100 >= minNearTodayPct();
 }
 
 function el(tag, className, attrs = {}) {
