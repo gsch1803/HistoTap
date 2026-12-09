@@ -1036,9 +1036,10 @@ body {
 }
 
 .reveal-zoom__flavor {
-  margin: 0.28rem 0.15rem 0.05rem;
+  /* Pull up toward the timeline track inside the panel */
+  margin: -0.15rem 0.15rem 0.15rem;
   font-family: var(--font-pixel);
-  font-size: clamp(0.95rem, 2.6vh, 1.15rem);
+  font-size: clamp(1.05rem, 2.9vh, 1.28rem);
   font-weight: 400;
   letter-spacing: 0.02em;
   line-height: 1.25;
@@ -1049,8 +1050,8 @@ body {
 }
 
 .reveal-zoom__slider:has(.is-stacked) + .reveal-zoom__flavor {
-  /* Clear the Guess label that sits under the timeline bottom */
-  margin-top: 0.55rem;
+  /* Still clear the Guess label that sits under the timeline bottom */
+  margin-top: 0.25rem;
 }
 
 .reveal-zoom__focus-tag {
