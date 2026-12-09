@@ -86,8 +86,10 @@ function decimalUnitPrecision(amount, yearsPerUnit) {
   return yearsPerUnit / 10 ** decimals;
 }
 
-/** Deep-time threshold: axis/live use MYA at 10 million years and older. */
+/** Live/results readout: spell out "million years ago" from this age. */
 export const MYA_DISPLAY_MIN = 10_000_000;
+/** Axis tick labels switch to compact "2mya" from 1 million years. */
+export const MYA_AXIS_MIN = 1_000_000;
 
 /**
  * Display format for a single yearsAgo value (live readout / results).
@@ -109,7 +111,7 @@ export function displayFormatForYearsAgo(yearsAgo) {
  */
 export function axisTickFormatForYearsAgo(yearsAgo) {
   if (yearsAgo >= 1e9) return "bya_short";
-  if (yearsAgo >= MYA_DISPLAY_MIN) return "mya_short";
+  if (yearsAgo >= MYA_AXIS_MIN) return "mya_short";
   return yearsAgo >= YA_DISPLAY_MIN ? "ya_short" : "calendar";
 }
 
@@ -174,13 +176,13 @@ export function formatYearsAgoWithFormat(yearsAgo, format, presentYear = ERA_REF
       return `${formatNumber(rounded)} billion years ago`;
     }
     case "mya_short": {
-      // Axis / compact live: 10+ million years → "66 MYA"
+      // Axis ticks ≥1 mya → "2mya", "4mya" (guess readout stays spelled out)
       const m = y / 1e6;
-      return `${formatNumber(roundNice(m))} MYA`;
+      return `${formatNumber(roundNice(m))}mya`;
     }
     case "bya_short": {
       const b = y / 1e9;
-      return `${formatNumber(roundNice(b))} BYA`;
+      return `${formatNumber(roundNice(b))}bya`;
     }
     default:
       throw new Error(`Unknown format: ${format}`);

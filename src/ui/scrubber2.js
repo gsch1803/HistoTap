@@ -22,9 +22,10 @@ const TICK_EPOCH_YEAR = 2000;
 
 /**
  * Min % of track from Today before we place a near-present tick (2000 / 1 BC).
- * Below this, labels collide with "Today".
+ * Below this, labels collide with "Today". Kept modest so 2000↔BC aren't
+ * pushed far apart on mixed CE/BC tracks.
  */
-const MIN_NEAR_TODAY_PCT = 16;
+const MIN_NEAR_TODAY_PCT = 9;
 
 const MAX_SPAN_FRACTION_PER_SEC = 0.333;
 const MAX_OFFSET_FOR_FULL_RATE = 0.5;
@@ -499,10 +500,12 @@ function buildDeepCalendarTicks(leftYearsAgo, presentYear, step) {
  * Otherwise walk back from year 2000 onto BC as before.
  */
 function buildModernAnchoredTicks(leftYearsAgo, presentYear) {
-  const step = nearestAxisScaleStep(leftYearsAgo / axisSpanDivisor());
+  let step = nearestAxisScaleStep(leftYearsAgo / axisSpanDivisor());
+  const left = yearsAgoToCalendar(leftYearsAgo, presentYear);
+  // On tracks that reach BC, keep CE steps ≤1000 so 2000→BC isn't one huge gap.
+  if (left.era === "BCE" && step > 1000) step = 1000;
   const ticks = [];
   const seen = new Set();
-  const left = yearsAgoToCalendar(leftYearsAgo, presentYear);
   const ya2000 = presentYear - TICK_EPOCH_YEAR;
   const show2000 = farEnoughFromToday(ya2000, leftYearsAgo);
 
@@ -541,6 +544,8 @@ function buildModernAnchoredTicks(leftYearsAgo, presentYear) {
       a -= step;
       if (a < -1e9) break;
     }
+    // Guarantee a mid-CE bridge when the coarse walk still skipped it.
+    addCal(1000, "CE");
   }
 
   ticks.sort((x, y) => y.yearsAgo - x.yearsAgo);

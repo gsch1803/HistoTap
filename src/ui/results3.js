@@ -76,13 +76,18 @@ export function renderResults(root, opts) {
     const answerLabel = formatItemAnswer(item, presentYear);
     const guessLabel = formatYearsLabel(g?.guessYearsAgo, presentYear);
     li.innerHTML = `
-      <span class="results-emoji" aria-hidden="true">${escapeHtml(
-        item.emoji || ""
-      )}</span>
-      <span class="results-event">
-        <span class="results-diff muted">${escapeHtml(
-          difficultyLabel(item.difficulty)
-        )}</span>
+      <div class="results-row-top">
+        <div class="results-row-lead">
+          <span class="results-emoji" aria-hidden="true">${escapeHtml(
+            item.emoji || ""
+          )}</span>
+          <span class="results-diff muted">${escapeHtml(
+            difficultyLabel(item.difficulty)
+          )}</span>
+        </div>
+        <span class="results-score">${scoreLabel}</span>
+      </div>
+      <div class="results-event">
         ${escapeHtml(item.event)}
         <span class="results-years">
           <span class="results-years-answer">Answer ${escapeHtml(
@@ -92,8 +97,7 @@ export function renderResults(root, opts) {
             guessLabel
           )}</span>
         </span>
-      </span>
-      <span class="results-score">${scoreLabel}</span>
+      </div>
     `;
     list.append(li);
   });
