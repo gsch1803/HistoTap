@@ -49,7 +49,7 @@ import {
 } from "./climatePlates.js";
 import { applyEraTheme } from "./theme.js";
 import { renderReveal } from "./ui/answerReveal13.js";
-import { renderResults } from "./ui/results3.js";
+import { renderResults } from "./ui/results4.js";
 import { renderRound } from "./ui/playRound3.js";
 
 const params = new URLSearchParams(location.search);

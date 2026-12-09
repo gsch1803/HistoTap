@@ -15,27 +15,27 @@ import {
 } from "../config.js";
 import {
   axisTickFormatForYearsAgo,
-  displayFormatForYearsAgo,
   formatErrorDistance,
   formatYearsAgoWithFormat,
+  MYA_AXIS_MIN,
   snapYearsAgo,
   yearsAgoToCalendar,
 } from "../dates.js";
 import { difficultyLabel, tileForScore } from "../scoring.js";
 
-/** Compact guess/answer labels on the reveal timeline (avoid ΓÇ£years agoΓÇ¥ wrap). */
+/** Compact guess/answer labels on the reveal timeline (prefer mya over long ya). */
 function revealPointLabel(yearsAgo, presentYear) {
-  const full = displayFormatForYearsAgo(yearsAgo);
-  if (full === "ya") {
-    return formatYearsAgoWithFormat(yearsAgo, "ya_short", presentYear);
+  const ya = Math.max(0, Number(yearsAgo) || 0);
+  if (ya >= 1e9) {
+    return formatYearsAgoWithFormat(ya, "bya_short", presentYear);
   }
-  if (full === "mya") {
-    return formatYearsAgoWithFormat(yearsAgo, "mya_short", presentYear);
+  if (ya >= MYA_AXIS_MIN) {
+    return formatYearsAgoWithFormat(ya, "mya_short", presentYear);
   }
-  if (full === "bya") {
-    return formatYearsAgoWithFormat(yearsAgo, "bya_short", presentYear);
+  if (ya >= 20_000) {
+    return formatYearsAgoWithFormat(ya, "ya_short", presentYear);
   }
-  return formatYearsAgoWithFormat(yearsAgo, "calendar_axis", presentYear);
+  return formatYearsAgoWithFormat(ya, "calendar_axis", presentYear);
 }
 
 /** CSS colors matching the Wordle-style score squares (≡ƒƒ¿ Γëê bright gold). */

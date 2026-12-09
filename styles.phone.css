@@ -117,14 +117,14 @@
     flex-direction: row;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 0.65rem;
-    padding: 1.15rem 0.85rem 0.15rem;
+    gap: 0.5rem;
+    padding: 0.85rem 0.7rem 0.05rem;
     max-width: none;
   }
 
   .brand {
     font-size: clamp(2.45rem, 9vw, 3.05rem);
-    margin-top: 0.35rem;
+    margin-top: 0.2rem;
     flex: 0 0 auto;
     -webkit-text-stroke: 0.45px currentColor;
     text-shadow:
@@ -136,16 +136,16 @@
   }
 
   .brand-tag {
-    margin: 0.45rem 0 0;
+    margin: 0.3rem 0.55rem 0 0;
     max-width: none;
-    width: 11.6rem;
+    width: 10.4rem;
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
     align-items: stretch;
     text-align: right;
-    font-size: clamp(1.05rem, 3.9vw, 1.28rem);
-    line-height: 1.2;
+    font-size: clamp(0.82rem, 3vw, 0.95rem);
+    line-height: 1.15;
     white-space: normal;
     overflow-wrap: normal;
     text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
@@ -165,17 +165,38 @@
   .round-header {
     flex: 0 0 auto;
     min-width: 0;
+    margin-top: -0.15rem;
   }
 
   .round-label,
   .round-meta {
-    font-size: clamp(0.88rem, 2.6vw, 1rem);
+    font-size: clamp(1.08rem, 3.4vw, 1.28rem);
     letter-spacing: 0.03em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     max-width: 100%;
     text-shadow: 0 1px 2px rgba(255, 255, 255, 0.55);
+  }
+
+  .screen-round .round-event,
+  .screen-reveal .reveal-event {
+    text-align: center;
+    text-wrap: balance;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+  }
+
+  .screen-round .round-event {
+    flex: 1 1 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    max-height: none;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    overflow: visible;
   }
 
   /* Nudge score callout down a bit more on phone */
