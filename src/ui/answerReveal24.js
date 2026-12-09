@@ -1,12 +1,12 @@
-﻿/**
- * Reveal screen after lock-in — prompt, image, zoomed timeline, story.
+/**
+ * Reveal screen after lock-in � prompt, image, zoomed timeline, story.
  */
 
 import {
   axisSpanDivisor,
   isPhoneLayout,
   nearestAxisScaleStep,
-} from "../axisScale3.js";
+} from "../axisScale4.js";
 import {
   TILE_GREEN,
   TILE_ORANGE,
@@ -39,7 +39,7 @@ function revealPointLabel(yearsAgo, presentYear) {
   return formatYearsAgoWithFormat(ya, "calendar_axis", presentYear);
 }
 
-/** CSS colors matching the Wordle-style score squares (≡ƒƒ¿ Γëê bright gold). */
+/** CSS colors matching the Wordle-style score squares (=��� G�� bright gold). */
 function tileCssColor(baseScore) {
   if (baseScore >= TILE_GREEN) return "#22c55e";
   if (baseScore >= TILE_YELLOW) return "#f5c400";
@@ -119,7 +119,7 @@ export function renderReveal(root, opts) {
   }/5 \u00b7 Result \u00b7 ${escapeHtml(difficultyLabel(item.difficulty))}</p>`;
   screen.append(header);
 
-  // Order: prompt ΓåÆ timeline ΓåÆ wiki image/link ΓåÆ anecdote ΓåÆ next
+  // Order: prompt G�� timeline G�� wiki image/link G�� anecdote G�� next
   const eventText = document.createElement("h1");
   eventText.className = "reveal-event";
   eventText.textContent = item.event;
@@ -216,7 +216,7 @@ export function renderReveal(root, opts) {
 }
 
 /**
- * Comparison quip only (“about as long asΓÇª”) — not the “Off by ΓÇª” prefix.
+ * Comparison quip only (�about as long asGǪ�) � not the �Off by GǪ� prefix.
  * @param {number} errYears
  */
 function errorComparisonQuip(errYears) {
@@ -363,7 +363,7 @@ function buildZoomTimeline(p) {
     track.append(guessHandle, answerHandle);
   }
 
-  // Score callout: “XX years off” + score (no “longer thanΓÇª” quip).
+  // Score callout: �XX years off� + score (no �longer thanGǪ� quip).
   const callout = document.createElement("div");
   callout.className = "reveal-zoom__callout";
   const calloutAnchor = exact ? answerPct : (guessPct + answerPct) / 2;
@@ -449,9 +449,9 @@ function buildZoomTimeline(p) {
 }
 
 /**
- * Context X labels snapped to round trailing zeros (ΓÇª0 / ΓÇª00 / ΓÇª000ΓÇª).
- * Across the BC Γåö years-ago threshold (YA_DISPLAY_MIN), calendar ticks stay
- * on round BC/CE years and ya ticks sit on round yearsAgo (20,000 ya — not
+ * Context X labels snapped to round trailing zeros (GǪ0 / GǪ00 / GǪ000GǪ).
+ * Across the BC G�� years-ago threshold (YA_DISPLAY_MIN), calendar ticks stay
+ * on round BC/CE years and ya ticks sit on round yearsAgo (20,000 ya � not
  * 22,025 ya from a 20,000 BC conversion).
  * @param {number} leftYa
  * @param {number} rightYa
@@ -549,24 +549,25 @@ function buildContextTicks(leftYa, rightYa, presentYear, skipNear) {
 function thinRevealTicks(ticks, leftYearsAgo) {
   if (!(leftYearsAgo > 0) || !ticks?.length) return ticks || [];
   const minGap = isPhoneLayout() ? 38 : 22;
-  const nearToday = isPhoneLayout() ? 40 : 16;
+  const nearToday = isPhoneLayout() ? 42 : 18;
   const pctOf = (ya) => (1 - ya / leftYearsAgo) * 100;
+  const distFromTodayPct = (ya) => (ya / leftYearsAgo) * 100;
+  const sorted = ticks.slice().sort((a, b) => b.yearsAgo - a.yearsAgo);
   /** @type {{ yearsAgo: number, label: string }[]} */
   const kept = [];
-  for (const t of ticks) {
+  /** @type {{ yearsAgo: number, label: string }[]} */
+  const todays = [];
+  for (const t of sorted) {
     if (t.yearsAgo < 0.5) {
-      kept.push(t);
+      todays.push(t);
       continue;
     }
+    if (distFromTodayPct(t.yearsAgo) < nearToday) continue;
     const p = pctOf(t.yearsAgo);
-    const clash = kept.some((k) => {
-      if (k.yearsAgo < 0.5) {
-        return Math.abs(100 - p) < nearToday;
-      }
-      return Math.abs(pctOf(k.yearsAgo) - p) < minGap;
-    });
+    const clash = kept.some((k) => Math.abs(pctOf(k.yearsAgo) - p) < minGap);
     if (!clash) kept.push(t);
   }
+  if (todays.length) kept.push(todays[0]);
   return kept;
 }
 
@@ -579,7 +580,7 @@ function snapFormatForAxis(axisFmt) {
 }
 
 /**
- * Walk on-grid CE/BCE years so labels end in 0 / 00 / 000ΓÇª for `step`.
+ * Walk on-grid CE/BCE years so labels end in 0 / 00 / 000GǪ for `step`.
  * @param {number} leftYa
  * @param {number} rightYa
  * @param {number} presentYear
@@ -596,7 +597,7 @@ function pushCalendarRoundTicks(leftYa, rightYa, presentYear, step, tryPush) {
     tryPush(ya);
   };
 
-  // Older edge ΓåÆ newer edge. CE years increase toward today; BCE years decrease.
+  // Older edge G�� newer edge. CE years increase toward today; BCE years decrease.
   if (left.era === "CE" && right.era === "CE") {
     let y = Math.ceil(left.year / step) * step;
     if (y < 1) y = step;
@@ -618,7 +619,7 @@ function pushCalendarRoundTicks(leftYa, rightYa, presentYear, step, tryPush) {
     return;
   }
 
-  // Window crosses 1 BCE ΓåÆ 1 CE
+  // Window crosses 1 BCE G�� 1 CE
   if (left.era === "BCE") {
     let y = Math.floor(left.year / step) * step;
     if (y < step) y = step;

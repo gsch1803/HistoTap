@@ -17,14 +17,14 @@ export const AXIS_SPAN_DIVISOR_PHONE = 3;
 export const PHONE_LAYOUT_MQ = "(max-width: 639px)";
 
 /** Min % of track from Today before placing a near-present tick. */
-export const MIN_NEAR_TODAY_PCT_DESKTOP = 9;
-/** Phone labels are wide ("5000 BC"); keep more air from Today. */
-export const MIN_NEAR_TODAY_PCT_PHONE = 34;
+export const MIN_NEAR_TODAY_PCT_DESKTOP = 14;
+/** Phone labels are wide ("1000" / "5000 BC"); keep more air from Today. */
+export const MIN_NEAR_TODAY_PCT_PHONE = 40;
 
 /** Min % gap between neighboring axis labels (after Today is reserved). */
-export const MIN_TICK_GAP_PCT_DESKTOP = 7;
+export const MIN_TICK_GAP_PCT_DESKTOP = 8;
 /** Phone: enlarge so BC/CE labels don't visually collide. */
-export const MIN_TICK_GAP_PCT_PHONE = 32;
+export const MIN_TICK_GAP_PCT_PHONE = 34;
 
 /** @returns {boolean} */
 export function isPhoneLayout() {
@@ -76,29 +76,39 @@ export function axisLabelStep(leftYearsAgo) {
 /**
  * Drop labels that sit too close on the track (phone needs more air).
  * Keeps "Today" (yearsAgo ≈ 0) and prefers older ticks when thinning.
+ * Always clears a near-Today band — even if Today is last in the input list —
+ * so labels like "1000" cannot overlap "Today".
  * @param {{ yearsAgo: number, label: string }[]} ticks
  * @param {number} leftYearsAgo
  */
 export function thinTicksByMinGap(ticks, leftYearsAgo) {
   const minGap = minTickGapPct();
+  const nearToday = minNearTodayPct();
   if (!(minGap > 0) || !(leftYearsAgo > 0) || !ticks?.length) return ticks;
   const pctOf = (ya) => (1 - ya / leftYearsAgo) * 100;
+  const distFromTodayPct = (ya) => (ya / leftYearsAgo) * 100;
+
+  // Oldest → newest, then Today last so we can drop near-Today labels first.
+  const sorted = ticks.slice().sort((a, b) => b.yearsAgo - a.yearsAgo);
   /** @type {{ yearsAgo: number, label: string }[]} */
   const kept = [];
-  for (const t of ticks) {
+  /** @type {{ yearsAgo: number, label: string }[]} */
+  const todays = [];
+
+  for (const t of sorted) {
     if (t.yearsAgo < 0.5) {
-      kept.push(t);
+      todays.push(t);
       continue;
     }
+    // Reserve air next to Today regardless of whether Today is already kept.
+    if (distFromTodayPct(t.yearsAgo) < nearToday) continue;
     const p = pctOf(t.yearsAgo);
-    const clash = kept.some((k) => {
-      if (k.yearsAgo < 0.5) {
-        return Math.abs(100 - p) < minNearTodayPct();
-      }
-      return Math.abs(pctOf(k.yearsAgo) - p) < minGap;
-    });
+    const clash = kept.some(
+      (k) => Math.abs(pctOf(k.yearsAgo) - p) < minGap
+    );
     if (!clash) kept.push(t);
   }
+  if (todays.length) kept.push(todays[0]);
   return kept;
 }
 
