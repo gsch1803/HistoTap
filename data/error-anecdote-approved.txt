@@ -1,47 +1,98 @@
-Years: 4
-Remark: about as long as World War I lasted
-
-Years: 6
-Remark: about as long as the American Civil War
-
-Years: 8
-Remark: about as long as the U.S. fought in Vietnam after major escalation
-
-Years: 12
-Remark: longer than the golden age of the silent film era
-
-Years: 15
-Remark: about as long as the Napoleonic Wars dragged on
-
-Years: 27
-Remark: about as long as Alexander’s entire adult career of conquest
-
-Years: 35
-Remark: about as long as from the first moon landing to the fall of the Berlin Wall
-
-Years: 43
-Remark: about as long as Queen Elizabeth I’s reign
-
-Years: 50
-Remark: about as long as from the end of WWII to the early internet boom
-
-Years: 64
-Remark: longer than it took Europeans to discover—and wipe out—the dodo
-
-Years: 80
-Remark: about as long as from the Wright brothers to the moon landing
-
-Years: 120
-Remark: about as long as from Napoleon’s exile to the Cuban Missile Crisis
-
-Years: 150
-Remark: about as long as from the Declaration of Independence to the atomic bomb
-
-Years: 200
-Remark: about as long as from Bach’s death to the birth of rock and roll
-
-Years: 250
-Remark: about as long as from the Scientific Revolution’s early bloom to Darwin
-
-Years: 400
-Remark: about as long as from Gutenberg’s press to the steam locomotive
+Years | Remark
+1 | about as long as the Year of the Four Emperors in Rome
+2 | about as long as one year on Mars
+3 | about as long as Magellan's expedition took to sail around the world
+4 | about as long as World War I
+5 | about as long as from Caesar crossing the Rubicon to his assassination
+6 | about as long as World War II
+7 | about as long as the Seven Years' War
+8 | about as long as US ground troops fought in Vietnam
+9 | about as long as New Horizons took to fly to Pluto
+10 | about as long as from the Battle of Marathon to the Battle of Salamis
+10 | about as long as the legendary Trojan War
+11 | about as long as one solar cycle
+12 | about as long as the Napoleonic Wars
+12 | about as long as one orbit of Jupiter
+13 | about as long as Alexander the Great's reign
+14 | about as long as the Weimar Republic
+17 | about as long as from the Titanic sinking to the Wall Street Crash
+18 | about as long as from the fall of the Berlin Wall to the first iPhone
+20 | about as long as from the first Moon landing to the fall of the Berlin Wall
+21 | about as long as the gap between World War I and World War II
+23 | about as long as the French Revolutionary and Napoleonic Wars combined
+24 | about as long as from the Wright brothers' flight to Lindbergh's solo Atlantic crossing
+27 | about as long as the Peloponnesian War
+28 | about as long as the Berlin Wall stood
+30 | about as long as the Thirty Years' War
+33 | about as long as Alexander the Great's entire life
+35 | about as long as Mozart's life
+40 | about as long as from the Russian Revolution to Sputnik
+44 | about as long as the Cold War
+45 | about as long as Elizabeth I's reign
+50 | about as long as from Sputnik to the first iPhone
+54 | about as long as from the Wright brothers' flight to Sputnik
+60 | about as long as from Pearl Harbor to 9/11
+64 | about as long as the dodo survived after Dutch sailors found it
+64 | about as long as Queen Victoria's reign
+66 | about as long as from the Wright brothers' flight to the Moon landing
+69 | about as long as the Soviet Union existed
+70 | about as long as Queen Elizabeth II's reign
+72 | about as long as Louis XIV's reign, the longest of any European monarch
+76 | about as long as one orbit of Halley's Comet
+78 | about as long as from the Wright brothers' flight to the first Space Shuttle launch
+84 | about as long as one orbit of Uranus
+97 | about as long as from the Wright brothers' flight to the first crew living on the ISS
+99 | about as long as from Waterloo to the start of World War I
+102 | about as long as from Rome destroying Carthage to Caesar's assassination
+109 | about as long as from the Parthenon's completion to Alexander's death
+116 | about as long as the Hundred Years' War
+131 | about as long as from Bell's telephone to the first iPhone
+147 | about as long as from Napoleon's exile on St. Helena to the Cuban Missile Crisis
+167 | about as long as from the Battle of Marathon to Alexander's death
+169 | about as long as from the Declaration of Independence to Hiroshima
+204 | about as long as from Bach's death to Elvis's first record
+250 | about as long as the United States has existed
+250 | about as long as from Galileo's telescope to Darwin's Origin of Species
+279 | about as long as from Alexander's death to Caesar's assassination
+282 | about as long as from Newton's Principia to the Moon landing
+316 | about as long as from Copernicus's heliocentrism to Darwin's Origin of Species
+370 | about as long as from the Gutenberg Bible to the first public steam railway
+412 | about as long as from Galileo's telescope to the James Webb Space Telescope's launch
+536 | about as long as from the Gutenberg Bible to the first web page
+561 | about as long as from Magna Carta to the Declaration of Independence
+622 | about as long as from the Black Death to the Moon landing
+754 | about as long as from Magna Carta to the Moon landing
+837 | about as long as from the Battle of Hastings to the Wright brothers' flight
+976 | about as long as from Charlemagne's coronation to the Declaration of Independence
+1016 | about as long as from the fall of Western Rome to Columbus's first voyage
+1228 | about as long as from Rome's legendary founding to the fall of its western empire
+1404 | about as long as since the Hijra
+1947 | about as long as since Vesuvius buried Pompeii
+1998 | about as long as from Cleopatra's death to the Moon landing
+2530 | about as long as from the Great Pyramid's construction to Cleopatra's death
+2801 | about as long as since the first ancient Olympic Games
+3070 | about as long as from Egypt's unification to Cleopatra's death
+5225 | about as long as since the earliest writing
+11700 | about as long as since the last Ice Age ended
+40000 | about as long as since the last Neanderthals died out
+51200 | about as long as since the oldest known cave art was painted
+74000 | about as long as since the Toba supervolcano erupted
+300000 | about as long as Homo sapiens has existed
+773000 | about as long as since Earth's magnetic poles last flipped
+1900000 | about as long as since Homo erectus first appeared
+2600000 | about as long as since the first Oldowan stone tools
+3200000 | about as long as since Lucy walked the Earth
+6000000 | about as long as since the human and chimpanzee lineages split
+34000000 | about as long as since Antarctica's ice sheet formed
+66000000 | about as long as since the Chicxulub asteroid hit
+150000000 | about as long as since Archaeopteryx flew over Jurassic Europe
+230000000 | about as long as since the first dinosaurs appeared
+252000000 | about as long as since the Great Dying wiped out most life
+375000000 | about as long as since Tiktaalik crawled between water and land
+540000000 | about as long as since the Cambrian explosion
+1100000000 | about as long as since the supercontinent Rodinia assembled
+2400000000 | about as long as since the Great Oxidation Event
+3500000000 | about as long as since the oldest known fossils
+4540000000 | about as long as since Earth formed
+4600000000 | about as long as the Sun has been shining
+5000000000 | about as long as the Sun has left before it swells into a red giant

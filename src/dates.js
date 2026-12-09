@@ -140,22 +140,39 @@ export function answerHasRange(answer) {
 
 /**
  * Human label for an answer (prefers stored label; formats ranges).
+ * Strips parentheticals / trailing notes so reveal shows only the date.
  * @param {object} answer
  * @returns {string}
  */
 export function formatAnswerLabel(answer) {
   if (!answer) return "";
-  if (answer.label) return String(answer.label);
-  if (answerHasRange(answer) && answer.unit) {
+  let s = "";
+  if (answer.label) s = String(answer.label);
+  else if (answerHasRange(answer) && answer.unit) {
     const a = answer.range?.from?.amount ?? answer.minAmount;
     const b = answer.range?.to?.amount ?? answer.maxAmount;
     const unit = answer.range?.from?.unit || answer.unit;
-    return `${a}\u2013${b} ${unit}`;
+    s = `${a}\u2013${b} ${unit}`;
+  } else if (answer.amount != null && answer.unit) {
+    s = `${answer.amount} ${answer.unit}`;
   }
-  if (answer.amount != null && answer.unit) {
-    return `${answer.amount} ${answer.unit}`;
-  }
-  return "";
+  return cleanAnswerDateLabel(s);
+}
+
+/**
+ * Keep only the date token(s) — drop "(death); conquests…" style notes.
+ * @param {string} raw
+ * @returns {string}
+ */
+export function cleanAnswerDateLabel(raw) {
+  let s = String(raw || "").trim();
+  if (!s) return "";
+  s = s.split(";")[0].trim();
+  s = s.replace(/\s*\([^)]*\)\s*/g, " ").replace(/\s+/g, " ").trim();
+  const m = s.match(
+    /^~?[\d.,]+(?:\s*[–\-]\s*[\d.,]+)?\s*(?:BCE|CE|BC|AD|bya|mya|kya|ya|years?\s+ago|million\s+years?\s+ago|billion\s+years?\s+ago|thousand\s+years?\s+ago)?/i
+  );
+  return (m ? m[0] : s).trim();
 }
 
 /** @param {number} amount @param {number} yearsPerUnit */

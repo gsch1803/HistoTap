@@ -895,7 +895,7 @@ body {
 }
 
 .reveal-zoom__ticks.slider-ticks {
-  height: 2.65rem;
+  height: 3.35rem;
   /* Pull ticks up so dashes straddle the track bottom edge */
   margin-top: 0.05rem;
   font-size: 0.9rem;
@@ -941,10 +941,20 @@ body {
 }
 
 .reveal-zoom__focus-tick.nudge-left {
-  transform: translateX(calc(-50% - 0.7rem));
+  transform: translateX(calc(-50% - 1.45rem));
 }
 .reveal-zoom__focus-tick.nudge-right {
-  transform: translateX(calc(-50% + 0.7rem));
+  transform: translateX(calc(-50% + 1.45rem));
+}
+
+.reveal-zoom__focus-tick.stack-up {
+  transform: translate(-50%, -1.55rem);
+  z-index: 3;
+}
+
+.reveal-zoom__focus-tick.stack-down {
+  transform: translate(-50%, 0.15rem);
+  z-index: 3;
 }
 
 .reveal-zoom__focus-tick .reveal-zoom__tick-dash {

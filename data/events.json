@@ -7186,7 +7186,7 @@
     "answer": {
       "amount": 323,
       "unit": "BCE",
-      "label": "323 BCE (death); conquests 334–323"
+      "label": "323 BCE"
     },
     "era": "ancient_late",
     "difficulty": "easy",
@@ -7460,7 +7460,7 @@
     "answer": {
       "amount": 508,
       "unit": "BCE",
-      "label": "~508 BCE reforms / 5th c. peak"
+      "label": "~508 BCE"
     },
     "era": "ancient_late",
     "difficulty": "easy",
@@ -8152,7 +8152,7 @@
     "answer": {
       "amount": 1860,
       "unit": "CE",
-      "label": "~1860s CE"
+      "label": "~1860"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8288,7 +8288,7 @@
     "answer": {
       "amount": 1760,
       "unit": "CE",
-      "label": "~1760s CE onward"
+      "label": "~1760"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8566,7 +8566,7 @@
     "answer": {
       "amount": 1455,
       "unit": "CE",
-      "label": "~1450s CE"
+      "label": "~1450"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8876,7 +8876,7 @@
     "answer": {
       "amount": 1960,
       "unit": "CE",
-      "label": "~1947–1975 (1960 peak Africa)"
+      "label": "~1947–1975"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -9080,7 +9080,7 @@
     "answer": {
       "amount": 27,
       "unit": "BCE",
-      "label": "27 BCE principate begins"
+      "label": "27 BCE"
     },
     "era": "ancient_late",
     "difficulty": "easy",
@@ -9974,7 +9974,7 @@
     "answer": {
       "amount": 500,
       "unit": "BCE",
-      "label": "~5th century BCE"
+      "label": "~5"
     },
     "era": "ancient_late",
     "difficulty": "medium",
@@ -10008,7 +10008,7 @@
     "answer": {
       "amount": 313,
       "unit": "CE",
-      "label": "313 CE (Milan) / 4th c."
+      "label": "313 CE"
     },
     "era": "postclassical_early",
     "difficulty": "medium",
@@ -10352,7 +10352,7 @@
     "answer": {
       "amount": 1804,
       "unit": "CE",
-      "label": "1804 CE independence"
+      "label": "1804 CE"
     },
     "era": "recent",
     "difficulty": "medium",
@@ -10450,7 +10450,7 @@
   {
     "id": "prod-justinian-s-law-code-compiled",
     "event": "Date Justinian's Corpus Juris Civilis, the Roman law code that shaped European law.",
-    "hint": "Revised Code, not the 529 edition",
+    "hint": "",
     "answer": {
       "year": 534,
       "era": "CE",
@@ -10666,7 +10666,7 @@
     "answer": {
       "amount": 1206,
       "unit": "CE",
-      "label": "~1206–1279 peak formation"
+      "label": "~1206–1279"
     },
     "era": "recent",
     "difficulty": "medium",
@@ -11284,7 +11284,7 @@
     "answer": {
       "amount": 500,
       "unit": "BCE",
-      "label": "~5th century BCE"
+      "label": "~5"
     },
     "era": "ancient_late",
     "difficulty": "hard",
@@ -11522,7 +11522,7 @@
     "answer": {
       "amount": 1913,
       "unit": "CE",
-      "label": "~1913 CE commercial scale"
+      "label": "~1913 CE"
     },
     "era": "recent",
     "difficulty": "hard",

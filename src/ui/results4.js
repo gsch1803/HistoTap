@@ -6,6 +6,7 @@ import { GAME_NAME, GAME_URL, SCORE_MAX_TOTAL } from "../config.js";
 import {
   answerToYearsAgo,
   displayFormatForYearsAgo,
+  formatAnswerLabel,
   formatYearsAgoWithFormat,
   precisionFromAnswer,
   snapYearsAgo,
@@ -183,7 +184,8 @@ export function buildShareText(puzzleNumber, total, items, guesses) {
  * @param {number} presentYear
  */
 function formatItemAnswer(item, presentYear) {
-  if (item.answer?.label) return String(item.answer.label);
+  const cleaned = formatAnswerLabel(item.answer);
+  if (cleaned) return cleaned;
   const raw = answerToYearsAgo(item.answer, presentYear);
   const precision = precisionFromAnswer(item.answer);
   const step = snapStepForGuess(raw, presentYear, precision, raw);
