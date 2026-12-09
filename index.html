@@ -20,8 +20,8 @@
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./styles.css?v=20261210a" />
-    <link rel="stylesheet" href="./styles.phone.css?v=20261210a" />
+    <link rel="stylesheet" href="./styles.css?v=20261210b" />
+    <link rel="stylesheet" href="./styles.phone.css?v=20261210b" />
   </head>
   <body>
     <header class="site-header">
@@ -39,17 +39,21 @@
       <p class="muted" data-boot-status>Loading today’s puzzle…</p>
     </main>
     <script>
-      // Surface a hint only if the module boot never replaced #app.
+      // Failsafe: never leave the phone on the CSS "Loading…" gate forever
+      // (stale module cache / failed import would otherwise stick here).
+      window.setTimeout(function () {
+        document.documentElement.classList.remove("is-booting");
+      }, 3500);
       window.setTimeout(function () {
         var app = document.getElementById("app");
         var pending = app && app.querySelector("[data-boot-status]");
         if (!pending) return;
         pending.textContent =
-          "Still loading… Try a hard refresh (Ctrl+Shift+R). If it persists, check the browser console.";
+          "Still loading… Try a hard refresh. If it persists, open the link again with ?reset=1.";
       }, 8000);
     </script>
     <!-- Bust only the entry URL. Do NOT put ?v= on internal imports — that duplicates modules
          (e.g. two backgroundArt.js copies) and breaks shared state like scrubbed backgrounds. -->
-    <script type="module" src="./src/main.js?v=20261210a"></script>
+    <script type="module" src="./src/main.js?v=20261210b"></script>
   </body>
 </html>

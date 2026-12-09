@@ -48,7 +48,7 @@ import {
   whenBackgroundReady,
 } from "./climatePlates.js";
 import { applyEraTheme } from "./theme.js";
-import { renderReveal } from "./ui/answerReveal12.js";
+import { renderReveal } from "./ui/answerReveal13.js";
 import { renderResults } from "./ui/results3.js";
 import { renderRound } from "./ui/playRound3.js";
 
@@ -139,11 +139,16 @@ async function bootInner() {
   lockViewportScroll();
   resetBackgroundArt();
 
+  // Don't let a slow backdrop image keep the phone on "Loading…" forever.
+  const bgReady = whenBackgroundReady({ minMs: 200, timeoutMs: 1200 });
   const [events, scheduleRaw, committed] = await Promise.all([
     fetchJson("./data/events.json"),
     fetchJson("./data/schedule.json"),
     loadCommittedOverrides(fetchJson),
-    whenBackgroundReady({ minMs: 400, timeoutMs: 2500 }),
+  ]);
+  await Promise.race([
+    bgReady,
+    new Promise((resolve) => window.setTimeout(resolve, 900)),
   ]);
 
   const eventsById = buildEventsById(events, {
