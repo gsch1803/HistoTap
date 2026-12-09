@@ -1027,7 +1027,7 @@ body {
 .reveal-zoom__flavor {
   margin: 0.28rem 0.15rem 0.05rem;
   font-family: var(--font-pixel);
-  font-size: clamp(0.78rem, 2.1vh, 0.95rem);
+  font-size: clamp(0.95rem, 2.6vh, 1.15rem);
   font-weight: 400;
   letter-spacing: 0.02em;
   line-height: 1.25;
