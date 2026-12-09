@@ -19,7 +19,7 @@ import {
   loadPuzzleItems,
   pickRandomPuzzleItems,
   resolvePuzzleContext,
-} from "./puzzle.js";
+} from "./puzzle2.js";
 import { getRange, hashString } from "./range.js";
 import {
   readTaste,

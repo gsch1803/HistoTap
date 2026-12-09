@@ -9,7 +9,7 @@
  * first so a stale cached module can never leave a stuck city layer on top.
  */
 
-import { drawPixelMoon } from "./moon.js";
+import { drawPixelMoon } from "./moon2.js";
 
 /**
  * Approximate MIS / glacial–interglacial older edges (years ago), present → past.
