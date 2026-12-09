@@ -3,34 +3,42 @@
 
 Target: 150 accepted prompts at ~40% easy / 20% medium / 40% hard.
 
-Sources (in order, until exhausted):
-  1. data/prompt-candidates.json
-  2. data/prompt-candidates-batch2.json
-  3. data/event-candidates.json  (no prompt sentence yet → title + significance)
-  4. data/event-candidates-batch2.json
+Sources (auto-discovered):
+  data/prompt-candidates.json
+  data/prompt-candidates-batch*.json
+  data/event-candidates.json
+  data/event-candidates-batch*.json
+
+Deduping:
+  Never re-shows the same id, eventId/fromCandidate, title, or prompt text
+  you already ↑ / ↓ / skipped — even when the same topic appears once as an
+  event-* row and again as a prompt-* row.
 
 Keys:
   ↑ / y   like → then 1 easy · 2 medium · 3 hard
-  ↓ / n   dislike (skip for production)
-  → / s   skip for now (can show again later only if you clear storage)
+  ↓ / n   dislike
+  → / s   skip (blocked forever unless you undo / edit the JSON)
   ← / u   undo last decision
   e       save
   q       quit (saves)
 
-Already-rated ids in data/production-pool-ratings.json are never re-shown.
-When accepted difficulties skew hard, the next card prefers proposed-easy items.
+When the unseen pool is empty:
+  python scripts/generate_production_batch.py
+  python scripts/rate_production_pool.py
 """
 from __future__ import annotations
 
 import json
 import os
+import re
 import sys
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "data" / "production-pool-ratings.json"
+DATA = ROOT / "data"
+OUT = DATA / "production-pool-ratings.json"
 
 GOAL = 150
 TARGET_FRAC = {"easy": 0.40, "medium": 0.20, "hard": 0.40}
@@ -71,6 +79,12 @@ def load_json(path: Path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def norm_text(s: str) -> str:
+    s = (s or "").strip().lower()
+    s = s.replace("–", "-").replace("—", "-")
+    return re.sub(r"\s+", " ", s)
+
+
 def format_answer(ans) -> str:
     if ans is None:
         return ""
@@ -82,8 +96,12 @@ def format_answer(ans) -> str:
         amount = ans.get("amount")
         unit = ans.get("unit") or ""
         year = ans.get("year")
+        era = ans.get("era")
         if year is not None:
-            return str(year)
+            suffix = " BCE" if str(era).upper() in ("BCE", "BC") else ""
+            if str(era).upper() in ("CE", "AD"):
+                suffix = ""
+            return f"{year}{suffix}".strip()
         if amount is not None:
             return f"{amount} {unit}".strip()
     return str(ans)
@@ -101,7 +119,6 @@ def normalize_diff(raw) -> str | None:
 
 
 def guess_diff(item: dict) -> str:
-    """Heuristic proposed difficulty when lists omit a label."""
     pop = item.get("popularity")
     imp = item.get("importance")
     try:
@@ -120,27 +137,33 @@ def guess_diff(item: dict) -> str:
 
 
 def load_pool() -> list[dict]:
-    """Merge generated lists; first occurrence of an id / event wins."""
+    """Merge candidate lists; prefer prompts; dedupe by id / event / title."""
     items: list[dict] = []
     seen_ids: set[str] = set()
     seen_events: set[str] = set()
+    seen_titles: set[str] = set()
 
     def add(row: dict):
         rid = row["id"]
         if rid in seen_ids:
             return
         eid = row.get("eventId") or row.get("fromCandidate")
+        title_n = norm_text(row.get("title") or "")
         if eid and eid in seen_events:
+            return
+        if title_n and title_n in seen_titles:
             return
         seen_ids.add(rid)
         if eid:
             seen_events.add(eid)
+        if title_n:
+            seen_titles.add(title_n)
         items.append(row)
 
-    for path in (
-        ROOT / "data" / "prompt-candidates.json",
-        ROOT / "data" / "prompt-candidates-batch2.json",
-    ):
+    prompt_files = [DATA / "prompt-candidates.json"] + sorted(
+        DATA.glob("prompt-candidates-batch*.json")
+    )
+    for path in prompt_files:
         data = load_json(path)
         if not data:
             continue
@@ -168,16 +191,16 @@ def load_pool() -> list[dict]:
                 }
             )
 
-    for path in (
-        ROOT / "data" / "event-candidates.json",
-        ROOT / "data" / "event-candidates-batch2.json",
-    ):
+    event_files = [DATA / "event-candidates.json"] + sorted(
+        DATA.glob("event-candidates-batch*.json")
+    )
+    for path in event_files:
         data = load_json(path)
         if not data:
             continue
         for e in data.get("events") or []:
             eid = e.get("id")
-            if not eid or eid in seen_events:
+            if not eid:
                 continue
             proposed = (
                 normalize_diff(e.get("proposedDifficulty"))
@@ -228,6 +251,41 @@ def load_state() -> dict:
     }
 
 
+def blocked_from_state(state: dict) -> dict[str, set[str]]:
+    """Ids / eventIds / titles / prompts already decided — never show again."""
+    ids: set[str] = set()
+    eids: set[str] = set()
+    titles: set[str] = set()
+    prompts: set[str] = set()
+    for key, v in (state.get("ratings") or {}).items():
+        ids.add(key)
+        if key.startswith("event-"):
+            eids.add(key[len("event-") :])
+        for field in ("eventId", "fromCandidate"):
+            if v.get(field):
+                eids.add(str(v[field]))
+        if v.get("title"):
+            titles.add(norm_text(v["title"]))
+        if v.get("prompt"):
+            prompts.add(norm_text(v["prompt"]))
+    return {"ids": ids, "eids": eids, "titles": titles, "prompts": prompts}
+
+
+def is_blocked(item: dict, blocked: dict[str, set[str]]) -> bool:
+    if item["id"] in blocked["ids"]:
+        return True
+    eid = item.get("eventId") or item.get("fromCandidate")
+    if eid and str(eid) in blocked["eids"]:
+        return True
+    title_n = norm_text(item.get("title") or "")
+    if title_n and title_n in blocked["titles"]:
+        return True
+    prompt_n = norm_text(item.get("prompt") or "")
+    if prompt_n and prompt_n in blocked["prompts"]:
+        return True
+    return False
+
+
 def accepted_counts(state: dict) -> Counter:
     c: Counter = Counter()
     for row in state.get("accepted") or []:
@@ -246,24 +304,25 @@ def targets_for_goal() -> dict[str, int]:
 
 
 def deficit(state: dict) -> dict[str, float]:
-    """How many more of each difficulty we still want (can be 0)."""
     have = accepted_counts(state)
     want = targets_for_goal()
     return {d: max(0.0, want[d] - have.get(d, 0)) for d in want}
 
 
+def remaining_items(pool: list[dict], state: dict) -> list[dict]:
+    blocked = blocked_from_state(state)
+    return [it for it in pool if not is_blocked(it, blocked)]
+
+
 def pick_next(pool: list[dict], state: dict) -> dict | None:
-    rated = set((state.get("ratings") or {}).keys())
-    remaining = [it for it in pool if it["id"] not in rated]
+    remaining = remaining_items(pool, state)
     if not remaining:
         return None
 
     need = deficit(state)
-    # Soft priority: items whose proposedDifficulty is most under-filled.
-    # If hard-dominated, easy/medium proposed items float to the front.
+
     def score(it: dict) -> tuple:
         prop = it.get("proposedDifficulty") or "medium"
-        # Higher deficit first; slight preference for matching proposed tag.
         return (-need.get(prop, 0.0), prop != "easy", it["id"])
 
     remaining.sort(key=score)
@@ -341,8 +400,33 @@ def ask_difficulty() -> str | None:
             return None
         if k in DIFF_KEYS:
             return DIFF_KEYS[k]
-        if k in ("e", "E") and False:
-            pass
+
+
+def print_exhausted(accepted: int) -> None:
+    print("Unseen candidates are exhausted (no more new titles).")
+    print(f"Accepted so far: {accepted}/{GOAL}. Saved → {OUT}")
+    print()
+    print("Generate a fresh batch, then resume rating:")
+    print()
+    print("  python scripts/generate_production_batch.py")
+    print("  python scripts/rate_production_pool.py")
+    print()
+
+
+def rating_stub(item: dict, vote: int, **extra) -> dict:
+    return {
+        "vote": vote,
+        "difficulty": extra.get("difficulty"),
+        "proposedDifficulty": item.get("proposedDifficulty"),
+        "ratedAt": datetime.now(timezone.utc).isoformat(),
+        "title": item.get("title"),
+        "prompt": item.get("prompt"),
+        "eventId": item.get("eventId") or item.get("fromCandidate"),
+        "fromCandidate": item.get("fromCandidate"),
+        "kind": item.get("kind"),
+        "sourceFile": item.get("sourceFile"),
+        **{k: v for k, v in extra.items() if k != "difficulty" or v is not None},
+    }
 
 
 def main() -> None:
@@ -356,11 +440,8 @@ def main() -> None:
     state.setdefault("accepted", [])
     state.setdefault("history", [])
 
-    # Drop accepted rows that lost their rating entry
     rated_ids = set(state["ratings"].keys())
-    state["accepted"] = [
-        a for a in state["accepted"] if a.get("id") in rated_ids
-    ]
+    state["accepted"] = [a for a in state["accepted"] if a.get("id") in rated_ids]
 
     while True:
         counts = accepted_counts(state)
@@ -380,12 +461,10 @@ def main() -> None:
         if item is None:
             save(state)
             clear()
-            print("Candidate lists exhausted before hitting the goal.")
-            print(f"Accepted {sum(counts.values())}/{GOAL}. Saved → {OUT}")
-            print("Generate more candidates, then re-run this script.")
+            print_exhausted(sum(counts.values()))
             return
 
-        left = sum(1 for it in pool if it["id"] not in state["ratings"])
+        left = len(remaining_items(pool, state))
         show(item, state, left)
         k = getch()
 
@@ -402,50 +481,32 @@ def main() -> None:
             diff = ask_difficulty()
             if diff is None:
                 continue
-            entry = {
-                "vote": 1,
-                "difficulty": diff,
-                "proposedDifficulty": item.get("proposedDifficulty"),
-                "ratedAt": datetime.now(timezone.utc).isoformat(),
-                "title": item.get("title"),
-                "prompt": item.get("prompt"),
-                "eventId": item.get("eventId"),
-                "kind": item.get("kind"),
-                "sourceFile": item.get("sourceFile"),
-                "era": item.get("era"),
-                "type": item.get("type"),
-                "region": item.get("region"),
-                "answer": item.get("answer"),
-                "significance": item.get("significance"),
-                "importance": item.get("importance"),
-                "popularity": item.get("popularity"),
-            }
+            entry = rating_stub(
+                item,
+                1,
+                difficulty=diff,
+                era=item.get("era"),
+                type=item.get("type"),
+                region=item.get("region"),
+                answer=item.get("answer"),
+                significance=item.get("significance"),
+                importance=item.get("importance"),
+                popularity=item.get("popularity"),
+            )
             state["ratings"][item["id"]] = entry
             state["accepted"].append({"id": item["id"], **entry})
             state["history"].append(item["id"])
             save(state)
             continue
         if k in ("down", "n", "N"):
-            state["ratings"][item["id"]] = {
-                "vote": -1,
-                "difficulty": None,
-                "proposedDifficulty": item.get("proposedDifficulty"),
-                "ratedAt": datetime.now(timezone.utc).isoformat(),
-                "title": item.get("title"),
-                "prompt": item.get("prompt"),
-            }
+            state["ratings"][item["id"]] = rating_stub(item, -1, difficulty=None)
             state["history"].append(item["id"])
             save(state)
             continue
         if k in ("right", "s", "S"):
-            # Record skip so it does not repeat this run / future runs.
-            state["ratings"][item["id"]] = {
-                "vote": 0,
-                "difficulty": None,
-                "skipped": True,
-                "ratedAt": datetime.now(timezone.utc).isoformat(),
-                "title": item.get("title"),
-            }
+            stub = rating_stub(item, 0, difficulty=None)
+            stub["skipped"] = True
+            state["ratings"][item["id"]] = stub
             state["history"].append(item["id"])
             save(state)
             continue
