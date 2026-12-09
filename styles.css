@@ -520,18 +520,19 @@ body {
 }
 
 .slider-main-wrap {
-  /* Room for the handle square to sit past the track ends without clipping.
-     Pointer events live on the wrap so overhanging knob + side padding stay grabbable. */
+  /* Handle is 2rem wide and centered on the thumb point, so ~1rem overhangs
+     each track end. Parents (#app / .screen-round) clip overflow — this padding
+     keeps the full square visible at Today and at the left end. */
   position: relative;
   overflow: visible;
-  padding: 0 0.45rem;
+  padding: 0 1.15rem;
   touch-action: none;
   cursor: pointer;
 }
 
 .reveal-zoom__slider.slider-main-wrap {
-  /* Result timeline can sit closer to the panel edges; labels pin with is-start/is-end. */
-  padding: 0 0.2rem;
+  /* Same overhang room for guess/answer squares on the result timeline. */
+  padding: 0 1.05rem;
 }
 
 .slider-main-wrap.is-scrubbing {
@@ -577,7 +578,7 @@ body {
   cursor: grab;
   touch-action: none;
   image-rendering: pixelated;
-  z-index: 2;
+  z-index: 4;
 }
 
 .slider-main-wrap.is-scrubbing .slider-handle {
