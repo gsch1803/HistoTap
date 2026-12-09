@@ -9,7 +9,7 @@ import {
   TIMELINE_LEFT_MIN_YEAR,
   YA_DISPLAY_MIN,
 } from "./config.js";
-import { nearestAxisScaleStep } from "./axisScale2.js";
+import { nearestAxisScaleStep } from "./axisScale3.js";
 import { answerToYearsAgo, yearsAgoToCalendar } from "./dates.js";
 import { stepForSpan } from "./scoring.js";
 

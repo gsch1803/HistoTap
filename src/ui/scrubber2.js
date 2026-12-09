@@ -19,7 +19,7 @@ import {
   minNearTodayPct,
   nearestAxisScaleStep,
   thinTicksByMinGap,
-} from "../axisScale2.js";
+} from "../axisScale3.js";
 import { snapStepForGuess } from "../scoring.js";
 
 /** Nice calendar ticks start from this year (not the live presentYear like 2026). */

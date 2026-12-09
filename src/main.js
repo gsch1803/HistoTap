@@ -48,7 +48,7 @@ import {
   whenBackgroundReady,
 } from "./climatePlates.js";
 import { applyEraTheme } from "./theme.js";
-import { renderReveal } from "./ui/answerReveal14.js";
+import { renderReveal } from "./ui/answerReveal15.js";
 import { renderResults } from "./ui/results4.js";
 import { renderRound } from "./ui/playRound3.js";
 

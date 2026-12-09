@@ -1,4 +1,4 @@
-/** Compatibility shim — imports moved to axisScale2.js for phone cache bust. */
+/** Compatibility shim — imports moved to axisScale3.js for phone cache bust. */
 export {
   AXIS_SCALE_STEPS,
   AXIS_SPAN_DIVISOR_DESKTOP,
@@ -14,4 +14,4 @@ export {
   minTickGapPct,
   thinTicksByMinGap,
   nearestAxisScaleStep,
-} from "./axisScale2.js";
+} from "./axisScale3.js";

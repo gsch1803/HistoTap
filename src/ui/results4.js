@@ -84,7 +84,7 @@ export function renderResults(root, opts) {
         ? `<p class="results-anecdote-body">${escapeHtml(story)}</p>`
         : "";
       const link = sourceUrl
-        ? `<p class="results-detail-link"><span class="reveal-image-credit__lead">Wikipedia — Read more: </span><a class="reveal-image-credit__more" href="${escapeAttr(
+        ? `<p class="results-detail-link"><span class="reveal-image-credit__lead">Wikipedia \u2014 Read more: </span><a class="reveal-image-credit__more" href="${escapeAttr(
             sourceUrl
           )}" target="_blank" rel="noopener noreferrer">${escapeHtml(
             sourceTitle
