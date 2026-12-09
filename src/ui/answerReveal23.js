@@ -372,10 +372,49 @@ function buildZoomTimeline(p) {
     exact ? " is-exact" : ""
   }">${escapeHtml(errorLabel)}</span>${scoreHtml}`;
 
+  // Focus Guess/Answer marks live on the track so left:% matches the knobs exactly.
+  const focusLayer = document.createElement("div");
+  focusLayer.className = "reveal-zoom__focus-layer";
+
+  const answerTick = document.createElement("span");
+  answerTick.className =
+    "slider-tick reveal-zoom__focus-tick reveal-zoom__focus-tick--answer";
+  answerTick.style.left = `${answerPct}%`;
+  answerTick.innerHTML = `<span class="reveal-zoom__tick-dash" aria-hidden="true"></span><span class="reveal-zoom__focus-tag">Answer</span><span class="reveal-zoom__focus-year">${escapeHtml(
+    answerLabel
+  )}</span>`;
+
+  let stacked = false;
+  if (exact) {
+    focusLayer.append(answerTick);
+  } else {
+    const guessTick = document.createElement("span");
+    guessTick.className =
+      "slider-tick reveal-zoom__focus-tick reveal-zoom__focus-tick--guess";
+    guessTick.style.left = `${guessPct}%`;
+    guessTick.innerHTML = `<span class="reveal-zoom__tick-dash" aria-hidden="true"></span><span class="reveal-zoom__focus-tag">Guess</span><span class="reveal-zoom__focus-year">${escapeHtml(
+      guessLabel
+    )}</span>`;
+
+    const sep = Math.abs(guessPct - answerPct);
+    // Keep labels centered under their knobs (no horizontal nudge).
+    // When close, drop Guess text below the timeline so the two don't collide.
+    if (sep < 18) {
+      guessTick.classList.add("stack-guess-below");
+      answerTick.classList.add("stack-answer-aligned");
+      stacked = true;
+    }
+
+    focusLayer.append(guessTick, answerTick);
+  }
+  track.append(focusLayer);
+  if (stacked) track.classList.add("is-stacked-focus");
+
   mainWrap.append(track);
 
   const tickRow = document.createElement("div");
   tickRow.className = "slider-ticks reveal-zoom__ticks";
+  if (stacked) tickRow.classList.add("is-stacked");
 
   const contextTicks = buildContextTicks(leftYa, rightYa, presentYear, {
     guessYearsAgo,
@@ -393,47 +432,6 @@ function buildZoomTimeline(p) {
     if (pct <= 8) el.classList.add("is-start");
     else if (pct >= 92) el.classList.add("is-end");
     tickRow.append(el);
-  }
-
-  const answerTick = document.createElement("span");
-  answerTick.className =
-    "slider-tick reveal-zoom__focus-tick reveal-zoom__focus-tick--answer";
-  answerTick.style.left = `${answerPct}%`;
-  answerTick.innerHTML = `<span class="reveal-zoom__tick-dash" aria-hidden="true"></span><span class="reveal-zoom__focus-tag">Answer</span><span class="reveal-zoom__focus-year">${escapeHtml(
-    answerLabel
-  )}</span>`;
-
-  if (exact) {
-    // Exact hit: one mark only — don't print a duplicate Guess time.
-    tickRow.append(answerTick);
-  } else {
-    const guessTick = document.createElement("span");
-    guessTick.className =
-      "slider-tick reveal-zoom__focus-tick reveal-zoom__focus-tick--guess";
-    guessTick.style.left = `${guessPct}%`;
-    guessTick.innerHTML = `<span class="reveal-zoom__tick-dash" aria-hidden="true"></span><span class="reveal-zoom__focus-tag">Guess</span><span class="reveal-zoom__focus-year">${escapeHtml(
-      guessLabel
-    )}</span>`;
-
-    const sep = Math.abs(guessPct - answerPct);
-    // Long labels ("~15,000 years ago") need a wider no-overlap band.
-    if (sep < 36) {
-      if (sep < 14) {
-        // Very close: Answer stays under its knob; Guess label drops
-        // below the timeline bottom, still centered on the Guess knob.
-        guessTick.classList.add("stack-guess-below");
-        answerTick.classList.add("stack-answer-aligned");
-        tickRow.classList.add("is-stacked");
-      } else if (guessPct <= answerPct) {
-        guessTick.classList.add("nudge-left");
-        answerTick.classList.add("nudge-right");
-      } else {
-        guessTick.classList.add("nudge-right");
-        answerTick.classList.add("nudge-left");
-      }
-    }
-
-    tickRow.append(guessTick, answerTick);
   }
   mainWrap.append(tickRow);
 
