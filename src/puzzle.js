@@ -157,12 +157,17 @@ export function pickRandomPuzzleItems(eventsByIdOrList, opts = {}) {
         ? eventsByIdOrList
         : Object.values(eventsByIdOrList);
 
-  const pool = list.filter(
+  const base = list.filter(
     (e) =>
       (allowDraft || e.status === "verified") &&
       (allowDraft || e.difficulty !== "unrated") &&
-      (!onlyNewPrompts || e.fromCandidate)
+      (!onlyNewPrompts || e.fromCandidate || e.pool === "production")
   );
+  // Prefer the revised production pool when it is large enough to deal.
+  const production = base.filter(
+    (e) => e.pool === "production" || String(e.id || "").startsWith("prod-")
+  );
+  const pool = production.length >= 25 ? production : base;
   const eras = shuffle([...ERAS], rng);
   const used = new Set();
   const items = [];

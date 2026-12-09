@@ -173,6 +173,14 @@ export function renderReveal(root, opts) {
   eventText.textContent = item.event;
   screen.append(eventText);
 
+  const hintText = String(item.hint || item.subprompt || "").trim();
+  if (hintText) {
+    const hintEl = document.createElement("p");
+    hintEl.className = "round-hint reveal-hint";
+    hintEl.textContent = hintText;
+    screen.append(hintEl);
+  }
+
   screen.append(
     buildZoomTimeline({
       guessYearsAgo,

@@ -1,0 +1,315 @@
+Format is Event | Prompt | Clarification
+
+Alexander the Great dies | Date the death of Alexander the Great, which split his empire among rival generals. | Died in Babylon
+Alexander's conquests / Hellenistic world | Date the start of the Hellenistic Age, when Greek rule and culture spread across Egypt and Asia. | Conventional start: Alexander's death
+American Declaration of Independence | Date the US Declaration of Independence, which separated the colonies from Britain. | Adoption by the Continental Congress
+Antibiotics enter medicine | Date the first mass-produced clinical use of penicillin, which began the antibiotic era. | Not Fleming's discovery
+Apollo 11 lands on the Moon | Date the first crewed Moon landing, when humans first walked on another world. | Apollo 11 touchdown, not launch
+Apollo 11 Moon landing | Date the US Moon landing that won the Space Race against the USSR. | Apollo 11 lunar touchdown
+Attack on Pearl Harbor | Date Japan's attack on Pearl Harbor, which brought the US into World War II. | Attack on Hawaii, not the declaration of war
+Battle of Waterloo | Date the Battle of Waterloo, Napoleon's final defeat, which ended the Napoleonic Wars. | Battle in modern Belgium
+Chicxulub impact | Date the Chicxulub asteroid impact, which triggered the extinction of the dinosaurs. | Impact on Mexico's Yucatán coast
+Classical Athenian democracy | Date Cleisthenes' reforms, which created Athenian democracy and citizen self-government. | Reforms that founded Athenian democracy
+Columbian voyages / Atlantic exchange begins | Date the start of the Columbian Exchange, when Europe and the Americas began swapping crops and disease. | Begins with Columbus's first voyage
+Columbus reaches the Caribbean | Date Columbus's first landfall in the Americas, which began lasting European contact. | First voyage, Bahamas landfall
+Crucifixion of Jesus | Date the crucifixion of Jesus, the central event of Christian faith. | Scholarly estimate
+Cuban Missile Crisis | Date the Cuban Missile Crisis, the closest the US and USSR came to nuclear war. | The 13-day standoff over missiles in Cuba
+D-Day Normandy landings | Date D-Day, the Allied Normandy invasion that opened the Western Front against Germany. | Landings in France, 1944
+Darwin publishes On the Origin of Species | Date the publication of Darwin's On the Origin of Species, which introduced natural selection. | Book publication
+DNA's double helix is revealed | Date Watson and Crick's published model of DNA's double helix, the base of modern genetics. | Nature paper, not the Nobel Prize
+Earth accretes as a planet | Date Earth's formation as a planet, the only known home of life. | Formation of the Earth
+Einstein publishes special relativity | Date Einstein's special relativity paper, which linked space and time and reshaped physics. | Published in his 'miracle year'
+Electric power enters daily life | Date the first central power stations, which began electrifying cities and industry. | Edison-era commercial power stations
+Emancipation Proclamation | Date the Emancipation Proclamation, which made ending slavery a US Civil War aim. | Lincoln's order freeing slaves in rebel states
+End of World War II / UN order | Date the end of World War II, which began the UN era and the nuclear Cold War. | Year of the war's end and the UN's founding
+End-Cretaceous extinction (non-avian dinosaurs die) | Date the end-Cretaceous mass extinction that killed the non-avian dinosaurs. | The extinction event, not the impact itself
+Enlightenment ideas challenge old authority | Date the peak of the Enlightenment, when reason and rights challenged absolute monarchy. | Mid-18th-century peak
+Fall of the Berlin Wall | Date the fall of the Berlin Wall, which signaled the end of the Cold War in Europe. | Border opened to East Germans
+First circumnavigation of Earth | Date the first circumnavigation of Earth, completed by Magellan's expedition. | Return to Spain, not Magellan's death
+Fleming notices penicillin | Date Fleming's discovery of penicillin's antibacterial effect, which led to antibiotics. | Discovery of the mold's effect
+French Revolution | Date the start of the French Revolution, which ended the monarchy and spread modern politics. | Start of the revolution, not the Terror
+Galileo turns a telescope on the sky | Date Galileo's first telescope observations, which supported a Sun-centered cosmos. | Jupiter's moons, lunar mountains
+Germ theory remakes medicine | Date the establishment of germ theory, proving microbes cause disease. | Pasteur–Koch era; led to hygiene and surgery
+Great Depression begins | Date the start of the Great Depression, the global economic collapse of the 1930s. | Wall Street Crash
+Inca Empire unifies the Andes | Date the start of Inca imperial expansion under Pachacuti, which unified the Andes. | Inca Empire emerges from Cusco
+India wins independence (and Partition) | Date Indian independence and the Partition of British India into India and Pakistan. | End of British rule in South Asia
+Industrial Revolution begins | Date the start of the Industrial Revolution, when fossil-fueled machines transformed economies. | Conventional start in Britain
+Internet protocols connect computers worldwide | Date the adoption of TCP/IP, the protocols that joined networks into the global Internet. | ARPANET switchover to TCP/IP
+Iron smelting becomes widespread | Date the widespread adoption of iron smelting, which made hard metal tools cheap. | Start of the Iron Age
+John F. Kennedy assassinated | Date the assassination of US President John F. Kennedy. | Shot in Dallas, Texas
+Julius Caesar is assassinated | Date the assassination of Julius Caesar, which led to the end of the Roman Republic. | Killed by senators in Rome
+Korean War begins | Date the start of the Korean War, the first major hot war of the Cold War. | North Korea's invasion of the South
+Life of Jesus / beginning of Christianity | Date Jesus's ministry and death, which founded Christianity as a world religion. | Ministry and death of Jesus
+Louisiana Purchase | Date the Louisiana Purchase, when the US bought France's western territory and doubled in size. | Treaty with France
+Movable-type printing in Europe (Gutenberg) | Date Gutenberg's movable-type printing in Europe, which enabled mass-produced books. | Printing press introduced in Europe
+Napoleon crowns himself emperor | Date Napoleon's coronation as Emperor of the French, which ended the French Republic. | Coronation at Notre-Dame
+Nazis seize power in Germany | Date Hitler's appointment as German chancellor, which began the Nazi dictatorship. | Appointment as chancellor
+Newton publishes the Principia | Date the publication of Newton's Principia, which set out the laws of motion and gravity. | Book publication
+Nixon resigns after Watergate | Date Nixon's resignation over Watergate, the only resignation of a US president. | Resigned the presidency
+Nuclear weapons usher in the atomic age | Date the first use of nuclear weapons in war, which began the atomic age. | Atomic bombing of Hiroshima
+Nuremberg Trials begin | Date the start of the Nuremberg Trials, which prosecuted Nazi leaders and shaped international law. | Trial of major Nazi war criminals
+Panama Canal opens | Date the opening of the Panama Canal, which joined the Atlantic and Pacific for shipping. | First ship transit
+People's Republic of China is founded | Date the founding of the People's Republic of China under Communist Party rule. | Proclaimed by Mao Zedong in Beijing
+Postwar decolonization wave | Date the peak of African decolonization, when many colonies gained independence. | The 'Year of Africa'
+Powered airplane flight begins | Date the first sustained powered airplane flight, which began the age of aviation. | First flights at Kitty Hawk
+Practical steam power takes off | Date the practical steam engine's debut, which powered factories, mines, and railways. | Watt's improved engine in commercial use
+Protestant Reformation | Date the start of the Protestant Reformation, which split Western Christianity. | Begins with Luther's challenge to the Church
+Qin unifies China | Date Qin's unification of China, which created the first centralized imperial state. | Qin conquers the last rival state
+Rise of Islam (Hijra / early community) | Date the Hijra, Muhammad's move to Medina, which began the Muslim community and calendar. | Start of the Islamic calendar
+Roman Empire under Augustus | Date Augustus becoming Rome's first emperor, which unified the Mediterranean under one system. | The Senate grants him the title 'Augustus'
+Rome destroys Carthage | Date Rome's destruction of Carthage, which ended its main rival in the western Mediterranean. | End of the Third Punic War
+Russian Revolution / Soviet power | Date the Russian Revolution that created the Soviet state, the first lasting Marxist government. | The October Revolution
+Salk polio vaccine succeeds | Date the announcement that Salk's polio vaccine worked, which began polio's decline. | Field trial results announced
+Scientific Revolution (Copernicus-Newton arc) | Date the peak of the Scientific Revolution, which built modern science on math and evidence. | Culmination of the Copernicus-to-Newton arc
+Smallpox declared eradicated | Date the WHO's declaration that smallpox was eradicated, the first disease wiped out by humans. | Official WHO declaration
+Soviet Union dissolves | Date the dissolution of the Soviet Union into fifteen states, which ended the Cold War. | Formal end of the USSR
+Sputnik opens the Space Age | Date the launch of Sputnik 1, the first artificial satellite, which began the Space Age. | Soviet satellite launch
+State of Israel declared | Date Israel's declaration of statehood, which began the first Arab-Israeli war. | Declared in Tel Aviv
+Storming of the Bastille | Date the storming of the Bastille, the Paris uprising that symbolically began the French Revolution. | Attack on the royal fortress in Paris
+Suez Canal opens | Date the opening of the Suez Canal, which linked the Mediterranean and Red Seas. | Official inauguration
+The wheel is invented for transport | Date the earliest wheeled vehicles, which transformed trade and warfare. | Earliest evidence of wheeled transport
+Thirteenth Amendment abolishes slavery | Date the ratification of the Thirteenth Amendment, which abolished slavery in the US. | Ratification, not Senate passage
+US Civil Rights Act passes | Date the US Civil Rights Act, which banned segregation and discrimination by law. | Signed by Lyndon B. Johnson
+Vasco da Gama reaches India | Date Vasco da Gama's arrival in India, which opened a direct sea route from Europe to Asia. | Landing at Calicut
+World War I begins | Date the start of World War I, the industrial war that destroyed four empires. | Outbreak after Franz Ferdinand's assassination
+Wright brothers' first powered flight | Date the Wright brothers' first controlled, powered airplane flight. | Kitty Hawk, North Carolina
+Writing is invented | Date the earliest writing, which enabled records, law, and administration. | Sumerian proto-cuneiform
+Achaemenid Persian Empire | Date the rise of the Achaemenid Persian Empire, the first empire spanning three continents. | Cyrus the Great's rise
+Apartheid ends in South Africa | Date South Africa's first multiracial election, which ended apartheid and white minority rule. | Won by Nelson Mandela's ANC
+Bell demonstrates the telephone | Date Bell's first telephone demonstration, the start of electric voice communication. | Patent and first successful call
+Black Death pandemic | Date the Black Death pandemic across Afro-Eurasia, which transformed labor, faith, and states. | Start of the pandemic
+Bolsheviks seize power in Russia | Date the Bolshevik seizure of power in Petrograd, which ended Russia's provisional government. | Bolshevik coup in Petrograd
+Bronze Age metallurgy spreads | Date the spread of bronze metallurgy, which raised the power of early states. | Start of the Bronze Age
+Charlemagne crowned emperor | Date Charlemagne's coronation by the Pope, which revived a Western empire. | Crowned in Rome on Christmas Day
+Collapse of the Western Roman Empire | Date the fall of the Western Roman Empire, which ended ancient Roman rule in the West. | Odoacer deposes Romulus Augustulus
+Confucian tradition takes shape | Date Confucius's teaching, which founded the ethical system behind East Asian governance. | Approximate; Confucius's lifetime
+Constantine and Christian Roman power | Date the Edict of Milan, which legalized Christianity across the Roman Empire. | Issued by Constantine and Licinius
+Copernicus publishes heliocentrism | Date Copernicus's publication of heliocentrism, which placed the Sun at the cosmic center. | De revolutionibus published
+Darwin publishes evolution by natural selection | Date Darwin's theory of evolution by natural selection, which reshaped biology. | Publication year, not the Beagle voyage
+Dogs are domesticated | Date the domestication of dogs, the first animal humans domesticated. | Approximate; genetic and fossil evidence
+Egypt unifies as one kingdom | Date the unification of Upper and Lower Egypt, which founded pharaonic Egypt. | Narmer/Menes era
+First Crusade captures Jerusalem | Date the Crusader capture of Jerusalem, which created lasting Crusader states. | End of the First Crusade's siege
+Genghis Khan proclaimed | Date Temüjin's proclamation as Genghis Khan, which united the Mongols and began their empire. | Kurultai assembly of the Mongol tribes
+German Empire is proclaimed | Date the proclamation of the German Empire, which unified Germany under Prussia. | Proclaimed at Versailles
+Gunpowder weapons remake warfare | Date the spread of gunpowder weapons, which ended the dominance of castles and knights. | Early cannons and guns in wide use
+Gutenberg Bible printed | Date the Gutenberg Bible's printing, the first major European book in movable type. | First printed Bible in Europe
+Haitian Revolution | Date Haiti's independence, the only successful slave revolt to found a state. | Declaration of independence
+Horses are domesticated | Date the domestication of horses, which changed travel, war, and steppe societies. | Approximate; Eurasian steppe
+Jenner pioneers vaccination | Date Jenner's first smallpox vaccination using cowpox, which founded modern vaccination. | Experiment on James Phipps
+Justinian's law code compiled | Date Justinian's Corpus Juris Civilis, the Roman law code that shaped European law. | Revised Code of Justinian
+Luther posts the Ninety-five Theses | Date Luther's Ninety-five Theses, the public challenge that sparked the Reformation. | Posted at Wittenberg
+Magna Carta reissued under Henry III | Date the final Magna Carta reissue under Henry III, which entrenched limits on English kings. | Version that entered English law
+Mayflower Pilgrims land in New England | Date the Mayflower Pilgrims' landing in New England, an early lasting English colony. | Arrival at Cape Cod and Plymouth
+Mexica/Aztec power peaks in central Mexico | Date the Aztec Triple Alliance's formation, when Mexica power rose in central Mexico. | Mexica, Texcoco, and Tlacopan ally
+Modern humans expand out of Africa | Date the main expansion of modern humans out of Africa, which peopled Eurasia. | Approximate; the major migration
+Mongol Empire expansions | Date the start of Mongol conquests, which built the largest contiguous land empire. | Beginning of imperial expansion
+Moon forms after a giant impact | Date the giant impact that formed the Moon, which stabilized Earth's climate and tides. | Collision between Earth and Theia
+Mount Tambora erupts | Date Mount Tambora's eruption, the largest in recorded history, which caused global famine. | Eruption, not the 'year without a summer'
+Norman Conquest of England | Date the Norman Conquest of England, which reshaped its rulers, language, and ties to Europe. | Battle of Hastings
+Ottomans take Constantinople | Date the Ottoman capture of Constantinople, which ended the Byzantine Empire. | Conquest by Mehmed II
+Paper is invented in China | Date the invention of paper in China, which made records and later printing cheap. | Cai Lun's reported invention
+Vesuvius buries Pompeii | Date Vesuvius's eruption that buried Pompeii and Herculaneum, preserving Roman daily life. | Eruption in Roman Italy
+Viking Age raids begin | Date the start of the Viking Age, when Norse raiders began hitting Europe's coasts. | First major raid, on Lindisfarne
+Younger Dryas cold snap | Date the start of the Younger Dryas, an abrupt cold snap during Ice Age warming. | Onset of the cooling; approximate
+Agricultural revolution begins | Date the start of agriculture, which made villages, states, and cities possible. | Neolithic Revolution; approximate
+Amniotic egg evolves | Date the evolution of the amniotic egg, which let vertebrates breed on dry land. | Approximate
+Anatomically modern Homo sapiens appear | Date the earliest anatomically modern Homo sapiens, the ancestors of all living people. | Fossils from Jebel Irhoud, Morocco
+Antarctic ice sheet forms (1st entry) | Date the Antarctic ice sheet's formation, which began Earth's modern icehouse climate. | Permanent Antarctic glaciation
+Antarctic ice sheet forms (2nd entry) | Date when Antarctica first became permanently glaciated, locking water into ice and cooling Earth. | Eocene-Oligocene transition
+Battle of Marathon | Date the Battle of Marathon, where Athens defeated Persia's first major invasion of Greece. | Persian landing in Attica
+Battle of Salamis | Date the Battle of Salamis, where Greek ships beat Persia's fleet and saved Greece. | Naval battle off Athens
+Battle of the Teutoburg Forest | Date the Battle of the Teutoburg Forest, where Germanic tribes destroyed three Roman legions. | Ended Roman expansion beyond the Rhine
+Black Death reaches Europe | Date the Black Death's arrival in Europe, which killed roughly a third or more of its people. | Plague reaches Sicilian ports
+Buddhism founded (Buddha's teaching career) | Date the Buddha's teaching career, which founded Buddhism and shaped Asia. | Approximate; dating is debated
+Cambrian explosion of animal body plans | Date the Cambrian explosion, when most major animal body plans first appeared. | Start of the Cambrian
+End-Permian mass extinction | Date the end-Permian mass extinction, the largest die-off in Earth's history. | The 'Great Dying'
+End-Triassic mass extinction | Date the end-Triassic mass extinction, which let dinosaurs come to dominate land. | Extinction event
+First vertebrates appear | Date the first vertebrates, animals with backbones that lead to fish and humans. | Earliest known vertebrates
+Great Oxidation Event | Date the Great Oxidation Event, when oxygen began accumulating permanently in the air. | Atmospheric oxygen rises
+Göbekli Tepe's stone circles rise | Date Göbekli Tepe's stone circles, monumental sites built by hunter-gatherers before farming. | Earliest monumental construction
+Haber–Bosch process industrializes | Date the first industrial Haber–Bosch plant, which made synthetic fertilizer from air. | BASF plant at Oppau, Germany
+Humans control fire | Date humans' earliest controlled use of fire for cooking, warmth, and light. | Approximate; habitual fire use
+Humans enter the Americas | Date humans' first entry into the Americas, which peopled two continents. | Approximate; crossing from Siberia
+Jericho's early fortifications | Date Jericho's early walled settlement, one of the earliest fortified towns. | Neolithic wall and tower
+Large multicellular life (Ediacaran biota) | Date the Ediacaran biota, the first large multicellular life forms. | Approximate
+Late Bronze Age collapse | Date the Late Bronze Age collapse, when palace states from Greece to the Levant fell. | Roughly 1200-1150 BCE
+Magna Carta is sealed | Date King John's sealing of Magna Carta, the first written limit on English royal power. | Sealed at Runnymede
+Mammals originate | Date the first mammals, warm-blooded milk-feeding animals that later dominated land. | Approximate
+Oldowan stone tools appear | Date the earliest Oldowan stone tools, the first known toolmaking by hominins. | Earliest known tool industry
+Olmec civilization rises | Date the rise of the Olmec, Mesoamerica's first complex society and a model for later cultures. | Rise of San Lorenzo
+Origin of life on Earth | Date the origin of life on Earth, the source of all living things. | Approximate; earliest life
+Parthenon is completed | Date the Parthenon's completion, the Athenian temple that defined classical architecture. | Temple on the Acropolis
+Photosynthesis evolves | Date the evolution of photosynthesis, which began producing oxygen from sunlight. | Approximate
+Potato is domesticated | Date the domestication of the potato in the Andes, later a global staple crop. | Andean domestication
+Primates appear | Date the first primates, the tree-living mammal order that includes humans. | Approximate
+Protective ozone layer forms | Date the formation of Earth's ozone layer, which blocked UV and made land habitable. | Approximate
+Sasanian Empire collapses | Date the fall of the Sasanian Empire to Arab conquest, which ended pre-Islamic Persian rule. | Death of Yazdegerd III
+Silk Road networks link Eurasia | Date the Silk Road networks linking Eurasia through trade, ideas, and disease. | Han-era routes; approximate
+Spanish Armada fails | Date the defeat of the Spanish Armada by England, which shifted naval power to Protestant states. | Failed Spanish invasion of England
+Tiktaalik bridges fish and tetrapods | Date Tiktaalik, a fish with limb-like fins that shows the move toward land vertebrates. | Age of the fossil
+Traditional founding of Rome | Date Rome's traditional founding by Romulus, according to Roman legend. | Traditional date, not archaeological
+Treaty of Versailles | Date the Treaty of Versailles, which ended WWI and punished Germany. | Signing of the treaty
+Vertebrates move onto land (tetrapods) | Date tetrapods' move onto land, ancestors of amphibians, reptiles, birds, and mammals. | Approximate
+
+Some things I noticed in your list that you may want to fix:
+
+Duplicates: Your list repeats several events: Alexander, Apollo 11, Columbus, Darwin, Antarctic ice sheet, Black Death, Magna Carta, Gutenberg, Luther/Reformation, Bolsheviks/Russian Revolution, Wright/powered flight, and the dinosaur extinction/Chicxulub. I gave each a distinct angle, but you could merge them. The two Antarctic entries are labeled so you can tell them apart.
+Possible date issues: Electric power (1880) is closer to 1882 for Pearl Street Station. Justinian's Code was first issued in 529 and revised in 534. Scientific Revolution and Principia share 1687. "Postwar decolonization" at 1960 only works with the "Year of Africa" framing.
+Missing specifics: You mentioned wanting things like the Nicene Creed. Nothing like that is in this file, but I'd suggest adding events such as the Council of Nicaea (325 CE) alongside the Edict of Milan.
+
+If you send me a batch of new events, I can write them in this same format.
+
+Please go htrough and only include the clarification if necessary, to the clarification of the event being dated this is not needed, my game only has 1 year resolution max for guesses so this doesnt make sense: Apollo 11 lands on the Moon | Date the first crewed Moon landing, when humans first walked on another world. | Apollo 11 touchdown, not launch   |  This clarification section is not relevant to dating: Antibiotics enter medicine | Date the first mass-produced clinical use of penicillin, which began the antibiotic era. | Not Fleming's discovery   |||    This one is not needed as the first prompt was clear enough already: Attack on Pearl Harbor | Date Japan's attack on Pearl Harbor, which brought the US into World War II. | Attack on Hawaii, not the declaration of war  etc...
+
+Here's the revised list. I kept a clarification only when it changes which year is correct (for example, a contested start date or two plausible events a few years apart). Where a clarification was only adding detail, I dropped it or moved the useful part into the prompt. Entries with no clarification end with an empty third field.
+
+Alexander the Great dies | Date the death of Alexander the Great, which split his empire among rival generals. |
+Alexander's conquests / Hellenistic world | Date the start of the Hellenistic Age, when Greek rule and culture spread across Egypt and Asia. | Conventional start: Alexander's death
+American Declaration of Independence | Date the US Declaration of Independence, which separated the colonies from Britain. |
+Antibiotics enter medicine | Date the first clinical use of penicillin as a drug, which began the antibiotic era. |
+Apollo 11 lands on the Moon | Date the first crewed Moon landing, when humans first walked on another world. |
+Apollo 11 Moon landing | Date the US Moon landing that won the Space Race against the USSR. |
+Attack on Pearl Harbor | Date Japan's attack on Pearl Harbor, which brought the US into World War II. |
+Battle of Waterloo | Date the Battle of Waterloo, Napoleon's final defeat, which ended the Napoleonic Wars. |
+Chicxulub impact | Date the Chicxulub asteroid impact, which triggered the extinction of the dinosaurs. |
+Classical Athenian democracy | Date Cleisthenes' reforms, which created Athenian democracy and citizen self-government. |
+Columbian voyages / Atlantic exchange begins | Date the start of the Columbian Exchange, which linked the hemispheres through trade and disease. | Starts with Columbus's first voyage
+Columbus reaches the Caribbean | Date Columbus's first landfall in the Americas, which began lasting European contact. |
+Crucifixion of Jesus | Date the crucifixion of Jesus, the central event of Christian faith. |
+Cuban Missile Crisis | Date the Cuban Missile Crisis, the closest the US and USSR came to nuclear war. |
+D-Day Normandy landings | Date D-Day, the Allied Normandy invasion that opened the Western Front against Germany. |
+Darwin publishes On the Origin of Species | Date the publication of Darwin's On the Origin of Species, which introduced natural selection. |
+DNA's double helix is revealed | Date Watson and Crick's published model of DNA's double helix, the base of modern genetics. |
+Earth accretes as a planet | Date Earth's formation as a planet, the only known home of life. |
+Einstein publishes special relativity | Date Einstein's special relativity paper, which linked space and time and reshaped physics. |
+Electric power enters daily life | Date the first central power stations, which began electrifying cities and industry. |
+Emancipation Proclamation | Date the Emancipation Proclamation, which made ending slavery a US Civil War aim. |
+End of World War II / UN order | Date the end of World War II, which began the UN era and the nuclear Cold War. |
+End-Cretaceous extinction (non-avian dinosaurs die) | Date the end-Cretaceous mass extinction that killed the non-avian dinosaurs. |
+Enlightenment ideas challenge old authority | Date the peak of the Enlightenment, when reason and rights challenged absolute monarchy. |
+Fall of the Berlin Wall | Date the fall of the Berlin Wall, which signaled the end of the Cold War in Europe. |
+First circumnavigation of Earth | Date the first circumnavigation of Earth, completed by Magellan's expedition. |
+Fleming notices penicillin | Date Fleming's discovery of penicillin's antibacterial effect, which led to antibiotics. |
+French Revolution | Date the start of the French Revolution, which ended the monarchy and spread modern politics. |
+Galileo turns a telescope on the sky | Date Galileo's first telescope observations, which supported a Sun-centered cosmos. |
+Germ theory remakes medicine | Date Pasteur's work establishing germ theory, which proved microbes cause disease. |
+Great Depression begins | Date the start of the Great Depression, the global economic collapse of the 1930s. |
+Inca Empire unifies the Andes | Date the start of Inca imperial expansion under Pachacuti, which unified the Andes. |
+India wins independence (and Partition) | Date Indian independence and the Partition of British India into India and Pakistan. |
+Industrial Revolution begins | Date the start of the Industrial Revolution, when fossil-fueled machines transformed economies. | Conventional start, in Britain
+Internet protocols connect computers worldwide | Date the adoption of TCP/IP, the protocols that joined networks into the global Internet. |
+Iron smelting becomes widespread | Date the widespread adoption of iron smelting, which made hard metal tools cheap. |
+John F. Kennedy assassinated | Date the assassination of US President John F. Kennedy. |
+Julius Caesar is assassinated | Date the assassination of Julius Caesar, which led to the end of the Roman Republic. |
+Korean War begins | Date the start of the Korean War, the first major hot war of the Cold War. |
+Life of Jesus / beginning of Christianity | Date the beginning of Christianity, founded on the life and death of Jesus. |
+Louisiana Purchase | Date the Louisiana Purchase, when the US bought France's western territory and doubled in size. |
+Movable-type printing in Europe (Gutenberg) | Date Gutenberg's movable-type printing in Europe, which enabled mass-produced books. |
+Napoleon crowns himself emperor | Date Napoleon's coronation as Emperor of the French, which ended the French Republic. |
+Nazis seize power in Germany | Date Hitler's appointment as German chancellor, which began the Nazi dictatorship. |
+Newton publishes the Principia | Date the publication of Newton's Principia, which set out the laws of motion and gravity. |
+Nixon resigns after Watergate | Date Nixon's resignation over Watergate, the only resignation of a US president. |
+Nuclear weapons usher in the atomic age | Date the first use of nuclear weapons in war, which began the atomic age. |
+Nuremberg Trials begin | Date the start of the Nuremberg Trials, which prosecuted Nazi leaders and shaped international law. |
+Panama Canal opens | Date the opening of the Panama Canal, which joined the Atlantic and Pacific for shipping. |
+People's Republic of China is founded | Date the founding of the People's Republic of China under Communist Party rule. |
+Postwar decolonization wave | Date the 'Year of Africa,' when 17 colonies gained independence in the decolonization wave. |
+Powered airplane flight begins | Date the first sustained powered airplane flight, which began the age of aviation. |
+Practical steam power takes off | Date Watt's steam engine entering commercial use, which powered factories, mines, and railways. |
+Protestant Reformation | Date the start of the Protestant Reformation, which split Western Christianity. |
+Qin unifies China | Date Qin's unification of China, which created the first centralized imperial state. |
+Rise of Islam (Hijra / early community) | Date the Hijra, Muhammad's move to Medina, which began the Muslim community and calendar. |
+Roman Empire under Augustus | Date Augustus becoming Rome's first emperor, which unified the Mediterranean under one system. |
+Rome destroys Carthage | Date Rome's destruction of Carthage, which ended its main rival in the western Mediterranean. |
+Russian Revolution / Soviet power | Date the Russian Revolution that created the Soviet state, the first lasting Marxist government. |
+Salk polio vaccine succeeds | Date the announcement that Salk's polio vaccine worked, which began polio's decline. |
+Scientific Revolution (Copernicus-Newton arc) | Date the peak of the Scientific Revolution, which built modern science on math and evidence. | Culmination of the Copernicus-to-Newton arc
+Smallpox declared eradicated | Date the WHO's declaration that smallpox was eradicated, the first disease wiped out by humans. |
+Soviet Union dissolves | Date the dissolution of the Soviet Union into fifteen states, which ended the Cold War. |
+Sputnik opens the Space Age | Date the launch of Sputnik 1, the first artificial satellite, which began the Space Age. |
+State of Israel declared | Date Israel's declaration of statehood, which began the first Arab-Israeli war. |
+Storming of the Bastille | Date the storming of the Bastille, the Paris uprising that symbolically began the French Revolution. |
+Suez Canal opens | Date the opening of the Suez Canal, which linked the Mediterranean and Red Seas. |
+The wheel is invented for transport | Date the earliest wheeled vehicles, which transformed trade and warfare. |
+Thirteenth Amendment abolishes slavery | Date the ratification of the Thirteenth Amendment, which abolished slavery in the US. |
+US Civil Rights Act passes | Date the US Civil Rights Act, which banned segregation and discrimination by law. |
+Vasco da Gama reaches India | Date Vasco da Gama's arrival in India, which opened a direct sea route from Europe to Asia. |
+World War I begins | Date the start of World War I, the industrial war that destroyed four empires. |
+Wright brothers' first powered flight | Date the Wright brothers' first controlled, powered airplane flight. |
+Writing is invented | Date the earliest writing, which enabled records, law, and administration. | Sumerian proto-cuneiform
+Achaemenid Persian Empire | Date Cyrus the Great founding the Achaemenid Persian Empire, the first to span three continents. |
+Apartheid ends in South Africa | Date South Africa's first multiracial election, which ended apartheid and white minority rule. |
+Bell demonstrates the telephone | Date Bell's first telephone demonstration, the start of electric voice communication. |
+Black Death pandemic | Date the start of the Black Death in Afro-Eurasia, which transformed labor, faith, and states. |
+Bolsheviks seize power in Russia | Date the Bolshevik seizure of power in Petrograd, which ended Russia's provisional government. |
+Bronze Age metallurgy spreads | Date the spread of bronze metallurgy, which raised the power of early states. |
+Charlemagne crowned emperor | Date Charlemagne's coronation by the Pope, which revived a Western empire. |
+Collapse of the Western Roman Empire | Date the fall of the Western Roman Empire, which ended ancient Roman rule in the West. |
+Confucian tradition takes shape | Date Confucius's teaching career, which founded the ethical system behind East Asian governance. |
+Constantine and Christian Roman power | Date the Edict of Milan, which legalized Christianity across the Roman Empire. |
+Copernicus publishes heliocentrism | Date Copernicus's publication of heliocentrism, which placed the Sun at the cosmic center. |
+Darwin publishes evolution by natural selection | Date Darwin's theory of natural selection being published, reshaping biology and humanity's place in nature. |
+Dogs are domesticated | Date the domestication of dogs, the first animal humans domesticated. |
+Egypt unifies as one kingdom | Date the unification of Upper and Lower Egypt, which founded pharaonic Egypt. |
+First Crusade captures Jerusalem | Date the Crusader capture of Jerusalem, which created lasting Crusader states. |
+Genghis Khan proclaimed | Date Temüjin's proclamation as Genghis Khan, which united the Mongols and began their empire. |
+German Empire is proclaimed | Date the proclamation of the German Empire, which unified Germany under Prussia. |
+Gunpowder weapons remake warfare | Date the spread of gunpowder weapons, which ended the dominance of castles and knights. |
+Gutenberg Bible printed | Date the Gutenberg Bible's printing, the first major European book in movable type. |
+Haitian Revolution | Date Haiti's independence, the only successful slave revolt to found a state. |
+Horses are domesticated | Date the domestication of horses, which changed travel, war, and steppe societies. |
+Jenner pioneers vaccination | Date Jenner's first smallpox vaccination using cowpox, which founded modern vaccination. |
+Justinian's law code compiled | Date Justinian's Corpus Juris Civilis, the Roman law code that shaped European law. | Revised Code, not the 529 edition
+Luther posts the Ninety-five Theses | Date Luther's Ninety-five Theses, the public challenge that sparked the Reformation. |
+Magna Carta reissued under Henry III | Date Magna Carta's reissue under Henry III, which entrenched limits on English kings. | Final reissue of his reign
+Mayflower Pilgrims land in New England | Date the Mayflower Pilgrims' landing in New England, an early lasting English colony. |
+Mexica/Aztec power peaks in central Mexico | Date the Aztec Triple Alliance's formation, when Mexica power rose in central Mexico. |
+Modern humans expand out of Africa | Date the main expansion of modern humans out of Africa, which peopled Eurasia. |
+Mongol Empire expansions | Date the start of Mongol conquests, which built the largest contiguous land empire. |
+Moon forms after a giant impact | Date the giant impact that formed the Moon, which stabilized Earth's climate and tides. |
+Mount Tambora erupts | Date Mount Tambora's eruption, the largest in recorded history, which caused global famine. |
+Norman Conquest of England | Date the Norman Conquest of England, which reshaped its rulers, language, and ties to Europe. |
+Ottomans take Constantinople | Date the Ottoman capture of Constantinople, which ended the Byzantine Empire. |
+Paper is invented in China | Date the invention of paper in China, which made records and later printing cheap. |
+Vesuvius buries Pompeii | Date Vesuvius's eruption that buried Pompeii and Herculaneum, preserving Roman daily life. |
+Viking Age raids begin | Date the start of the Viking Age, when Norse raiders began hitting Europe's coasts. | Marked by the Lindisfarne raid
+Younger Dryas cold snap | Date the start of the Younger Dryas, an abrupt cold snap during Ice Age warming. |
+Agricultural revolution begins | Date the start of agriculture, which made villages, states, and cities possible. |
+Amniotic egg evolves | Date the evolution of the amniotic egg, which let vertebrates breed on dry land. |
+Anatomically modern Homo sapiens appear | Date the earliest anatomically modern Homo sapiens, the ancestors of all living people. |
+Antarctic ice sheet forms (1st entry) | Date the formation of the Antarctic ice sheet, which began Earth's modern icehouse climate. |
+Antarctic ice sheet forms (2nd entry) | Date when Antarctica first became permanently glaciated, locking water into ice and cooling Earth. |
+Battle of Marathon | Date the Battle of Marathon, where Athens defeated Persia's first major invasion of Greece. |
+Battle of Salamis | Date the Battle of Salamis, where Greek ships beat Persia's fleet and saved Greece. |
+Battle of the Teutoburg Forest | Date the Battle of the Teutoburg Forest, where Germanic tribes destroyed three Roman legions. |
+Black Death reaches Europe | Date the Black Death's arrival in Europe, which killed roughly a third or more of its people. |
+Buddhism founded (Buddha's teaching career) | Date the Buddha's teaching career, which founded Buddhism and shaped Asia. |
+Cambrian explosion of animal body plans | Date the Cambrian explosion, when most major animal body plans first appeared. |
+End-Permian mass extinction | Date the end-Permian mass extinction, the largest die-off in Earth's history. |
+End-Triassic mass extinction | Date the end-Triassic mass extinction, which let dinosaurs come to dominate land. |
+First vertebrates appear | Date the first vertebrates, animals with backbones that lead to fish and humans. |
+Great Oxidation Event | Date the Great Oxidation Event, when oxygen began accumulating permanently in the air. |
+Göbekli Tepe's stone circles rise | Date Göbekli Tepe's stone circles, monumental sites built by hunter-gatherers before farming. |
+Haber–Bosch process industrializes | Date the first industrial Haber–Bosch plant, which made synthetic fertilizer from air. |
+Humans control fire | Date humans' earliest controlled use of fire for cooking, warmth, and light. | Habitual use, not earliest traces
+Humans enter the Americas | Date humans' first entry into the Americas, which peopled two continents. |
+Jericho's early fortifications | Date Jericho's early walled settlement, one of the earliest fortified towns. |
+Large multicellular life (Ediacaran biota) | Date the Ediacaran biota, the first large multicellular life forms. |
+Late Bronze Age collapse | Date the Late Bronze Age collapse, when palace states from Greece to the Levant fell. |
+Magna Carta is sealed | Date King John's sealing of Magna Carta, the first written limit on English royal power. |
+Mammals originate | Date the first mammals, warm-blooded milk-feeding animals that later dominated land. |
+Oldowan stone tools appear | Date the earliest Oldowan stone tools, the first known toolmaking by hominins. |
+Olmec civilization rises | Date the rise of the Olmec, Mesoamerica's first complex society and a model for later cultures. |
+Origin of life on Earth | Date the origin of life on Earth, the source of all living things. |
+Parthenon is completed | Date the Parthenon's completion, the Athenian temple that defined classical architecture. |
+Photosynthesis evolves | Date the evolution of photosynthesis, which began producing oxygen from sunlight. |
+Potato is domesticated | Date the domestication of the potato in the Andes, later a global staple crop. |
+Primates appear | Date the first primates, the tree-living mammal order that includes humans. |
+Protective ozone layer forms | Date the formation of Earth's ozone layer, which blocked UV and made land habitable. |
+Sasanian Empire collapses | Date the fall of the Sasanian Empire to Arab conquest, which ended pre-Islamic Persian rule. |
+Silk Road networks link Eurasia | Date the opening of the Silk Road networks, which linked Eurasia through trade, ideas, and disease. |
+Spanish Armada fails | Date the defeat of the Spanish Armada by England, which shifted naval power to Protestant states. |
+Tiktaalik bridges fish and tetrapods | Date Tiktaalik, a fish with limb-like fins that shows the move toward land vertebrates. |
+Traditional founding of Rome | Date Rome's traditional founding by Romulus, according to Roman legend. |
+Treaty of Versailles | Date the Treaty of Versailles, which ended WWI and punished Germany. |
+Vertebrates move onto land (tetrapods) | Date tetrapods' move onto land, ancestors of amphibians, reptiles, birds, and mammals. |
