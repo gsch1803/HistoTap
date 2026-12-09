@@ -20,7 +20,7 @@ import {
   pickRandomPuzzleItems,
   resolvePuzzleContext,
 } from "./puzzle.js";
-import { getRange } from "./range.js";
+import { getRange, hashString } from "./range.js";
 import {
   readTaste,
   summarizeTaste,
@@ -175,11 +175,21 @@ async function boot() {
     const loaded = loadPuzzleItems(puzzleNumber, schedule, eventsById, {
       allowDraft: allowDraft || useAuthorDrafts,
     });
-    if (loaded.error) {
-      showMessage("No puzzle today", loaded.message);
-      return;
+    if (!loaded.error) {
+      items = loaded.items;
+    } else {
+      // Hand-authored schedule ran out or a day is incomplete: deal a
+      // deterministic verified lineup so production still has a daily puzzle.
+      const picked = pickRandomPuzzleItems(eventsById, {
+        allowDraft: allowDraft || useAuthorDrafts,
+        seed: hashString(`daily:${puzzleNumber}`),
+      });
+      if (!picked.items.length) {
+        showMessage("No puzzle today", loaded.message);
+        return;
+      }
+      items = picked.items;
     }
-    items = loaded.items;
   }
 
   const playerId = getPlayerId();
