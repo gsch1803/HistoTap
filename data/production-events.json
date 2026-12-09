@@ -1347,33 +1347,33 @@
   },
   {
     "id": "prod-life-of-jesus-beginning-of-christianity",
-    "event": "Date the beginning of Christianity, founded on the life and death of Jesus.",
-    "hint": "",
+    "event": "Date the birth of Jesus, traditionally marked as the start of the Common Era.",
+    "hint": "Scholarly estimate; a few years before 1 CE",
     "answer": {
-      "amount": 30,
-      "unit": "CE",
-      "label": "~30 CE"
+      "amount": 4,
+      "unit": "BCE",
+      "label": "~4 BCE"
     },
     "era": "postclassical_early",
     "difficulty": "easy",
     "type": "religion",
     "region": "Asia",
     "emoji": "✝️",
-    "story": "A Jewish teacher in Roman Judea gathered followers who proclaimed him risen. Their movement, at first tiny, became a world religion that remade empires, calendars, and moral imagination.",
+    "story": "Most historians place Jesus's birth a few years before 1 CE, late in the reign of Herod the Great. That approximate date — often given as about 4 BCE — anchors the calendar era later named for him.",
     "source": {
-      "title": "Jesus — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Jesus"
+      "title": "Date of birth of Jesus — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Date_of_birth_of_Jesus"
     },
     "status": "verified",
     "image": {
       "src": "media/events/evt-jesus-christianity.jpg",
-      "alt": "Date the beginning of Christianity, founded on the life and death of Jesus.",
+      "alt": "Date the birth of Jesus, traditionally marked as the start of the Common Era.",
       "credit": "Wikipedia — Jesus"
     },
     "importance": 5,
     "popularity": 5,
     "phrasing": "revised",
-    "productionTitle": "Life of Jesus / beginning of Christianity",
+    "productionTitle": "Birth of Jesus",
     "fromCandidate": "cand-jesus-christianity",
     "fromAcceptedId": "prompt-cand-jesus-christianity",
     "fromEventsId": "evt-jesus-christianity",

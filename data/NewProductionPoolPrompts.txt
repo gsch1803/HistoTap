@@ -39,7 +39,7 @@ Iron smelting becomes widespread | Date the widespread adoption of iron smelting
 John F. Kennedy assassinated | Date the assassination of US President John F. Kennedy. | Shot in Dallas, Texas
 Julius Caesar is assassinated | Date the assassination of Julius Caesar, which led to the end of the Roman Republic. | Killed by senators in Rome
 Korean War begins | Date the start of the Korean War, the first major hot war of the Cold War. | North Korea's invasion of the South
-Life of Jesus / beginning of Christianity | Date Jesus's ministry and death, which founded Christianity as a world religion. | Ministry and death of Jesus
+Birth of Jesus | Date the birth of Jesus, traditionally marked as the start of the Common Era. | Scholarly estimate; a few years before 1 CE
 Louisiana Purchase | Date the Louisiana Purchase, when the US bought France's western territory and doubled in size. | Treaty with France
 Movable-type printing in Europe (Gutenberg) | Date Gutenberg's movable-type printing in Europe, which enabled mass-produced books. | Printing press introduced in Europe
 Napoleon crowns himself emperor | Date Napoleon's coronation as Emperor of the French, which ended the French Republic. | Coronation at Notre-Dame
@@ -202,7 +202,7 @@ Iron smelting becomes widespread | Date the widespread adoption of iron smelting
 John F. Kennedy assassinated | Date the assassination of US President John F. Kennedy. |
 Julius Caesar is assassinated | Date the assassination of Julius Caesar, which led to the end of the Roman Republic. |
 Korean War begins | Date the start of the Korean War, the first major hot war of the Cold War. |
-Life of Jesus / beginning of Christianity | Date the beginning of Christianity, founded on the life and death of Jesus. |
+Birth of Jesus | Date the birth of Jesus, traditionally marked as the start of the Common Era. | Scholarly estimate; a few years before 1 CE
 Louisiana Purchase | Date the Louisiana Purchase, when the US bought France's western territory and doubled in size. |
 Movable-type printing in Europe (Gutenberg) | Date Gutenberg's movable-type printing in Europe, which enabled mass-produced books. |
 Napoleon crowns himself emperor | Date Napoleon's coronation as Emperor of the French, which ended the French Republic. |
