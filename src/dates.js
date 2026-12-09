@@ -158,7 +158,19 @@ export function formatAnswerLabel(answer) {
   } else if (answer.amount != null && answer.unit) {
     s = `${answer.amount} ${answer.unit}`;
   }
-  return displayEraAsBc(cleanAnswerDateLabel(s));
+  let out = displayEraAsBc(cleanAnswerDateLabel(s));
+  // Recover truncated century labels ("~5" from "~5th century BCE") via amount/unit.
+  if (isBareYearToken(out) && answer.amount != null && answer.unit) {
+    const unit = String(answer.unit);
+    const rebuilt = `${String(s).trim().startsWith("~") ? "~" : ""}${answer.amount} ${unit}`;
+    out = displayEraAsBc(cleanAnswerDateLabel(rebuilt));
+  }
+  return out;
+}
+
+/** True when a cleaned label is only a short number with no era/unit. */
+function isBareYearToken(s) {
+  return /^~?\d{1,3}$/.test(String(s || "").trim());
 }
 
 /**

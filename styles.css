@@ -391,6 +391,17 @@ body {
   font-weight: 600;
 }
 
+/* Reveal header only — nudge down + bold; keep the prompt where it is. */
+.screen-reveal .round-header {
+  margin-bottom: 0.2rem;
+}
+
+.screen-reveal .round-label {
+  margin-top: 0.35rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--ink) 72%, var(--muted));
+}
+
 .round-meta {
   margin: 0;
   flex: 0 0 auto;

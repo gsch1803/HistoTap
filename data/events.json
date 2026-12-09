@@ -10079,7 +10079,7 @@
     "answer": {
       "amount": 500,
       "unit": "BCE",
-      "label": "~5"
+      "label": "~500 BC"
     },
     "era": "ancient_late",
     "difficulty": "medium",
@@ -11361,7 +11361,7 @@
     "answer": {
       "amount": 500,
       "unit": "BCE",
-      "label": "~5"
+      "label": "~500 BC"
     },
     "era": "ancient_late",
     "difficulty": "hard",
