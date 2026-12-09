@@ -1,0 +1,738 @@
+{
+  "exportedAt": "2026-12-08T03:00:17.522776+00:00",
+  "ratings": {
+    "prompt-cand-earth-forms": -1,
+    "prompt-cand-origin-of-life": -1,
+    "prompt-cand-eukaryotes": -1,
+    "prompt-cand-ediacaran-multicellular": 1,
+    "prompt-cand-cambrian-explosion": -1,
+    "prompt-cand-land-plants": -1,
+    "prompt-cand-animals-on-land": 1,
+    "prompt-cand-tetrapods": -1,
+    "prompt-cand-end-permian": -1,
+    "prompt-cand-homo-sapiens": -1,
+    "prompt-cand-out-of-africa": -1,
+    "prompt-cand-agriculture": -1,
+    "prompt-cand-writing": 1,
+    "prompt-cand-axial-buddha": 1,
+    "prompt-cand-axial-confucius": 1,
+    "prompt-cand-persian-empire": 1,
+    "prompt-cand-classical-athens-democracy": 1,
+    "prompt-cand-alexander": 1,
+    "prompt-cand-qin-unify-china": 1
+  },
+  "liked": [
+    {
+      "id": "prompt-cand-ediacaran-multicellular",
+      "eventId": "cand-ediacaran-multicellular",
+      "eventTitle": "Large multicellular life (Ediacaran biota)",
+      "prompt": "Large multicellular life appears in the Ediacaran, bridging earlier microbes to later animal ecosystems.",
+      "significance": "First widespread large multicellular organisms; bridge to animal ecosystems.",
+      "answer": {
+        "amount": 575,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 2,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-animals-on-land",
+      "eventId": "cand-animals-on-land",
+      "eventTitle": "Animals permanently colonize land",
+      "prompt": "Animals permanently colonize land, bringing food webs out of the water onto the continents.",
+      "significance": "Food webs leave the water; continents become living ecosystems.",
+      "answer": {
+        "amount": 425,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-writing",
+      "eventId": "cand-writing",
+      "eventTitle": "Writing is invented",
+      "prompt": "Writing is invented, making records, law, literature, and lasting administration possible.",
+      "significance": "Records, law, literature, and cumulative administration become possible.",
+      "answer": {
+        "amount": 3200,
+        "unit": "BCE"
+      },
+      "era": "ancient_early",
+      "type": "science_tech",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "invention",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-axial-buddha",
+      "eventId": "cand-axial-buddha",
+      "eventTitle": "Buddhism founded (Buddha's teaching career)",
+      "prompt": "The Buddha's teaching career founds Buddhism, beginning a major world religion that reshapes Asia.",
+      "significance": "One of the world's major religions/philosophies begins; reshapes Asia.",
+      "answer": {
+        "amount": 500,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "religion",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-axial-confucius",
+      "eventId": "cand-axial-confucius",
+      "eventTitle": "Confucian tradition takes shape",
+      "prompt": "The Confucian tradition takes shape as an ethical-political system that structures East Asian governance for millennia.",
+      "significance": "Ethical-political system that structures East Asian governance for millennia.",
+      "answer": {
+        "amount": 500,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-persian-empire",
+      "eventId": "cand-persian-empire",
+      "eventTitle": "Achaemenid Persian Empire",
+      "prompt": "The Achaemenid Persian Empire becomes the first super-regional empire spanning three continents and a model of imperial administration.",
+      "significance": "First super-regional empire spanning three continents; model of imperial administration.",
+      "answer": {
+        "amount": 550,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-classical-athens-democracy",
+      "eventId": "cand-classical-athens-democracy",
+      "eventTitle": "Classical Athenian democracy",
+      "prompt": "Classical Athenian democracy becomes an influential experiment in citizen self-rule and lasting political vocabulary.",
+      "significance": "Influential experiment in citizen self-rule; lasting political vocabulary.",
+      "answer": {
+        "amount": 508,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "decree_reform",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-alexander",
+      "eventId": "cand-alexander",
+      "eventTitle": "Alexander's conquests / Hellenistic world",
+      "prompt": "Alexander's conquests create a Hellenistic world that spreads Greek political and cultural influence across Egypt and Asia.",
+      "significance": "Greek political-cultural sphere spreads across Egypt and Asia.",
+      "answer": {
+        "amount": 323,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "battle",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "high",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-qin-unify-china",
+      "eventId": "cand-qin-unify-china",
+      "eventTitle": "Qin unifies China",
+      "prompt": "Qin unifies China and creates the imperial Chinese state template of standardization and central rule.",
+      "significance": "Creates the imperial Chinese state template (standardization, central rule).",
+      "answer": {
+        "amount": 221,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    }
+  ],
+  "disliked": [
+    {
+      "id": "prompt-cand-earth-forms",
+      "eventId": "cand-earth-forms",
+      "eventTitle": "Earth accretes as a planet",
+      "prompt": "Earth accretes as a planet, establishing the home world for all known life.",
+      "significance": "Establishes the home world for all known life.",
+      "answer": {
+        "amount": 4.54,
+        "unit": "bya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-origin-of-life",
+      "eventId": "cand-origin-of-life",
+      "eventTitle": "Origin of life on Earth",
+      "prompt": "Life begins on Earth, and every organism afterward descends from that transition to biology.",
+      "significance": "Life begins; every organism afterward descends from this transition to biology.",
+      "answer": {
+        "amount": 3.8,
+        "unit": "bya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-eukaryotes",
+      "eventId": "cand-eukaryotes",
+      "eventTitle": "Rise of eukaryotic cells",
+      "prompt": "Eukaryotic cells arise with nuclei, forming the cellular basis of animals, plants, and fungi.",
+      "significance": "Nucleated complex cells appear - the cellular basis of animals, plants, and fungi.",
+      "answer": {
+        "amount": 1.5,
+        "unit": "bya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-cambrian-explosion",
+      "eventId": "cand-cambrian-explosion",
+      "eventTitle": "Cambrian explosion of animal body plans",
+      "prompt": "The Cambrian explosion fills the seas with most major animal body plans, founding animal diversity.",
+      "significance": "Most major animal designs appear in the seas - foundation of animal diversity.",
+      "answer": {
+        "amount": 540,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-land-plants",
+      "eventId": "cand-land-plants",
+      "eventTitle": "Plants colonize land",
+      "prompt": "Plants colonize land, greening the continents and beginning soils, carbon cycles, and land habitats.",
+      "significance": "Continents green; soils, carbon cycles, and land habitats begin.",
+      "answer": {
+        "amount": 470,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-tetrapods",
+      "eventId": "cand-tetrapods",
+      "eventTitle": "Vertebrates move onto land (tetrapods)",
+      "prompt": "Tetrapods move onto land as limbed vertebrates leave full-time aquatic life, ancestral to amphibians, reptiles, birds, and mammals.",
+      "significance": "Limbed vertebrates leave full-time aquatic life - ancestors of amphibians, reptiles, birds, mammals.",
+      "answer": {
+        "amount": 375,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-end-permian",
+      "eventId": "cand-end-permian",
+      "eventTitle": "End-Permian mass extinction",
+      "prompt": "The end-Permian mass extinction causes the largest known die-off and resets Earth life before dinosaurs and mammals rise.",
+      "significance": "Largest known die-off; resets Earth life before dinosaurs and mammals rise.",
+      "answer": {
+        "amount": 252,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-homo-sapiens",
+      "eventId": "cand-homo-sapiens",
+      "eventTitle": "Anatomically modern Homo sapiens appear",
+      "prompt": "Anatomically modern Homo sapiens appear in Africa, beginning our species and the ancestry of all living humans.",
+      "significance": "Our species begins in Africa - ancestor of all living humans.",
+      "answer": {
+        "amount": 300,
+        "unit": "kya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-out-of-africa",
+      "eventId": "cand-out-of-africa",
+      "eventTitle": "Modern humans expand out of Africa",
+      "prompt": "Modern humans expand out of Africa in the founding migration that peoples Eurasia and beyond.",
+      "significance": "Founding migration for most non-African ancestry; peopling of Eurasia and beyond.",
+      "answer": {
+        "amount": 70,
+        "unit": "kya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-agriculture",
+      "eventId": "cand-agriculture",
+      "eventTitle": "Agricultural revolution begins",
+      "prompt": "The agricultural revolution begins as food production enables villages, states, and dense civilizations.",
+      "significance": "Food production enables villages, states, and dense civilizations.",
+      "answer": {
+        "amount": 10000,
+        "unit": "BCE"
+      },
+      "era": "ancient_early",
+      "type": "politics",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    }
+  ],
+  "counts": {
+    "likes": 9,
+    "dislikes": 10,
+    "rated": 19,
+    "total": 86
+  },
+  "profile": {
+    "updatedAt": "2026-12-08T03:00:17.522776+00:00",
+    "counts": {
+      "likes": 9,
+      "dislikes": 10
+    },
+    "likedFacets": {
+      "phrasing": {
+        "natural_origin": 2,
+        "invention": 1,
+        "founding": 4,
+        "decree_reform": 1,
+        "battle": 1
+      },
+      "type": {
+        "natural_history": 2,
+        "science_tech": 1,
+        "religion": 1,
+        "politics": 5
+      },
+      "era": {
+        "prehistory": 2,
+        "ancient_early": 1,
+        "ancient_late": 6
+      },
+      "region": {
+        "Global": 3,
+        "Asia": 5,
+        "Europe": 1
+      },
+      "importance": {
+        "5": 9
+      },
+      "popularity": {
+        "2": 1,
+        "3": 1,
+        "5": 4,
+        "4": 3
+      },
+      "voice": {
+        "mixed": 9
+      },
+      "nounDensity": {
+        "low": 4,
+        "medium": 4,
+        "high": 1
+      },
+      "length": {
+        "short": 7,
+        "medium": 2
+      },
+      "hook": {
+        "consequence": 9
+      },
+      "lead": {
+        "llm_merged_sentence": 9
+      }
+    },
+    "dislikedFacets": {
+      "phrasing": {
+        "natural_origin": 9,
+        "founding": 1
+      },
+      "type": {
+        "natural_history": 9,
+        "politics": 1
+      },
+      "era": {
+        "prehistory": 9,
+        "ancient_early": 1
+      },
+      "region": {
+        "Global": 8,
+        "Africa": 2
+      },
+      "importance": {
+        "5": 10
+      },
+      "popularity": {
+        "5": 4,
+        "3": 2,
+        "4": 4
+      },
+      "voice": {
+        "mixed": 10
+      },
+      "nounDensity": {
+        "low": 8,
+        "medium": 2
+      },
+      "length": {
+        "short": 7,
+        "medium": 3
+      },
+      "hook": {
+        "consequence": 10
+      },
+      "lead": {
+        "llm_merged_sentence": 10
+      }
+    },
+    "prefer": [
+      "phrasing:founding",
+      "nounDensity:medium",
+      "type:politics",
+      "region:Asia",
+      "era:ancient_late"
+    ],
+    "avoid": [
+      "phrasing:natural_origin",
+      "nounDensity:low",
+      "type:natural_history",
+      "region:Global",
+      "region:Africa",
+      "era:prehistory"
+    ],
+    "preferPhrasings": [
+      "founding"
+    ],
+    "avoidPhrasings": [
+      "natural_origin"
+    ],
+    "guidance": [
+      "Prefer phrasings: founding",
+      "Avoid phrasings: natural_origin",
+      "Prefer: nounDensity:medium, type:politics, region:Asia, era:ancient_late",
+      "Avoid: nounDensity:low, type:natural_history, region:Global, region:Africa, era:prehistory"
+    ],
+    "likedPromptIds": [
+      "prompt-cand-ediacaran-multicellular",
+      "prompt-cand-animals-on-land",
+      "prompt-cand-writing",
+      "prompt-cand-axial-buddha",
+      "prompt-cand-axial-confucius",
+      "prompt-cand-persian-empire",
+      "prompt-cand-classical-athens-democracy",
+      "prompt-cand-alexander",
+      "prompt-cand-qin-unify-china"
+    ],
+    "dislikedPromptIds": [
+      "prompt-cand-earth-forms",
+      "prompt-cand-origin-of-life",
+      "prompt-cand-eukaryotes",
+      "prompt-cand-cambrian-explosion",
+      "prompt-cand-land-plants",
+      "prompt-cand-tetrapods",
+      "prompt-cand-end-permian",
+      "prompt-cand-homo-sapiens",
+      "prompt-cand-out-of-africa",
+      "prompt-cand-agriculture"
+    ],
+    "likedPromptExamples": [
+      "Large multicellular life appears in the Ediacaran, bridging earlier microbes to later animal ecosystems.",
+      "Animals permanently colonize land, bringing food webs out of the water onto the continents.",
+      "Writing is invented, making records, law, literature, and lasting administration possible.",
+      "The Buddha's teaching career founds Buddhism, beginning a major world religion that reshapes Asia.",
+      "The Confucian tradition takes shape as an ethical-political system that structures East Asian governance for millennia.",
+      "The Achaemenid Persian Empire becomes the first super-regional empire spanning three continents and a model of imperial administration.",
+      "Classical Athenian democracy becomes an influential experiment in citizen self-rule and lasting political vocabulary.",
+      "Alexander's conquests create a Hellenistic world that spreads Greek political and cultural influence across Egypt and Asia."
+    ],
+    "dislikedPromptExamples": [
+      "Earth accretes as a planet, establishing the home world for all known life.",
+      "Life begins on Earth, and every organism afterward descends from that transition to biology.",
+      "Eukaryotic cells arise with nuclei, forming the cellular basis of animals, plants, and fungi.",
+      "The Cambrian explosion fills the seas with most major animal body plans, founding animal diversity.",
+      "Plants colonize land, greening the continents and beginning soils, carbon cycles, and land habitats.",
+      "Tetrapods move onto land as limbed vertebrates leave full-time aquatic life, ancestral to amphibians, reptiles, birds, and mammals.",
+      "The end-Permian mass extinction causes the largest known die-off and resets Earth life before dinosaurs and mammals rise.",
+      "Anatomically modern Homo sapiens appear in Africa, beginning our species and the ancestry of all living humans."
+    ]
+  }
+}

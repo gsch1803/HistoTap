@@ -1,0 +1,164 @@
+# HistoTap
+
+A MapTap-style **daily history date-guessing game**. Each day every player gets the same five historical events, places each guess on a timeline, scores 0–100 accuracy per round (weighted by difficulty: Easy 1× / Medium 2× / Hard 3×), reads a short sourced story, and finishes with a total out of **1000** plus a shareable result.
+
+Static site only — vanilla HTML/CSS/JS (ES modules). No framework, bundler, build step, or npm runtime dependencies. Drop the folder on Netlify Drop or GitHub Pages.
+
+## Run locally
+
+ES modules require a static server (opening `index.html` as a `file://` URL will fail to fetch JSON).
+
+```bash
+# from this folder
+python -m http.server 8080
+# or: npx --yes serve -l 8080
+```
+
+Then open `http://localhost:8080`.
+
+### Dev query params
+
+| Param | Effect |
+| --- | --- |
+| `?puzzle=N` | Play puzzle number N; `presentYear` becomes the year of that puzzle’s calendar date |
+| `?dev=1` | Allow `status: "draft"` events (needed while seed data is still draft) |
+| `?author=1` | Also apply **browser author drafts** from the studio (localStorage) |
+| `?reset=1` | Clear player keys, deal a **new random lineup**, set `?random=1&seed=…` (does **not** wipe author drafts) |
+| `?random=1&seed=N` | Play a seeded random five-round deal (eras + difficulty pattern) |
+| `?mockstats=1` | Use a fake bell-shaped score distribution for the results chart |
+
+Fresh random run: `http://localhost:8080/?dev=1&mockstats=1&reset=1`  
+Fixed day example: `http://localhost:8080/?dev=1&puzzle=1&mockstats=1&reset=1`
+
+### Author studio (refine future games)
+
+Open **`/author.html`** while the static server is running:
+
+`http://localhost:8080/author.html`
+
+- Pick any puzzle # (future dates included) and edit **prompts**, **anecdotes**, **image paths**, and which event sits in each round.
+- **Save browser draft** as often as you like (survives `?reset=1`).
+- **Playtest** jumps to `/?dev=1&puzzle=N&author=1&reset=1`.
+- When happy, **Export `overrides.json`** → replace `data/overrides.json`. Put custom images under `media/events/` and point `image.src` at them.
+- Optional **schedule patch** export merges new/future puzzle slots into `data/schedule.json`.
+
+Committed overrides always apply in play. Browser drafts apply only with `?author=1` (or Playtest).
+
+## Draft vs verified
+
+All seed events ship as `"status": "draft"` until fact-checked. **Only `verified` items may appear in production scheduling.**
+
+- Without `?dev=1`, if today’s scheduled items are still drafts (or missing), the site shows a friendly **“No puzzle today”** message.
+- With `?dev=1`, drafts are playable so you can test the UX while editing copy and dates.
+
+Mark an item `"verified"` in `data/events.json` only after checking the date, story, and source URL.
+
+## Validate & test
+
+```bash
+node scripts/validate.mjs --allow-draft   # while seeds are draft
+node scripts/validate.mjs                 # production: rejects scheduled drafts
+node --test
+```
+
+The validator checks unique ids, required fields, units/eras/difficulties/types, that each answer falls in its labeled era (half-open boundaries, reference year 2026), schedule completeness (one item per era, difficulty order easy/easy/medium/hard/hard), and warns on blacklisted emojis and story/source issues.
+
+## Add events & schedule puzzles
+
+1. Append an object to `data/events.json` using the schema below.
+2. Keep **stable never-changing `id`s**.
+3. Assign exactly one era; membership uses half-open calendar intervals (see below).
+4. Put five ids (already in play order) under the puzzle number in `data/schedule.json`.
+5. Difficulty order **must** be: easy, easy, medium, hard, hard — one item per era.
+6. Run `node scripts/validate.mjs` (add `--allow-draft` while drafting).
+
+### Event schema
+
+```json
+{
+  "id": "rome-founding",
+  "event": "Traditional founding of the city of Rome",
+  "answer": { "amount": 753, "unit": "BCE" },
+  "era": "ancient_late",
+  "difficulty": "easy",
+  "type": "politics",
+  "region": "Europe",
+  "emoji": "📜",
+  "image": {
+    "src": "media/events/rome-founding.jpg",
+    "alt": "Capitoline Wolf sculpture",
+    "credit": "Wikimedia Commons"
+  },
+  "story": "40–60 word anecdote with one concrete detail",
+  "source": { "title": "…", "url": "https://…" },
+  "status": "draft"
+}
+```
+
+Optional `image` is shown only on the **reveal** screen (`loading="lazy"`). Seed images are the Wikipedia **page image** for each event’s source article (refresh with `python scripts/fetch_wiki_pageimages.py`). Keep files under `media/events/` as compressed JPEGs. Without `image`, the emoji fallback is used. Do **not** embed image bytes in `events.json`.
+
+`unit` is one of `CE` | `BCE` | `kya` | `mya` | `bya`. There is **no year 0**: 1 BCE is followed by 1 CE.
+
+### Eras (half-open)
+
+Evaluated on absolute calendar position with fixed reference year **2026** for validation:
+
+| Era | Interval |
+| --- | --- |
+| `prehistory` | older than 12,000 BCE |
+| `ancient_early` | [12,000 BCE, 2,000 BCE) |
+| `ancient_late` | [2,000 BCE, 1 CE) |
+| `postclassical_early` | [1 CE, 1000 CE) |
+| `recent` | [1000 CE, today] |
+
+## Deploy
+
+1. Set `GAME_URL` in `src/config.js` to your real public URL (it is a placeholder today: `https://example.com/histotap`).
+2. Mark scheduled events `verified` when ready; remove reliance on `?dev=1`.
+3. Upload the whole folder:
+   - **Netlify Drop**: drag the folder onto [https://app.netlify.com/drop](https://app.netlify.com/drop)
+   - **GitHub Pages**: push the folder contents and enable Pages from the branch root (or `/docs`)
+
+Relative paths only — no absolute site root required.
+
+## Config already decided
+
+- `GAME_NAME` = `"HistoTap"`
+- `GAME_URL` = placeholder — swap at deploy
+- `EPOCH_DATE` = 2026-12-07 (puzzle #1)
+- localStorage keys: `histotap:v1:…`
+
+## Scoring (v2)
+
+Absolute error in years (not relative to the timeline span). Piecewise by scale:
+
+**Modern / calendar (back to ~4000 BCE):** linear exact→100 to 10y→90 (so 5y→95), then log through 100y→70 to 1000y→10.
+
+**Deeper eras** use the same shape with different anchors in `SCORE_SCALES` (`mid`, `deep_kya`, `deep_mya`). Deep time example: 1 my off → 99, 100 my off → 10. Those deeper curves are provisional and meant to be tuned.
+
+## Future backend contract (not built)
+
+`src/stats.js` defines a provider interface:
+
+- `submitResult(record)` — fire-and-forget after each round
+- `getDistribution(puzzleNumber)` → `{ buckets: number[], count: number } | null`
+
+Default provider is a no-op (`null` → UI shows “Global stats coming soon”). Intended HTTP shape later:
+
+- `POST /api/results` — body:  
+  `{ playerId, puzzleNumber, itemId, guessYearsAgo, score, scoreVersion, timestamp }`
+- `GET /api/distribution?puzzle=N` — `{ buckets: number[20], count: number }`  
+  (50-point buckets covering totals 0–1000)
+
+Anonymous `playerId` (UUID) is created on first load and stored locally. Puzzle numbers and stable item ids are the join keys for any future leaderboard.
+
+## Architecture notes
+
+| Module | Role |
+| --- | --- |
+| `src/scoring.js`, `src/range.js` | Pure, DOM-free (runnable in Node) |
+| `src/storage.js` | **Only** module that touches `localStorage` |
+| `src/stats.js` | Provider interface + noop / mock |
+| `src/ui/*` | Screens and slider |
+
+Do not add accounts, ads, analytics, archives, hard mode, or leaderboards in v1.

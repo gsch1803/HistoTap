@@ -1,0 +1,1813 @@
+{
+  "version": 1,
+  "purpose": "batch2 event candidates for prompt writer",
+  "generatedAt": "2026-12-08T17:32:44.930Z",
+  "count": 100,
+  "difficultyTargets": {
+    "easy": 34,
+    "medium": 40,
+    "hard": 26
+  },
+  "events": [
+    {
+      "id": "cand2-ozone-layer",
+      "title": "Protective ozone layer forms",
+      "significance": "Blocks lethal UV and makes land surfaces habitable for complex life.",
+      "when": {
+        "amount": 600,
+        "unit": "mya",
+        "label": "~600 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "natural_origin",
+      "proposedDifficulty": "hard",
+      "stakes": "enables_land_life"
+    },
+    {
+      "id": "cand2-end-ordovician-extinction",
+      "title": "End-Ordovician mass extinction",
+      "significance": "One of the Big Five die-offs empties early ocean ecosystems before land vertebrates exist.",
+      "when": {
+        "amount": 445,
+        "unit": "mya",
+        "label": "~445 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "proposedDifficulty": "hard",
+      "stakes": "resets_biosphere"
+    },
+    {
+      "id": "cand2-end-devonian-extinction",
+      "title": "Late Devonian extinctions",
+      "significance": "Reef and marine communities collapse in a prolonged crisis that reshapes early vertebrate life.",
+      "when": {
+        "amount": 372,
+        "unit": "mya",
+        "label": "~372 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "proposedDifficulty": "hard",
+      "stakes": "resets_marine_life"
+    },
+    {
+      "id": "cand2-pangea-assembles",
+      "title": "Supercontinent Pangaea assembles",
+      "significance": "Nearly all landmasses fuse, remaking climate, ocean circulation, and evolutionary isolation.",
+      "when": {
+        "amount": 335,
+        "unit": "mya",
+        "label": "~335 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "proposedDifficulty": "medium",
+      "stakes": "rewires_geography"
+    },
+    {
+      "id": "cand2-end-triassic-extinction",
+      "title": "End-Triassic mass extinction",
+      "significance": "A major die-off clears ecological space that dinosaurs later dominate.",
+      "when": {
+        "amount": 201,
+        "unit": "mya",
+        "label": "~201 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "proposedDifficulty": "hard",
+      "stakes": "opens_dinosaur_age"
+    },
+    {
+      "id": "cand2-birds-evolve",
+      "title": "Birds evolve from dinosaurs",
+      "significance": "Feathered theropods become flying birds, founding the only dinosaur lineage that survives today.",
+      "when": {
+        "amount": 150,
+        "unit": "mya",
+        "label": "~150 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "proposedDifficulty": "medium",
+      "stakes": "founding_lineage"
+    },
+    {
+      "id": "cand2-pangea-breaks",
+      "title": "Pangaea breaks apart",
+      "significance": "The supercontinent rifts open, starting the Atlantic and isolating faunas on drifting continents.",
+      "when": {
+        "amount": 175,
+        "unit": "mya",
+        "label": "~175 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "proposedDifficulty": "medium",
+      "stakes": "opens_oceans"
+    },
+    {
+      "id": "cand2-antarctic-ice-sheet",
+      "title": "Antarctic ice sheet forms",
+      "significance": "A permanent polar ice cap locks water and cools Earth into the modern icehouse climate.",
+      "when": {
+        "amount": 34,
+        "unit": "mya",
+        "label": "~34 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "natural_origin",
+      "proposedDifficulty": "hard",
+      "stakes": "sets_icehouse_climate"
+    },
+    {
+      "id": "cand2-hominin-bipedalism",
+      "title": "Hominins become habitual bipeds",
+      "significance": "Upright walking frees the hands and marks a defining shift on the human evolutionary line.",
+      "when": {
+        "amount": 6,
+        "unit": "mya",
+        "label": "~6 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "proposedDifficulty": "medium",
+      "stakes": "defines_hominins"
+    },
+    {
+      "id": "cand2-stone-tools-oldowan",
+      "title": "Earliest stone tools appear",
+      "significance": "Deliberate flaked tools begin a technological tradition that multiplies human ecological power.",
+      "when": {
+        "amount": 3.3,
+        "unit": "mya",
+        "label": "~3.3 million years ago"
+      },
+      "era": "prehistory",
+      "type": "science_tech",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "proposedDifficulty": "medium",
+      "stakes": "starts_technology"
+    },
+    {
+      "id": "cand2-neanderthals-appear",
+      "title": "Neanderthals emerge in Eurasia",
+      "significance": "A sister human species adapts to Ice Age Europe and West Asia before later contact with sapiens.",
+      "when": {
+        "amount": 400,
+        "unit": "kya",
+        "label": "~400,000 years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "proposedDifficulty": "medium",
+      "stakes": "sister_species"
+    },
+    {
+      "id": "cand2-peopling-australia",
+      "title": "Humans reach Sahul",
+      "significance": "People cross open water to Australia–New Guinea, settling a continent isolated for ages.",
+      "when": {
+        "amount": 50,
+        "unit": "kya",
+        "label": "~50,000 years ago"
+      },
+      "era": "prehistory",
+      "type": "exploration",
+      "region": "Oceania",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "discovery",
+      "proposedDifficulty": "medium",
+      "stakes": "settles_continent"
+    },
+    {
+      "id": "cand2-last-neanderthals",
+      "title": "Last Neanderthal populations vanish",
+      "significance": "Our closest extinct relatives disappear, leaving sapiens as the sole surviving human species.",
+      "when": {
+        "amount": 40,
+        "unit": "kya",
+        "label": "~40,000 years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "catastrophe",
+      "proposedDifficulty": "medium",
+      "stakes": "sole_survivor"
+    },
+    {
+      "id": "cand2-peopling-americas",
+      "title": "Humans enter the Americas",
+      "significance": "People cross into the Western Hemisphere and begin peopling two continents.",
+      "when": {
+        "amount": 16,
+        "unit": "kya",
+        "label": "~16,000 years ago"
+      },
+      "era": "prehistory",
+      "type": "exploration",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "discovery",
+      "proposedDifficulty": "easy",
+      "stakes": "settles_hemisphere"
+    },
+    {
+      "id": "cand2-younger-dryas",
+      "title": "Younger Dryas cold snap",
+      "significance": "Abrupt near-glacial cooling interrupts warming and stresses late Ice Age human societies.",
+      "when": {
+        "amount": 12.9,
+        "unit": "kya",
+        "label": "~12,900 years ago"
+      },
+      "era": "ancient_early",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "proposedDifficulty": "hard",
+      "stakes": "abrupt_climate_shock"
+    },
+    {
+      "id": "cand2-bantu-expansion",
+      "title": "Bantu expansion begins",
+      "significance": "Farming and iron-using peoples expand across much of sub-Saharan Africa, reshaping languages and demography.",
+      "when": {
+        "amount": 3000,
+        "unit": "BCE",
+        "label": "~3000 BCE onward"
+      },
+      "era": "ancient_early",
+      "type": "politics",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "proposedDifficulty": "hard",
+      "stakes": "remakes_africa"
+    },
+    {
+      "id": "cand2-wheat-domestication",
+      "title": "Wheat is domesticated",
+      "significance": "A staple cereal is tamed in the Fertile Crescent, anchoring early farming that feeds later states.",
+      "when": {
+        "amount": 8500,
+        "unit": "BCE",
+        "label": "~8500 BCE"
+      },
+      "era": "ancient_early",
+      "type": "economy",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "proposedDifficulty": "medium",
+      "stakes": "staples_civilization"
+    },
+    {
+      "id": "cand2-rice-domestication",
+      "title": "Rice is domesticated",
+      "significance": "Domesticated rice becomes the caloric foundation for dense populations across East and South Asia.",
+      "when": {
+        "amount": 7000,
+        "unit": "BCE",
+        "label": "~7000 BCE"
+      },
+      "era": "ancient_early",
+      "type": "economy",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "proposedDifficulty": "medium",
+      "stakes": "feeds_asia"
+    },
+    {
+      "id": "cand2-maize-domestication",
+      "title": "Maize is domesticated",
+      "significance": "Teosinte is turned into maize, the crop that later sustains Mesoamerican cities and empires.",
+      "when": {
+        "amount": 7000,
+        "unit": "BCE",
+        "label": "~7000 BCE"
+      },
+      "era": "ancient_early",
+      "type": "economy",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "proposedDifficulty": "medium",
+      "stakes": "feeds_americas"
+    },
+    {
+      "id": "cand2-cattle-domestication",
+      "title": "Cattle are domesticated",
+      "significance": "Domestic cattle supply meat, milk, labor, and wealth that transform pastoral and farming societies.",
+      "when": {
+        "amount": 8500,
+        "unit": "BCE",
+        "label": "~8500 BCE"
+      },
+      "era": "ancient_early",
+      "type": "economy",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "proposedDifficulty": "medium",
+      "stakes": "animal_power_wealth"
+    },
+    {
+      "id": "cand2-egyptian-unification",
+      "title": "Egypt unifies as one kingdom",
+      "significance": "Upper and Lower Egypt fuse into a durable Nile state that invents pharaonic kingship.",
+      "when": {
+        "amount": 3100,
+        "unit": "BCE",
+        "label": "~3100 BCE"
+      },
+      "era": "ancient_early",
+      "type": "politics",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "proposedDifficulty": "easy",
+      "stakes": "first_durable_state"
+    },
+    {
+      "id": "cand2-indus-script",
+      "title": "Indus cities invent a script",
+      "significance": "Harappan urban civilization records signs on seals, showing complex administration in South Asia.",
+      "when": {
+        "amount": 2600,
+        "unit": "BCE",
+        "label": "~2600 BCE"
+      },
+      "era": "ancient_early",
+      "type": "science_tech",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "invention",
+      "proposedDifficulty": "hard",
+      "stakes": "urban_administration"
+    },
+    {
+      "id": "cand2-minoan-thera",
+      "title": "Thera volcano devastates the Aegean",
+      "significance": "A colossal eruption wrecks Minoan networks and becomes one of antiquity’s defining natural disasters.",
+      "when": {
+        "amount": 1600,
+        "unit": "BCE",
+        "label": "~1600 BCE"
+      },
+      "era": "ancient_late",
+      "type": "disaster",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "proposedDifficulty": "hard",
+      "stakes": "destroys_network"
+    },
+    {
+      "id": "cand2-bronze-age-collapse",
+      "title": "Late Bronze Age collapse",
+      "significance": "Palace states from Greece to the Levant fall together, ending an interconnected eastern Mediterranean order.",
+      "when": {
+        "amount": 1177,
+        "unit": "BCE",
+        "label": "~1200–1150 BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "proposedDifficulty": "hard",
+      "stakes": "ends_palace_age"
+    },
+    {
+      "id": "cand2-kushite-egypt",
+      "title": "Kushite kings rule Egypt",
+      "significance": "Nubian pharaohs of the Twenty-Fifth Dynasty reunite Egypt under African imperial power.",
+      "when": {
+        "amount": 744,
+        "unit": "BCE",
+        "label": "~744 BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "named_actor",
+      "proposedDifficulty": "hard",
+      "stakes": "african_imperial_peak"
+    },
+    {
+      "id": "cand2-carthage-founded",
+      "title": "Carthage is founded",
+      "significance": "A Phoenician colony becomes the great West Mediterranean commercial and naval power.",
+      "when": {
+        "amount": 814,
+        "unit": "BCE",
+        "label": "traditional 814 BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "proposedDifficulty": "medium",
+      "stakes": "mediterranean_power"
+    },
+    {
+      "id": "cand2-coinage-lydia",
+      "title": "Coinage is invented",
+      "significance": "Stamped precious-metal coins standardize exchange and remake markets from Anatolia outward.",
+      "when": {
+        "amount": 630,
+        "unit": "BCE",
+        "label": "~630 BCE"
+      },
+      "era": "ancient_late",
+      "type": "economy",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "proposedDifficulty": "medium",
+      "stakes": "standardizes_money"
+    },
+    {
+      "id": "cand2-battle-of-salamis",
+      "title": "Battle of Salamis",
+      "significance": "Greek fleets smash a Persian armada, saving independent city-states and shaping classical Greece.",
+      "when": {
+        "amount": 480,
+        "unit": "BCE",
+        "label": "480 BCE"
+      },
+      "era": "ancient_late",
+      "type": "war",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "battle",
+      "proposedDifficulty": "easy",
+      "stakes": "saves_greece"
+    },
+    {
+      "id": "cand2-maurya-founded",
+      "title": "Mauryan Empire is founded",
+      "significance": "Chandragupta builds the first pan-Indian imperial state spanning much of the subcontinent.",
+      "when": {
+        "amount": 322,
+        "unit": "BCE",
+        "label": "~322 BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "proposedDifficulty": "hard",
+      "stakes": "first_indian_empire"
+    },
+    {
+      "id": "cand2-punic-wars-end",
+      "title": "Rome destroys Carthage",
+      "significance": "Rome ends its greatest rival and becomes the uncontested master of the western Mediterranean.",
+      "when": {
+        "amount": 146,
+        "unit": "BCE",
+        "label": "146 BCE"
+      },
+      "era": "ancient_late",
+      "type": "war",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "battle",
+      "proposedDifficulty": "easy",
+      "stakes": "rome_ascendant"
+    },
+    {
+      "id": "cand2-battle-of-actium",
+      "title": "Battle of Actium",
+      "significance": "Octavian defeats Antony and Cleopatra, ending the Roman Republic’s civil wars and enabling empire.",
+      "when": {
+        "amount": 31,
+        "unit": "BCE",
+        "label": "31 BCE"
+      },
+      "era": "ancient_late",
+      "type": "war",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "battle",
+      "proposedDifficulty": "medium",
+      "stakes": "births_principate"
+    },
+    {
+      "id": "cand2-teutoburg-forest",
+      "title": "Battle of the Teutoburg Forest",
+      "significance": "Germanic forces annihilate three Roman legions, freezing Rome’s permanent expansion east of the Rhine.",
+      "when": {
+        "amount": 9,
+        "unit": "CE",
+        "label": "9 CE"
+      },
+      "era": "postclassical_early",
+      "type": "war",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "battle",
+      "proposedDifficulty": "hard",
+      "stakes": "halts_roman_frontier"
+    },
+    {
+      "id": "cand2-council-of-nicaea",
+      "title": "Council of Nicaea",
+      "significance": "Imperial Christianity defines core doctrine and church structure that shape later Christendom.",
+      "when": {
+        "amount": 325,
+        "unit": "CE",
+        "label": "325 CE"
+      },
+      "era": "postclassical_early",
+      "type": "religion",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "decree_reform",
+      "proposedDifficulty": "medium",
+      "stakes": "defines_orthodoxy"
+    },
+    {
+      "id": "cand2-aksum-christian",
+      "title": "Aksum adopts Christianity",
+      "significance": "An African kingdom becomes one of the earliest Christian states, anchoring a lasting highland church.",
+      "when": {
+        "amount": 330,
+        "unit": "CE",
+        "label": "~330 CE"
+      },
+      "era": "postclassical_early",
+      "type": "religion",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "decree_reform",
+      "proposedDifficulty": "hard",
+      "stakes": "early_christian_state"
+    },
+    {
+      "id": "cand2-battle-of-yarmouk",
+      "title": "Battle of Yarmouk",
+      "significance": "Arab armies defeat Byzantium and open the Levant to the early Islamic caliphate.",
+      "when": {
+        "amount": 636,
+        "unit": "CE",
+        "label": "636 CE"
+      },
+      "era": "postclassical_early",
+      "type": "war",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "battle",
+      "proposedDifficulty": "hard",
+      "stakes": "opens_levant"
+    },
+    {
+      "id": "cand2-sassanian-fall",
+      "title": "Sasanian Empire collapses",
+      "significance": "Arab conquests end the last pre-Islamic Persian empire and remake the Middle East’s political map.",
+      "when": {
+        "amount": 651,
+        "unit": "CE",
+        "label": "651 CE"
+      },
+      "era": "postclassical_early",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "proposedDifficulty": "hard",
+      "stakes": "ends_persian_ancien"
+    },
+    {
+      "id": "cand2-tang-dynasty-founded",
+      "title": "Tang dynasty is founded",
+      "significance": "A new Chinese imperial house opens a cosmopolitan golden age that sets East Asian political models.",
+      "when": {
+        "amount": 618,
+        "unit": "CE",
+        "label": "618 CE"
+      },
+      "era": "postclassical_early",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "proposedDifficulty": "medium",
+      "stakes": "chinese_golden_age"
+    },
+    {
+      "id": "cand2-battle-of-talas",
+      "title": "Battle of Talas",
+      "significance": "Abbasid forces stop Tang expansion in Central Asia and help paper-making knowledge move west.",
+      "when": {
+        "amount": 751,
+        "unit": "CE",
+        "label": "751 CE"
+      },
+      "era": "postclassical_early",
+      "type": "war",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "battle",
+      "proposedDifficulty": "hard",
+      "stakes": "central_asia_pivot"
+    },
+    {
+      "id": "cand2-ghana-empire-peak",
+      "title": "Ghana Empire dominates Sahel trade",
+      "significance": "A West African state controls gold–salt routes that make the Sahel a hub of trans-Saharan wealth.",
+      "when": {
+        "amount": 800,
+        "unit": "CE",
+        "label": "~800 CE peak centuries"
+      },
+      "era": "postclassical_early",
+      "type": "economy",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "proposedDifficulty": "hard",
+      "stakes": "sahel_trade_power"
+    },
+    {
+      "id": "cand2-viking-age-begins",
+      "title": "Viking Age raids begin",
+      "significance": "Norse seafarers hit monasteries and coasts, linking North Atlantic worlds by violence and settlement.",
+      "when": {
+        "amount": 793,
+        "unit": "CE",
+        "label": "793 CE"
+      },
+      "era": "postclassical_early",
+      "type": "war",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "battle",
+      "proposedDifficulty": "easy",
+      "stakes": "north_atlantic_shock"
+    },
+    {
+      "id": "cand2-great-schism",
+      "title": "East–West Christian Schism",
+      "significance": "Rome and Constantinople mutually break communion, splitting Christendom into Catholic and Orthodox churches.",
+      "when": {
+        "amount": 1054,
+        "unit": "CE",
+        "label": "1054 CE"
+      },
+      "era": "recent",
+      "type": "religion",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "decree_reform",
+      "proposedDifficulty": "medium",
+      "stakes": "splits_christendom"
+    },
+    {
+      "id": "cand2-battle-of-manzikert",
+      "title": "Battle of Manzikert",
+      "significance": "Seljuk Turks defeat Byzantium and open Anatolia to lasting Turkic settlement.",
+      "when": {
+        "amount": 1071,
+        "unit": "CE",
+        "label": "1071 CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "battle",
+      "proposedDifficulty": "hard",
+      "stakes": "opens_anatolia"
+    },
+    {
+      "id": "cand2-first-crusade",
+      "title": "First Crusade captures Jerusalem",
+      "significance": "Western armies seize the Holy City, launching centuries of crusading conflict between Latin and Muslim powers.",
+      "when": {
+        "amount": 1099,
+        "unit": "CE",
+        "label": "1099 CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "battle",
+      "proposedDifficulty": "easy",
+      "stakes": "starts_crusades"
+    },
+    {
+      "id": "cand2-mansa-musa-hajj",
+      "title": "Mansa Musa’s pilgrimage",
+      "significance": "Mali’s ruler displays West African gold wealth on the hajj, advertising a Sahel empire to the wider world.",
+      "when": {
+        "amount": 1324,
+        "unit": "CE",
+        "label": "1324 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "named_actor",
+      "proposedDifficulty": "medium",
+      "stakes": "globalizes_mali"
+    },
+    {
+      "id": "cand2-great-zimbabwe-peak",
+      "title": "Great Zimbabwe reaches its peak",
+      "significance": "A stone capital concentrates southern African gold trade and proves indigenous state power inland.",
+      "when": {
+        "amount": 1300,
+        "unit": "CE",
+        "label": "~1300 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "monument",
+      "proposedDifficulty": "hard",
+      "stakes": "southern_african_state"
+    },
+    {
+      "id": "cand2-timur-sack-delhi",
+      "title": "Timur sacks Delhi",
+      "significance": "A Central Asian conqueror devastates the Delhi Sultanate and shows steppe power still remaking Asia.",
+      "when": {
+        "amount": 1398,
+        "unit": "CE",
+        "label": "1398 CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "named_actor",
+      "proposedDifficulty": "hard",
+      "stakes": "steppe_devastation"
+    },
+    {
+      "id": "cand2-zheng-he-voyages",
+      "title": "Zheng He’s treasure fleets sail",
+      "significance": "Ming naval expeditions project Chinese power across the Indian Ocean before later withdrawal.",
+      "when": {
+        "amount": 1405,
+        "unit": "CE",
+        "label": "1405 CE start"
+      },
+      "era": "recent",
+      "type": "exploration",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "named_actor",
+      "proposedDifficulty": "medium",
+      "stakes": "indian_ocean_projection"
+    },
+    {
+      "id": "cand2-fall-of-granada",
+      "title": "Fall of Granada",
+      "significance": "Catholic monarchs end Muslim rule in Iberia and free resources for Atlantic expansion.",
+      "when": {
+        "amount": 1492,
+        "unit": "CE",
+        "label": "1492 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "battle",
+      "proposedDifficulty": "medium",
+      "stakes": "ends_al_andalus"
+    },
+    {
+      "id": "cand2-vasco-da-gama",
+      "title": "Vasco da Gama reaches India",
+      "significance": "A Portuguese fleet opens a direct sea route to Asia, bypassing land empires for spice wealth.",
+      "when": {
+        "amount": 1498,
+        "unit": "CE",
+        "label": "1498 CE"
+      },
+      "era": "recent",
+      "type": "exploration",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "named_actor",
+      "proposedDifficulty": "easy",
+      "stakes": "sea_route_asia"
+    },
+    {
+      "id": "cand2-magellan-circumnavigation",
+      "title": "First circumnavigation of Earth",
+      "significance": "Magellan’s expedition proves the planet can be sailed around and links oceans into one world system.",
+      "when": {
+        "amount": 1522,
+        "unit": "CE",
+        "label": "1522 CE"
+      },
+      "era": "recent",
+      "type": "exploration",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "discovery",
+      "proposedDifficulty": "easy",
+      "stakes": "proves_global_ocean"
+    },
+    {
+      "id": "cand2-cajamarca",
+      "title": "Pizarro captures Atahualpa",
+      "significance": "A small Spanish force seizes the Inca emperor at Cajamarca, unlocking conquest of the Andes.",
+      "when": {
+        "amount": 1532,
+        "unit": "CE",
+        "label": "1532 CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "South America",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "named_actor",
+      "proposedDifficulty": "medium",
+      "stakes": "falls_inca"
+    },
+    {
+      "id": "cand2-copernicus-heliocentrism",
+      "title": "Copernicus publishes heliocentrism",
+      "significance": "Earth is displaced from the cosmic center, launching a revolution in how humans map the heavens.",
+      "when": {
+        "amount": 1543,
+        "unit": "CE",
+        "label": "1543 CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "named_actor",
+      "proposedDifficulty": "easy",
+      "stakes": "rewrites_cosmos"
+    },
+    {
+      "id": "cand2-spanish-armada",
+      "title": "Spanish Armada fails",
+      "significance": "England survives Philip II’s invasion fleet, shifting naval momentum in the Protestant North.",
+      "when": {
+        "amount": 1588,
+        "unit": "CE",
+        "label": "1588 CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "battle",
+      "proposedDifficulty": "easy",
+      "stakes": "naval_turning_point"
+    },
+    {
+      "id": "cand2-tokugawa-begins",
+      "title": "Tokugawa shogunate begins",
+      "significance": "Japan’s last shogunate locks in centuries of internal peace and tightly controlled foreign contact.",
+      "when": {
+        "amount": 1603,
+        "unit": "CE",
+        "label": "1603 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "proposedDifficulty": "medium",
+      "stakes": "pax_tokugawa"
+    },
+    {
+      "id": "cand2-peace-of-westphalia",
+      "title": "Peace of Westphalia",
+      "significance": "Treaties end the Thirty Years’ War and entrench sovereign-state diplomacy in Europe.",
+      "when": {
+        "amount": 1648,
+        "unit": "CE",
+        "label": "1648 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "decree_reform",
+      "proposedDifficulty": "medium",
+      "stakes": "sovereign_state_order"
+    },
+    {
+      "id": "cand2-glorious-revolution",
+      "title": "Glorious Revolution",
+      "significance": "England replaces a king with parliamentary consent, locking in constitutional limits on monarchy.",
+      "when": {
+        "amount": 1688,
+        "unit": "CE",
+        "label": "1688 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "decree_reform",
+      "proposedDifficulty": "medium",
+      "stakes": "constitutional_monarchy"
+    },
+    {
+      "id": "cand2-newton-principia",
+      "title": "Newton publishes the Principia",
+      "significance": "Universal gravitation and laws of motion give classical physics its unifying mathematical frame.",
+      "when": {
+        "amount": 1687,
+        "unit": "CE",
+        "label": "1687 CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "named_actor",
+      "proposedDifficulty": "easy",
+      "stakes": "unifies_physics"
+    },
+    {
+      "id": "cand2-seven-years-war",
+      "title": "Seven Years’ War reshapes empires",
+      "significance": "A global war transfers Canadian and Indian primacy toward Britain and sets the stage for later revolutions.",
+      "when": {
+        "amount": 1763,
+        "unit": "CE",
+        "label": "1763 CE Peace of Paris"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "battle",
+      "proposedDifficulty": "medium",
+      "stakes": "british_imperial_rise"
+    },
+    {
+      "id": "cand2-jenner-vaccination",
+      "title": "Jenner pioneers vaccination",
+      "significance": "Cowpox inoculation against smallpox founds modern vaccination and saves countless lives later.",
+      "when": {
+        "amount": 1796,
+        "unit": "CE",
+        "label": "1796 CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "named_actor",
+      "proposedDifficulty": "easy",
+      "stakes": "founds_vaccines"
+    },
+    {
+      "id": "cand2-suez-canal-opens",
+      "title": "Suez Canal opens",
+      "significance": "A sea-level canal links Mediterranean and Red Sea, shortening Europe–Asia voyages and remaking empire logistics.",
+      "when": {
+        "amount": 1869,
+        "unit": "CE",
+        "label": "1869 CE"
+      },
+      "era": "recent",
+      "type": "economy",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "proposedDifficulty": "easy",
+      "stakes": "shortens_world_routes"
+    },
+    {
+      "id": "cand2-battle-of-waterloo",
+      "title": "Battle of Waterloo",
+      "significance": "Allied armies end Napoleon’s return, closing a generation of European revolutionary wars.",
+      "when": {
+        "amount": 1815,
+        "unit": "CE",
+        "label": "1815 CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "battle",
+      "proposedDifficulty": "easy",
+      "stakes": "ends_napoleon"
+    },
+    {
+      "id": "cand2-congress-of-vienna",
+      "title": "Congress of Vienna",
+      "significance": "Great powers redraw Europe after Napoleon and invent a lasting concert-of-powers diplomacy.",
+      "when": {
+        "amount": 1815,
+        "unit": "CE",
+        "label": "1815 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "decree_reform",
+      "proposedDifficulty": "medium",
+      "stakes": "restores_order"
+    },
+    {
+      "id": "cand2-latin-american-independence",
+      "title": "Spanish American independence wars peak",
+      "significance": "Patriot armies break most of Spain’s American empire into new republics across the hemisphere.",
+      "when": {
+        "amount": 1821,
+        "unit": "CE",
+        "label": "~1821 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "South America",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "proposedDifficulty": "medium",
+      "stakes": "ends_spanish_america"
+    },
+    {
+      "id": "cand2-opium-war",
+      "title": "First Opium War",
+      "significance": "Britain forces China open, beginning the unequal-treaty era that humiliates the Qing.",
+      "when": {
+        "amount": 1842,
+        "unit": "CE",
+        "label": "1842 CE Treaty of Nanking"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "battle",
+      "proposedDifficulty": "medium",
+      "stakes": "opens_qing_china"
+    },
+    {
+      "id": "cand2-revolutions-1848",
+      "title": "Springtime of Nations revolts",
+      "significance": "Uprisings sweep Europe demanding constitutions and nations, even where they are later crushed.",
+      "when": {
+        "amount": 1848,
+        "unit": "CE",
+        "label": "1848 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "decree_reform",
+      "proposedDifficulty": "medium",
+      "stakes": "liberal_national_wave"
+    },
+    {
+      "id": "cand2-emancipation-proclamation",
+      "title": "Emancipation Proclamation",
+      "significance": "Lincoln reframes the American Civil War as a fight against slavery and frees enslaved people in rebel states.",
+      "when": {
+        "amount": 1863,
+        "unit": "CE",
+        "label": "1863 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "named_actor",
+      "proposedDifficulty": "easy",
+      "stakes": "turns_civil_war"
+    },
+    {
+      "id": "cand2-german-unification",
+      "title": "German Empire is proclaimed",
+      "significance": "Bismarck’s wars unify Germany into a new great power that remakes European balance.",
+      "when": {
+        "amount": 1871,
+        "unit": "CE",
+        "label": "1871 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "proposedDifficulty": "easy",
+      "stakes": "new_great_power"
+    },
+    {
+      "id": "cand2-battle-of-adwa",
+      "title": "Battle of Adwa",
+      "significance": "Ethiopia defeats Italy and remains the major African state to keep independence in the Scramble era.",
+      "when": {
+        "amount": 1896,
+        "unit": "CE",
+        "label": "1896 CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "battle",
+      "proposedDifficulty": "medium",
+      "stakes": "defends_independence"
+    },
+    {
+      "id": "cand2-haber-bosch",
+      "title": "Haber–Bosch process industrializes",
+      "significance": "Factories pull nitrogen from air for fertilizer, enabling modern population growth and industrial war.",
+      "when": {
+        "amount": 1913,
+        "unit": "CE",
+        "label": "~1913 CE commercial scale"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "invention",
+      "proposedDifficulty": "hard",
+      "stakes": "feeds_billions"
+    },
+    {
+      "id": "cand2-treaty-of-versailles",
+      "title": "Treaty of Versailles",
+      "significance": "The settlement after World War I punishes Germany and plants seeds of later European conflict.",
+      "when": {
+        "amount": 1919,
+        "unit": "CE",
+        "label": "1919 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "decree_reform",
+      "proposedDifficulty": "easy",
+      "stakes": "postwar_settlement"
+    },
+    {
+      "id": "cand2-great-depression",
+      "title": "Great Depression begins",
+      "significance": "A global economic collapse destroys jobs and legitimacy, fueling extremism and new economic doctrines.",
+      "when": {
+        "amount": 1929,
+        "unit": "CE",
+        "label": "1929 CE"
+      },
+      "era": "recent",
+      "type": "economy",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "catastrophe",
+      "proposedDifficulty": "easy",
+      "stakes": "global_collapse"
+    },
+    {
+      "id": "cand2-nazis-seize-power",
+      "title": "Nazis seize power in Germany",
+      "significance": "Hitler’s appointment begins a dictatorship that unleashes genocide and world war.",
+      "when": {
+        "amount": 1933,
+        "unit": "CE",
+        "label": "1933 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "named_actor",
+      "proposedDifficulty": "easy",
+      "stakes": "starts_nazi_state"
+    },
+    {
+      "id": "cand2-pearl-harbor",
+      "title": "Attack on Pearl Harbor",
+      "significance": "Japan’s strike pulls the United States fully into World War II as a decisive Allied power.",
+      "when": {
+        "amount": 1941,
+        "unit": "CE",
+        "label": "1941 CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Oceania",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "battle",
+      "proposedDifficulty": "easy",
+      "stakes": "brings_us_in"
+    },
+    {
+      "id": "cand2-d-day",
+      "title": "D-Day Normandy landings",
+      "significance": "Allied forces open the decisive Western front that helps crush Nazi Germany.",
+      "when": {
+        "amount": 1944,
+        "unit": "CE",
+        "label": "1944 CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "battle",
+      "proposedDifficulty": "easy",
+      "stakes": "opens_west_front"
+    },
+    {
+      "id": "cand2-panama-canal",
+      "title": "Panama Canal opens",
+      "significance": "A canal joins Atlantic and Pacific shipping, cutting global voyage times and projecting US power.",
+      "when": {
+        "amount": 1914,
+        "unit": "CE",
+        "label": "1914 CE"
+      },
+      "era": "recent",
+      "type": "economy",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "proposedDifficulty": "easy",
+      "stakes": "links_oceans"
+    },
+    {
+      "id": "cand2-un-charter",
+      "title": "United Nations Charter signed",
+      "significance": "Victorious powers create a permanent global forum meant to prevent another world war.",
+      "when": {
+        "amount": 1945,
+        "unit": "CE",
+        "label": "1945 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "proposedDifficulty": "easy",
+      "stakes": "global_institution"
+    },
+    {
+      "id": "cand2-israel-independence",
+      "title": "State of Israel declared",
+      "significance": "A Jewish state is founded after the Holocaust, immediately sparking regional war and a lasting conflict.",
+      "when": {
+        "amount": 1948,
+        "unit": "CE",
+        "label": "1948 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "proposedDifficulty": "easy",
+      "stakes": "new_middle_east"
+    },
+    {
+      "id": "cand2-korean-war",
+      "title": "Korean War begins",
+      "significance": "North Korea invades the South, turning the Cold War hot and freezing a lasting peninsula division.",
+      "when": {
+        "amount": 1950,
+        "unit": "CE",
+        "label": "1950 CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "battle",
+      "proposedDifficulty": "easy",
+      "stakes": "cold_war_hot"
+    },
+    {
+      "id": "cand2-ghana-independence",
+      "title": "Ghana wins independence",
+      "significance": "The first sub-Saharan British colony to leave empire sparks a continental decolonization wave.",
+      "when": {
+        "amount": 1957,
+        "unit": "CE",
+        "label": "1957 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "proposedDifficulty": "medium",
+      "stakes": "african_decolonization_beacon"
+    },
+    {
+      "id": "cand2-cuban-missile-crisis",
+      "title": "Cuban Missile Crisis",
+      "significance": "The US and USSR brink of nuclear war over missiles in Cuba becomes the Cold War’s closest call.",
+      "when": {
+        "amount": 1962,
+        "unit": "CE",
+        "label": "1962 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "named_actor",
+      "proposedDifficulty": "easy",
+      "stakes": "nuclear_brink"
+    },
+    {
+      "id": "cand2-civil-rights-act",
+      "title": "US Civil Rights Act passes",
+      "significance": "Federal law bans major forms of racial segregation and discrimination, remaking American civic life.",
+      "when": {
+        "amount": 1964,
+        "unit": "CE",
+        "label": "1964 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "decree_reform",
+      "proposedDifficulty": "easy",
+      "stakes": "ends_legal_jim_crow"
+    },
+    {
+      "id": "cand2-transistor-invented",
+      "title": "Transistor is invented",
+      "significance": "A solid-state switch replaces bulky tubes and makes modern computers and electronics possible.",
+      "when": {
+        "amount": 1947,
+        "unit": "CE",
+        "label": "1947 CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "invention",
+      "proposedDifficulty": "medium",
+      "stakes": "enables_electronics"
+    },
+    {
+      "id": "cand2-einstein-relativity",
+      "title": "Einstein publishes general relativity",
+      "significance": "Gravity becomes curved spacetime, rewriting physics and enabling later GPS and cosmology.",
+      "when": {
+        "amount": 1915,
+        "unit": "CE",
+        "label": "1915 CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "named_actor",
+      "proposedDifficulty": "medium",
+      "stakes": "rewrites_physics"
+    },
+    {
+      "id": "cand2-smallpox-eradicated",
+      "title": "Smallpox is eradicated",
+      "significance": "A global vaccination campaign eliminates a deadly human disease for the first time in history.",
+      "when": {
+        "amount": 1980,
+        "unit": "CE",
+        "label": "1980 CE WHO declaration"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "discovery",
+      "proposedDifficulty": "medium",
+      "stakes": "ends_disease"
+    },
+    {
+      "id": "cand2-fall-of-ussr",
+      "title": "Soviet Union dissolves",
+      "significance": "The USSR collapses, ending the Cold War bipolar order and freeing fifteen new states.",
+      "when": {
+        "amount": 1991,
+        "unit": "CE",
+        "label": "1991 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "catastrophe",
+      "proposedDifficulty": "easy",
+      "stakes": "ends_cold_war"
+    },
+    {
+      "id": "cand2-algerian-independence",
+      "title": "Algeria wins independence",
+      "significance": "A brutal anti-colonial war ends French Algeria and becomes a model for later liberation struggles.",
+      "when": {
+        "amount": 1962,
+        "unit": "CE",
+        "label": "1962 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "proposedDifficulty": "medium",
+      "stakes": "ends_settler_colony"
+    },
+    {
+      "id": "cand2-bretton-woods",
+      "title": "Bretton Woods system founded",
+      "significance": "Allied powers design postwar monetary rules, the IMF, and World Bank that structure global finance.",
+      "when": {
+        "amount": 1944,
+        "unit": "CE",
+        "label": "1944 CE"
+      },
+      "era": "recent",
+      "type": "economy",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "proposedDifficulty": "hard",
+      "stakes": "global_finance_rules"
+    },
+    {
+      "id": "cand2-oil-shock-1973",
+      "title": "OPEC oil embargo shock",
+      "significance": "OPEC’s embargo multiplies energy prices and shows producer states can jolt the world economy.",
+      "when": {
+        "amount": 1973,
+        "unit": "CE",
+        "label": "1973 CE"
+      },
+      "era": "recent",
+      "type": "economy",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "proposedDifficulty": "medium",
+      "stakes": "energy_leverage"
+    },
+    {
+      "id": "cand2-tambora-eruption",
+      "title": "Mount Tambora erupts",
+      "significance": "The largest historic eruption cools the climate into a ‘year without a summer’ and sparks famine.",
+      "when": {
+        "amount": 1815,
+        "unit": "CE",
+        "label": "1815 CE"
+      },
+      "era": "recent",
+      "type": "disaster",
+      "region": "Oceania",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "proposedDifficulty": "hard",
+      "stakes": "global_climate_shock"
+    },
+    {
+      "id": "cand2-polio-vaccine",
+      "title": "Salk polio vaccine succeeds",
+      "significance": "A safe vaccine begins ending a childhood paralysis epidemic that terrified mid-century parents.",
+      "when": {
+        "amount": 1955,
+        "unit": "CE",
+        "label": "1955 CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "proposedDifficulty": "easy",
+      "stakes": "ends_polio_terror"
+    },
+    {
+      "id": "cand2-container-shipping",
+      "title": "Container shipping standardized",
+      "significance": "Intermodal containers slash cargo costs and enable the hyper-global manufacturing economy.",
+      "when": {
+        "amount": 1956,
+        "unit": "CE",
+        "label": "1956 CE first voyage"
+      },
+      "era": "recent",
+      "type": "economy",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "invention",
+      "proposedDifficulty": "hard",
+      "stakes": "globalizes_trade"
+    },
+    {
+      "id": "cand2-rwanda-genocide",
+      "title": "Rwandan genocide",
+      "significance": "Mass killing of Tutsis exposes the failure of international prevention after the Holocaust era.",
+      "when": {
+        "amount": 1994,
+        "unit": "CE",
+        "label": "1994 CE"
+      },
+      "era": "recent",
+      "type": "disaster",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "catastrophe",
+      "proposedDifficulty": "medium",
+      "stakes": "modern_genocide"
+    },
+    {
+      "id": "cand2-september-11",
+      "title": "September 11 attacks",
+      "significance": "Al-Qaeda’s strikes on the US trigger a global war on terror and remake security politics.",
+      "when": {
+        "amount": 2001,
+        "unit": "CE",
+        "label": "2001 CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "catastrophe",
+      "proposedDifficulty": "easy",
+      "stakes": "war_on_terror"
+    },
+    {
+      "id": "cand2-olmeca-rise",
+      "title": "Olmec civilization rises",
+      "significance": "Mesoamerica’s early complex society sets patterns of cities, ritual, and writing later cultures inherit.",
+      "when": {
+        "amount": 1200,
+        "unit": "BCE",
+        "label": "~1200 BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "proposedDifficulty": "hard",
+      "stakes": "mesoamerican_template"
+    },
+    {
+      "id": "cand2-potato-andes",
+      "title": "Potato is domesticated",
+      "significance": "Andean peoples tame the potato, later a global staple that transforms Eurasian diets and demography.",
+      "when": {
+        "amount": 5000,
+        "unit": "BCE",
+        "label": "~5000 BCE"
+      },
+      "era": "ancient_early",
+      "type": "economy",
+      "region": "South America",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "proposedDifficulty": "easy",
+      "stakes": "global_staple"
+    },
+    {
+      "id": "cand2-mid-pleistocene-transition",
+      "title": "Ice-age cycles lengthen",
+      "significance": "Glacial rhythms shift to roughly hundred-thousand-year cycles that dominate later Pleistocene climate.",
+      "when": {
+        "amount": 1,
+        "unit": "mya",
+        "label": "~1 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "natural_origin",
+      "proposedDifficulty": "medium",
+      "stakes": "sets_ice_rhythm"
+    },
+    {
+      "id": "cand2-abolition-slavery-us",
+      "title": "Thirteenth Amendment abolishes slavery",
+      "significance": "The US constitutionally ends slavery nationwide after the Civil War.",
+      "when": {
+        "amount": 1865,
+        "unit": "CE",
+        "label": "1865 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "decree_reform",
+      "proposedDifficulty": "easy",
+      "stakes": "ends_us_slavery"
+    },
+    {
+      "id": "cand2-nuremberg-trials",
+      "title": "Nuremberg Trials begin",
+      "significance": "Nazi leaders are prosecuted for crimes against humanity, founding modern international criminal law.",
+      "when": {
+        "amount": 1945,
+        "unit": "CE",
+        "label": "1945 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "decree_reform",
+      "proposedDifficulty": "easy",
+      "stakes": "international_justice"
+    },
+    {
+      "id": "cand2-berlin-airlift",
+      "title": "Berlin Airlift begins",
+      "significance": "Western planes supply blockaded West Berlin, proving Cold War resolve without open war.",
+      "when": {
+        "amount": 1948,
+        "unit": "CE",
+        "label": "1948 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "named_actor",
+      "proposedDifficulty": "easy",
+      "stakes": "cold_war_resolve"
+    },
+    {
+      "id": "cand2-iranian-revolution",
+      "title": "Iranian Revolution",
+      "significance": "A mass uprising topples the Shah and founds an Islamic Republic that remakes Middle East politics.",
+      "when": {
+        "amount": 1979,
+        "unit": "CE",
+        "label": "1979 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "proposedDifficulty": "medium",
+      "stakes": "remakes_middle_east"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="HistoTap — a daily history date-guessing game." />
+    <title>HistoTap</title>
+    <!-- Non-blocking: a hung fonts.googleapis.com request must not freeze first paint. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=VT323&display=swap"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800&family=VT323&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <link rel="stylesheet" href="./styles.css?v=20261209t" />
+  </head>
+  <body>
+    <header class="site-header">
+      <h1 class="brand" data-game-name>HistoTap</h1>
+      <p class="brand-tag">Build an understanding of history one day at a time</p>
+    </header>
+    <main id="app" aria-live="polite">
+      <p class="muted" data-boot-status>Loading today’s puzzle…</p>
+    </main>
+    <script>
+      // Surface a hint only if the module boot never replaced #app.
+      window.setTimeout(function () {
+        var app = document.getElementById("app");
+        var pending = app && app.querySelector("[data-boot-status]");
+        if (!pending) return;
+        pending.textContent =
+          "Still loading… Try a hard refresh (Ctrl+Shift+R). If it persists, check the browser console.";
+      }, 8000);
+    </script>
+    <!-- Bust only the entry URL. Do NOT put ?v= on internal imports — that duplicates modules
+         (e.g. two backgroundArt.js copies) and breaks shared state like scrubbed backgrounds. -->
+    <script type="module" src="./src/main.js?v=20261209t"></script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "exportedAt": "2026-12-07T19:54:00-06:00",
+  "ratings": {},
+  "summary": {
+    "likes": 40,
+    "dislikes": 23,
+    "rated": 63,
+    "eras": {
+      "prehistory": { "likes": 11, "dislikes": 8 },
+      "recent": { "likes": 10, "dislikes": 4 },
+      "ancient_late": { "likes": 7, "dislikes": 3 },
+      "ancient_early": { "likes": 5, "dislikes": 5 }
+    },
+    "types": {
+      "politics": { "likes": 10, "dislikes": 4 },
+      "natural_history": { "likes": 11, "dislikes": 3 },
+      "culture": { "likes": 3, "dislikes": 9 },
+      "war": { "likes": 4, "dislikes": 4 }
+    },
+    "regions": {
+      "Europe": { "likes": 15, "dislikes": 11 },
+      "Asia": { "likes": 6, "dislikes": 8 },
+      "Global": { "likes": 9, "dislikes": 2 },
+      "Africa": { "likes": 6, "dislikes": 2 }
+    },
+    "phrasings": {
+      "named_actor": { "likes": 8, "dislikes": 2 },
+      "natural_origin": { "likes": 9, "dislikes": 1 },
+      "battle": { "likes": 4, "dislikes": 4 },
+      "monument": { "likes": 5, "dislikes": 2 }
+    },
+    "importance": {
+      "impact:5 iconic": { "likes": 26, "dislikes": 0 },
+      "impact:4 major": { "likes": 9, "dislikes": 11 },
+      "impact:3 notable": { "likes": 5, "dislikes": 8 },
+      "impact:2 niche": { "likes": 0, "dislikes": 4 }
+    },
+    "popularity": {
+      "fame:2 niche": { "likes": 8, "dislikes": 13 },
+      "fame:3 notable": { "likes": 12, "dislikes": 4 },
+      "fame:4 major": { "likes": 10, "dislikes": 3 },
+      "fame:5 iconic": { "likes": 10, "dislikes": 1 }
+    }
+  },
+  "liked": [],
+  "disliked": [],
+  "guidance": {
+    "prefer": "Almost exclusively impact:5 world-historical stakes. Types: natural_history and politics. Phrasing: natural_origin and named_actor. Regions: Global and Africa over Asia; Europe only when the event is iconic. Fame ideally ≥3.",
+    "avoid": "Culture/trivia prompts (art caves, niche monuments, obscure sites). impact≤3 and fame:2 niche unless the stake is unmistakable in the sentence. Asia-heavy niche culture.",
+    "phrasing": "Lead with significance (first / oldest evidence / invents / ends / enables / transforms). Named famous actors OK; do not lead with obscure proper nouns or dig-site geography."
+  },
+  "note": "Aggregate profile pasted from taste UI 2026-12-07. Re-export from taste.html to fill liked/disliked id lists for finer matching."
+}

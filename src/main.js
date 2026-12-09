@@ -1,0 +1,383 @@
+/**
+ * HistoTap app entry — wires puzzle load, screens, persistence.
+ */
+
+import { GAME_NAME, SCORE_VERSION } from "./config.js";
+import {
+  answerToYearsAgo,
+  displayFormatForYearsAgo,
+  precisionFromAnswer,
+  snapYearsAgo,
+} from "./dates.js";
+import {
+  buildEventsById,
+  loadCommittedOverrides,
+  mergeSchedule,
+  readAuthorSchedule,
+} from "./overrides.js";
+import {
+  loadPuzzleItems,
+  pickRandomPuzzleItems,
+  resolvePuzzleContext,
+} from "./puzzle.js";
+import { getRange } from "./range.js";
+import {
+  readTaste,
+  summarizeTaste,
+  tasteWeightForEvent,
+} from "./tasteStore.js";
+import {
+  multiplierForDifficulty,
+  scoreGuess,
+  snapStepForGuess,
+  weightedScore,
+} from "./scoring.js";
+import { selectProvider } from "./stats.js";
+import {
+  clearAll,
+  getPlayerId,
+  getState,
+  saveResult,
+  saveState,
+} from "./storage.js";
+import {
+  ensureBackgroundArt,
+  lockViewportScroll,
+  resetBackgroundArt,
+  setBackgroundForYearsAgo,
+} from "./climatePlates.js";
+import { applyEraTheme } from "./theme.js";
+import { renderReveal } from "./ui/answerReveal12.js";
+import { renderResults } from "./ui/results3.js";
+import { renderRound } from "./ui/playRound3.js";
+
+const params = new URLSearchParams(location.search);
+
+/** Random deals stick via ?random=1&seed=… so refresh resumes the same run. */
+let forceRandom = params.get("random") === "1";
+let randomSeed = Number(params.get("seed"));
+/** @type {number | null} */
+let puzzleOverride = params.has("puzzle") ? Number(params.get("puzzle")) : null;
+
+const allowDraft = params.get("dev") === "1";
+/** Prefer the newly authored prompt-candidate pool only. */
+const onlyNewPrompts = params.get("new") === "1";
+/** Apply in-progress author studio drafts from localStorage. */
+const useAuthorDrafts =
+  params.get("author") === "1" || params.get("studio") === "1";
+const stats = selectProvider(params);
+
+const app = document.getElementById("app");
+const titleEl = document.querySelector("[data-game-name]");
+if (titleEl) titleEl.textContent = GAME_NAME;
+
+/** @type {object | null} */
+let view = null;
+
+/** @returns {number} uint32 */
+function freshSeed() {
+  if (typeof crypto !== "undefined" && crypto.getRandomValues) {
+    const buf = new Uint32Array(1);
+    crypto.getRandomValues(buf);
+    return buf[0] >>> 0;
+  }
+  return (Date.now() ^ Math.floor(Math.random() * 0x7fffffff)) >>> 0;
+}
+
+try {
+  if (params.get("reset") === "1") {
+    clearAll();
+    // Same-document reseeds: avoid a non-booting intermediate page that can
+    // stick on "Loading…" if navigation is delayed or cached oddly on mobile.
+    const url = new URL(location.href);
+    url.searchParams.delete("reset");
+    url.searchParams.delete("puzzle");
+    url.searchParams.set("random", "1");
+    const seed = freshSeed();
+    url.searchParams.set("seed", String(seed));
+    history.replaceState(null, "", url.pathname + url.search + url.hash);
+    forceRandom = true;
+    randomSeed = seed;
+    puzzleOverride = null;
+  } else if (forceRandom && !Number.isFinite(randomSeed)) {
+    randomSeed = freshSeed();
+    const url = new URL(location.href);
+    url.searchParams.set("seed", String(randomSeed));
+    history.replaceState(null, "", url.pathname + url.search + url.hash);
+  }
+} catch (err) {
+  console.error(err);
+}
+
+boot().catch((err) => {
+  console.error(err);
+  showMessage(
+    "Something went wrong loading today's puzzle.",
+    String(err.message || err)
+  );
+});
+
+async function boot() {
+  // Mount plates first and strip any zombie .bg-art from stale cached modules.
+  ensureBackgroundArt();
+  lockViewportScroll();
+  resetBackgroundArt();
+
+  const [events, scheduleRaw, committed] = await Promise.all([
+    fetchJson("./data/events.json"),
+    fetchJson("./data/schedule.json"),
+    loadCommittedOverrides(fetchJson),
+  ]);
+
+  const eventsById = buildEventsById(events, {
+    committed,
+    useAuthorDrafts,
+  });
+  const schedule = mergeSchedule(
+    scheduleRaw,
+    useAuthorDrafts ? readAuthorSchedule() : {}
+  );
+
+  let puzzleNumber;
+  let presentYear;
+  /** @type {object[]} */
+  let items;
+
+  // ?random=1 (including after ?reset=1) always deals; never fall through to ?puzzle=.
+  if (forceRandom) {
+    const seed = Number.isFinite(randomSeed) ? randomSeed >>> 0 : Date.now() >>> 0;
+    const taste = readTaste();
+    const tasteSummary = summarizeTaste([...eventsById.values()], taste);
+    const picked = pickRandomPuzzleItems(eventsById, {
+      allowDraft: allowDraft || useAuthorDrafts,
+      seed,
+      onlyNewPrompts,
+      weightFor: (event) => tasteWeightForEvent(event, taste, tasteSummary),
+    });
+    if (!picked.items.length) {
+      showMessage(
+        "No puzzle today",
+        allowDraft || useAuthorDrafts
+          ? onlyNewPrompts
+            ? "Could not deal from the new prompt pool — try ?dev=1&random=1&new=1."
+            : "Could not deal a random lineup."
+          : "No verified events yet — try ?dev=1 while drafting."
+      );
+      return;
+    }
+    items = picked.items;
+    puzzleNumber = 900000 + (seed % 100000);
+    presentYear = new Date().getFullYear();
+  } else {
+    ({ puzzleNumber, presentYear } = resolvePuzzleContext(
+      Number.isFinite(puzzleOverride) ? puzzleOverride : null
+    ));
+    const loaded = loadPuzzleItems(puzzleNumber, schedule, eventsById, {
+      allowDraft: allowDraft || useAuthorDrafts,
+    });
+    if (loaded.error) {
+      showMessage("No puzzle today", loaded.message);
+      return;
+    }
+    items = loaded.items;
+  }
+
+  const playerId = getPlayerId();
+  let state = getState(puzzleNumber);
+
+  if (!state) {
+    state = {
+      puzzleNumber,
+      currentRound: 0,
+      guesses: [null, null, null, null, null],
+      completed: false,
+      phase: "round", // round | reveal | results
+      itemIds: items.map((it) => it.id),
+    };
+    saveState(puzzleNumber, state);
+  } else if (Array.isArray(state.itemIds) && state.itemIds.length === 5) {
+    const resumed = state.itemIds
+      .map((id) => eventsById.get(id))
+      .filter(Boolean);
+    if (resumed.length === 5) items = resumed;
+  }
+
+  // Resume
+  if (state.completed || state.currentRound >= 5) {
+    await showResults(items, state, puzzleNumber, presentYear);
+    return;
+  }
+  if (state.phase === "reveal" && state.guesses[state.currentRound]) {
+    showReveal(items, state, puzzleNumber, presentYear, playerId);
+    return;
+  }
+  showRound(items, state, puzzleNumber, presentYear, playerId);
+}
+
+function showRound(items, state, puzzleNumber, presentYear, playerId) {
+  teardown();
+  const roundIndex = state.currentRound;
+  const item = items[roundIndex];
+  applyEraTheme(item.era);
+  const range = getRange(item, puzzleNumber, presentYear);
+  const prior = state.guesses[roundIndex]?.guessYearsAgo ?? null;
+
+  view = renderRound(app, {
+    roundIndex,
+    item,
+    range,
+    presentYear,
+    initialGuess: prior,
+    onLock(guessYearsAgo) {
+      const answerYearsAgo = canonicalAnswerYearsAgo(item, presentYear);
+      const baseScore = scoreGuess(guessYearsAgo, answerYearsAgo, {
+        era: item.era,
+        unit: item.answer.unit,
+      });
+      const multiplier = multiplierForDifficulty(item.difficulty);
+      const score = weightedScore(baseScore, item.difficulty);
+      const guessRecord = {
+        itemId: item.id,
+        guessYearsAgo,
+        baseScore,
+        multiplier,
+        difficulty: item.difficulty,
+        score,
+      };
+      state.guesses[roundIndex] = guessRecord;
+      state.phase = "reveal";
+      saveState(puzzleNumber, state);
+
+      const record = {
+        playerId,
+        puzzleNumber,
+        itemId: item.id,
+        guessYearsAgo,
+        baseScore,
+        multiplier,
+        score,
+        scoreVersion: SCORE_VERSION,
+        timestamp: new Date().toISOString(),
+      };
+      saveResult(record);
+      Promise.resolve(stats.submitResult(record)).catch(() => {});
+
+      showReveal(items, state, puzzleNumber, presentYear, playerId);
+    },
+  });
+}
+
+function showReveal(items, state, puzzleNumber, presentYear, playerId) {
+  teardown();
+  const roundIndex = state.currentRound;
+  const item = items[roundIndex];
+  applyEraTheme(item.era);
+  const range = getRange(item, puzzleNumber, presentYear);
+  const g = state.guesses[roundIndex];
+  const answerYearsAgo = canonicalAnswerYearsAgo(item, presentYear);
+  const isLast = roundIndex >= 4;
+  // Reveal backdrop follows the correct answer, not the guess.
+  setBackgroundForYearsAgo(answerYearsAgo, presentYear);
+
+  view = renderReveal(app, {
+    roundIndex,
+    item,
+    guessYearsAgo: g.guessYearsAgo,
+    answerYearsAgo,
+    score: g.score,
+    baseScore: g.baseScore ?? g.score,
+    multiplier: g.multiplier ?? multiplierForDifficulty(item.difficulty),
+    span: range.span,
+    presentYear,
+    isLast,
+    onNext() {
+      if (isLast) {
+        state.currentRound = 5;
+        state.completed = true;
+        state.phase = "results";
+        state.totalScore = state.guesses.reduce((s, x) => s + (x?.score ?? 0), 0);
+        saveState(puzzleNumber, state);
+        showResults(items, state, puzzleNumber, presentYear);
+      } else {
+        state.currentRound = roundIndex + 1;
+        state.phase = "round";
+        saveState(puzzleNumber, state);
+        showRound(items, state, puzzleNumber, presentYear, playerId);
+      }
+    },
+  });
+}
+
+async function showResults(items, state, puzzleNumber, presentYear) {
+  teardown();
+  applyEraTheme(null);
+  let distribution = null;
+  try {
+    distribution = await stats.getDistribution(puzzleNumber);
+  } catch {
+    distribution = null;
+  }
+  view = renderResults(app, {
+    puzzleNumber,
+    items,
+    guesses: state.guesses,
+    distribution,
+    presentYear: presentYear ?? new Date().getFullYear(),
+  });
+}
+
+/**
+ * Answer snapped to the same precision grid the slider uses, so a 100y-accurate
+ * date like Göbekli Tepe (9500 BCE) is hittable and scored as exact.
+ * @param {{ answer: { amount: number, unit: string } }} item
+ * @param {number} presentYear
+ */
+function canonicalAnswerYearsAgo(item, presentYear) {
+  const raw = answerToYearsAgo(item.answer, presentYear);
+  const precision = precisionFromAnswer(item.answer);
+  const step = snapStepForGuess(raw, presentYear, precision, raw);
+  const fmt = displayFormatForYearsAgo(raw);
+  return snapYearsAgo(raw, step, presentYear, fmt);
+}
+
+function showMessage(title, body) {
+  teardown();
+  app.innerHTML = `
+    <section class="screen screen-empty">
+      <h1>${escapeHtml(title)}</h1>
+      <p>${escapeHtml(body)}</p>
+      <p class="muted">${escapeHtml(GAME_NAME)}</p>
+    </section>
+  `;
+}
+
+function teardown() {
+  if (view?.destroy) view.destroy();
+  view = null;
+  app.innerHTML = "";
+}
+
+async function fetchJson(url) {
+  const ctrl = new AbortController();
+  const timer = window.setTimeout(() => ctrl.abort(), 12_000);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal, cache: "no-cache" });
+    if (!res.ok) throw new Error(`Failed to load ${url}: ${res.status}`);
+    return await res.json();
+  } catch (err) {
+    if (err && err.name === "AbortError") {
+      throw new Error(`Timed out loading ${url}`);
+    }
+    throw err;
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}

@@ -1,0 +1,851 @@
+{
+  "cacheTag": "20261209f",
+  "fadeYearsRecent": 40,
+  "fadeYearsAntiquity": 100,
+  "fadeFracPaleo": 0.025,
+  "fadeYaMin": 800,
+  "fadeYaMax": 2000000,
+  "fadeYaMaxGlacial": 5000,
+  "fadeFracGlacial": 0.01,
+  "comment": "Ordered present → past. Pleistocene (~10k–2.6M ya) alternates iceAge/eemian on MIS-inspired + ~41 kyr cycles (see buildPleistoceneClimateBands in plates.js).",
+  "bands": [
+    {
+      "id": "city",
+      "file": "city.jpeg",
+      "olderEdge": {
+        "calendarYear": 1960
+      }
+    },
+    {
+      "id": "industrial",
+      "file": "industrial.jpeg",
+      "olderEdge": {
+        "calendarYear": 1800
+      }
+    },
+    {
+      "id": "medieval",
+      "file": "medieval.jpeg",
+      "olderEdge": {
+        "calendarYear": 1000
+      }
+    },
+    {
+      "id": "darkAges",
+      "file": "darkAges.jpeg",
+      "olderEdge": {
+        "calendarYear": 500
+      }
+    },
+    {
+      "id": "classical",
+      "file": "classical.jpeg",
+      "olderEdge": {
+        "calendarYear": -500
+      }
+    },
+    {
+      "id": "preclassical",
+      "file": "preclassical.jpeg",
+      "olderEdge": {
+        "calendarYear": -3000
+      }
+    },
+    {
+      "id": "modernWild",
+      "file": "modernWild.jpeg",
+      "olderEdge": {
+        "yearsAgo": 10000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 71000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 85000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 95000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 105000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 115000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 130000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 191000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 243000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 300000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 337000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 374000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 424000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 478000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 533000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 563000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 621000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 676000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 712000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 760000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 787000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 810000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 866000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 895000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 907000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 936000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 948000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 977000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 989000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1018000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1030000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1059000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1071000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1100000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1112000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1141000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1153000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1182000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1194000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1223000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1235000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1264000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1276000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1305000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1317000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1346000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1358000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1387000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1399000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1428000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1440000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1469000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1481000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1510000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1522000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1551000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1563000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1592000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1604000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1633000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1645000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1674000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1686000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1715000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1727000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1756000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1768000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1797000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1809000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1838000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1850000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1879000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1891000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1920000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1932000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1961000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 1973000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2002000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2014000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2043000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2055000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2084000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2096000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2125000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2137000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2166000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2178000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2207000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2219000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2248000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2260000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2289000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2301000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2330000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2342000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2371000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2383000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2412000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2424000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2453000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2465000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2494000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2506000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2535000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2547000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2576000
+      }
+    },
+    {
+      "id": "eemian",
+      "file": "eemian.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2588000
+      }
+    },
+    {
+      "id": "iceAge",
+      "file": "iceAge.jpeg",
+      "olderEdge": {
+        "yearsAgo": 2600000
+      }
+    },
+    {
+      "id": "miocene",
+      "file": "miocene.jpeg",
+      "olderEdge": {
+        "yearsAgo": 23000000
+      }
+    },
+    {
+      "id": "oligocene",
+      "file": "oligocene.jpeg",
+      "olderEdge": {
+        "yearsAgo": 34000000
+      }
+    },
+    {
+      "id": "paleogene",
+      "file": "paleogene.jpeg",
+      "olderEdge": {
+        "yearsAgo": 66000000
+      }
+    },
+    {
+      "id": "cretaceous",
+      "file": "cretaceous.jpeg",
+      "olderEdge": {
+        "yearsAgo": 201000000
+      }
+    },
+    {
+      "id": "triassic",
+      "file": "triassic.jpeg",
+      "olderEdge": {
+        "yearsAgo": 260000000
+      }
+    },
+    {
+      "id": "modernWild",
+      "file": "modernWild.jpeg",
+      "olderEdge": null
+    }
+  ]
+}

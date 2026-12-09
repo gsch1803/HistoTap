@@ -1,0 +1,2420 @@
+{
+  "generatedAt": "2026-12-08T02:48:06.163990+00:00",
+  "style": "llm_merged_plain_sentence",
+  "count": 86,
+  "guidance": {
+    "rateWith": "python scripts/rate_prompts.py",
+    "rule": "One concise readable sentence merging event + significance.",
+    "regen": "python scripts/generate_prompts.py  OR  --llm with OPENAI_API_KEY"
+  },
+  "prompts": [
+    {
+      "id": "prompt-cand-earth-forms",
+      "eventId": "cand-earth-forms",
+      "eventTitle": "Earth accretes as a planet",
+      "prompt": "Earth accretes as a planet, establishing the home world for all known life.",
+      "significance": "Establishes the home world for all known life.",
+      "answer": {
+        "amount": 4.54,
+        "unit": "bya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-origin-of-life",
+      "eventId": "cand-origin-of-life",
+      "eventTitle": "Origin of life on Earth",
+      "prompt": "Life begins on Earth, and every organism afterward descends from that transition to biology.",
+      "significance": "Life begins; every organism afterward descends from this transition to biology.",
+      "answer": {
+        "amount": 3.8,
+        "unit": "bya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-eukaryotes",
+      "eventId": "cand-eukaryotes",
+      "eventTitle": "Rise of eukaryotic cells",
+      "prompt": "Eukaryotic cells arise with nuclei, forming the cellular basis of animals, plants, and fungi.",
+      "significance": "Nucleated complex cells appear - the cellular basis of animals, plants, and fungi.",
+      "answer": {
+        "amount": 1.5,
+        "unit": "bya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-ediacaran-multicellular",
+      "eventId": "cand-ediacaran-multicellular",
+      "eventTitle": "Large multicellular life (Ediacaran biota)",
+      "prompt": "Large multicellular life appears in the Ediacaran, bridging earlier microbes to later animal ecosystems.",
+      "significance": "First widespread large multicellular organisms; bridge to animal ecosystems.",
+      "answer": {
+        "amount": 575,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 2,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-cambrian-explosion",
+      "eventId": "cand-cambrian-explosion",
+      "eventTitle": "Cambrian explosion of animal body plans",
+      "prompt": "The Cambrian explosion fills the seas with most major animal body plans, founding animal diversity.",
+      "significance": "Most major animal designs appear in the seas - foundation of animal diversity.",
+      "answer": {
+        "amount": 540,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-land-plants",
+      "eventId": "cand-land-plants",
+      "eventTitle": "Plants colonize land",
+      "prompt": "Plants colonize land, greening the continents and beginning soils, carbon cycles, and land habitats.",
+      "significance": "Continents green; soils, carbon cycles, and land habitats begin.",
+      "answer": {
+        "amount": 470,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-animals-on-land",
+      "eventId": "cand-animals-on-land",
+      "eventTitle": "Animals permanently colonize land",
+      "prompt": "Animals permanently colonize land, bringing food webs out of the water onto the continents.",
+      "significance": "Food webs leave the water; continents become living ecosystems.",
+      "answer": {
+        "amount": 425,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-tetrapods",
+      "eventId": "cand-tetrapods",
+      "eventTitle": "Vertebrates move onto land (tetrapods)",
+      "prompt": "Tetrapods move onto land as limbed vertebrates leave full-time aquatic life, ancestral to amphibians, reptiles, birds, and mammals.",
+      "significance": "Limbed vertebrates leave full-time aquatic life - ancestors of amphibians, reptiles, birds, mammals.",
+      "answer": {
+        "amount": 375,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-end-permian",
+      "eventId": "cand-end-permian",
+      "eventTitle": "End-Permian mass extinction",
+      "prompt": "The end-Permian mass extinction causes the largest known die-off and resets Earth life before dinosaurs and mammals rise.",
+      "significance": "Largest known die-off; resets Earth life before dinosaurs and mammals rise.",
+      "answer": {
+        "amount": 252,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "disaster",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-homo-sapiens",
+      "eventId": "cand-homo-sapiens",
+      "eventTitle": "Anatomically modern Homo sapiens appear",
+      "prompt": "Anatomically modern Homo sapiens appear in Africa, beginning our species and the ancestry of all living humans.",
+      "significance": "Our species begins in Africa - ancestor of all living humans.",
+      "answer": {
+        "amount": 300,
+        "unit": "kya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-out-of-africa",
+      "eventId": "cand-out-of-africa",
+      "eventTitle": "Modern humans expand out of Africa",
+      "prompt": "Modern humans expand out of Africa in the founding migration that peoples Eurasia and beyond.",
+      "significance": "Founding migration for most non-African ancestry; peopling of Eurasia and beyond.",
+      "answer": {
+        "amount": 70,
+        "unit": "kya"
+      },
+      "era": "prehistory",
+      "type": "exploration",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-agriculture",
+      "eventId": "cand-agriculture",
+      "eventTitle": "Agricultural revolution begins",
+      "prompt": "The agricultural revolution begins as food production enables villages, states, and dense civilizations.",
+      "significance": "Food production enables villages, states, and dense civilizations.",
+      "answer": {
+        "amount": 10000,
+        "unit": "BCE"
+      },
+      "era": "ancient_early",
+      "type": "economy",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-writing",
+      "eventId": "cand-writing",
+      "eventTitle": "Writing is invented",
+      "prompt": "Writing is invented, making records, law, literature, and lasting administration possible.",
+      "significance": "Records, law, literature, and cumulative administration become possible.",
+      "answer": {
+        "amount": 3200,
+        "unit": "BCE"
+      },
+      "era": "ancient_early",
+      "type": "science_tech",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "invention",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-axial-buddha",
+      "eventId": "cand-axial-buddha",
+      "eventTitle": "Buddhism founded (Buddha's teaching career)",
+      "prompt": "The Buddha's teaching career founds Buddhism, beginning a major world religion that reshapes Asia.",
+      "significance": "One of the world's major religions/philosophies begins; reshapes Asia.",
+      "answer": {
+        "amount": 500,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "religion",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-axial-confucius",
+      "eventId": "cand-axial-confucius",
+      "eventTitle": "Confucian tradition takes shape",
+      "prompt": "The Confucian tradition takes shape as an ethical-political system that structures East Asian governance for millennia.",
+      "significance": "Ethical-political system that structures East Asian governance for millennia.",
+      "answer": {
+        "amount": 500,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "religion",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-persian-empire",
+      "eventId": "cand-persian-empire",
+      "eventTitle": "Achaemenid Persian Empire",
+      "prompt": "The Achaemenid Persian Empire becomes the first super-regional empire spanning three continents and a model of imperial administration.",
+      "significance": "First super-regional empire spanning three continents; model of imperial administration.",
+      "answer": {
+        "amount": 550,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-classical-athens-democracy",
+      "eventId": "cand-classical-athens-democracy",
+      "eventTitle": "Classical Athenian democracy",
+      "prompt": "Classical Athenian democracy becomes an influential experiment in citizen self-rule and lasting political vocabulary.",
+      "significance": "Influential experiment in citizen self-rule; lasting political vocabulary.",
+      "answer": {
+        "amount": 508,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "decree_reform",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-alexander",
+      "eventId": "cand-alexander",
+      "eventTitle": "Alexander's conquests / Hellenistic world",
+      "prompt": "Alexander's conquests create a Hellenistic world that spreads Greek political and cultural influence across Egypt and Asia.",
+      "significance": "Greek political-cultural sphere spreads across Egypt and Asia.",
+      "answer": {
+        "amount": 323,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "war",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "battle",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "high",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-qin-unify-china",
+      "eventId": "cand-qin-unify-china",
+      "eventTitle": "Qin unifies China",
+      "prompt": "Qin unifies China and creates the imperial Chinese state template of standardization and central rule.",
+      "significance": "Creates the imperial Chinese state template (standardization, central rule).",
+      "answer": {
+        "amount": 221,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-roman-empire-peak-or-augustus",
+      "eventId": "cand-roman-empire-peak-or-augustus",
+      "eventTitle": "Roman Empire under Augustus",
+      "prompt": "Under Augustus, the Roman Empire brings the Mediterranean under one imperial system with a lasting legal and infrastructure legacy.",
+      "significance": "Mediterranean world under one imperial system; law and infrastructure legacy.",
+      "answer": {
+        "amount": 27,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "high",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-jesus-christianity",
+      "eventId": "cand-jesus-christianity",
+      "eventTitle": "Life of Jesus / beginning of Christianity",
+      "prompt": "The life of Jesus begins Christianity, founding a world religion that remakes Europe, Africa, and global politics.",
+      "significance": "Founding of a world religion that remakes Europe, Africa, and global politics.",
+      "answer": {
+        "amount": 30,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "religion",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "named_actor",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "high",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-constantine-christian-empire",
+      "eventId": "cand-constantine-christian-empire",
+      "eventTitle": "Constantine and Christian Roman power",
+      "prompt": "Constantine elevates Christian power in Rome, moving Christianity from a persecuted sect to an imperial religion.",
+      "significance": "Christianity moves from persecuted sect to imperial religion.",
+      "answer": {
+        "amount": 313,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "religion",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "named_actor",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-fall-western-rome",
+      "eventId": "cand-fall-western-rome",
+      "eventTitle": "Collapse of the Western Roman Empire",
+      "prompt": "The Western Roman Empire collapses, ending classical Mediterranean political unity in the West as the medieval order begins.",
+      "significance": "Ends classical Mediterranean political unity in the West; medieval order begins.",
+      "answer": {
+        "amount": 476,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "catastrophe",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "high",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-justinian-plague",
+      "eventId": "cand-justinian-plague",
+      "eventTitle": "Justinianic plague pandemic",
+      "prompt": "The Justinianic plague becomes the first recorded bubonic pandemic and a massive demographic shock.",
+      "significance": "First recorded pandemic wave of bubonic plague; massive demographic shock.",
+      "answer": {
+        "amount": 541,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "disaster",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-islam-begins",
+      "eventId": "cand-islam-begins",
+      "eventTitle": "Rise of Islam (Hijra / early community)",
+      "prompt": "Islam rises with the Hijra and early community, founding a world religion and a rapidly expanding political order.",
+      "significance": "Founding of a world religion and rapidly expanding political order.",
+      "answer": {
+        "amount": 622,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "religion",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "named_actor",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-abbasid-baghdad",
+      "eventId": "cand-abbasid-baghdad",
+      "eventTitle": "Abbasid Baghdad as imperial-scientific hub",
+      "prompt": "Abbasid Baghdad becomes an imperial and scientific hub, a capital of trade, translation, and learning.",
+      "significance": "Capital of a vast caliphate; magnet for trade, translation, and learning.",
+      "answer": {
+        "amount": 762,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-charlemagne",
+      "eventId": "cand-charlemagne",
+      "eventTitle": "Charlemagne crowned emperor",
+      "prompt": "Charlemagne is crowned emperor, rebooting the western imperial idea and shaping medieval European political geography.",
+      "significance": "Reboots western imperial idea; shapes medieval European political geography.",
+      "answer": {
+        "amount": 800,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-norman-conquest",
+      "eventId": "cand-norman-conquest",
+      "eventTitle": "Norman Conquest of England",
+      "prompt": "The Norman Conquest of England remakes the English state, its language elite, and its ties to continental Europe.",
+      "significance": "Remakes English state, language elite, and ties to continental Europe.",
+      "answer": {
+        "amount": 1066,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "battle",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "high",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-mongol-empire",
+      "eventId": "cand-mongol-empire",
+      "eventTitle": "Mongol Empire expansions",
+      "prompt": "Mongol expansions build the largest contiguous land empire and rewire Eurasian trade, violence, and exchange.",
+      "significance": "Largest contiguous land empire; rewires Eurasian trade, violence, and exchange.",
+      "answer": {
+        "amount": 1206,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-black-death",
+      "eventId": "cand-black-death",
+      "eventTitle": "Black Death pandemic",
+      "prompt": "The Black Death kills a huge share of Afro-Eurasia's population and transforms labor, faith, and states.",
+      "significance": "Kills a huge share of Afro-Eurasia's population; transforms labor, faith, and states.",
+      "answer": {
+        "amount": 1347,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "disaster",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "catastrophe",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-printing-press",
+      "eventId": "cand-printing-press",
+      "eventTitle": "Movable-type printing in Europe (Gutenberg)",
+      "prompt": "Movable-type printing spreads in Europe with Gutenberg, accelerating the Reformation, science, and literacy through mass text reproduction.",
+      "significance": "Mass text reproduction accelerates Reformation, science, and literacy.",
+      "answer": {
+        "amount": 1455,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "invention",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-fall-constantinople",
+      "eventId": "cand-fall-constantinople",
+      "eventTitle": "Ottomans take Constantinople",
+      "prompt": "The Ottomans take Constantinople, ending the Byzantine Empire and anchoring a new Eurasian imperial order.",
+      "significance": "Ends Byzantine Empire; Ottoman power anchors a new Eurasian imperial order.",
+      "answer": {
+        "amount": 1453,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "high",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-columbian-exchange",
+      "eventId": "cand-columbian-exchange",
+      "eventTitle": "Columbian voyages / Atlantic exchange begins",
+      "prompt": "Columbian voyages begin the Atlantic exchange that links the hemispheres as crops, people, silver, and disease remake the global economy.",
+      "significance": "Links hemispheres; crops, people, silver, and disease remake the global economy.",
+      "answer": {
+        "amount": 1492,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "economy",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-protestant-reformation",
+      "eventId": "cand-protestant-reformation",
+      "eventTitle": "Protestant Reformation",
+      "prompt": "The Protestant Reformation splits Western Christianity and fuels wars, literacy, and modern confessional states.",
+      "significance": "Splits Western Christianity; fuels wars, literacy, and modern confessional states.",
+      "answer": {
+        "amount": 1517,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "religion",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "decree_reform",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "high",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-scientific-revolution",
+      "eventId": "cand-scientific-revolution",
+      "eventTitle": "Scientific Revolution (Copernicus-Newton arc)",
+      "prompt": "The Scientific Revolution from Copernicus to Newton remakes authority over nature through mathematical physics and empiricism.",
+      "significance": "Mathematical physics and empiricism remake authority over nature.",
+      "answer": {
+        "amount": 1687,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "high",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-industrial-revolution",
+      "eventId": "cand-industrial-revolution",
+      "eventTitle": "Industrial Revolution begins",
+      "prompt": "The Industrial Revolution begins as fossil-fueled machines transform energy, cities, wealth, and the planet.",
+      "significance": "Fossil-fueled machines transform energy, cities, wealth, and the planet.",
+      "answer": {
+        "amount": 1760,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "economy",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-american-independence",
+      "eventId": "cand-american-independence",
+      "eventTitle": "American Declaration of Independence",
+      "prompt": "The American Declaration of Independence marks a republican break from empire and becomes a model text for later revolutions.",
+      "significance": "Republican break from empire; model text for later revolutions.",
+      "answer": {
+        "amount": 1776,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-french-revolution",
+      "eventId": "cand-french-revolution",
+      "eventTitle": "French Revolution",
+      "prompt": "The French Revolution overthrows the ancien regime and exports nationalism, rights talk, and modern politics.",
+      "significance": "Overthrows ancien régime; exports nationalism, rights talk, and modern politics.",
+      "answer": {
+        "amount": 1789,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-ww1",
+      "eventId": "cand-ww1",
+      "eventTitle": "World War I begins",
+      "prompt": "World War I begins, destroying empires and birthing mass industrial war and the short twentieth century.",
+      "significance": "Destroys empires; births mass industrial war and the short 20th century.",
+      "answer": {
+        "amount": 1914,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "battle",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-russian-revolution",
+      "eventId": "cand-russian-revolution",
+      "eventTitle": "Russian Revolution / Soviet power",
+      "prompt": "The Russian Revolution creates Soviet power, the first enduring Marxist state and a bipolar twentieth-century ideology.",
+      "significance": "First enduring Marxist state; bipolar 20th-century ideology begins.",
+      "answer": {
+        "amount": 1917,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "high",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-ww2-end-un",
+      "eventId": "cand-ww2-end-un",
+      "eventTitle": "End of World War II / UN order",
+      "prompt": "World War II ends and the UN order begins as fascism is defeated and the nuclear US-Soviet age frames the late century.",
+      "significance": "Fascism defeated; nuclear age and US-Soviet order frame the late century.",
+      "answer": {
+        "amount": 1945,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "battle",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "high",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-decolonization",
+      "eventId": "cand-decolonization",
+      "eventTitle": "Postwar decolonization wave",
+      "prompt": "A postwar decolonization wave ends formal European empires across Asia and Africa and remaps sovereignty.",
+      "significance": "End of formal European empires across Asia and Africa; remaps sovereignty.",
+      "answer": {
+        "amount": 1960,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "battle",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-moon-landing",
+      "eventId": "cand-moon-landing",
+      "eventTitle": "Apollo 11 Moon landing",
+      "prompt": "Apollo 11 lands on the Moon, putting the first humans on another world at the peak of Cold War techno-politics.",
+      "significance": "First humans on another world; peak Cold War techno-politics.",
+      "answer": {
+        "amount": 1969,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "exploration",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "discovery",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-berlin-wall-fall",
+      "eventId": "cand-berlin-wall-fall",
+      "eventTitle": "Fall of the Berlin Wall",
+      "prompt": "The Berlin Wall falls, symbolizing and accelerating the end of the Cold War in Europe.",
+      "significance": "Symbol and accelerator of Cold War's end in Europe.",
+      "answer": {
+        "amount": 1989,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "catastrophe",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "high",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-moon-forms",
+      "eventId": "cand-moon-forms",
+      "eventTitle": "Moon forms after a giant impact",
+      "prompt": "The Moon forms after a giant impact, creating Earth's large satellite that stabilizes climate and tides for later life.",
+      "significance": "Creates Earth's large Moon, which stabilizes climate and tides that shape later life.",
+      "answer": {
+        "amount": 4.5,
+        "unit": "bya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-photosynthesis",
+      "eventId": "cand-photosynthesis",
+      "eventTitle": "Photosynthesis evolves",
+      "prompt": "Photosynthesis evolves as life learns to harvest sunlight and begins pumping oxygen into the atmosphere.",
+      "significance": "Life learns to harvest sunlight and begins pumping oxygen into the atmosphere.",
+      "answer": {
+        "amount": 3.4,
+        "unit": "bya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-vertebrates",
+      "eventId": "cand-vertebrates",
+      "eventTitle": "First vertebrates appear",
+      "prompt": "The first vertebrates appear as animals with backbones, founding the lineage that leads to fish, tetrapods, and humans.",
+      "significance": "Animals with backbones arise, founding the lineage that leads to fish, tetrapods, and humans.",
+      "answer": {
+        "amount": 500,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-mammal-origins",
+      "eventId": "cand-mammal-origins",
+      "eventTitle": "Mammals originate",
+      "prompt": "Mammals originate as warm-blooded, milk-feeding vertebrates that later inherit the post-dinosaur world.",
+      "significance": "Warm-blooded, milk-feeding vertebrates appear and later inherit the post-dinosaur world.",
+      "answer": {
+        "amount": 210,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-flowering-plants",
+      "eventId": "cand-flowering-plants",
+      "eventTitle": "Flowering plants radiate",
+      "prompt": "Flowering plants radiate as angiosperms transform ecosystems with flowers, fruits, and pollinator partnerships.",
+      "significance": "Angiosperms transform ecosystems with flowers, fruits, and partnerships with pollinators.",
+      "answer": {
+        "amount": 100,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-primates",
+      "eventId": "cand-primates",
+      "eventTitle": "Primates appear",
+      "prompt": "Primates appear as tree-living mammals with grasping hands and forward eyes, beginning the line that includes humans.",
+      "significance": "Tree-living mammals with grasping hands and forward eyes begin the primate line that includes humans.",
+      "answer": {
+        "amount": 55,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-holocene-begins",
+      "eventId": "cand-holocene-begins",
+      "eventTitle": "Last Ice Age ends / Holocene begins",
+      "prompt": "The last Ice Age ends and the Holocene begins, opening a warmer, stabler climate window for farming and civilization.",
+      "significance": "A warmer, stabler climate opens the window in which farming and civilization can arise.",
+      "answer": {
+        "amount": 11.7,
+        "unit": "kya"
+      },
+      "era": "ancient_early",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-control-of-fire",
+      "eventId": "cand-control-of-fire",
+      "eventTitle": "Humans control fire",
+      "prompt": "Humans control fire, gaining cooked food, warmth, and night light as a lasting energy and safety advantage.",
+      "significance": "Cooked food, warmth, and night light give early humans a lasting energy and safety advantage.",
+      "answer": {
+        "amount": 400,
+        "unit": "kya"
+      },
+      "era": "prehistory",
+      "type": "science_tech",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-homo-erectus-dispersal",
+      "eventId": "cand-homo-erectus-dispersal",
+      "eventTitle": "Homo erectus spreads beyond Africa",
+      "prompt": "Homo erectus spreads beyond Africa as the first human species to colonize much of Eurasia.",
+      "significance": "An earlier human species becomes the first to colonize much of Eurasia.",
+      "answer": {
+        "amount": 1.8,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "exploration",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-dog-domestication",
+      "eventId": "cand-dog-domestication",
+      "eventTitle": "Dogs are domesticated",
+      "prompt": "Dogs are domesticated in the first animal partnership that reshapes hunting, guarding, and human societies.",
+      "significance": "The first animal partnership reshapes hunting, guarding, and human societies.",
+      "answer": {
+        "amount": 15,
+        "unit": "kya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 4,
+      "popularity": 5,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-horse-domestication",
+      "eventId": "cand-horse-domestication",
+      "eventTitle": "Horses are domesticated",
+      "prompt": "Horses are domesticated, and riding and draft power transform travel, war, and steppe empires.",
+      "significance": "Riding and draft power transform travel, war, and steppe empires.",
+      "answer": {
+        "amount": 5.5,
+        "unit": "kya"
+      },
+      "era": "ancient_early",
+      "type": "natural_history",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-bronze-metallurgy",
+      "eventId": "cand-bronze-metallurgy",
+      "eventTitle": "Bronze Age metallurgy spreads",
+      "prompt": "Bronze Age metallurgy spreads as alloyed metal tools and weapons raise the productive and military ceiling of early states.",
+      "significance": "Alloyed metal tools and weapons raise the productive and military ceiling of early states.",
+      "answer": {
+        "amount": 5,
+        "unit": "kya"
+      },
+      "era": "ancient_early",
+      "type": "science_tech",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-wheel",
+      "eventId": "cand-wheel",
+      "eventTitle": "The wheel is invented for transport",
+      "prompt": "The wheel is invented for transport, and wheeled vehicles multiply the speed and scale of trade and armies.",
+      "significance": "Wheeled vehicles multiply the speed and scale of trade and armies.",
+      "answer": {
+        "amount": 5.5,
+        "unit": "kya"
+      },
+      "era": "ancient_early",
+      "type": "science_tech",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "invention",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-phoenician-alphabet",
+      "eventId": "cand-phoenician-alphabet",
+      "eventTitle": "Alphabetic writing spreads from the Levant",
+      "prompt": "Alphabetic writing spreads from the Levant as a small set of letters makes literacy far easier and seeds later alphabets.",
+      "significance": "A small set of letters makes literacy far easier than older scripts and seeds later alphabets.",
+      "answer": {
+        "amount": 1050,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "science_tech",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "invention",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-iron-smelting",
+      "eventId": "cand-iron-smelting",
+      "eventTitle": "Iron smelting becomes widespread",
+      "prompt": "Iron smelting becomes widespread, putting cheaper hard metal tools and weapons beyond scarce bronze elites.",
+      "significance": "Cheaper hard metal democratizes tools and weapons beyond scarce bronze elites.",
+      "answer": {
+        "amount": 1200,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "science_tech",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-han-china",
+      "eventId": "cand-han-china",
+      "eventTitle": "Han China consolidates a lasting imperial order",
+      "prompt": "Han China consolidates a lasting imperial order of bureaucracy, ideology, and later exams that shapes East Asia for centuries.",
+      "significance": "A durable Chinese imperial model - bureaucracy, exams later, and state ideology - takes lasting form.",
+      "answer": {
+        "amount": 200,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-silk-roads",
+      "eventId": "cand-silk-roads",
+      "eventTitle": "Silk Road networks link Eurasia",
+      "prompt": "Silk Road networks link Eurasia as long-distance routes move goods, ideas, and diseases across continents.",
+      "significance": "Long-distance routes move goods, ideas, and diseases across continents.",
+      "answer": {
+        "amount": 100,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "economy",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-paper-china",
+      "eventId": "cand-paper-china",
+      "eventTitle": "Paper is invented in China",
+      "prompt": "Paper is invented in China as a cheap writing surface that multiplies record-keeping, exams, and later printing.",
+      "significance": "A cheap, light writing surface multiplies record-keeping, exams, and later printing.",
+      "answer": {
+        "amount": 100,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "science_tech",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-justinian-code",
+      "eventId": "cand-justinian-code",
+      "eventTitle": "Justinian's law code is compiled",
+      "prompt": "Justinian's law code is compiled, reorganizing Roman law into a reference that shapes medieval and modern legal systems.",
+      "significance": "Roman law is reorganized into a reference that shapes medieval and modern legal systems.",
+      "answer": {
+        "amount": 534,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "decree_reform",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-gunpowder-warfare",
+      "eventId": "cand-gunpowder-warfare",
+      "eventTitle": "Gunpowder weapons remake warfare",
+      "prompt": "Gunpowder weapons remake warfare as explosives and guns break the old castle-and-knight monopoly on military power.",
+      "significance": "Explosives and guns break old castle-and-knight monopolies on military power.",
+      "answer": {
+        "amount": 1300,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "battle",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-zero-numeral",
+      "eventId": "cand-zero-numeral",
+      "eventTitle": "Positional zero transforms calculation",
+      "prompt": "Positional zero transforms calculation as place-value numerals make advanced math and accounting practical.",
+      "significance": "A true zero and place-value numerals make advanced math and accounting practical.",
+      "answer": {
+        "amount": 500,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "science_tech",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "invention",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-inca-empire",
+      "eventId": "cand-inca-empire",
+      "eventTitle": "Inca Empire unifies the Andes",
+      "prompt": "The Inca Empire unifies the Andes into a vast state linked by roads, storehouses, and centralized rule without wheeled transport.",
+      "significance": "A vast Andean state links mountains with roads, storehouses, and centralized rule without wheeled transport.",
+      "answer": {
+        "amount": 1438,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "South America",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-aztec-mexica",
+      "eventId": "cand-aztec-mexica",
+      "eventTitle": "Mexica/Aztec power peaks in central Mexico",
+      "prompt": "Mexica power peaks in central Mexico as a dense Mesoamerican empire concentrates people, tribute, and ritual power before European contact.",
+      "significance": "A dense Mesoamerican empire concentrates people, tribute, and ritual power before European contact.",
+      "answer": {
+        "amount": 1428,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-atlantic-slave-trade",
+      "eventId": "cand-atlantic-slave-trade",
+      "eventTitle": "Atlantic slave trade becomes a system",
+      "prompt": "The Atlantic slave trade becomes a system in which forced African labor fuels New World plantations and reshapes demographics on three continents.",
+      "significance": "Forced African labor fuels New World plantations and reshapes demographics on three continents.",
+      "answer": {
+        "amount": 1600,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "economy",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "high",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-voc-joint-stock",
+      "eventId": "cand-voc-joint-stock",
+      "eventTitle": "Dutch East India Company pioneers the joint-stock empire firm",
+      "prompt": "The Dutch East India Company pioneers the joint-stock empire firm, letting investors pool capital for global trade and colonial power.",
+      "significance": "Investors pool capital for global trade and colonial power under a corporate charter.",
+      "answer": {
+        "amount": 1602,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "economy",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "high",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-enlightenment",
+      "eventId": "cand-enlightenment",
+      "eventTitle": "Enlightenment ideas challenge old authority",
+      "prompt": "Enlightenment ideas challenge old authority as reason, rights, and skepticism of absolute rule reshape Atlantic politics and science.",
+      "significance": "Reason, rights, and skepticism of absolute rule reshape politics and science across the Atlantic world.",
+      "answer": {
+        "amount": 1750,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "culture",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "decree_reform",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-steam-engine",
+      "eventId": "cand-steam-engine",
+      "eventTitle": "Practical steam power takes off",
+      "prompt": "Practical steam power takes off as engines that turn heat into motion unlock factories, mines, and railways.",
+      "significance": "Engines that turn heat into motion unlock factories, mines, and railways.",
+      "answer": {
+        "amount": 1775,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "invention",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-abolition-britain",
+      "eventId": "cand-abolition-britain",
+      "eventTitle": "Britain abolishes the slave trade",
+      "prompt": "Britain abolishes the slave trade, and a major imperial power's ban accelerates a global turn against legal slavery.",
+      "significance": "A major imperial power bans slave trafficking, accelerating a global turn against legal slavery.",
+      "answer": {
+        "amount": 1807,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-meiji-restoration",
+      "eventId": "cand-meiji-restoration",
+      "eventTitle": "Meiji Restoration remakes Japan",
+      "prompt": "The Meiji Restoration remakes Japan by overturning feudal rule and industrializing into a modern great power within decades.",
+      "significance": "Japan overturns feudal rule and industrializes into a modern great power within decades.",
+      "answer": {
+        "amount": 1868,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-germ-theory",
+      "eventId": "cand-germ-theory",
+      "eventTitle": "Germ theory remakes medicine",
+      "prompt": "Germ theory remakes medicine by proving microbes cause disease and enabling hygiene, vaccines, and surgery that slash death rates.",
+      "significance": "Proving microbes cause disease enables hygiene, vaccines, and surgery that slash death rates.",
+      "answer": {
+        "amount": 1860,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-darwin-evolution",
+      "eventId": "cand-darwin-evolution",
+      "eventTitle": "Darwin publishes evolution by natural selection",
+      "prompt": "Darwin publishes evolution by natural selection, offering a unifying theory of life's diversity that reshapes biology and humanity's place in nature.",
+      "significance": "A unifying theory of life's diversity reshapes biology and how humans see their place in nature.",
+      "answer": {
+        "amount": 1859,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-electric-power",
+      "eventId": "cand-electric-power",
+      "eventTitle": "Electric power enters daily life",
+      "prompt": "Electric power enters daily life as generated electricity lights cities and runs motors, remaking work and night.",
+      "significance": "Generated electricity lights cities and runs motors, remaking work and night.",
+      "answer": {
+        "amount": 1880,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "invention",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-telegraph-global",
+      "eventId": "cand-telegraph-global",
+      "eventTitle": "Telegraph cables shrink the world",
+      "prompt": "Telegraph cables shrink the world by carrying near-instant messages across oceans so governments and markets can act at global speed.",
+      "significance": "Near-instant messages across oceans let governments and markets act at global speed.",
+      "answer": {
+        "amount": 1866,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "invention",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-scramble-africa",
+      "eventId": "cand-scramble-africa",
+      "eventTitle": "European powers partition Africa",
+      "prompt": "European powers partition Africa in a colonial carve-up that imposes foreign borders and extraction across nearly an entire continent.",
+      "significance": "Colonial carve-up imposes foreign borders and extraction regimes across nearly an entire continent.",
+      "answer": {
+        "amount": 1885,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-powered-flight",
+      "eventId": "cand-powered-flight",
+      "eventTitle": "Powered airplane flight begins",
+      "prompt": "Powered airplane flight begins as humans leave the ground under engine power, launching modern air travel and air war.",
+      "significance": "Humans leave the ground under engine power, launching modern air travel and air war.",
+      "answer": {
+        "amount": 1903,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-penicillin",
+      "eventId": "cand-penicillin",
+      "eventTitle": "Antibiotics enter medicine",
+      "prompt": "Antibiotics enter medicine as drugs that kill bacteria turn once-fatal infections into treatable illnesses.",
+      "significance": "Drugs that kill bacteria turn once-fatal infections into treatable illnesses.",
+      "answer": {
+        "amount": 1941,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-dna-structure",
+      "eventId": "cand-dna-structure",
+      "eventTitle": "DNA's double helix is revealed",
+      "prompt": "DNA's double helix is revealed, mapping the molecule of heredity and founding modern genetics and biotech.",
+      "significance": "The molecule of heredity is mapped, founding modern genetics and biotech.",
+      "answer": {
+        "amount": 1953,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-sputnik",
+      "eventId": "cand-sputnik",
+      "eventTitle": "Sputnik opens the Space Age",
+      "prompt": "Sputnik opens the Space Age as an artificial satellite proves spaceflight is real and triggers a global tech race.",
+      "significance": "An artificial satellite proves spaceflight is real and triggers a global tech race.",
+      "answer": {
+        "amount": 1957,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "discovery",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-prc-1949",
+      "eventId": "cand-prc-1949",
+      "eventTitle": "People's Republic of China is founded",
+      "prompt": "The People's Republic of China is founded as the world's most populous country remakes itself under Communist Party rule.",
+      "significance": "The world's most populous country remakes itself under Communist Party rule.",
+      "answer": {
+        "amount": 1949,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "high",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-india-independence",
+      "eventId": "cand-india-independence",
+      "eventTitle": "India wins independence (and Partition)",
+      "prompt": "India wins independence amid Partition as British rule ends and a new democracy is born with mass displacement and new borders.",
+      "significance": "British rule ends and a new democracy is born amid mass displacement and new borders.",
+      "answer": {
+        "amount": 1947,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-green-revolution",
+      "eventId": "cand-green-revolution",
+      "eventTitle": "Green Revolution multiplies harvests",
+      "prompt": "The Green Revolution multiplies harvests as high-yield crops and fertilizers help avert famine for hundreds of millions.",
+      "significance": "High-yield crops and fertilizers avert famine for hundreds of millions.",
+      "answer": {
+        "amount": 1960,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "medium",
+        "length": "medium",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand-internet",
+      "eventId": "cand-internet",
+      "eventTitle": "Internet protocols connect computers worldwide",
+      "prompt": "Internet protocols connect computers worldwide, turning isolated machines into a global information system.",
+      "significance": "A shared network turns isolated machines into a global information system.",
+      "answer": {
+        "amount": 1983,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "invention",
+      "traits": {
+        "lead": "llm_merged_sentence",
+        "style": "plain_sentence",
+        "voice": "mixed",
+        "nounDensity": "low",
+        "length": "short",
+        "hook": "consequence",
+        "yearLeak": false
+      },
+      "difficulty": "unrated",
+      "status": "draft"
+    }
+  ]
+}

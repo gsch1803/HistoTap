@@ -1,0 +1,2719 @@
+{
+  "generatedAt": "2026-12-08T17:35:02.391Z",
+  "style": "plain_sentence_significance_first",
+  "batch": "batch2",
+  "count": 100,
+  "difficultyTargets": {
+    "easy": 34,
+    "medium": 40,
+    "hard": 26
+  },
+  "difficultyCounts": {
+    "easy": 34,
+    "medium": 40,
+    "hard": 26
+  },
+  "guidance": "User override: difficulties labeled for balance (~34 easy / 40 medium / 26 hard). Review drafts before scheduling.",
+  "prompts": [
+    {
+      "id": "prompt-cand2-ozone-layer",
+      "eventId": "evt-ozone-layer",
+      "fromCandidate": "cand2-ozone-layer",
+      "eventTitle": "Protective ozone layer forms",
+      "prompt": "A protective ozone layer forms, blocking lethal ultraviolet light and making land surfaces livable for complex life.",
+      "significance": "Blocks lethal UV and makes land surfaces habitable for complex life.",
+      "answer": {
+        "amount": 600,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "natural_origin",
+      "difficulty": "hard",
+      "emoji": "☀️",
+      "story": "Oxygen from early photosynthesis slowly built a stratospheric ozone shield. Once ultraviolet extremes eased, plants and animals could colonize continents without the constant DNA damage that had confined complex life to shielded waters for so long. Without that shield, terrestrial DNA would have stayed under deadly radiation, delaying forests, insects, and land vertebrates for ages.",
+      "source": {
+        "title": "Ozone layer — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ozone_layer"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-end-ordovician-extinction",
+      "eventId": "evt-end-ordovician-extinction",
+      "fromCandidate": "cand2-end-ordovician-extinction",
+      "eventTitle": "End-Ordovician mass extinction",
+      "prompt": "The End-Ordovician mass extinction empties early ocean ecosystems in one of Earth's Big Five die-offs.",
+      "significance": "One of the Big Five die-offs empties early ocean ecosystems before land vertebrates exist.",
+      "answer": {
+        "amount": 445,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "difficulty": "hard",
+      "emoji": "🌊",
+      "story": "Glaciation and ocean chemistry swings wiped out huge shares of marine families before vertebrates ever walked on land. Reefs and trilobite-rich seas shrank, resetting Paleozoic diversity and leaving survivors to rebuild the next radiation in emptier seas. Survivors rediversified only slowly, so the event ranks beside later extinctions that punctuate the fossil record of life.",
+      "source": {
+        "title": "Late Ordovician mass extinction — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Late_Ordovician_mass_extinction"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-end-devonian-extinction",
+      "eventId": "evt-end-devonian-extinction",
+      "fromCandidate": "cand2-end-devonian-extinction",
+      "eventTitle": "Late Devonian extinctions",
+      "prompt": "Late Devonian extinctions collapse reef and marine communities, reshaping early vertebrate life.",
+      "significance": "Reef and marine communities collapse in a prolonged crisis that reshapes early vertebrate life.",
+      "answer": {
+        "amount": 372,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "difficulty": "hard",
+      "emoji": "🪸",
+      "story": "Across pulses of crisis, reef builders and many jawed fishes vanished as seas turned hostile. The prolonged Devonian losses cleared niches later filled by new fish lineages and tetrapods, rewriting who dominated coastal and continental waters. What remained of marine life looked different afterward, with armored fishes fading and new groups rising in emptied niches.",
+      "source": {
+        "title": "Late Devonian extinction — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Late_Devonian_extinction"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-pangea-assembles",
+      "eventId": "evt-pangea-assembles",
+      "fromCandidate": "cand2-pangea-assembles",
+      "eventTitle": "Supercontinent Pangaea assembles",
+      "prompt": "The supercontinent Pangaea assembles, fusing nearly all landmasses and remaking climate and evolutionary isolation.",
+      "significance": "Nearly all landmasses fuse, remaking climate, ocean circulation, and evolutionary isolation.",
+      "answer": {
+        "amount": 335,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "difficulty": "medium",
+      "emoji": "🌍",
+      "story": "Colliding plates welded continents into one vast landmass ringed by a global ocean. Interior deserts expanded, coastlines shrank, and formerly separate floras and faunas mixed—or were stranded—under a geography that defined late Paleozoic life. Monsoons and deserts on that single landmass left geologic signatures still used to reconstruct Paleozoic climate and biogeography.",
+      "source": {
+        "title": "Pangaea — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pangaea"
+      },
+      "hint": "Date the assembly of Pangaea as a near-complete supercontinent.",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-end-triassic-extinction",
+      "eventId": "evt-end-triassic-extinction",
+      "fromCandidate": "cand2-end-triassic-extinction",
+      "eventTitle": "End-Triassic mass extinction",
+      "prompt": "The End-Triassic mass extinction clears ecological space that dinosaurs later dominate.",
+      "significance": "A major die-off clears ecological space that dinosaurs later dominate.",
+      "answer": {
+        "amount": 201,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "difficulty": "hard",
+      "emoji": "🌋",
+      "story": "Volcanism tied to the opening Atlantic coincides with a sharp marine and terrestrial die-off. Competitors of early dinosaurs collapsed, and in the emptied ecosystems of the Jurassic, dinosaurs radiated into the roles that define the next era. Marine reptiles and many archosaur relatives also suffered, so the winners of the next age were not predetermined beforehand.",
+      "source": {
+        "title": "Triassic–Jurassic extinction event — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Triassic%E2%80%93Jurassic_extinction_event"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-birds-evolve",
+      "eventId": "evt-birds-evolve",
+      "fromCandidate": "cand2-birds-evolve",
+      "eventTitle": "Birds evolve from dinosaurs",
+      "prompt": "Birds evolve from feathered theropod dinosaurs, founding the only dinosaur lineage that survives today.",
+      "significance": "Feathered theropods become flying birds, founding the only dinosaur lineage that survives today.",
+      "answer": {
+        "amount": 150,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "difficulty": "medium",
+      "emoji": "🪶",
+      "story": "Small predatory dinosaurs grew feathers, wishbones, and flight-capable wings. Fossils like Archaeopteryx bridge reptile and bird, and after the end-Cretaceous extinction that lineage alone carried dinosaur ancestry into the modern world. Flight, feathers, and warm-blooded metabolism then radiated into niches from forests to open oceans across the planet.",
+      "source": {
+        "title": "Origin of birds — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Origin_of_birds"
+      },
+      "hint": "Date the early appearance of flying birds among theropod dinosaurs.",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-pangea-breaks",
+      "eventId": "evt-pangea-breaks",
+      "fromCandidate": "cand2-pangea-breaks",
+      "eventTitle": "Pangaea breaks apart",
+      "prompt": "Pangaea breaks apart, opening the Atlantic and isolating faunas on drifting continents.",
+      "significance": "The supercontinent rifts open, starting the Atlantic and isolating faunas on drifting continents.",
+      "answer": {
+        "amount": 175,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "difficulty": "medium",
+      "emoji": "🪨",
+      "story": "Rifts split the supercontinent as new oceans flooded the gaps. Continents drifted toward their familiar outlines, carrying plants and animals into long isolation that produced the distinctive biotas of Africa, the Americas, Eurasia, and beyond. Mid-ocean ridges and matching fossil belts still record how that breakup created today's familiar continental outlines.",
+      "source": {
+        "title": "Pangaea — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Pangaea"
+      },
+      "hint": "Date the major rifting phase when Pangaea begins breaking apart.",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-antarctic-ice-sheet",
+      "eventId": "evt-antarctic-ice-sheet",
+      "fromCandidate": "cand2-antarctic-ice-sheet",
+      "eventTitle": "Antarctic ice sheet forms",
+      "prompt": "A permanent Antarctic ice sheet forms, locking water into ice and cooling Earth into a modern icehouse climate.",
+      "significance": "A permanent polar ice cap locks water and cools Earth into the modern icehouse climate.",
+      "answer": {
+        "amount": 34,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "natural_origin",
+      "difficulty": "hard",
+      "emoji": "🧊",
+      "story": "As Antarctica settled over the pole and ocean gateways shifted, ice piled into a lasting sheet. Sea levels fell, climates cooled, and the planet entered the icehouse regime that still frames today's glacial and interglacial swings. Deep-sea sediments and oxygen isotopes mark the shift, tying Antarctic glaciation to cooler global baselines ever since.",
+      "source": {
+        "title": "Antarctic ice sheet — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Antarctic_ice_sheet"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-hominin-bipedalism",
+      "eventId": "evt-hominin-bipedalism",
+      "fromCandidate": "cand2-hominin-bipedalism",
+      "eventTitle": "Hominins become habitual bipeds",
+      "prompt": "Hominins become habitual bipeds, freeing the hands and marking a defining shift on the human line.",
+      "significance": "Upright walking frees the hands and marks a defining shift on the human evolutionary line.",
+      "answer": {
+        "amount": 6,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "difficulty": "medium",
+      "emoji": "🚶",
+      "story": "Early African hominins shifted to upright walking as their usual gait. Pelvis, knees, and footprints record the change, which freed hands for carrying and tools and set our lineage on a path apart from other apes. Fossils and trackways from East Africa remain the clearest early evidence that our ancestors walked on two legs.",
+      "source": {
+        "title": "Bipedalism — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bipedalism"
+      },
+      "hint": "Date the emergence of habitual bipedal walking in early hominins.",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-stone-tools-oldowan",
+      "eventId": "evt-stone-tools-oldowan",
+      "fromCandidate": "cand2-stone-tools-oldowan",
+      "eventTitle": "Earliest stone tools appear",
+      "prompt": "The earliest stone tools appear, beginning a technological tradition that multiplies human ecological power.",
+      "significance": "Deliberate flaked tools begin a technological tradition that multiplies human ecological power.",
+      "answer": {
+        "amount": 3.3,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "science_tech",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "difficulty": "medium",
+      "emoji": "🪓",
+      "story": "Hominins struck flakes from cores to cut meat and plants. These Oldowan-style tools mark the start of cumulative technology: sharp edges that expanded diet, scavenging, and later hunting far beyond what teeth and nails alone could do. Sites in East Africa preserve the chipped cores and flakes that archaeologists still treat as technology's deep starting line.",
+      "source": {
+        "title": "Oldowan — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Oldowan"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-neanderthals-appear",
+      "eventId": "evt-neanderthals-appear",
+      "fromCandidate": "cand2-neanderthals-appear",
+      "eventTitle": "Neanderthals emerge in Eurasia",
+      "prompt": "Neanderthals emerge in Eurasia as a sister human species adapted to Ice Age Europe and West Asia.",
+      "significance": "A sister human species adapts to Ice Age Europe and West Asia before later contact with sapiens.",
+      "answer": {
+        "amount": 400,
+        "unit": "kya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "natural_origin",
+      "difficulty": "medium",
+      "emoji": "❄️",
+      "story": "From archaic ancestors, Neanderthals spread across cold Eurasia with stocky builds, skilled hunting, and later symbolic culture. They were not our ancestors alone but cousins whose genes still linger in many living people after contact with Homo sapiens. Cave sites later show their hearths, tools, and burials, proving a sophisticated human cousin before sapiens arrived.",
+      "source": {
+        "title": "Neanderthal — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Neanderthal"
+      },
+      "hint": "Date the emergence of Neanderthals as a distinct human population in Eurasia.",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-peopling-australia",
+      "eventId": "evt-peopling-australia",
+      "fromCandidate": "cand2-peopling-australia",
+      "eventTitle": "Humans reach Sahul",
+      "prompt": "Humans reach Sahul, crossing open water to settle the long-isolated Australia–New Guinea continent.",
+      "significance": "People cross open water to Australia–New Guinea, settling a continent isolated for ages.",
+      "answer": {
+        "amount": 50,
+        "unit": "kya"
+      },
+      "era": "prehistory",
+      "type": "exploration",
+      "region": "Oceania",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "discovery",
+      "difficulty": "medium",
+      "emoji": "🛶",
+      "story": "Seafarers from Wallacea crossed channels to Sahul when lower seas linked Australia and New Guinea. Their arrival peopled a continent cut off for ages and began tens of millennia of Aboriginal and Papuan histories. Genetic and archaeological evidence places that maritime leap among the boldest early migrations our species ever made.",
+      "source": {
+        "title": "Prehistory of Australia — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Prehistory_of_Australia"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-last-neanderthals",
+      "eventId": "evt-last-neanderthals",
+      "fromCandidate": "cand2-last-neanderthals",
+      "eventTitle": "Last Neanderthal populations vanish",
+      "prompt": "The last Neanderthal populations vanish, leaving Homo sapiens as the sole surviving human species.",
+      "significance": "Our closest extinct relatives disappear, leaving sapiens as the sole surviving human species.",
+      "answer": {
+        "amount": 40,
+        "unit": "kya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "catastrophe",
+      "difficulty": "medium",
+      "emoji": "🦴",
+      "story": "After millennia of overlap with incoming sapiens, Neanderthal groups dwindled in their last refuges. Whatever mix of climate, competition, and absorption ended them, only one human species remained on Earth afterward. Fragments of their DNA in living people are the quiet remainder of a long Eurasian coexistence that finally ended.",
+      "source": {
+        "title": "Neanderthal — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Neanderthal"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-peopling-americas",
+      "eventId": "evt-peopling-americas",
+      "fromCandidate": "cand2-peopling-americas",
+      "eventTitle": "Humans enter the Americas",
+      "prompt": "Humans enter the Americas, crossing into the Western Hemisphere and beginning to people two continents.",
+      "significance": "People cross into the Western Hemisphere and begin peopling two continents.",
+      "answer": {
+        "amount": 16,
+        "unit": "kya"
+      },
+      "era": "prehistory",
+      "type": "exploration",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "discovery",
+      "difficulty": "easy",
+      "emoji": "🗺️",
+      "story": "Late Ice Age migrants moved from northeast Asia into Beringia and beyond, then south through the Americas. Within millennia their descendants occupied coasts and interiors from the Arctic to Tierra del Fuego. Clovis and older sites still fuel debate over exact routes, but the hemispheric settlement itself is no longer in doubt.",
+      "source": {
+        "title": "Settlement of the Americas — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Settlement_of_the_Americas"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-younger-dryas",
+      "eventId": "evt-younger-dryas",
+      "fromCandidate": "cand2-younger-dryas",
+      "eventTitle": "Younger Dryas cold snap",
+      "prompt": "The Younger Dryas cold snap abruptly returns near-glacial conditions and stresses late Ice Age societies.",
+      "significance": "Abrupt near-glacial cooling interrupts warming and stresses late Ice Age human societies.",
+      "answer": {
+        "amount": 12.9,
+        "unit": "kya"
+      },
+      "era": "ancient_early",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "difficulty": "hard",
+      "emoji": "🌡️",
+      "story": "Just as climates were warming, temperatures plunged for more than a millennium. Glaciers paused their retreat, habitats shifted, and hunter-gatherers from the Near East to the Americas faced sudden stress before warmth returned. Ice cores and pollen records catch the jolt clearly, linking climate instability to the threshold of agriculture.",
+      "source": {
+        "title": "Younger Dryas — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Younger_Dryas"
+      },
+      "hint": "Date the onset of the Younger Dryas cold snap.",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-bantu-expansion",
+      "eventId": "evt-bantu-expansion",
+      "fromCandidate": "cand2-bantu-expansion",
+      "eventTitle": "Bantu expansion begins",
+      "prompt": "The Bantu expansion begins as farming and iron-using peoples spread across much of sub-Saharan Africa.",
+      "significance": "Farming and iron-using peoples expand across much of sub-Saharan Africa, reshaping languages and demography.",
+      "answer": {
+        "amount": 3000,
+        "unit": "BCE"
+      },
+      "era": "ancient_early",
+      "type": "politics",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "difficulty": "hard",
+      "emoji": "🌾",
+      "story": "From a West-Central African homeland, Bantu-speaking communities carried crops, livestock, and later iron across vast distances. Languages, demography, and farming frontiers remade huge regions of the continent over subsequent millennia. Today's language map of central, eastern, and southern Africa still traces that long demographic and cultural wave.",
+      "source": {
+        "title": "Bantu expansion — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bantu_expansion"
+      },
+      "hint": "Date the beginning of the Bantu expansion out of West-Central Africa.",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-wheat-domestication",
+      "eventId": "evt-wheat-domestication",
+      "fromCandidate": "cand2-wheat-domestication",
+      "eventTitle": "Wheat is domesticated",
+      "prompt": "Wheat is domesticated in the Fertile Crescent, anchoring early farming that later feeds states.",
+      "significance": "A staple cereal is tamed in the Fertile Crescent, anchoring early farming that feeds later states.",
+      "answer": {
+        "amount": 8500,
+        "unit": "BCE"
+      },
+      "era": "ancient_early",
+      "type": "economy",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "difficulty": "medium",
+      "emoji": "🌾",
+      "story": "Foragers selected brittle-rachis wild wheats into reliable cereals. Fields of domesticated wheat supported villages and, eventually, cities—turning a Near Eastern grass into one of civilization's foundational calories. Genetic studies of emmer and einkorn still point back to that Fertile Crescent transformation of wild grasses.",
+      "source": {
+        "title": "Wheat — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Wheat"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-rice-domestication",
+      "eventId": "evt-rice-domestication",
+      "fromCandidate": "cand2-rice-domestication",
+      "eventTitle": "Rice is domesticated",
+      "prompt": "Rice is domesticated, becoming the caloric foundation for dense populations across East and South Asia.",
+      "significance": "Domesticated rice becomes the caloric foundation for dense populations across East and South Asia.",
+      "answer": {
+        "amount": 7000,
+        "unit": "BCE"
+      },
+      "era": "ancient_early",
+      "type": "economy",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "difficulty": "medium",
+      "emoji": "🍚",
+      "story": "Wet-field and upland cultivation turned wild rice into a staple that thrives in monsoon climates. Yields supported villages and then states from the Yangtze and Ganges basins outward across much of Asia. Paddy landscapes and irrigation later multiplied yields, tying East and South Asian demography to managed water and grain.",
+      "source": {
+        "title": "Rice — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Rice"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-maize-domestication",
+      "eventId": "evt-maize-domestication",
+      "fromCandidate": "cand2-maize-domestication",
+      "eventTitle": "Maize is domesticated",
+      "prompt": "Maize is domesticated from teosinte, creating the crop that later sustains Mesoamerican cities and empires.",
+      "significance": "Teosinte is turned into maize, the crop that later sustains Mesoamerican cities and empires.",
+      "answer": {
+        "amount": 7000,
+        "unit": "BCE"
+      },
+      "era": "ancient_early",
+      "type": "economy",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "difficulty": "medium",
+      "emoji": "🌽",
+      "story": "In southern Mexico, people transformed spindly teosinte into maize with larger ears and dependent seeds. The crop spread across the Americas and became the backbone of later urban civilizations. Cob size and kernel rows ballooned under selection, leaving a crop utterly dependent on human planting and harvest.",
+      "source": {
+        "title": "Maize — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Maize"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-cattle-domestication",
+      "eventId": "evt-cattle-domestication",
+      "fromCandidate": "cand2-cattle-domestication",
+      "eventTitle": "Cattle are domesticated",
+      "prompt": "Cattle are domesticated, supplying meat, milk, labor, and wealth that transform farming and pastoral societies.",
+      "significance": "Domestic cattle supply meat, milk, labor, and wealth that transform pastoral and farming societies.",
+      "answer": {
+        "amount": 8500,
+        "unit": "BCE"
+      },
+      "era": "ancient_early",
+      "type": "economy",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "difficulty": "medium",
+      "emoji": "🐄",
+      "story": "Herders tamed aurochs into cattle that pulled plows, gave dairy, and stored wealth on the hoof. From Near Eastern and related centers, cattle husbandry reshaped landscapes, diets, and social hierarchies across Afro-Eurasia. Draft power and dairy products then spread with herders, altering landscapes wherever grazing herds took hold.",
+      "source": {
+        "title": "Cattle — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cattle"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-egyptian-unification",
+      "eventId": "evt-egyptian-unification",
+      "fromCandidate": "cand2-egyptian-unification",
+      "eventTitle": "Egypt unifies as one kingdom",
+      "prompt": "Egypt unifies as one Nile kingdom, inventing durable pharaonic kingship over Upper and Lower Egypt.",
+      "significance": "Upper and Lower Egypt fuse into a durable Nile state that invents pharaonic kingship.",
+      "answer": {
+        "amount": 3100,
+        "unit": "BCE"
+      },
+      "era": "ancient_early",
+      "type": "politics",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "difficulty": "easy",
+      "emoji": "👑",
+      "story": "Rulers from the south forged Upper and Lower Egypt into a single state along the Nile. Royal ideology, bureaucracy, and monumental culture followed, creating one of antiquity's longest-lived political traditions. Palette art and early tombs already advertise the dual crown ideology that later pyramid ages took for granted.",
+      "source": {
+        "title": "Early Dynastic Period (Egypt) — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Early_Dynastic_Period_(Egypt)"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-indus-script",
+      "eventId": "evt-indus-script",
+      "fromCandidate": "cand2-indus-script",
+      "eventTitle": "Indus cities invent a script",
+      "prompt": "Indus cities invent a script on seals, showing complex administration in Bronze Age South Asia.",
+      "significance": "Harappan urban civilization records signs on seals, showing complex administration in South Asia.",
+      "answer": {
+        "amount": 2600,
+        "unit": "BCE"
+      },
+      "era": "ancient_early",
+      "type": "science_tech",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "invention",
+      "difficulty": "hard",
+      "emoji": "🔏",
+      "story": "Harappan workshops stamped short sign sequences on seals used in trade and identity. Though still undeciphered, the script marks an urban civilization managing goods and people across the Indus basin. Planned streets, weights, and seals together show a literate bureaucracy even if we still cannot read the signs.",
+      "source": {
+        "title": "Indus script — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Indus_script"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-minoan-thera",
+      "eventId": "evt-minoan-thera",
+      "fromCandidate": "cand2-minoan-thera",
+      "eventTitle": "Thera volcano devastates the Aegean",
+      "prompt": "The Thera volcano devastates the Aegean, wrecking Minoan networks in one of antiquity's defining disasters.",
+      "significance": "A colossal eruption wrecks Minoan networks and becomes one of antiquity’s defining natural disasters.",
+      "answer": {
+        "amount": 1600,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "disaster",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "difficulty": "hard",
+      "emoji": "🌋",
+      "story": "Santorini exploded in a colossal Bronze Age eruption that buried Akrotiri and sent tsunamis across the Aegean. Ash and shock damaged Minoan Crete's maritime world and left a disaster remembered in later mythic echoes. Ash layers across the eastern Mediterranean still date the blast that helped end Crete's Bronze Age primacy.",
+      "source": {
+        "title": "Minoan eruption — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Minoan_eruption"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-bronze-age-collapse",
+      "eventId": "evt-bronze-age-collapse",
+      "fromCandidate": "cand2-bronze-age-collapse",
+      "eventTitle": "Late Bronze Age collapse",
+      "prompt": "The Late Bronze Age collapse topples palace states from Greece to the Levant, ending an interconnected eastern Mediterranean order.",
+      "significance": "Palace states from Greece to the Levant fall together, ending an interconnected eastern Mediterranean order.",
+      "answer": {
+        "amount": 1177,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "difficulty": "hard",
+      "emoji": "🔥",
+      "story": "Within decades, Mycenaean palaces, Hittite power, and Levantine cities fell amid migrations, drought, and war. Trade routes snapped and literacy shrank, opening a darker age before new Iron Age kingdoms rose. Ugarit's last letters and burned Mycenaean palaces freeze the panic of a system unraveling within a human lifetime.",
+      "source": {
+        "title": "Late Bronze Age collapse — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Late_Bronze_Age_collapse"
+      },
+      "hint": "Date the main phase of the Late Bronze Age collapse in the eastern Mediterranean.",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-kushite-egypt",
+      "eventId": "evt-kushite-egypt",
+      "fromCandidate": "cand2-kushite-egypt",
+      "eventTitle": "Kushite kings rule Egypt",
+      "prompt": "Kushite kings of Nubia reunite Egypt as pharaohs of the Twenty-Fifth Dynasty.",
+      "significance": "Nubian pharaohs of the Twenty-Fifth Dynasty reunite Egypt under African imperial power.",
+      "answer": {
+        "amount": 744,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "named_actor",
+      "difficulty": "hard",
+      "emoji": "🦁",
+      "story": "From Napata, Kushite rulers marched north and claimed the double crown. Their dynasty restored temples and projected African imperial power over the Nile valley before Assyrian pressure later forced a retreat south. Temple reliefs at Karnak and Gebel Barkal still celebrate those Nubian pharaohs as rightful heirs of Amun.",
+      "source": {
+        "title": "Twenty-fifth Dynasty of Egypt — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Twenty-fifth_Dynasty_of_Egypt"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-carthage-founded",
+      "eventId": "evt-carthage-founded",
+      "fromCandidate": "cand2-carthage-founded",
+      "eventTitle": "Carthage is founded",
+      "prompt": "Carthage is founded as a Phoenician colony that becomes the West Mediterranean's great commercial and naval power.",
+      "significance": "A Phoenician colony becomes the great West Mediterranean commercial and naval power.",
+      "answer": {
+        "amount": 814,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "difficulty": "medium",
+      "emoji": "⚓",
+      "story": "Tradition places Tyrian settlers on the Tunisian coast, building a city that later ruled trade routes and contested Rome. Carthage's fleets and colonies made North Africa a pivot of classical Mediterranean power. Later Roman writers remembered Dido's city as the mercantile rival whose destruction defined Rome's imperial rise.",
+      "source": {
+        "title": "Ancient Carthage — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ancient_Carthage"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-coinage-lydia",
+      "eventId": "evt-coinage-lydia",
+      "fromCandidate": "cand2-coinage-lydia",
+      "eventTitle": "Coinage is invented",
+      "prompt": "Stamped precious-metal coinage is invented, standardizing exchange and remaking markets from Anatolia outward.",
+      "significance": "Stamped precious-metal coins standardize exchange and remake markets from Anatolia outward.",
+      "answer": {
+        "amount": 630,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "economy",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "difficulty": "medium",
+      "emoji": "🪙",
+      "story": "Lydian workshops struck electrum lumps with official marks that guaranteed metal value. Coins sped trade, taxes, and pay for soldiers, and the idea spread through Greek and Near Eastern economies. Greek city-states quickly copied the idea, and coined money became the bloodstream of classical Mediterranean markets.",
+      "source": {
+        "title": "Coin — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Coin"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-battle-of-salamis",
+      "eventId": "evt-battle-of-salamis",
+      "fromCandidate": "cand2-battle-of-salamis",
+      "eventTitle": "Battle of Salamis",
+      "prompt": "Greek fleets smash a Persian armada at Salamis, saving independent city-states and shaping classical Greece.",
+      "significance": "Greek fleets smash a Persian armada, saving independent city-states and shaping classical Greece.",
+      "answer": {
+        "amount": 480,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "war",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "battle",
+      "difficulty": "easy",
+      "emoji": "⚔️",
+      "story": "Outnumbered Greek ships lured Xerxes' fleet into narrow waters and won a crushing victory. Persian hopes of conquering Greece faded, and the Athenian-led world of classical politics and culture could flourish. Herodotus cast the fight as freedom against empire, and later Athenians treated the victory as their civic founding myth.",
+      "source": {
+        "title": "Battle of Salamis — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Salamis"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-maurya-founded",
+      "eventId": "evt-maurya-founded",
+      "fromCandidate": "cand2-maurya-founded",
+      "eventTitle": "Mauryan Empire is founded",
+      "prompt": "Chandragupta founds the Mauryan Empire, the first pan-Indian imperial state spanning much of the subcontinent.",
+      "significance": "Chandragupta builds the first pan-Indian imperial state spanning much of the subcontinent.",
+      "answer": {
+        "amount": 322,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "difficulty": "hard",
+      "emoji": "🏛️",
+      "story": "In the wake of Alexander's retreat, Chandragupta Maurya seized Magadha and expanded across northern India. The empire's administration and later Ashokan rule set a template for large-scale Indian statecraft. Greek ambassadors soon described a vast bureaucracy, proving the new empire could govern at continental scale.",
+      "source": {
+        "title": "Maurya Empire — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Maurya_Empire"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-punic-wars-end",
+      "eventId": "evt-punic-wars-end",
+      "fromCandidate": "cand2-punic-wars-end",
+      "eventTitle": "Rome destroys Carthage",
+      "prompt": "Rome destroys Carthage, ending its greatest rival and mastering the western Mediterranean.",
+      "significance": "Rome ends its greatest rival and becomes the uncontested master of the western Mediterranean.",
+      "answer": {
+        "amount": 146,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "war",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "battle",
+      "difficulty": "easy",
+      "emoji": "🏛️",
+      "story": "After three wars, Roman legions stormed Carthage, enslaved survivors, and annexed the hinterland. With its rival gone, Rome stood uncontested in the west and turned decisively toward Mediterranean empire. Salt-sown legends aside, the ruined city and new African province marked Rome's irreversible turn to overseas empire.",
+      "source": {
+        "title": "Third Punic War — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Third_Punic_War"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-battle-of-actium",
+      "eventId": "evt-battle-of-actium",
+      "fromCandidate": "cand2-battle-of-actium",
+      "eventTitle": "Battle of Actium",
+      "prompt": "Octavian defeats Antony and Cleopatra at Actium, ending the Republic's civil wars and enabling empire.",
+      "significance": "Octavian defeats Antony and Cleopatra, ending the Roman Republic’s civil wars and enabling empire.",
+      "answer": {
+        "amount": 31,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "war",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "battle",
+      "difficulty": "medium",
+      "emoji": "⛵",
+      "story": "Off western Greece, Octavian's fleet broke the alliance of Mark Antony and Cleopatra. Their suicides followed, and Octavian's unchallenged power became the Principate that transformed Rome into an empire. Propaganda later painted Cleopatra as eastern menace, while Octavian restyled himself Augustus, first among Romans.",
+      "source": {
+        "title": "Battle of Actium — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Actium"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-teutoburg-forest",
+      "eventId": "evt-teutoburg-forest",
+      "fromCandidate": "cand2-teutoburg-forest",
+      "eventTitle": "Battle of the Teutoburg Forest",
+      "prompt": "Germanic forces annihilate three Roman legions in the Teutoburg Forest, freezing Rome's permanent expansion east of the Rhine.",
+      "significance": "Germanic forces annihilate three Roman legions, freezing Rome’s permanent expansion east of the Rhine.",
+      "answer": {
+        "amount": 9,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "war",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "battle",
+      "difficulty": "hard",
+      "emoji": "🌲",
+      "story": "Ambush in dense woods wiped out Varus's army and shocked Augustus. Rome kept the Rhine as a lasting frontier, and Germania Magna largely stayed beyond permanent provincial rule. Years of revenge campaigns never restored a stable province, so the Rhine became Rome's practical northern limit.",
+      "source": {
+        "title": "Battle of the Teutoburg Forest — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_the_Teutoburg_Forest"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-council-of-nicaea",
+      "eventId": "evt-council-of-nicaea",
+      "fromCandidate": "cand2-council-of-nicaea",
+      "eventTitle": "Council of Nicaea",
+      "prompt": "The Council of Nicaea defines core Christian doctrine and church structure that shape later Christendom.",
+      "significance": "Imperial Christianity defines core doctrine and church structure that shape later Christendom.",
+      "answer": {
+        "amount": 325,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "religion",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "decree_reform",
+      "difficulty": "medium",
+      "emoji": "✝️",
+      "story": "Constantine gathered bishops to settle the Arian dispute and other church questions. The Nicene Creed and conciliar model became tools for orthodoxy across an empire turning Christian. Imperial sponsorship of orthodoxy thereafter made Christian unity a state concern as much as a pastoral one.",
+      "source": {
+        "title": "First Council of Nicaea — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/First_Council_of_Nicaea"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-aksum-christian",
+      "eventId": "evt-aksum-christian",
+      "fromCandidate": "cand2-aksum-christian",
+      "eventTitle": "Aksum adopts Christianity",
+      "prompt": "Aksum adopts Christianity, becoming one of the earliest Christian states and anchoring a lasting highland church.",
+      "significance": "An African kingdom becomes one of the earliest Christian states, anchoring a lasting highland church.",
+      "answer": {
+        "amount": 330,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "religion",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "decree_reform",
+      "difficulty": "hard",
+      "emoji": "⛪",
+      "story": "Under King Ezana, the Aksumite realm embraced Christianity and minted Christian symbols on coinage. The faith rooted in the Ethiopian highlands, creating one of Africa's oldest continuous Christian traditions. Ge'ez scriptures and rock churches later preserved that early conversion as a living highland Christian civilization.",
+      "source": {
+        "title": "Kingdom of Aksum — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Kingdom_of_Aksum"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-battle-of-yarmouk",
+      "eventId": "evt-battle-of-yarmouk",
+      "fromCandidate": "cand2-battle-of-yarmouk",
+      "eventTitle": "Battle of Yarmouk",
+      "prompt": "Arab armies defeat Byzantium at Yarmouk, opening the Levant to the early Islamic caliphate.",
+      "significance": "Arab armies defeat Byzantium and open the Levant to the early Islamic caliphate.",
+      "answer": {
+        "amount": 636,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "war",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "battle",
+      "difficulty": "hard",
+      "emoji": "⚔️",
+      "story": "In a multi-day battle in Syria, Rashidun forces broke Heraclius's army. Byzantine control of the Levant collapsed soon after, and Islamic rule spread across former Roman provinces. Damascus and Jerusalem fell soon afterward, folding the eastern Roman Near East into the expanding caliphate.",
+      "source": {
+        "title": "Battle of the Yarmuk — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_the_Yarmuk"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-sassanian-fall",
+      "eventId": "evt-sassanian-fall",
+      "fromCandidate": "cand2-sassanian-fall",
+      "eventTitle": "Sasanian Empire collapses",
+      "prompt": "The Sasanian Empire collapses under Arab conquest, ending the last pre-Islamic Persian empire.",
+      "significance": "Arab conquests end the last pre-Islamic Persian empire and remake the Middle East’s political map.",
+      "answer": {
+        "amount": 651,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "difficulty": "hard",
+      "emoji": "🗡️",
+      "story": "Exhausted by war with Byzantium, Sasanian Iran fell city by city to the caliphate. The ancient Persian imperial order ended, and the Middle East's political and religious map remade around Islam. Zoroastrian state cults lost their imperial patron, and Persian elites gradually entered a new Islamic order.",
+      "source": {
+        "title": "Muslim conquest of Persia — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Muslim_conquest_of_Persia"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-tang-dynasty-founded",
+      "eventId": "evt-tang-dynasty-founded",
+      "fromCandidate": "cand2-tang-dynasty-founded",
+      "eventTitle": "Tang dynasty is founded",
+      "prompt": "The Tang dynasty is founded, opening a cosmopolitan Chinese golden age that models East Asian statecraft.",
+      "significance": "A new Chinese imperial house opens a cosmopolitan golden age that sets East Asian political models.",
+      "answer": {
+        "amount": 618,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "difficulty": "medium",
+      "emoji": "🏯",
+      "story": "Li Yuan's new house replaced the Sui and launched centuries of poetry, bureaucracy, and Silk Road exchange. Tang institutions and culture radiated to Korea, Japan, and Vietnam as a regional standard. Chang'an became a magnet for traders and pilgrims, and Tang law codes influenced neighbors for centuries.",
+      "source": {
+        "title": "Tang dynasty — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tang_dynasty"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-battle-of-talas",
+      "eventId": "evt-battle-of-talas",
+      "fromCandidate": "cand2-battle-of-talas",
+      "eventTitle": "Battle of Talas",
+      "prompt": "Abbasid forces stop Tang expansion at Talas in Central Asia, helping papermaking knowledge move west.",
+      "significance": "Abbasid forces stop Tang expansion in Central Asia and help paper-making knowledge move west.",
+      "answer": {
+        "amount": 751,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "war",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "battle",
+      "difficulty": "hard",
+      "emoji": "📜",
+      "story": "On the Talas River, Abbasid and allied troops defeated a Tang army at the edge of Chinese power. Captured artisans are traditionally linked to spreading papermaking westward into the Islamic world. Whether or not paper truly jumped west that day, the battle marked a durable limit on Tang power in Central Asia.",
+      "source": {
+        "title": "Battle of Talas — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Talas"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-ghana-empire-peak",
+      "eventId": "evt-ghana-empire-peak",
+      "fromCandidate": "cand2-ghana-empire-peak",
+      "eventTitle": "Ghana Empire dominates Sahel trade",
+      "prompt": "The Ghana Empire dominates Sahel gold–salt routes, making West Africa a hub of trans-Saharan wealth.",
+      "significance": "A West African state controls gold–salt routes that make the Sahel a hub of trans-Saharan wealth.",
+      "answer": {
+        "amount": 800,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "economy",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "difficulty": "hard",
+      "emoji": "💰",
+      "story": "From its Sahelian core, Ghana taxed caravans moving gold south of the Sahara and salt from the desert. Arab geographers described a rich court whose control of trade made the western Sudan famous across the Islamic world. Later Mali inherited many of those routes, but Ghana first proved West African states could command desert commerce.",
+      "source": {
+        "title": "Ghana Empire — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Ghana_Empire"
+      },
+      "hint": "Date the height of the Ghana Empire's dominance over Sahel trade.",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-viking-age-begins",
+      "eventId": "evt-viking-age-begins",
+      "fromCandidate": "cand2-viking-age-begins",
+      "eventTitle": "Viking Age raids begin",
+      "prompt": "Viking Age raids begin as Norse seafarers strike coasts and link North Atlantic worlds by violence and settlement.",
+      "significance": "Norse seafarers hit monasteries and coasts, linking North Atlantic worlds by violence and settlement.",
+      "answer": {
+        "amount": 793,
+        "unit": "CE"
+      },
+      "era": "postclassical_early",
+      "type": "war",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "battle",
+      "difficulty": "easy",
+      "emoji": "🛡️",
+      "story": "The sack of Lindisfarne announced Norse longships as a new threat to Christian Europe. Raids, trade, and colonies soon stretched from Ireland and Normandy to Iceland, Greenland, and beyond. Within generations, Norse settlers and traders reshaped politics from Dublin to Kiev and the North Atlantic islands.",
+      "source": {
+        "title": "Viking Age — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Viking_Age"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-great-schism",
+      "eventId": "evt-great-schism",
+      "fromCandidate": "cand2-great-schism",
+      "eventTitle": "East–West Christian Schism",
+      "prompt": "Rome and Constantinople break communion in the East–West Schism, splitting Christendom into Catholic and Orthodox churches.",
+      "significance": "Rome and Constantinople mutually break communion, splitting Christendom into Catholic and Orthodox churches.",
+      "answer": {
+        "amount": 1054,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "religion",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "decree_reform",
+      "difficulty": "medium",
+      "emoji": "✝️",
+      "story": "Mutual excommunications crowned centuries of rivalry over authority, liturgy, and theology. The breach hardened into separate Catholic and Orthodox communions that still structure Christian geography. Later attempts at reunion failed, and the split still shapes religious geography from Moscow to Rome.",
+      "source": {
+        "title": "East–West Schism — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/East%E2%80%93West_Schism"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-battle-of-manzikert",
+      "eventId": "evt-battle-of-manzikert",
+      "fromCandidate": "cand2-battle-of-manzikert",
+      "eventTitle": "Battle of Manzikert",
+      "prompt": "Seljuk Turks defeat Byzantium at Manzikert, opening Anatolia to lasting Turkic settlement.",
+      "significance": "Seljuk Turks defeat Byzantium and open Anatolia to lasting Turkic settlement.",
+      "answer": {
+        "amount": 1071,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "battle",
+      "difficulty": "hard",
+      "emoji": "⚔️",
+      "story": "Emperor Romanos IV was captured as his army broke near Manzikert. Byzantine defenses in Anatolia unraveled, and Turkic migration transformed Asia Minor's language, faith, and politics for centuries. Within decades much of Anatolia spoke Turkic tongues, remaking the demographic heartland of later Ottoman power.",
+      "source": {
+        "title": "Battle of Manzikert — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Manzikert"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-first-crusade",
+      "eventId": "evt-first-crusade",
+      "fromCandidate": "cand2-first-crusade",
+      "eventTitle": "First Crusade captures Jerusalem",
+      "prompt": "The First Crusade captures Jerusalem, launching centuries of crusading conflict between Latin and Muslim powers.",
+      "significance": "Western armies seize the Holy City, launching centuries of crusading conflict between Latin and Muslim powers.",
+      "answer": {
+        "amount": 1099,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "battle",
+      "difficulty": "easy",
+      "emoji": "🏰",
+      "story": "Western armies answered papal calls, seized Antioch, and stormed Jerusalem. Crusader states followed, and the pattern of armed pilgrimage reshaped Mediterranean politics and memory for generations. Latin chronicles celebrated the bloodshed as liberation, while Muslim writers remembered a traumatic Frankish intrusion.",
+      "source": {
+        "title": "First Crusade — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/First_Crusade"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-mansa-musa-hajj",
+      "eventId": "evt-mansa-musa-hajj",
+      "fromCandidate": "cand2-mansa-musa-hajj",
+      "eventTitle": "Mansa Musa’s pilgrimage",
+      "prompt": "Mansa Musa's pilgrimage displays Mali's gold wealth and advertises a Sahel empire to the wider world.",
+      "significance": "Mali’s ruler displays West African gold wealth on the hajj, advertising a Sahel empire to the wider world.",
+      "answer": {
+        "amount": 1324,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "named_actor",
+      "difficulty": "medium",
+      "emoji": "🕌",
+      "story": "The Mali emperor crossed the Sahara with a vast retinue, spending so freely in Cairo that gold prices reportedly dipped. Chroniclers spread tales of West African riches that fixed Mali on Mediterranean mental maps. Maps and travel accounts afterward placed Mali among the world's richest realms, not a blank space on the Sahara's edge.",
+      "source": {
+        "title": "Mansa Musa — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mansa_Musa"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-great-zimbabwe-peak",
+      "eventId": "evt-great-zimbabwe-peak",
+      "fromCandidate": "cand2-great-zimbabwe-peak",
+      "eventTitle": "Great Zimbabwe reaches its peak",
+      "prompt": "Great Zimbabwe reaches its peak as a stone capital concentrating southern African gold trade and state power.",
+      "significance": "A stone capital concentrates southern African gold trade and proves indigenous state power inland.",
+      "answer": {
+        "amount": 1300,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "monument",
+      "difficulty": "hard",
+      "emoji": "🧱",
+      "story": "On the Zimbabwe Plateau, massive dry-stone walls enclosed elite compounds tied to inland gold and Indian Ocean commerce. The city proved that complex states flourished in southern Africa long before colonial myths claimed otherwise. European colonial writers later denied African authorship, but archaeology restored the ruins to their builders.",
+      "source": {
+        "title": "Great Zimbabwe — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Great_Zimbabwe"
+      },
+      "hint": "Date the height of Great Zimbabwe as a regional capital.",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-timur-sack-delhi",
+      "eventId": "evt-timur-sack-delhi",
+      "fromCandidate": "cand2-timur-sack-delhi",
+      "eventTitle": "Timur sacks Delhi",
+      "prompt": "Timur sacks Delhi, devastating the Delhi Sultanate and showing steppe conquerors still remaking Asia.",
+      "significance": "A Central Asian conqueror devastates the Delhi Sultanate and shows steppe power still remaking Asia.",
+      "answer": {
+        "amount": 1398,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "named_actor",
+      "difficulty": "hard",
+      "emoji": "🗡️",
+      "story": "Timur's army stormed the sultanate's capital, massacred inhabitants, and carried off immense plunder. The blow shattered northern India's politics and advertised Central Asian military power once again. Towers of skulls and emptied neighborhoods entered Indo-Persian chronicles as a warning of steppe vengeance.",
+      "source": {
+        "title": "Timur — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Timur"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-zheng-he-voyages",
+      "eventId": "evt-zheng-he-voyages",
+      "fromCandidate": "cand2-zheng-he-voyages",
+      "eventTitle": "Zheng He’s treasure fleets sail",
+      "prompt": "Zheng He's treasure fleets project Ming power across the Indian Ocean before China later turns inward.",
+      "significance": "Ming naval expeditions project Chinese power across the Indian Ocean before later withdrawal.",
+      "answer": {
+        "amount": 1405,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "exploration",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "named_actor",
+      "difficulty": "medium",
+      "emoji": "🚢",
+      "story": "Enormous Ming fleets under Zheng He visited Southeast Asia, India, Arabia, and East Africa with gifts and force. The voyages showed unmatched naval logistics—then stopped as court politics favored continental priorities. Tribute missions and nautical charts recorded the reach, then Ming priorities shifted and the great fleets vanished.",
+      "source": {
+        "title": "Zheng He — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Zheng_He"
+      },
+      "hint": "Date the start of Zheng He's treasure-fleet voyages.",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-fall-of-granada",
+      "eventId": "evt-fall-of-granada",
+      "fromCandidate": "cand2-fall-of-granada",
+      "eventTitle": "Fall of Granada",
+      "prompt": "Catholic monarchs take Granada, ending Muslim rule in Iberia and freeing resources for Atlantic expansion.",
+      "significance": "Catholic monarchs end Muslim rule in Iberia and free resources for Atlantic expansion.",
+      "answer": {
+        "amount": 1492,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "battle",
+      "difficulty": "medium",
+      "emoji": "🏰",
+      "story": "After a long war, Ferdinand and Isabella entered the last Nasrid capital. The Reconquista's end unified Spain under Christian crowns just as Columbus sailed, tying Iberian consolidation to overseas empire. Forced conversions and expulsions followed, closing centuries of Islamic rule on the peninsula in a single campaign season.",
+      "source": {
+        "title": "Granada War — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Granada_War"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-vasco-da-gama",
+      "eventId": "evt-vasco-da-gama",
+      "fromCandidate": "cand2-vasco-da-gama",
+      "eventTitle": "Vasco da Gama reaches India",
+      "prompt": "Vasco da Gama reaches India by sea, opening a direct Atlantic route to Asian spice wealth.",
+      "significance": "A Portuguese fleet opens a direct sea route to Asia, bypassing land empires for spice wealth.",
+      "answer": {
+        "amount": 1498,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "exploration",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "named_actor",
+      "difficulty": "easy",
+      "emoji": "🧭",
+      "story": "Rounding Africa, the Portuguese captain reached Calicut and proved Europe could bypass land empires for Indian Ocean trade. Armed follow-up fleets soon built a maritime empire on that route. Portuguese factories and fortresses soon dotted the Indian Ocean, beginning a European maritime scramble for Asia.",
+      "source": {
+        "title": "Vasco da Gama — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Vasco_da_Gama"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-magellan-circumnavigation",
+      "eventId": "evt-magellan-circumnavigation",
+      "fromCandidate": "cand2-magellan-circumnavigation",
+      "eventTitle": "First circumnavigation of Earth",
+      "prompt": "Magellan's expedition completes the first circumnavigation, proving Earth can be sailed around as one ocean world.",
+      "significance": "Magellan’s expedition proves the planet can be sailed around and links oceans into one world system.",
+      "answer": {
+        "amount": 1522,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "exploration",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "discovery",
+      "difficulty": "easy",
+      "emoji": "🌐",
+      "story": "Though Magellan died in the Philippines, Juan Sebastián Elcano brought Victoria home westward. The voyage confirmed planetary scale, linked oceans into one system, and expanded European claims across the Pacific. Survivors' logs corrected the world's width and turned the Pacific from rumor into a charted imperial highway.",
+      "source": {
+        "title": "Magellan expedition — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Magellan_expedition"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-cajamarca",
+      "eventId": "evt-cajamarca",
+      "fromCandidate": "cand2-cajamarca",
+      "eventTitle": "Pizarro captures Atahualpa",
+      "prompt": "Pizarro captures Atahualpa at Cajamarca, unlocking Spanish conquest of the Inca Andes.",
+      "significance": "A small Spanish force seizes the Inca emperor at Cajamarca, unlocking conquest of the Andes.",
+      "answer": {
+        "amount": 1532,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "South America",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "named_actor",
+      "difficulty": "medium",
+      "emoji": "⚔️",
+      "story": "A small Spanish force ambushed the Inca emperor in a plaza meeting, seized him for ransom, and later executed him. With the center of power broken, conquest of Tawantinsuyu accelerated across the Andes. Gold rooms filled as ransom could not save the captive emperor, and Spanish rule spread along Inca roads.",
+      "source": {
+        "title": "Battle of Cajamarca — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Cajamarca"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-copernicus-heliocentrism",
+      "eventId": "evt-copernicus-heliocentrism",
+      "fromCandidate": "cand2-copernicus-heliocentrism",
+      "eventTitle": "Copernicus publishes heliocentrism",
+      "prompt": "Copernicus publishes heliocentrism, displacing Earth from the cosmic center and remapping the heavens.",
+      "significance": "Earth is displaced from the cosmic center, launching a revolution in how humans map the heavens.",
+      "answer": {
+        "amount": 1543,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "named_actor",
+      "difficulty": "easy",
+      "emoji": "🌌",
+      "story": "On his deathbed year, Copernicus's book argued that Earth orbits the Sun. The model simplified planetary motion and became a cornerstone of the scientific revolution that followed. Later observers with telescopes confirmed phases and motions that made a moving Earth impossible to dismiss.",
+      "source": {
+        "title": "Nicolaus Copernicus — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Nicolaus_Copernicus"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-spanish-armada",
+      "eventId": "evt-spanish-armada",
+      "fromCandidate": "cand2-spanish-armada",
+      "eventTitle": "Spanish Armada fails",
+      "prompt": "The Spanish Armada fails against England, shifting naval momentum toward the Protestant North.",
+      "significance": "England survives Philip II’s invasion fleet, shifting naval momentum in the Protestant North.",
+      "answer": {
+        "amount": 1588,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "battle",
+      "difficulty": "easy",
+      "emoji": "⛵",
+      "story": "Philip II's invasion fleet was harried up the Channel, scattered by fireships, and wrecked by storms on the return. England survived, and Spanish maritime dominance looked newly vulnerable. Protestant propaganda turned the storm-wracked retreat into a providential deliverance that boosted English confidence at sea.",
+      "source": {
+        "title": "Spanish Armada — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Spanish_Armada"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-tokugawa-begins",
+      "eventId": "evt-tokugawa-begins",
+      "fromCandidate": "cand2-tokugawa-begins",
+      "eventTitle": "Tokugawa shogunate begins",
+      "prompt": "The Tokugawa shogunate begins, locking Japan into centuries of internal peace and tightly controlled foreign contact.",
+      "significance": "Japan’s last shogunate locks in centuries of internal peace and tightly controlled foreign contact.",
+      "answer": {
+        "amount": 1603,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "difficulty": "medium",
+      "emoji": "🏯",
+      "story": "After Sekigahara, Tokugawa Ieyasu took the shogunal title and built a bakufu in Edo. Alternate attendance, class order, and limited ports defined a long Pax Tokugawa before the Meiji rupture. Castle towns, rice taxes, and sankin-kotai control kept daimyo in check through more than two quiet centuries.",
+      "source": {
+        "title": "Tokugawa shogunate — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Tokugawa_shogunate"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-peace-of-westphalia",
+      "eventId": "evt-peace-of-westphalia",
+      "fromCandidate": "cand2-peace-of-westphalia",
+      "eventTitle": "Peace of Westphalia",
+      "prompt": "The Peace of Westphalia ends the Thirty Years' War and entrenches sovereign-state diplomacy in Europe.",
+      "significance": "Treaties end the Thirty Years’ War and entrench sovereign-state diplomacy in Europe.",
+      "answer": {
+        "amount": 1648,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "decree_reform",
+      "difficulty": "medium",
+      "emoji": "🕊️",
+      "story": "Treaties at Münster and Osnabrück settled a ruinous confessional war and recognized rulers' territorial authority. Later jurists treated Westphalia as a founding moment for the modern state system. Cuius regio principles and negotiated frontiers became templates diplomats still cite when describing sovereign equality.",
+      "source": {
+        "title": "Peace of Westphalia — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Peace_of_Westphalia"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-glorious-revolution",
+      "eventId": "evt-glorious-revolution",
+      "fromCandidate": "cand2-glorious-revolution",
+      "eventTitle": "Glorious Revolution",
+      "prompt": "England's Glorious Revolution replaces a king with parliamentary consent, locking in constitutional limits on monarchy.",
+      "significance": "England replaces a king with parliamentary consent, locking in constitutional limits on monarchy.",
+      "answer": {
+        "amount": 1688,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "decree_reform",
+      "difficulty": "medium",
+      "emoji": "👑",
+      "story": "William of Orange landed as James II fled, and Parliament offered the crown under a Bill of Rights. The settlement tilted power toward statute and consent over divine-right absolutism. Later Whig historians cast it as bloodless progress, and its settlement influenced constitutional thought across the Atlantic.",
+      "source": {
+        "title": "Glorious Revolution — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Glorious_Revolution"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-newton-principia",
+      "eventId": "evt-newton-principia",
+      "fromCandidate": "cand2-newton-principia",
+      "eventTitle": "Newton publishes the Principia",
+      "prompt": "Newton publishes the Principia, uniting motion and gravity in the mathematical frame of classical physics.",
+      "significance": "Universal gravitation and laws of motion give classical physics its unifying mathematical frame.",
+      "answer": {
+        "amount": 1687,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "named_actor",
+      "difficulty": "easy",
+      "emoji": "🍎",
+      "story": "Newton's book derived celestial and earthly motion from shared laws and inverse-square gravity. It became the template for predictive mathematical physics for more than two centuries. Halley's comet and later orbital predictions showed the same equations ruling heavens and falling apples alike.",
+      "source": {
+        "title": "Philosophiæ Naturalis Principia Mathematica — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Philosophi%C3%A6_Naturalis_Principia_Mathematica"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-seven-years-war",
+      "eventId": "evt-seven-years-war",
+      "fromCandidate": "cand2-seven-years-war",
+      "eventTitle": "Seven Years’ War reshapes empires",
+      "prompt": "The Seven Years' War ends with Britain gaining primacy in Canada and India, setting the stage for later revolutions.",
+      "significance": "A global war transfers Canadian and Indian primacy toward Britain and sets the stage for later revolutions.",
+      "answer": {
+        "amount": 1763,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "battle",
+      "difficulty": "medium",
+      "emoji": "🌍",
+      "story": "Fighting spanned Europe, the Americas, Africa, and Asia until the Peace of Paris. Britain emerged with vast imperial gains, while debts and reformed empires helped spark American and other upheavals. France lost Canada and influence in India, while Britain's swollen empire soon faced rebellious colonists at home.",
+      "source": {
+        "title": "Seven Years' War — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Seven_Years%27_War"
+      },
+      "hint": "Date the Peace of Paris settlement that ended the Seven Years' War.",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-jenner-vaccination",
+      "eventId": "evt-jenner-vaccination",
+      "fromCandidate": "cand2-jenner-vaccination",
+      "eventTitle": "Jenner pioneers vaccination",
+      "prompt": "Jenner pioneers cowpox vaccination against smallpox, founding the modern vaccine tradition.",
+      "significance": "Cowpox inoculation against smallpox founds modern vaccination and saves countless lives later.",
+      "answer": {
+        "amount": 1796,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "named_actor",
+      "difficulty": "easy",
+      "emoji": "💉",
+      "story": "Edward Jenner showed that cowpox inoculation protected against smallpox, safer than older variolation. His method spread worldwide and became the ancestor of vaccination campaigns that later erased the disease. Arm-to-arm cowpox transfer looked crude later, yet it launched the public-health tool that would erase smallpox.",
+      "source": {
+        "title": "Edward Jenner — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Edward_Jenner"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-suez-canal-opens",
+      "eventId": "evt-suez-canal-opens",
+      "fromCandidate": "cand2-suez-canal-opens",
+      "eventTitle": "Suez Canal opens",
+      "prompt": "The Suez Canal opens, linking Mediterranean and Red Sea and remaking Europe–Asia empire logistics.",
+      "significance": "A sea-level canal links Mediterranean and Red Sea, shortening Europe–Asia voyages and remaking empire logistics.",
+      "answer": {
+        "amount": 1869,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "economy",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "difficulty": "easy",
+      "emoji": "🚢",
+      "story": "French-led engineering cut a sea-level waterway through Egypt's isthmus. Steamships suddenly skipped the Cape, tightening colonial timetables and making the canal a strategic chokepoint for great powers. Britain soon bought a controlling interest, treating the ditch as the lifeline of its Asian empire.",
+      "source": {
+        "title": "Suez Canal — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Suez_Canal"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-battle-of-waterloo",
+      "eventId": "evt-battle-of-waterloo",
+      "fromCandidate": "cand2-battle-of-waterloo",
+      "eventTitle": "Battle of Waterloo",
+      "prompt": "Allied armies defeat Napoleon at Waterloo, ending his return and closing a generation of European revolutionary wars.",
+      "significance": "Allied armies end Napoleon’s return, closing a generation of European revolutionary wars.",
+      "answer": {
+        "amount": 1815,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "battle",
+      "difficulty": "easy",
+      "emoji": "⚔️",
+      "story": "Wellington and Blücher stopped Napoleon's Hundred Days on a Belgian battlefield. Exile to Saint Helena followed, and Europe turned to congress diplomacy instead of French hegemony. The battlefield entered idiom as a final defeat, and the Congress system tried to freeze the post-Napoleonic map.",
+      "source": {
+        "title": "Battle of Waterloo — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Waterloo"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-congress-of-vienna",
+      "eventId": "evt-congress-of-vienna",
+      "fromCandidate": "cand2-congress-of-vienna",
+      "eventTitle": "Congress of Vienna",
+      "prompt": "The Congress of Vienna redraws Europe after Napoleon and invents a lasting concert-of-powers diplomacy.",
+      "significance": "Great powers redraw Europe after Napoleon and invent a lasting concert-of-powers diplomacy.",
+      "answer": {
+        "amount": 1815,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "decree_reform",
+      "difficulty": "medium",
+      "emoji": "🕊️",
+      "story": "Victors and brokers met to restore borders, contain France, and manage disputes through great-power consultation. The settlement shaped European politics for decades and modeled multilateral peacemaking. Metternich's conservatism could not stop nationalism forever, but the congress style of summitry endured.",
+      "source": {
+        "title": "Congress of Vienna — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Congress_of_Vienna"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-latin-american-independence",
+      "eventId": "evt-latin-american-independence",
+      "fromCandidate": "cand2-latin-american-independence",
+      "eventTitle": "Spanish American independence wars peak",
+      "prompt": "Spanish American independence wars break most of Spain's American empire into new republics.",
+      "significance": "Patriot armies break most of Spain’s American empire into new republics across the hemisphere.",
+      "answer": {
+        "amount": 1821,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "South America",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "difficulty": "medium",
+      "emoji": "📯",
+      "story": "Patriot campaigns under Bolívar, San Martín, and others toppled viceregal rule from Mexico to the Southern Cone. A hemisphere of republics replaced Iberian colonies, though instability and inequality endured. New flags flew over vast territories, even as caudillos, debt, and unequal landholding shaped the fragile republics.",
+      "source": {
+        "title": "Spanish American wars of independence — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Spanish_American_wars_of_independence"
+      },
+      "hint": "Date the peak years when most Spanish American mainland colonies secured independence.",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-opium-war",
+      "eventId": "evt-opium-war",
+      "fromCandidate": "cand2-opium-war",
+      "eventTitle": "First Opium War",
+      "prompt": "Britain forces Qing China open in the First Opium War, beginning the unequal-treaty era.",
+      "significance": "Britain forces China open, beginning the unequal-treaty era that humiliates the Qing.",
+      "answer": {
+        "amount": 1842,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "battle",
+      "difficulty": "medium",
+      "emoji": "⚓",
+      "story": "Conflict over opium and trade ended with the Treaty of Nanking: ports opened, tariffs capped, and Hong Kong ceded. The defeat exposed Qing weakness and started a century of foreign encroachment. Missionaries, merchants, and gunboats followed the treaty ports, accelerating a crisis of Qing sovereignty.",
+      "source": {
+        "title": "First Opium War — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/First_Opium_War"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-revolutions-1848",
+      "eventId": "evt-revolutions-1848",
+      "fromCandidate": "cand2-revolutions-1848",
+      "eventTitle": "Springtime of Nations revolts",
+      "prompt": "The Springtime of Nations uprisings sweep Europe demanding constitutions and nations, even where later crushed.",
+      "significance": "Uprisings sweep Europe demanding constitutions and nations, even where they are later crushed.",
+      "answer": {
+        "amount": 1848,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "decree_reform",
+      "difficulty": "medium",
+      "emoji": "🚩",
+      "story": "From Paris to Vienna and Budapest, crowds forced kings to grant charters or flee. Most revolts were reversed within a year, yet nationalist and liberal agendas stayed central to later European politics. Poets and students filled barricades with national songs, leaving a memory that later unifiers and liberals claimed.",
+      "source": {
+        "title": "Revolutions of 1848 — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Revolutions_of_1848"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-emancipation-proclamation",
+      "eventId": "evt-emancipation-proclamation",
+      "fromCandidate": "cand2-emancipation-proclamation",
+      "eventTitle": "Emancipation Proclamation",
+      "prompt": "Lincoln's Emancipation Proclamation reframes the Civil War against slavery and frees enslaved people in rebel states.",
+      "significance": "Lincoln reframes the American Civil War as a fight against slavery and frees enslaved people in rebel states.",
+      "answer": {
+        "amount": 1863,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "named_actor",
+      "difficulty": "easy",
+      "emoji": "📜",
+      "story": "As a war measure, Lincoln declared enslaved people in Confederate areas free and welcomed Black enlistment. The order shifted Union aims toward abolition and undercut hopes of foreign recognition for the Confederacy. It did not free border-state slaves at once, yet it made abolition a Union war aim the world could see.",
+      "source": {
+        "title": "Emancipation Proclamation — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Emancipation_Proclamation"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-german-unification",
+      "eventId": "evt-german-unification",
+      "fromCandidate": "cand2-german-unification",
+      "eventTitle": "German Empire is proclaimed",
+      "prompt": "The German Empire is proclaimed under Prussian leadership, remaking Europe's balance of power.",
+      "significance": "Bismarck’s wars unify Germany into a new great power that remakes European balance.",
+      "answer": {
+        "amount": 1871,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "difficulty": "easy",
+      "emoji": "🦅",
+      "story": "After wars against Denmark, Austria, and France, German princes hailed Wilhelm I at Versailles. A unified Germany became a continental heavyweight whose rise unsettled the older concert of Europe. Industrial might and conscript armies behind the new Kaiser soon worried London, Paris, and St. Petersburg alike.",
+      "source": {
+        "title": "German Empire — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/German_Empire"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-battle-of-adwa",
+      "eventId": "evt-battle-of-adwa",
+      "fromCandidate": "cand2-battle-of-adwa",
+      "eventTitle": "Battle of Adwa",
+      "prompt": "Ethiopia defeats Italy at Adwa, remaining the major African state to keep independence in the Scramble era.",
+      "significance": "Ethiopia defeats Italy and remains the major African state to keep independence in the Scramble era.",
+      "answer": {
+        "amount": 1896,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "battle",
+      "difficulty": "medium",
+      "emoji": "⚔️",
+      "story": "Menelik II's armies crushed an Italian invasion in the highlands, forcing recognition of Ethiopian sovereignty. Adwa became a lasting symbol of African resistance to colonial partition. Pan-African thinkers later celebrated the victory as proof that European conquest was not an inevitable fate.",
+      "source": {
+        "title": "Battle of Adwa — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Battle_of_Adwa"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-haber-bosch",
+      "eventId": "evt-haber-bosch",
+      "fromCandidate": "cand2-haber-bosch",
+      "eventTitle": "Haber–Bosch process industrializes",
+      "prompt": "The Haber–Bosch process industrializes, pulling nitrogen from air for fertilizer that enables modern population growth.",
+      "significance": "Factories pull nitrogen from air for fertilizer, enabling modern population growth and industrial war.",
+      "answer": {
+        "amount": 1913,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "invention",
+      "difficulty": "hard",
+      "emoji": "⚗️",
+      "story": "High-pressure factories began fixing atmospheric nitrogen into ammonia at scale. Synthetic fertilizer multiplied yields—and munitions—so that twentieth-century populations and industrial wars both rested on that chemistry. Without that ammonia, historians argue, Earth's human population could not have reached today's billions.",
+      "source": {
+        "title": "Haber–Bosch process — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Haber%E2%80%93Bosch_process"
+      },
+      "hint": "Date commercial-scale Haber–Bosch ammonia production.",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-treaty-of-versailles",
+      "eventId": "evt-treaty-of-versailles",
+      "fromCandidate": "cand2-treaty-of-versailles",
+      "eventTitle": "Treaty of Versailles",
+      "prompt": "The Treaty of Versailles settles World War I, punishing Germany and planting seeds of later European conflict.",
+      "significance": "The settlement after World War I punishes Germany and plants seeds of later European conflict.",
+      "answer": {
+        "amount": 1919,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "decree_reform",
+      "difficulty": "easy",
+      "emoji": "✍️",
+      "story": "Allied peacemakers imposed disarmament, reparations, and territorial losses on Germany while creating new states. Many Germans called it a diktat, and the bitterness fed politics that helped another war. New borders in Central Europe and colonial mandates redrew maps far beyond Germany's punished frontiers.",
+      "source": {
+        "title": "Treaty of Versailles — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Treaty_of_Versailles"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-great-depression",
+      "eventId": "evt-great-depression",
+      "fromCandidate": "cand2-great-depression",
+      "eventTitle": "Great Depression begins",
+      "prompt": "The Great Depression begins as a global economic collapse that destroys jobs and fuels extremism.",
+      "significance": "A global economic collapse destroys jobs and legitimacy, fueling extremism and new economic doctrines.",
+      "answer": {
+        "amount": 1929,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "economy",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "catastrophe",
+      "difficulty": "easy",
+      "emoji": "📉",
+      "story": "A U.S. stock crash cascaded into bank failures, trade collapse, and mass unemployment worldwide. Desperate politics empowered fascists and reformers alike, and economic orthodoxy never looked the same. Soup lines and dust bowls entered popular memory, while governments experimented with spending, tariffs, and planning.",
+      "source": {
+        "title": "Great Depression — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Great_Depression"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-nazis-seize-power",
+      "eventId": "evt-nazis-seize-power",
+      "fromCandidate": "cand2-nazis-seize-power",
+      "eventTitle": "Nazis seize power in Germany",
+      "prompt": "Hitler is appointed German chancellor, beginning a Nazi dictatorship that unleashes genocide and world war.",
+      "significance": "Hitler’s appointment begins a dictatorship that unleashes genocide and world war.",
+      "answer": {
+        "amount": 1933,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "named_actor",
+      "difficulty": "easy",
+      "emoji": "☠️",
+      "story": "Conservatives thought they could control Hitler after his legal appointment. Within months the Reichstag Fire Decree and Enabling Act buried the republic, opening the path to dictatorship, war, and the Holocaust. Book burnings, camps, and racial laws followed quickly, converting electoral success into totalitarian terror.",
+      "source": {
+        "title": "Adolf Hitler's rise to power — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Adolf_Hitler%27s_rise_to_power"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-pearl-harbor",
+      "eventId": "evt-pearl-harbor",
+      "fromCandidate": "cand2-pearl-harbor",
+      "eventTitle": "Attack on Pearl Harbor",
+      "prompt": "Japan's attack on Pearl Harbor pulls the United States fully into World War II as a decisive Allied power.",
+      "significance": "Japan’s strike pulls the United States fully into World War II as a decisive Allied power.",
+      "answer": {
+        "amount": 1941,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Oceania",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "battle",
+      "difficulty": "easy",
+      "emoji": "💥",
+      "story": "Carrier aircraft struck the Pacific Fleet in Hawaii and shocked a nation into war. Germany's declaration followed, and American industry and armies became central to defeating the Axis. Congress declared war within a day, ending isolationist hesitation and binding American power to global coalition war.",
+      "source": {
+        "title": "Attack on Pearl Harbor — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Attack_on_Pearl_Harbor"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-d-day",
+      "eventId": "evt-d-day",
+      "fromCandidate": "cand2-d-day",
+      "eventTitle": "D-Day Normandy landings",
+      "prompt": "Allied forces land in Normandy on D-Day, opening the decisive Western front that helps crush Nazi Germany.",
+      "significance": "Allied forces open the decisive Western front that helps crush Nazi Germany.",
+      "answer": {
+        "amount": 1944,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "battle",
+      "difficulty": "easy",
+      "emoji": "🪂",
+      "story": "Under heavy fire, American, British, and Canadian troops seized beachheads in northern France. The invasion trapped Germany between east and west and began the liberation of Western Europe. Mulberry harbors and airborne drops supported the lodgment until armored breakouts raced across France.",
+      "source": {
+        "title": "Normandy landings — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Normandy_landings"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-panama-canal",
+      "eventId": "evt-panama-canal",
+      "fromCandidate": "cand2-panama-canal",
+      "eventTitle": "Panama Canal opens",
+      "prompt": "The Panama Canal opens, joining Atlantic and Pacific shipping and projecting U.S. power across the isthmus.",
+      "significance": "A canal joins Atlantic and Pacific shipping, cutting global voyage times and projecting US power.",
+      "answer": {
+        "amount": 1914,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "economy",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "difficulty": "easy",
+      "emoji": "🚢",
+      "story": "After a failed French try, U.S. engineers cut a lock canal through Panama. Voyages skipped Cape Horn, and control of the waterway became a pillar of American naval strategy. Yellow-fever control and massive earthworks made the shortcut possible, and U.S. zone authority lasted for generations.",
+      "source": {
+        "title": "Panama Canal — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Panama_Canal"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-un-charter",
+      "eventId": "evt-un-charter",
+      "fromCandidate": "cand2-un-charter",
+      "eventTitle": "United Nations Charter signed",
+      "prompt": "The United Nations Charter is signed, creating a permanent global forum meant to prevent another world war.",
+      "significance": "Victorious powers create a permanent global forum meant to prevent another world war.",
+      "answer": {
+        "amount": 1945,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "difficulty": "easy",
+      "emoji": "🌐",
+      "story": "In San Francisco, Allied nations approved a charter with a Security Council and General Assembly. The UN inherited League ambitions with stronger great-power machinery for collective security. Veto powers for permanent members were the price of great-power membership in the new collective-security design.",
+      "source": {
+        "title": "Charter of the United Nations — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Charter_of_the_United_Nations"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-israel-independence",
+      "eventId": "evt-israel-independence",
+      "fromCandidate": "cand2-israel-independence",
+      "eventTitle": "State of Israel declared",
+      "prompt": "The State of Israel is declared after the Holocaust, immediately sparking regional war and a lasting conflict.",
+      "significance": "A Jewish state is founded after the Holocaust, immediately sparking regional war and a lasting conflict.",
+      "answer": {
+        "amount": 1948,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "difficulty": "easy",
+      "emoji": "🕊️",
+      "story": "David Ben-Gurion proclaimed independence as the British Mandate ended. Neighboring armies invaded, Palestinian displacement deepened, and the new state's founding reshaped Middle Eastern politics permanently. Armistice lines, refugee crises, and rival national claims from that founding war still structure the conflict today.",
+      "source": {
+        "title": "Israeli Declaration of Independence — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Israeli_Declaration_of_Independence"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-korean-war",
+      "eventId": "evt-korean-war",
+      "fromCandidate": "cand2-korean-war",
+      "eventTitle": "Korean War begins",
+      "prompt": "North Korea invades the South, turning the Cold War hot and freezing a lasting division of the peninsula.",
+      "significance": "North Korea invades the South, turning the Cold War hot and freezing a lasting peninsula division.",
+      "answer": {
+        "amount": 1950,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "battle",
+      "difficulty": "easy",
+      "emoji": "🪖",
+      "story": "Communist forces swept south until a U.N. coalition, led by the United States, intervened. Chinese entry produced stalemate near the thirty-eighth parallel, where armistice lines still hold. Millions died, the peninsula stayed split, and limited war under nuclear shadows became Cold War routine.",
+      "source": {
+        "title": "Korean War — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Korean_War"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-ghana-independence",
+      "eventId": "evt-ghana-independence",
+      "fromCandidate": "cand2-ghana-independence",
+      "eventTitle": "Ghana wins independence",
+      "prompt": "Ghana wins independence as the first sub-Saharan British colony to leave empire, sparking African decolonization.",
+      "significance": "The first sub-Saharan British colony to leave empire sparks a continental decolonization wave.",
+      "answer": {
+        "amount": 1957,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "difficulty": "medium",
+      "emoji": "🌟",
+      "story": "Under Kwame Nkrumah, the Gold Coast became Ghana and a beacon for anti-colonial movements. Within a decade much of Africa followed into formal independence. Nkrumah's Pan-African rhetoric and Accra conferences turned the new state into a diplomatic hub of liberation.",
+      "source": {
+        "title": "History of Ghana — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/History_of_Ghana"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-cuban-missile-crisis",
+      "eventId": "evt-cuban-missile-crisis",
+      "fromCandidate": "cand2-cuban-missile-crisis",
+      "eventTitle": "Cuban Missile Crisis",
+      "prompt": "The Cuban Missile Crisis brings the United States and USSR to the brink of nuclear war.",
+      "significance": "The US and USSR brink of nuclear war over missiles in Cuba becomes the Cold War’s closest call.",
+      "answer": {
+        "amount": 1962,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "named_actor",
+      "difficulty": "easy",
+      "emoji": "☢️",
+      "story": "Soviet missiles in Cuba triggered a U.S. naval quarantine and secret bargaining. After terrifying days, Khrushchev withdrew the weapons while Washington quietly pledged not to invade Cuba and later removed Jupiter missiles from Turkey. Hotlines and later arms-control talks grew from the scare, as leaders vowed never again to gamble so blindly.",
+      "source": {
+        "title": "Cuban Missile Crisis — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Cuban_Missile_Crisis"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-civil-rights-act",
+      "eventId": "evt-civil-rights-act",
+      "fromCandidate": "cand2-civil-rights-act",
+      "eventTitle": "US Civil Rights Act passes",
+      "prompt": "The U.S. Civil Rights Act bans major forms of racial segregation and discrimination, remaking American civic life.",
+      "significance": "Federal law bans major forms of racial segregation and discrimination, remaking American civic life.",
+      "answer": {
+        "amount": 1964,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "decree_reform",
+      "difficulty": "easy",
+      "emoji": "⚖️",
+      "story": "After long struggle and televised violence, Congress outlawed segregation in public accommodations and job discrimination. The statute became a cornerstone of modern civil-rights enforcement. Enforcement fights continued for years, but the statute gave activists federal law as a durable weapon.",
+      "source": {
+        "title": "Civil Rights Act of 1964 — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Civil_Rights_Act_of_1964"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-transistor-invented",
+      "eventId": "evt-transistor-invented",
+      "fromCandidate": "cand2-transistor-invented",
+      "eventTitle": "Transistor is invented",
+      "prompt": "The transistor is invented, replacing bulky vacuum tubes and making modern computers and electronics possible.",
+      "significance": "A solid-state switch replaces bulky tubes and makes modern computers and electronics possible.",
+      "answer": {
+        "amount": 1947,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "invention",
+      "difficulty": "medium",
+      "emoji": "💡",
+      "story": "Bell Labs physicists demonstrated a solid-state amplifier that was small, rugged, and efficient. Transistors shrank radios and then computers, founding the semiconductor age. Within a decade, junction devices flooded consumer gadgets and set Moore's later semiconductor scaling race in motion.",
+      "source": {
+        "title": "Transistor — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Transistor"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-einstein-relativity",
+      "eventId": "evt-einstein-relativity",
+      "fromCandidate": "cand2-einstein-relativity",
+      "eventTitle": "Einstein publishes general relativity",
+      "prompt": "Einstein publishes general relativity, recasting gravity as curved spacetime and rewriting modern physics.",
+      "significance": "Gravity becomes curved spacetime, rewriting physics and enabling later GPS and cosmology.",
+      "answer": {
+        "amount": 1915,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "named_actor",
+      "difficulty": "medium",
+      "emoji": "🌌",
+      "story": "Einstein's field equations described gravity as geometry rather than force. Light bending, clocks in gravity, and later cosmology and GPS all rest on that framework. Eddington's famous eclipse measurements made headlines, turning curved spacetime from abstraction into public scientific drama.",
+      "source": {
+        "title": "General relativity — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/General_relativity"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-smallpox-eradicated",
+      "eventId": "evt-smallpox-eradicated",
+      "fromCandidate": "cand2-smallpox-eradicated",
+      "eventTitle": "Smallpox is eradicated",
+      "prompt": "Smallpox is eradicated by a global vaccination campaign, the first human disease eliminated worldwide.",
+      "significance": "A global vaccination campaign eliminates a deadly human disease for the first time in history.",
+      "answer": {
+        "amount": 1980,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "discovery",
+      "difficulty": "medium",
+      "emoji": "💉",
+      "story": "WHO-led ring vaccination hunted the last outbreaks until none remained in nature. The declaration proved infectious disease could be ended by coordinated public health, not only controlled. Stockpiles remain in labs as a security worry, but natural transmission of the ancient killer has ceased.",
+      "source": {
+        "title": "Smallpox — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Smallpox"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-fall-of-ussr",
+      "eventId": "evt-fall-of-ussr",
+      "fromCandidate": "cand2-fall-of-ussr",
+      "eventTitle": "Soviet Union dissolves",
+      "prompt": "The Soviet Union dissolves, ending Cold War bipolar order and freeing fifteen independent states.",
+      "significance": "The USSR collapses, ending the Cold War bipolar order and freeing fifteen new states.",
+      "answer": {
+        "amount": 1991,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "catastrophe",
+      "difficulty": "easy",
+      "emoji": "🧱",
+      "story": "After failed hard-liner coups and republic declarations, Gorbachev resigned and the red flag came down. The bipolar nuclear standoff gave way to a messy unipolar moment and new national borders. Nuclear arsenals stayed, yet the ideological contest that organized half a century of world politics was over.",
+      "source": {
+        "title": "Dissolution of the Soviet Union — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Dissolution_of_the_Soviet_Union"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-algerian-independence",
+      "eventId": "evt-algerian-independence",
+      "fromCandidate": "cand2-algerian-independence",
+      "eventTitle": "Algeria wins independence",
+      "prompt": "Algeria wins independence after a brutal anti-colonial war that ends French Algeria.",
+      "significance": "A brutal anti-colonial war ends French Algeria and becomes a model for later liberation struggles.",
+      "answer": {
+        "amount": 1962,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "difficulty": "medium",
+      "emoji": "✊",
+      "story": "Years of guerrilla war, repression, and settler conflict culminated in Evian Accords and French withdrawal. The struggle became a global reference for violent decolonization against a settler colony. Nearly a million settlers left, and the FLN's victory influenced guerrillas from Vietnam to southern Africa.",
+      "source": {
+        "title": "Algerian War — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Algerian_War"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-bretton-woods",
+      "eventId": "evt-bretton-woods",
+      "fromCandidate": "cand2-bretton-woods",
+      "eventTitle": "Bretton Woods system founded",
+      "prompt": "Bretton Woods founds postwar monetary rules plus the IMF and World Bank that structure global finance.",
+      "significance": "Allied powers design postwar monetary rules, the IMF, and World Bank that structure global finance.",
+      "answer": {
+        "amount": 1944,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "economy",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "difficulty": "hard",
+      "emoji": "🏦",
+      "story": "Allied economists meeting in New Hampshire designed fixed exchange rates anchored on the dollar and gold. New institutions would lend through crises and fund reconstruction, shaping decades of globalization. Dollar convertibility later cracked, but the Fund and Bank outlived the original pegged-rate machinery.",
+      "source": {
+        "title": "Bretton Woods system — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Bretton_Woods_system"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-oil-shock-1973",
+      "eventId": "evt-oil-shock-1973",
+      "fromCandidate": "cand2-oil-shock-1973",
+      "eventTitle": "OPEC oil embargo shock",
+      "prompt": "OPEC's oil embargo multiplies energy prices and shows producer states can jolt the world economy.",
+      "significance": "OPEC’s embargo multiplies energy prices and shows producer states can jolt the world economy.",
+      "answer": {
+        "amount": 1973,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "economy",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "difficulty": "medium",
+      "emoji": "🛢️",
+      "story": "After the Yom Kippur War, Arab OPEC members cut sales to supporters of Israel. Prices soared, queues formed, and industrial nations learned energy dependence was a strategic vulnerability. Stagflation followed in importer nations, while producer revenues funded new political leverage across the Middle East.",
+      "source": {
+        "title": "1973 oil crisis — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/1973_oil_crisis"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-tambora-eruption",
+      "eventId": "evt-tambora-eruption",
+      "fromCandidate": "cand2-tambora-eruption",
+      "eventTitle": "Mount Tambora erupts",
+      "prompt": "Mount Tambora erupts in the largest historic blast, cooling climate into a year without a summer and famine.",
+      "significance": "The largest historic eruption cools the climate into a ‘year without a summer’ and sparks famine.",
+      "answer": {
+        "amount": 1815,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "disaster",
+      "region": "Oceania",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "catastrophe",
+      "difficulty": "hard",
+      "emoji": "🌋",
+      "story": "The Indonesian volcano ejected so much ash and sulfur that global temperatures dropped. Harvests failed across Europe and North America, and 1816 entered memory as a year without a summer. Food riots and migration traced the volcanic winter, showing how one mountain could unsettle distant continents.",
+      "source": {
+        "title": "1815 eruption of Mount Tambora — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/1815_eruption_of_Mount_Tambora"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-polio-vaccine",
+      "eventId": "evt-polio-vaccine",
+      "fromCandidate": "cand2-polio-vaccine",
+      "eventTitle": "Salk polio vaccine succeeds",
+      "prompt": "The Salk polio vaccine succeeds, beginning the end of a childhood paralysis epidemic that terrified parents.",
+      "significance": "A safe vaccine begins ending a childhood paralysis epidemic that terrified mid-century parents.",
+      "answer": {
+        "amount": 1955,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "difficulty": "easy",
+      "emoji": "💉",
+      "story": "Jonas Salk's killed-virus vaccine passed massive field trials and entered public use. Case counts plunged, swimming pools reopened, and later oral vaccines pushed polio toward eradication. Church bells and factory whistles celebrated the trial results, and March of Dimes shifted from fear to prevention.",
+      "source": {
+        "title": "Polio vaccine — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Polio_vaccine"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-container-shipping",
+      "eventId": "evt-container-shipping",
+      "fromCandidate": "cand2-container-shipping",
+      "eventTitle": "Container shipping standardized",
+      "prompt": "Intermodal container shipping is standardized, slashing cargo costs and enabling hyper-global manufacturing.",
+      "significance": "Intermodal containers slash cargo costs and enable the hyper-global manufacturing economy.",
+      "answer": {
+        "amount": 1956,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "economy",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "invention",
+      "difficulty": "hard",
+      "emoji": "📦",
+      "story": "Malcom McLean's Ideal X carried truck-sized boxes that cranes could stack from ship to rail to truck. Ports rebuilt around containers, and factories could specialize across oceans as freight costs collapsed. Dockworkers' old piecework vanished, and just-in-time supply chains stitched factories on opposite shores together.",
+      "source": {
+        "title": "Containerization — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Containerization"
+      },
+      "hint": "Date the first modern container-ship voyage that launched standardized containerization.",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-rwanda-genocide",
+      "eventId": "evt-rwanda-genocide",
+      "fromCandidate": "cand2-rwanda-genocide",
+      "eventTitle": "Rwandan genocide",
+      "prompt": "The Rwandan genocide massacres Tutsis, exposing the failure of international prevention after the Holocaust era.",
+      "significance": "Mass killing of Tutsis exposes the failure of international prevention after the Holocaust era.",
+      "answer": {
+        "amount": 1994,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "disaster",
+      "region": "Africa",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "catastrophe",
+      "difficulty": "medium",
+      "emoji": "🕯️",
+      "story": "In about a hundred days, extremists killed hundreds of thousands while outside powers hesitated. The slaughter forced new debates on humanitarian intervention and the meaning of 'never again.' Radio hate and neighbor-on-neighbor killing stunned outsiders who had pledged to stop genocide after 1945.",
+      "source": {
+        "title": "Rwandan genocide — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Rwandan_genocide"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-september-11",
+      "eventId": "evt-september-11",
+      "fromCandidate": "cand2-september-11",
+      "eventTitle": "September 11 attacks",
+      "prompt": "Al-Qaeda's September 11 attacks strike the United States, triggering a global war on terror.",
+      "significance": "Al-Qaeda’s strikes on the US trigger a global war on terror and remake security politics.",
+      "answer": {
+        "amount": 2001,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "catastrophe",
+      "difficulty": "easy",
+      "emoji": "🏢",
+      "story": "Hijacked airliners destroyed the Twin Towers and damaged the Pentagon. The shock produced wars in Afghanistan and Iraq, new security states, and a lasting politics of terrorism and surveillance. Airport rituals, drone wars, and domestic surveillance regimes became ordinary features of twenty-first-century life.",
+      "source": {
+        "title": "September 11 attacks — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/September_11_attacks"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-olmeca-rise",
+      "eventId": "evt-olmeca-rise",
+      "fromCandidate": "cand2-olmeca-rise",
+      "eventTitle": "Olmec civilization rises",
+      "prompt": "Olmec civilization rises in Mesoamerica, setting early patterns of cities, ritual, and iconography later cultures inherit.",
+      "significance": "Mesoamerica’s early complex society sets patterns of cities, ritual, and writing later cultures inherit.",
+      "answer": {
+        "amount": 1200,
+        "unit": "BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "founding",
+      "difficulty": "hard",
+      "emoji": "🪨",
+      "story": "Along the Gulf coast, Olmec centers raised colossal heads and planned ceremonial precincts. Later Maya and other societies drew on Olmec-style symbolism, calendrics, and elite culture. Jade celts and were-jaguar motifs traveled widely, hinting at exchange networks that prefigured later Mesoamerican states.",
+      "source": {
+        "title": "Olmecs — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Olmecs"
+      },
+      "hint": "Date the rise of Olmec complex society in the Gulf lowlands.",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-potato-andes",
+      "eventId": "evt-potato-andes",
+      "fromCandidate": "cand2-potato-andes",
+      "eventTitle": "Potato is domesticated",
+      "prompt": "Andean peoples domesticate the potato, later a global staple that transforms Eurasian diets and demography.",
+      "significance": "Andean peoples tame the potato, later a global staple that transforms Eurasian diets and demography.",
+      "answer": {
+        "amount": 5000,
+        "unit": "BCE"
+      },
+      "era": "ancient_early",
+      "type": "economy",
+      "region": "South America",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "invention",
+      "difficulty": "easy",
+      "emoji": "🥔",
+      "story": "High-altitude farmers selected wild tubers into reliable potatoes suited to Andes climates. After the Columbian exchange, the crop fed European peasants and helped drive population growth far from its homeland. Freeze-dried chuño storage made Andean cities possible long before the tuber remade Ireland and northern Europe.",
+      "source": {
+        "title": "Potato — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Potato"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-mid-pleistocene-transition",
+      "eventId": "evt-mid-pleistocene-transition",
+      "fromCandidate": "cand2-mid-pleistocene-transition",
+      "eventTitle": "Ice-age cycles lengthen",
+      "prompt": "Ice-age cycles lengthen into roughly hundred-thousand-year rhythms that dominate later Pleistocene climate.",
+      "significance": "Glacial rhythms shift to roughly hundred-thousand-year cycles that dominate later Pleistocene climate.",
+      "answer": {
+        "amount": 1,
+        "unit": "mya"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "importance": 5,
+      "popularity": 3,
+      "phrasing": "natural_origin",
+      "difficulty": "medium",
+      "emoji": "🧊",
+      "story": "Earth's glacial beat shifted from shorter obliquity-paced swings to long, deep hundred-thousand-year cycles. Ice sheets grew thicker and climates more extreme, framing the world in which later humans evolved. Why the rhythm changed remains debated, but the longer cycles shaped habitats for archaic and modern humans alike.",
+      "source": {
+        "title": "Mid-Pleistocene Transition — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Mid-Pleistocene_Transition"
+      },
+      "hint": "Date the Mid-Pleistocene Transition when glacial cycles lengthened.",
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-abolition-slavery-us",
+      "eventId": "evt-abolition-slavery-us",
+      "fromCandidate": "cand2-abolition-slavery-us",
+      "eventTitle": "Thirteenth Amendment abolishes slavery",
+      "prompt": "The Thirteenth Amendment abolishes slavery nationwide in the United States after the Civil War.",
+      "significance": "The US constitutionally ends slavery nationwide after the Civil War.",
+      "answer": {
+        "amount": 1865,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "North America",
+      "importance": 5,
+      "popularity": 5,
+      "phrasing": "decree_reform",
+      "difficulty": "easy",
+      "emoji": "⚖️",
+      "story": "Congress and the states ratified a constitutional ban on slavery and involuntary servitude except as criminal punishment. Legal chattel slavery ended, though racial hierarchies and new labor coercions persisted. Juneteenth commemorations and Reconstruction battles show how legal freedom and lived equality remained far apart.",
+      "source": {
+        "title": "Thirteenth Amendment to the United States Constitution — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Thirteenth_Amendment_to_the_United_States_Constitution"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-nuremberg-trials",
+      "eventId": "evt-nuremberg-trials",
+      "fromCandidate": "cand2-nuremberg-trials",
+      "eventTitle": "Nuremberg Trials begin",
+      "prompt": "The Nuremberg Trials prosecute Nazi leaders for crimes against humanity, founding modern international criminal law.",
+      "significance": "Nazi leaders are prosecuted for crimes against humanity, founding modern international criminal law.",
+      "answer": {
+        "amount": 1945,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "decree_reform",
+      "difficulty": "easy",
+      "emoji": "⚖️",
+      "story": "Allied tribunals tried major war criminals in occupied Germany with novel charges of aggressive war and crimes against humanity. Precedents from Nuremberg later shaped tribunals from Tokyo to The Hague. Film evidence and witness testimony entered the record, insisting that following orders would not erase guilt.",
+      "source": {
+        "title": "Nuremberg trials — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Nuremberg_trials"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-berlin-airlift",
+      "eventId": "evt-berlin-airlift",
+      "fromCandidate": "cand2-berlin-airlift",
+      "eventTitle": "Berlin Airlift begins",
+      "prompt": "The Berlin Airlift supplies blockaded West Berlin by plane, proving Cold War resolve without open war.",
+      "significance": "Western planes supply blockaded West Berlin, proving Cold War resolve without open war.",
+      "answer": {
+        "amount": 1948,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "named_actor",
+      "difficulty": "easy",
+      "emoji": "✈️",
+      "story": "When the Soviets cut land routes to West Berlin, Western planes flew in food and coal for months. The blockade failed, West Berlin held, and the airlift became an early Cold War victory. Candy-bomber lore aside, the logistics feat welded West Berlin to the Western alliance for the Cold War's duration.",
+      "source": {
+        "title": "Berlin Blockade — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Berlin_Blockade"
+      },
+      "hint": null,
+      "status": "draft"
+    },
+    {
+      "id": "prompt-cand2-iranian-revolution",
+      "eventId": "evt-iranian-revolution",
+      "fromCandidate": "cand2-iranian-revolution",
+      "eventTitle": "Iranian Revolution",
+      "prompt": "The Iranian Revolution topples the Shah and founds an Islamic Republic that remakes Middle East politics.",
+      "significance": "A mass uprising topples the Shah and founds an Islamic Republic that remakes Middle East politics.",
+      "answer": {
+        "amount": 1979,
+        "unit": "CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Asia",
+      "importance": 5,
+      "popularity": 4,
+      "phrasing": "founding",
+      "difficulty": "medium",
+      "emoji": "📢",
+      "story": "Mass protests forced Mohammad Reza Shah into exile and brought Ayatollah Khomeini to power. The new Islamic Republic rejected Western alignment, seized the U.S. embassy crisis stage, and remade regional politics. Oil, hostage crisis, and export of revolutionary Islam soon placed Tehran at the center of late Cold War geopolitics.",
+      "source": {
+        "title": "Iranian Revolution — Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Iranian_Revolution"
+      },
+      "hint": null,
+      "status": "draft"
+    }
+  ]
+}

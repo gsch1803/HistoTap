@@ -1,0 +1,172 @@
+{
+  "updatedAt": "2026-12-08T03:00:17.522776+00:00",
+  "counts": {
+    "likes": 9,
+    "dislikes": 10
+  },
+  "likedFacets": {
+    "phrasing": {
+      "natural_origin": 2,
+      "invention": 1,
+      "founding": 4,
+      "decree_reform": 1,
+      "battle": 1
+    },
+    "type": {
+      "natural_history": 2,
+      "science_tech": 1,
+      "religion": 1,
+      "politics": 5
+    },
+    "era": {
+      "prehistory": 2,
+      "ancient_early": 1,
+      "ancient_late": 6
+    },
+    "region": {
+      "Global": 3,
+      "Asia": 5,
+      "Europe": 1
+    },
+    "importance": {
+      "5": 9
+    },
+    "popularity": {
+      "2": 1,
+      "3": 1,
+      "5": 4,
+      "4": 3
+    },
+    "voice": {
+      "mixed": 9
+    },
+    "nounDensity": {
+      "low": 4,
+      "medium": 4,
+      "high": 1
+    },
+    "length": {
+      "short": 7,
+      "medium": 2
+    },
+    "hook": {
+      "consequence": 9
+    },
+    "lead": {
+      "llm_merged_sentence": 9
+    }
+  },
+  "dislikedFacets": {
+    "phrasing": {
+      "natural_origin": 9,
+      "founding": 1
+    },
+    "type": {
+      "natural_history": 9,
+      "politics": 1
+    },
+    "era": {
+      "prehistory": 9,
+      "ancient_early": 1
+    },
+    "region": {
+      "Global": 8,
+      "Africa": 2
+    },
+    "importance": {
+      "5": 10
+    },
+    "popularity": {
+      "5": 4,
+      "3": 2,
+      "4": 4
+    },
+    "voice": {
+      "mixed": 10
+    },
+    "nounDensity": {
+      "low": 8,
+      "medium": 2
+    },
+    "length": {
+      "short": 7,
+      "medium": 3
+    },
+    "hook": {
+      "consequence": 10
+    },
+    "lead": {
+      "llm_merged_sentence": 10
+    }
+  },
+  "prefer": [
+    "phrasing:founding",
+    "nounDensity:medium",
+    "type:politics",
+    "region:Asia",
+    "era:ancient_late"
+  ],
+  "avoid": [
+    "phrasing:natural_origin",
+    "nounDensity:low",
+    "type:natural_history",
+    "region:Global",
+    "region:Africa",
+    "era:prehistory"
+  ],
+  "preferPhrasings": [
+    "founding"
+  ],
+  "avoidPhrasings": [
+    "natural_origin"
+  ],
+  "guidance": [
+    "Prefer phrasings: founding",
+    "Avoid phrasings: natural_origin",
+    "Prefer: nounDensity:medium, type:politics, region:Asia, era:ancient_late",
+    "Avoid: nounDensity:low, type:natural_history, region:Global, region:Africa, era:prehistory"
+  ],
+  "likedPromptIds": [
+    "prompt-cand-ediacaran-multicellular",
+    "prompt-cand-animals-on-land",
+    "prompt-cand-writing",
+    "prompt-cand-axial-buddha",
+    "prompt-cand-axial-confucius",
+    "prompt-cand-persian-empire",
+    "prompt-cand-classical-athens-democracy",
+    "prompt-cand-alexander",
+    "prompt-cand-qin-unify-china"
+  ],
+  "dislikedPromptIds": [
+    "prompt-cand-earth-forms",
+    "prompt-cand-origin-of-life",
+    "prompt-cand-eukaryotes",
+    "prompt-cand-cambrian-explosion",
+    "prompt-cand-land-plants",
+    "prompt-cand-tetrapods",
+    "prompt-cand-end-permian",
+    "prompt-cand-homo-sapiens",
+    "prompt-cand-out-of-africa",
+    "prompt-cand-agriculture"
+  ],
+  "likedPromptExamples": [
+    "Large multicellular life appears in the Ediacaran, bridging earlier microbes to later animal ecosystems.",
+    "Animals permanently colonize land, bringing food webs out of the water onto the continents.",
+    "Writing is invented, making records, law, literature, and lasting administration possible.",
+    "The Buddha's teaching career founds Buddhism, beginning a major world religion that reshapes Asia.",
+    "The Confucian tradition takes shape as an ethical-political system that structures East Asian governance for millennia.",
+    "The Achaemenid Persian Empire becomes the first super-regional empire spanning three continents and a model of imperial administration.",
+    "Classical Athenian democracy becomes an influential experiment in citizen self-rule and lasting political vocabulary.",
+    "Alexander's conquests create a Hellenistic world that spreads Greek political and cultural influence across Egypt and Asia."
+  ],
+  "dislikedPromptExamples": [
+    "Earth accretes as a planet, establishing the home world for all known life.",
+    "Life begins on Earth, and every organism afterward descends from that transition to biology.",
+    "Eukaryotic cells arise with nuclei, forming the cellular basis of animals, plants, and fungi.",
+    "The Cambrian explosion fills the seas with most major animal body plans, founding animal diversity.",
+    "Plants colonize land, greening the continents and beginning soils, carbon cycles, and land habitats.",
+    "Tetrapods move onto land as limbed vertebrates leave full-time aquatic life, ancestral to amphibians, reptiles, birds, and mammals.",
+    "The end-Permian mass extinction causes the largest known die-off and resets Earth life before dinosaurs and mammals rise.",
+    "Anatomically modern Homo sapiens appear in Africa, beginning our species and the ancestry of all living humans."
+  ]
+}

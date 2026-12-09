@@ -1,0 +1,17 @@
+{
+  "exportedAt": null,
+  "ratings": {},
+  "summary": {
+    "likes": 0,
+    "dislikes": 0,
+    "rated": 0
+  },
+  "liked": [],
+  "disliked": [],
+  "guidance": {
+    "prefer": "High importance / high popularity; significance must be clear in the prompt sentence itself.",
+    "avoid": "Trivia, obscure proper nouns without stakes, niche art finds unless fame ≥ 4.",
+    "phrasing": "Lead with why it matters (first, oldest, invents, ends, enables), then optional place/name detail."
+  },
+  "_readme": "Export from taste.html as taste-ratings.json and save here as data/taste-ratings.json for the prompt-writer skill."
+}

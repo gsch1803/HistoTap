@@ -1,0 +1,22 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.cursor/
+*.swp
+*~
+
+# Local env / secrets (none required today; keep the habit)
+.env
+.env.*
+!.env.example
+
+# Logs & caches
+*.log
+.cache/
+node_modules/
+
+# Local-only scratch
+tmp/
+temp/
+*.local.html

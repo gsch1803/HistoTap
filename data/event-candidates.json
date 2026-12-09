@@ -1,0 +1,2325 @@
+{
+  "version": 1,
+  "purpose": "Rate candidate historical EVENTS (not game prompts yet). Significance-first.",
+  "generatedAt": "2026-12-08T02:16:38.402403+00:00",
+  "count": 100,
+  "characteristicFields": [
+    "id",
+    "title",
+    "significance",
+    "when",
+    "era",
+    "type",
+    "region",
+    "geography",
+    "scale",
+    "domain",
+    "importance",
+    "popularity",
+    "actorKind",
+    "stakes"
+  ],
+  "events": [
+    {
+      "id": "cand-earth-forms",
+      "title": "Earth accretes as a planet",
+      "significance": "Establishes the home world for all known life.",
+      "when": {
+        "amount": 4.54,
+        "unit": "bya",
+        "label": "~4.54 billion years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "Earth",
+      "scale": "planetary",
+      "domain": [
+        "geology",
+        "planetary_science"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "process",
+      "stakes": "creates_habitat"
+    },
+    {
+      "id": "cand-origin-of-life",
+      "title": "Origin of life on Earth",
+      "significance": "Life begins; every organism afterward descends from this transition to biology.",
+      "when": {
+        "amount": 3.8,
+        "unit": "bya",
+        "label": "~3.5\u20134.0 billion years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "Earth oceans/early crust",
+      "scale": "planetary",
+      "domain": [
+        "biology",
+        "evolution"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "process",
+      "stakes": "begins_biosphere"
+    },
+    {
+      "id": "cand-great-oxidation",
+      "title": "Great Oxidation Event",
+      "significance": "Oxygen becomes permanent in the air, enabling complex aerobic life and remaking climate chemistry.",
+      "when": {
+        "amount": 2.4,
+        "unit": "bya",
+        "label": "~2.4 billion years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "atmosphere/oceans",
+      "scale": "planetary",
+      "domain": [
+        "biology",
+        "climate",
+        "evolution"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "process",
+      "stakes": "transforms_atmosphere"
+    },
+    {
+      "id": "cand-eukaryotes",
+      "title": "Rise of eukaryotic cells",
+      "significance": "Nucleated complex cells appear\u2014the cellular basis of animals, plants, and fungi.",
+      "when": {
+        "amount": 1.5,
+        "unit": "bya",
+        "label": "~1.5\u20132 billion years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "microbial Earth",
+      "scale": "planetary",
+      "domain": [
+        "biology",
+        "evolution"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "process",
+      "stakes": "enables_complex_life"
+    },
+    {
+      "id": "cand-ediacaran-multicellular",
+      "title": "Large multicellular life (Ediacaran biota)",
+      "significance": "First widespread large multicellular organisms; bridge to animal ecosystems.",
+      "when": {
+        "amount": 575,
+        "unit": "mya",
+        "label": "~575 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "seafloors",
+      "scale": "planetary",
+      "domain": [
+        "biology",
+        "evolution"
+      ],
+      "importance": 5,
+      "popularity": 2,
+      "actorKind": "process",
+      "stakes": "first_large_organisms"
+    },
+    {
+      "id": "cand-cambrian-explosion",
+      "title": "Cambrian explosion of animal body plans",
+      "significance": "Most major animal designs appear in the seas\u2014foundation of animal diversity.",
+      "when": {
+        "amount": 540,
+        "unit": "mya",
+        "label": "~540 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "oceans",
+      "scale": "planetary",
+      "domain": [
+        "biology",
+        "evolution"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "process",
+      "stakes": "radiates_animals"
+    },
+    {
+      "id": "cand-land-plants",
+      "title": "Plants colonize land",
+      "significance": "Continents green; soils, carbon cycles, and land habitats begin.",
+      "when": {
+        "amount": 470,
+        "unit": "mya",
+        "label": "~470 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "continents",
+      "scale": "planetary",
+      "domain": [
+        "biology",
+        "climate",
+        "evolution"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "process",
+      "stakes": "creates_terrestrial_biosphere"
+    },
+    {
+      "id": "cand-animals-on-land",
+      "title": "Animals permanently colonize land",
+      "significance": "Food webs leave the water; continents become living ecosystems.",
+      "when": {
+        "amount": 425,
+        "unit": "mya",
+        "label": "~425 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "continents",
+      "scale": "planetary",
+      "domain": [
+        "biology",
+        "evolution"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "process",
+      "stakes": "opens_land_animals"
+    },
+    {
+      "id": "cand-tetrapods",
+      "title": "Vertebrates move onto land (tetrapods)",
+      "significance": "Limbed vertebrates leave full-time aquatic life\u2014ancestors of amphibians, reptiles, birds, mammals.",
+      "when": {
+        "amount": 375,
+        "unit": "mya",
+        "label": "~375 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "coasts/continents",
+      "scale": "planetary",
+      "domain": [
+        "biology",
+        "evolution"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "process",
+      "stakes": "vertebrate_land_transition"
+    },
+    {
+      "id": "cand-end-permian",
+      "title": "End-Permian mass extinction",
+      "significance": "Largest known die-off; resets Earth life before dinosaurs and mammals rise.",
+      "when": {
+        "amount": 252,
+        "unit": "mya",
+        "label": "252 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "Earth system",
+      "scale": "planetary",
+      "domain": [
+        "extinction",
+        "climate",
+        "evolution"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "process",
+      "stakes": "resets_biosphere"
+    },
+    {
+      "id": "cand-kpg-extinction",
+      "title": "End-Cretaceous extinction (non-avian dinosaurs die)",
+      "significance": "Clears megafaunal niches; mammals and birds inherit the Cenozoic.",
+      "when": {
+        "amount": 66,
+        "unit": "mya",
+        "label": "66 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "Earth system",
+      "scale": "planetary",
+      "domain": [
+        "extinction",
+        "evolution"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "process",
+      "stakes": "ends_dinosaur_age"
+    },
+    {
+      "id": "cand-homo-sapiens",
+      "title": "Anatomically modern Homo sapiens appear",
+      "significance": "Our species begins in Africa\u2014ancestor of all living humans.",
+      "when": {
+        "amount": 300,
+        "unit": "kya",
+        "label": "~300 thousand years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Africa",
+      "geography": "Africa",
+      "scale": "species",
+      "domain": [
+        "human_evolution",
+        "biology"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "species",
+      "stakes": "species_origin"
+    },
+    {
+      "id": "cand-out-of-africa",
+      "title": "Modern humans expand out of Africa",
+      "significance": "Founding migration for most non-African ancestry; peopling of Eurasia and beyond.",
+      "when": {
+        "amount": 70,
+        "unit": "kya",
+        "label": "~50\u201370 thousand years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Africa",
+      "geography": "Africa \u2192 Eurasia",
+      "scale": "global_demographic",
+      "domain": [
+        "human_evolution",
+        "demography"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "populations",
+      "stakes": "peopling_world"
+    },
+    {
+      "id": "cand-agriculture",
+      "title": "Agricultural revolution begins",
+      "significance": "Food production enables villages, states, and dense civilizations.",
+      "when": {
+        "amount": 10000,
+        "unit": "BCE",
+        "label": "~10,000 BCE"
+      },
+      "era": "ancient_early",
+      "type": "politics",
+      "region": "Global",
+      "geography": "Fertile Crescent + other hearths",
+      "scale": "civilizational",
+      "domain": [
+        "agriculture",
+        "society"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "societies",
+      "stakes": "enables_civilization"
+    },
+    {
+      "id": "cand-writing",
+      "title": "Writing is invented",
+      "significance": "Records, law, literature, and cumulative administration become possible.",
+      "when": {
+        "amount": 3200,
+        "unit": "BCE",
+        "label": "~3200 BCE"
+      },
+      "era": "ancient_early",
+      "type": "science_tech",
+      "region": "Asia",
+      "geography": "Mesopotamia (and parallel Egypt)",
+      "scale": "civilizational",
+      "domain": [
+        "information",
+        "statecraft"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "societies",
+      "stakes": "invents_records"
+    },
+    {
+      "id": "cand-egyptian-state",
+      "title": "Unified Egyptian state / Old Kingdom power",
+      "significance": "Early territorial state with lasting political-religious model on the Nile.",
+      "when": {
+        "amount": 3100,
+        "unit": "BCE",
+        "label": "~3100 BCE"
+      },
+      "era": "ancient_early",
+      "type": "politics",
+      "region": "Africa",
+      "geography": "Nile Valley",
+      "scale": "regional_state",
+      "domain": [
+        "state_formation",
+        "empire"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "state",
+      "stakes": "early_territorial_state"
+    },
+    {
+      "id": "cand-first-empire-akkad",
+      "title": "First multi-city empire (Akkad)",
+      "significance": "Template for imperial rule over many peoples in one political system.",
+      "when": {
+        "amount": 2334,
+        "unit": "BCE",
+        "label": "~2334 BCE"
+      },
+      "era": "ancient_early",
+      "type": "politics",
+      "region": "Asia",
+      "geography": "Mesopotamia",
+      "scale": "imperial",
+      "domain": [
+        "empire",
+        "statecraft"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "ruler",
+      "stakes": "invents_empire_model"
+    },
+    {
+      "id": "cand-axial-buddha",
+      "title": "Buddhism founded (Buddha\u2019s teaching career)",
+      "significance": "One of the world\u2019s major religions/philosophies begins; reshapes Asia.",
+      "when": {
+        "amount": 500,
+        "unit": "BCE",
+        "label": "~5th century BCE"
+      },
+      "era": "ancient_late",
+      "type": "religion",
+      "region": "Asia",
+      "geography": "South Asia",
+      "scale": "civilizational",
+      "domain": [
+        "religion",
+        "philosophy"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "named_teacher",
+      "stakes": "founding_world_religion"
+    },
+    {
+      "id": "cand-axial-confucius",
+      "title": "Confucian tradition takes shape",
+      "significance": "Ethical-political system that structures East Asian governance for millennia.",
+      "when": {
+        "amount": 500,
+        "unit": "BCE",
+        "label": "~5th century BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Asia",
+      "geography": "China",
+      "scale": "civilizational",
+      "domain": [
+        "philosophy",
+        "statecraft"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "named_teacher",
+      "stakes": "governing_ethic"
+    },
+    {
+      "id": "cand-persian-empire",
+      "title": "Achaemenid Persian Empire",
+      "significance": "First super-regional empire spanning three continents; model of imperial administration.",
+      "when": {
+        "amount": 550,
+        "unit": "BCE",
+        "label": "~550 BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Asia",
+      "geography": "Near East \u2192 Egypt/Indus",
+      "scale": "imperial",
+      "domain": [
+        "empire",
+        "administration"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "state",
+      "stakes": "continental_empire"
+    },
+    {
+      "id": "cand-classical-athens-democracy",
+      "title": "Classical Athenian democracy",
+      "significance": "Influential experiment in citizen self-rule; lasting political vocabulary.",
+      "when": {
+        "amount": 508,
+        "unit": "BCE",
+        "label": "~508 BCE reforms / 5th c. peak"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Europe",
+      "geography": "Athens / Greece",
+      "scale": "city_state",
+      "domain": [
+        "democracy",
+        "political_thought"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "polity",
+      "stakes": "democratic_model"
+    },
+    {
+      "id": "cand-alexander",
+      "title": "Alexander\u2019s conquests / Hellenistic world",
+      "significance": "Greek political-cultural sphere spreads across Egypt and Asia.",
+      "when": {
+        "amount": 323,
+        "unit": "BCE",
+        "label": "323 BCE (death); conquests 334\u2013323"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Global",
+      "geography": "Greece \u2192 Indus",
+      "scale": "imperial",
+      "domain": [
+        "empire",
+        "cultural_exchange"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "named_ruler",
+      "stakes": "hellenistic_world"
+    },
+    {
+      "id": "cand-ashoka",
+      "title": "Ashoka\u2019s Mauryan empire and dhamma turn",
+      "significance": "Large South Asian empire; early state patronage of Buddhism and moral edicts.",
+      "when": {
+        "amount": 260,
+        "unit": "BCE",
+        "label": "~260 BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Asia",
+      "geography": "South Asia",
+      "scale": "imperial",
+      "domain": [
+        "empire",
+        "religion",
+        "law"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "named_ruler",
+      "stakes": "imperial_moral_politics"
+    },
+    {
+      "id": "cand-qin-unify-china",
+      "title": "Qin unifies China",
+      "significance": "Creates the imperial Chinese state template (standardization, central rule).",
+      "when": {
+        "amount": 221,
+        "unit": "BCE",
+        "label": "221 BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Asia",
+      "geography": "China",
+      "scale": "imperial",
+      "domain": [
+        "empire",
+        "statecraft"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "named_ruler",
+      "stakes": "unifies_china"
+    },
+    {
+      "id": "cand-roman-empire-peak-or-augustus",
+      "title": "Roman Empire under Augustus",
+      "significance": "Mediterranean world under one imperial system; law and infrastructure legacy.",
+      "when": {
+        "amount": 27,
+        "unit": "BCE",
+        "label": "27 BCE principate begins"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Europe",
+      "geography": "Mediterranean",
+      "scale": "imperial",
+      "domain": [
+        "empire",
+        "law"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "named_ruler",
+      "stakes": "roman_order"
+    },
+    {
+      "id": "cand-jesus-christianity",
+      "title": "Life of Jesus / beginning of Christianity",
+      "significance": "Founding of a world religion that remakes Europe, Africa, and global politics.",
+      "when": {
+        "amount": 30,
+        "unit": "CE",
+        "label": "~30 CE"
+      },
+      "era": "postclassical_early",
+      "type": "religion",
+      "region": "Asia",
+      "geography": "Levant",
+      "scale": "civilizational",
+      "domain": [
+        "religion"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "named_teacher",
+      "stakes": "founding_world_religion"
+    },
+    {
+      "id": "cand-constantine-christian-empire",
+      "title": "Constantine and Christian Roman power",
+      "significance": "Christianity moves from persecuted sect to imperial religion.",
+      "when": {
+        "amount": 313,
+        "unit": "CE",
+        "label": "313 CE (Milan) / 4th c."
+      },
+      "era": "postclassical_early",
+      "type": "politics",
+      "region": "Europe",
+      "geography": "Roman Empire",
+      "scale": "imperial",
+      "domain": [
+        "religion",
+        "empire"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "named_ruler",
+      "stakes": "christian_empire"
+    },
+    {
+      "id": "cand-fall-western-rome",
+      "title": "Collapse of the Western Roman Empire",
+      "significance": "Ends classical Mediterranean political unity in the West; medieval order begins.",
+      "when": {
+        "amount": 476,
+        "unit": "CE",
+        "label": "476 CE"
+      },
+      "era": "postclassical_early",
+      "type": "politics",
+      "region": "Europe",
+      "geography": "Western Europe",
+      "scale": "civilizational",
+      "domain": [
+        "empire",
+        "collapse"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "process",
+      "stakes": "ends_western_rome"
+    },
+    {
+      "id": "cand-justinian-plague",
+      "title": "Justinianic plague pandemic",
+      "significance": "First recorded pandemic wave of bubonic plague; massive demographic shock.",
+      "when": {
+        "amount": 541,
+        "unit": "CE",
+        "label": "541 CE"
+      },
+      "era": "postclassical_early",
+      "type": "disaster",
+      "region": "Global",
+      "geography": "Mediterranean \u2192 Eurasia",
+      "scale": "pandemic",
+      "domain": [
+        "disease",
+        "demography"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "process",
+      "stakes": "pandemic_shock"
+    },
+    {
+      "id": "cand-islam-begins",
+      "title": "Rise of Islam (Hijra / early community)",
+      "significance": "Founding of a world religion and rapidly expanding political order.",
+      "when": {
+        "amount": 622,
+        "unit": "CE",
+        "label": "622 CE"
+      },
+      "era": "postclassical_early",
+      "type": "religion",
+      "region": "Asia",
+      "geography": "Arabia",
+      "scale": "civilizational",
+      "domain": [
+        "religion",
+        "empire"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "named_teacher",
+      "stakes": "founding_world_religion"
+    },
+    {
+      "id": "cand-abbasid-baghdad",
+      "title": "Abbasid Baghdad as imperial-scientific hub",
+      "significance": "Capital of a vast caliphate; magnet for trade, translation, and learning.",
+      "when": {
+        "amount": 762,
+        "unit": "CE",
+        "label": "762 CE founding"
+      },
+      "era": "postclassical_early",
+      "type": "politics",
+      "region": "Asia",
+      "geography": "Mesopotamia",
+      "scale": "imperial",
+      "domain": [
+        "empire",
+        "science",
+        "trade"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "state",
+      "stakes": "knowledge_empire"
+    },
+    {
+      "id": "cand-charlemagne",
+      "title": "Charlemagne crowned emperor",
+      "significance": "Reboots western imperial idea; shapes medieval European political geography.",
+      "when": {
+        "amount": 800,
+        "unit": "CE",
+        "label": "800 CE"
+      },
+      "era": "postclassical_early",
+      "type": "politics",
+      "region": "Europe",
+      "geography": "Western/Central Europe",
+      "scale": "imperial",
+      "domain": [
+        "empire",
+        "christendom"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "named_ruler",
+      "stakes": "western_empire_idea"
+    },
+    {
+      "id": "cand-norman-conquest",
+      "title": "Norman Conquest of England",
+      "significance": "Remakes English state, language elite, and ties to continental Europe.",
+      "when": {
+        "amount": 1066,
+        "unit": "CE",
+        "label": "1066 CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Europe",
+      "geography": "England",
+      "scale": "state",
+      "domain": [
+        "conquest",
+        "statecraft"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "named_ruler",
+      "stakes": "remakes_england"
+    },
+    {
+      "id": "cand-mongol-empire",
+      "title": "Mongol Empire expansions",
+      "significance": "Largest contiguous land empire; rewires Eurasian trade, violence, and exchange.",
+      "when": {
+        "amount": 1206,
+        "unit": "CE",
+        "label": "~1206\u20131279 peak formation"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "geography": "Eurasia",
+      "scale": "imperial",
+      "domain": [
+        "empire",
+        "trade",
+        "war"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "named_ruler",
+      "stakes": "eurasian_integration"
+    },
+    {
+      "id": "cand-black-death",
+      "title": "Black Death pandemic",
+      "significance": "Kills a huge share of Afro-Eurasia\u2019s population; transforms labor, faith, and states.",
+      "when": {
+        "amount": 1347,
+        "unit": "CE",
+        "label": "1347\u20131351 CE"
+      },
+      "era": "recent",
+      "type": "disaster",
+      "region": "Global",
+      "geography": "Afro-Eurasia",
+      "scale": "pandemic",
+      "domain": [
+        "disease",
+        "demography",
+        "economy"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "process",
+      "stakes": "demographic_catastrophe"
+    },
+    {
+      "id": "cand-printing-press",
+      "title": "Movable-type printing in Europe (Gutenberg)",
+      "significance": "Mass text reproduction accelerates Reformation, science, and literacy.",
+      "when": {
+        "amount": 1455,
+        "unit": "CE",
+        "label": "~1450s CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Europe",
+      "geography": "Mainz / Europe",
+      "scale": "civilizational",
+      "domain": [
+        "information",
+        "religion",
+        "science"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "named_inventor",
+      "stakes": "mass_communication"
+    },
+    {
+      "id": "cand-fall-constantinople",
+      "title": "Ottomans take Constantinople",
+      "significance": "Ends Byzantine Empire; Ottoman power anchors a new Eurasian imperial order.",
+      "when": {
+        "amount": 1453,
+        "unit": "CE",
+        "label": "1453 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "geography": "Bosporus",
+      "scale": "imperial",
+      "domain": [
+        "empire",
+        "war"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "named_ruler",
+      "stakes": "ends_byzantium"
+    },
+    {
+      "id": "cand-columbian-exchange",
+      "title": "Columbian voyages / Atlantic exchange begins",
+      "significance": "Links hemispheres; crops, people, silver, and disease remake the global economy.",
+      "when": {
+        "amount": 1492,
+        "unit": "CE",
+        "label": "1492 CE"
+      },
+      "era": "recent",
+      "type": "exploration",
+      "region": "Global",
+      "geography": "Atlantic world",
+      "scale": "global",
+      "domain": [
+        "exchange",
+        "empire",
+        "disease",
+        "agriculture"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "named_explorer",
+      "stakes": "connects_hemispheres"
+    },
+    {
+      "id": "cand-protestant-reformation",
+      "title": "Protestant Reformation",
+      "significance": "Splits Western Christianity; fuels wars, literacy, and modern confessional states.",
+      "when": {
+        "amount": 1517,
+        "unit": "CE",
+        "label": "1517 CE"
+      },
+      "era": "recent",
+      "type": "religion",
+      "region": "Europe",
+      "geography": "Holy Roman Empire \u2192 Europe",
+      "scale": "civilizational",
+      "domain": [
+        "religion",
+        "politics"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "named_reformer",
+      "stakes": "splits_western_church"
+    },
+    {
+      "id": "cand-scientific-revolution",
+      "title": "Scientific Revolution (Copernicus\u2013Newton arc)",
+      "significance": "Mathematical physics and empiricism remake authority over nature.",
+      "when": {
+        "amount": 1687,
+        "unit": "CE",
+        "label": "~1543\u20131687 CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Europe",
+      "geography": "Europe",
+      "scale": "civilizational",
+      "domain": [
+        "science",
+        "philosophy"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "named_scientists",
+      "stakes": "modern_science"
+    },
+    {
+      "id": "cand-industrial-revolution",
+      "title": "Industrial Revolution begins",
+      "significance": "Fossil-fueled machines transform energy, cities, wealth, and the planet.",
+      "when": {
+        "amount": 1760,
+        "unit": "CE",
+        "label": "~1760s CE onward"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Europe",
+      "geography": "Britain \u2192 world",
+      "scale": "global",
+      "domain": [
+        "energy",
+        "economy",
+        "climate"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "process",
+      "stakes": "industrial_energy"
+    },
+    {
+      "id": "cand-american-independence",
+      "title": "American Declaration of Independence",
+      "significance": "Republican break from empire; model text for later revolutions.",
+      "when": {
+        "amount": 1776,
+        "unit": "CE",
+        "label": "1776 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "North America",
+      "geography": "Thirteen Colonies",
+      "scale": "state",
+      "domain": [
+        "revolution",
+        "republicanism"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "polity",
+      "stakes": "modern_republic"
+    },
+    {
+      "id": "cand-french-revolution",
+      "title": "French Revolution",
+      "significance": "Overthrows ancien r\u00e9gime; exports nationalism, rights talk, and modern politics.",
+      "when": {
+        "amount": 1789,
+        "unit": "CE",
+        "label": "1789 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "geography": "France \u2192 Europe",
+      "scale": "civilizational",
+      "domain": [
+        "revolution",
+        "nationalism"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "polity",
+      "stakes": "modern_politics"
+    },
+    {
+      "id": "cand-haitian-revolution",
+      "title": "Haitian Revolution",
+      "significance": "Only successful large-scale slave revolt founding a state; shocks Atlantic slavery.",
+      "when": {
+        "amount": 1804,
+        "unit": "CE",
+        "label": "1804 CE independence"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "North America",
+      "geography": "Saint-Domingue / Haiti",
+      "scale": "state",
+      "domain": [
+        "revolution",
+        "slavery",
+        "abolition"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "named_leaders",
+      "stakes": "ends_slavery_colony"
+    },
+    {
+      "id": "cand-ww1",
+      "title": "World War I begins",
+      "significance": "Destroys empires; births mass industrial war and the short 20th century.",
+      "when": {
+        "amount": 1914,
+        "unit": "CE",
+        "label": "1914 CE"
+      },
+      "era": "recent",
+      "type": "war",
+      "region": "Global",
+      "geography": "Europe \u2192 world",
+      "scale": "global",
+      "domain": [
+        "war",
+        "empire"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "states",
+      "stakes": "industrial_world_war"
+    },
+    {
+      "id": "cand-russian-revolution",
+      "title": "Russian Revolution / Soviet power",
+      "significance": "First enduring Marxist state; bipolar 20th-century ideology begins.",
+      "when": {
+        "amount": 1917,
+        "unit": "CE",
+        "label": "1917 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "geography": "Russia",
+      "scale": "imperial_state",
+      "domain": [
+        "revolution",
+        "ideology"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "named_leaders",
+      "stakes": "communist_state"
+    },
+    {
+      "id": "cand-ww2-end-un",
+      "title": "End of World War II / UN order",
+      "significance": "Fascism defeated; nuclear age and US\u2013Soviet order frame the late century.",
+      "when": {
+        "amount": 1945,
+        "unit": "CE",
+        "label": "1945 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "geography": "world",
+      "scale": "global",
+      "domain": [
+        "war",
+        "international_order"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "states",
+      "stakes": "postwar_order"
+    },
+    {
+      "id": "cand-decolonization",
+      "title": "Postwar decolonization wave",
+      "significance": "End of formal European empires across Asia and Africa; remaps sovereignty.",
+      "when": {
+        "amount": 1960,
+        "unit": "CE",
+        "label": "~1947\u20131975 (1960 peak Africa)"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "geography": "Asia & Africa",
+      "scale": "global",
+      "domain": [
+        "empire",
+        "sovereignty"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "movements_states",
+      "stakes": "ends_formal_empires"
+    },
+    {
+      "id": "cand-moon-landing",
+      "title": "Apollo 11 Moon landing",
+      "significance": "First humans on another world; peak Cold War techno-politics.",
+      "when": {
+        "amount": 1969,
+        "unit": "CE",
+        "label": "1969 CE"
+      },
+      "era": "recent",
+      "type": "science_tech",
+      "region": "Global",
+      "geography": "Earth\u2013Moon",
+      "scale": "planetary",
+      "domain": [
+        "space",
+        "technology"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "named_astronauts",
+      "stakes": "humans_on_moon"
+    },
+    {
+      "id": "cand-berlin-wall-fall",
+      "title": "Fall of the Berlin Wall",
+      "significance": "Symbol and accelerator of Cold War\u2019s end in Europe.",
+      "when": {
+        "amount": 1989,
+        "unit": "CE",
+        "label": "1989 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "geography": "Berlin / Eastern Europe",
+      "scale": "regional_global",
+      "domain": [
+        "cold_war",
+        "revolution"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "populations",
+      "stakes": "ends_iron_curtain"
+    },
+    {
+      "id": "cand-moon-forms",
+      "title": "Moon forms after a giant impact",
+      "significance": "Creates Earth\u2019s large Moon, which stabilizes climate and tides that shape later life.",
+      "when": {
+        "amount": 4.5,
+        "unit": "bya",
+        "label": "~4.5 billion years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "Earth\u2013Moon system",
+      "scale": "planetary",
+      "domain": [
+        "planetary_science",
+        "geology"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "process",
+      "stakes": "shapes_earth_system"
+    },
+    {
+      "id": "cand-photosynthesis",
+      "title": "Photosynthesis evolves",
+      "significance": "Life learns to harvest sunlight and begins pumping oxygen into the atmosphere.",
+      "when": {
+        "amount": 3.4,
+        "unit": "bya",
+        "label": "~3.4 billion years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "Earth oceans",
+      "scale": "planetary",
+      "domain": [
+        "biology",
+        "atmosphere"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "process",
+      "stakes": "rewires_biosphere"
+    },
+    {
+      "id": "cand-snowball-earth",
+      "title": "Snowball Earth glaciations",
+      "significance": "Near-global ice ages nearly freeze the planet and reset climate and life.",
+      "when": {
+        "amount": 700,
+        "unit": "mya",
+        "label": "~700 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "Earth",
+      "scale": "planetary",
+      "domain": [
+        "climate",
+        "geology"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "process",
+      "stakes": "climate_extreme"
+    },
+    {
+      "id": "cand-vertebrates",
+      "title": "First vertebrates appear",
+      "significance": "Animals with backbones arise, founding the lineage that leads to fish, tetrapods, and humans.",
+      "when": {
+        "amount": 500,
+        "unit": "mya",
+        "label": "~500 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "oceans",
+      "scale": "biosphere",
+      "domain": [
+        "evolution"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "process",
+      "stakes": "new_body_plan"
+    },
+    {
+      "id": "cand-amniotic-egg",
+      "title": "Amniotic egg evolves",
+      "significance": "Eggs that hold water let vertebrates breed away from rivers and lakes, opening dry land.",
+      "when": {
+        "amount": 310,
+        "unit": "mya",
+        "label": "~310 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "land",
+      "scale": "biosphere",
+      "domain": [
+        "evolution"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "process",
+      "stakes": "enables_land_life"
+    },
+    {
+      "id": "cand-mammal-origins",
+      "title": "Mammals originate",
+      "significance": "Warm-blooded, milk-feeding vertebrates appear and later inherit the post-dinosaur world.",
+      "when": {
+        "amount": 210,
+        "unit": "mya",
+        "label": "~210 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "land",
+      "scale": "biosphere",
+      "domain": [
+        "evolution"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "process",
+      "stakes": "new_clade"
+    },
+    {
+      "id": "cand-flowering-plants",
+      "title": "Flowering plants radiate",
+      "significance": "Angiosperms transform ecosystems with flowers, fruits, and partnerships with pollinators.",
+      "when": {
+        "amount": 100,
+        "unit": "mya",
+        "label": "~100 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "land",
+      "scale": "biosphere",
+      "domain": [
+        "evolution",
+        "ecology"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "process",
+      "stakes": "rewires_ecosystems"
+    },
+    {
+      "id": "cand-primates",
+      "title": "Primates appear",
+      "significance": "Tree-living mammals with grasping hands and forward eyes begin the primate line that includes humans.",
+      "when": {
+        "amount": 55,
+        "unit": "mya",
+        "label": "~55 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "forests",
+      "scale": "biosphere",
+      "domain": [
+        "evolution"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "process",
+      "stakes": "human_lineage"
+    },
+    {
+      "id": "cand-holocene-begins",
+      "title": "Last Ice Age ends / Holocene begins",
+      "significance": "A warmer, stabler climate opens the window in which farming and civilization can arise.",
+      "when": {
+        "amount": 11.7,
+        "unit": "kya",
+        "label": "~11,700 years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "Earth",
+      "scale": "planetary",
+      "domain": [
+        "climate"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "process",
+      "stakes": "enables_civilization"
+    },
+    {
+      "id": "cand-control-of-fire",
+      "title": "Humans control fire",
+      "significance": "Cooked food, warmth, and night light give early humans a lasting energy and safety advantage.",
+      "when": {
+        "amount": 400,
+        "unit": "kya",
+        "label": "~400,000 years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Africa",
+      "geography": "Africa (and beyond)",
+      "scale": "species",
+      "domain": [
+        "human_evolution",
+        "technology"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "collective",
+      "stakes": "human_capability"
+    },
+    {
+      "id": "cand-homo-erectus-dispersal",
+      "title": "Homo erectus spreads beyond Africa",
+      "significance": "An earlier human species becomes the first to colonize much of Eurasia.",
+      "when": {
+        "amount": 1.8,
+        "unit": "mya",
+        "label": "~1.8 million years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "Africa to Eurasia",
+      "scale": "species",
+      "domain": [
+        "human_evolution"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "species",
+      "stakes": "range_expansion"
+    },
+    {
+      "id": "cand-dog-domestication",
+      "title": "Dogs are domesticated",
+      "significance": "The first animal partnership reshapes hunting, guarding, and human societies.",
+      "when": {
+        "amount": 15,
+        "unit": "kya",
+        "label": "~15,000 years ago"
+      },
+      "era": "prehistory",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "Eurasia",
+      "scale": "species",
+      "domain": [
+        "domestication"
+      ],
+      "importance": 4,
+      "popularity": 5,
+      "actorKind": "collective",
+      "stakes": "human_animal_bond"
+    },
+    {
+      "id": "cand-horse-domestication",
+      "title": "Horses are domesticated",
+      "significance": "Riding and draft power transform travel, war, and steppe empires.",
+      "when": {
+        "amount": 5.5,
+        "unit": "kya",
+        "label": "~3500 BCE"
+      },
+      "era": "ancient_early",
+      "type": "natural_history",
+      "region": "Asia",
+      "geography": "Eurasian steppe",
+      "scale": "civilizational",
+      "domain": [
+        "domestication",
+        "mobility"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "collective",
+      "stakes": "mobility_power"
+    },
+    {
+      "id": "cand-first-cities-uruk",
+      "title": "First true cities rise in Mesopotamia",
+      "significance": "Dense urban life with temples, specialists, and surplus invents city civilization.",
+      "when": {
+        "amount": 5.5,
+        "unit": "kya",
+        "label": "~3500 BCE"
+      },
+      "era": "ancient_early",
+      "type": "politics",
+      "region": "Asia",
+      "geography": "Mesopotamia",
+      "scale": "civilizational",
+      "domain": [
+        "urbanism",
+        "state"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "collective",
+      "stakes": "invents_city"
+    },
+    {
+      "id": "cand-bronze-metallurgy",
+      "title": "Bronze Age metallurgy spreads",
+      "significance": "Alloyed metal tools and weapons raise the productive and military ceiling of early states.",
+      "when": {
+        "amount": 5,
+        "unit": "kya",
+        "label": "~3000 BCE"
+      },
+      "era": "ancient_early",
+      "type": "politics",
+      "region": "Global",
+      "geography": "Near East and beyond",
+      "scale": "civilizational",
+      "domain": [
+        "technology",
+        "economy"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "process",
+      "stakes": "tech_leap"
+    },
+    {
+      "id": "cand-wheel",
+      "title": "The wheel is invented for transport",
+      "significance": "Wheeled vehicles multiply the speed and scale of trade and armies.",
+      "when": {
+        "amount": 5.5,
+        "unit": "kya",
+        "label": "~3500 BCE"
+      },
+      "era": "ancient_early",
+      "type": "politics",
+      "region": "Asia",
+      "geography": "Mesopotamia / Eurasia",
+      "scale": "civilizational",
+      "domain": [
+        "technology"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "collective",
+      "stakes": "mobility"
+    },
+    {
+      "id": "cand-hammurabi-law",
+      "title": "Hammurabi issues a public law code",
+      "significance": "A king publishes rules for justice on stone, modeling written state law for later ages.",
+      "when": {
+        "amount": 1750,
+        "unit": "BCE",
+        "label": "~1750 BCE"
+      },
+      "era": "ancient_early",
+      "type": "politics",
+      "region": "Asia",
+      "geography": "Babylon",
+      "scale": "state",
+      "domain": [
+        "law",
+        "state"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "named_ruler",
+      "stakes": "written_law"
+    },
+    {
+      "id": "cand-phoenician-alphabet",
+      "title": "Alphabetic writing spreads from the Levant",
+      "significance": "A small set of letters makes literacy far easier than older scripts and seeds later alphabets.",
+      "when": {
+        "amount": 1050,
+        "unit": "BCE",
+        "label": "~1050 BCE"
+      },
+      "era": "ancient_early",
+      "type": "politics",
+      "region": "Asia",
+      "geography": "Levant",
+      "scale": "civilizational",
+      "domain": [
+        "communication",
+        "writing"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "collective",
+      "stakes": "literacy_access"
+    },
+    {
+      "id": "cand-iron-smelting",
+      "title": "Iron smelting becomes widespread",
+      "significance": "Cheaper hard metal democratizes tools and weapons beyond scarce bronze elites.",
+      "when": {
+        "amount": 1200,
+        "unit": "BCE",
+        "label": "~1200 BCE"
+      },
+      "era": "ancient_early",
+      "type": "politics",
+      "region": "Global",
+      "geography": "Near East / Eurasia",
+      "scale": "civilizational",
+      "domain": [
+        "technology"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "process",
+      "stakes": "tech_leap"
+    },
+    {
+      "id": "cand-indus-urban",
+      "title": "Indus Valley cities flourish",
+      "significance": "A vast planned urban civilization thrives across South Asia with trade and standardized measures.",
+      "when": {
+        "amount": 2600,
+        "unit": "BCE",
+        "label": "~2600 BCE"
+      },
+      "era": "ancient_early",
+      "type": "politics",
+      "region": "Asia",
+      "geography": "Indus basin",
+      "scale": "civilizational",
+      "domain": [
+        "urbanism"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "collective",
+      "stakes": "urban_civilization"
+    },
+    {
+      "id": "cand-han-china",
+      "title": "Han China consolidates a lasting imperial order",
+      "significance": "A durable Chinese imperial model\u2014bureaucracy, exams later, and state ideology\u2014takes lasting form.",
+      "when": {
+        "amount": 200,
+        "unit": "BCE",
+        "label": "~200 BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Asia",
+      "geography": "China",
+      "scale": "imperial",
+      "domain": [
+        "state",
+        "bureaucracy"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "state",
+      "stakes": "imperial_model"
+    },
+    {
+      "id": "cand-silk-roads",
+      "title": "Silk Road networks link Eurasia",
+      "significance": "Long-distance routes move goods, ideas, and diseases across continents.",
+      "when": {
+        "amount": 100,
+        "unit": "BCE",
+        "label": "~100 BCE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Global",
+      "geography": "Eurasia",
+      "scale": "intercontinental",
+      "domain": [
+        "trade",
+        "exchange"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "process",
+      "stakes": "connects_worlds"
+    },
+    {
+      "id": "cand-paper-china",
+      "title": "Paper is invented in China",
+      "significance": "A cheap, light writing surface multiplies record-keeping, exams, and later printing.",
+      "when": {
+        "amount": 100,
+        "unit": "CE",
+        "label": "~100 CE"
+      },
+      "era": "ancient_late",
+      "type": "politics",
+      "region": "Asia",
+      "geography": "China",
+      "scale": "civilizational",
+      "domain": [
+        "technology",
+        "communication"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "collective",
+      "stakes": "information_tech"
+    },
+    {
+      "id": "cand-justinian-code",
+      "title": "Justinian\u2019s law code is compiled",
+      "significance": "Roman law is reorganized into a reference that shapes medieval and modern legal systems.",
+      "when": {
+        "amount": 534,
+        "unit": "CE",
+        "label": "534 CE"
+      },
+      "era": "medieval",
+      "type": "politics",
+      "region": "Europe",
+      "geography": "Eastern Roman Empire",
+      "scale": "civilizational",
+      "domain": [
+        "law"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "named_ruler",
+      "stakes": "legal_legacy"
+    },
+    {
+      "id": "cand-gunpowder-warfare",
+      "title": "Gunpowder weapons remake warfare",
+      "significance": "Explosives and guns break old castle-and-knight monopolies on military power.",
+      "when": {
+        "amount": 1300,
+        "unit": "CE",
+        "label": "~1300 CE"
+      },
+      "era": "medieval",
+      "type": "politics",
+      "region": "Global",
+      "geography": "Eurasia",
+      "scale": "civilizational",
+      "domain": [
+        "military",
+        "technology"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "process",
+      "stakes": "military_revolution"
+    },
+    {
+      "id": "cand-zero-numeral",
+      "title": "Positional zero transforms calculation",
+      "significance": "A true zero and place-value numerals make advanced math and accounting practical.",
+      "when": {
+        "amount": 500,
+        "unit": "CE",
+        "label": "~500 CE"
+      },
+      "era": "medieval",
+      "type": "politics",
+      "region": "Asia",
+      "geography": "India (then Islamic world / Europe)",
+      "scale": "civilizational",
+      "domain": [
+        "mathematics",
+        "science"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "collective",
+      "stakes": "cognitive_tool"
+    },
+    {
+      "id": "cand-inca-empire",
+      "title": "Inca Empire unifies the Andes",
+      "significance": "A vast Andean state links mountains with roads, storehouses, and centralized rule without wheeled transport.",
+      "when": {
+        "amount": 1438,
+        "unit": "CE",
+        "label": "~1438 CE"
+      },
+      "era": "early_modern",
+      "type": "politics",
+      "region": "Americas",
+      "geography": "Andes",
+      "scale": "imperial",
+      "domain": [
+        "state",
+        "infrastructure"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "state",
+      "stakes": "imperial_integration"
+    },
+    {
+      "id": "cand-aztec-mexica",
+      "title": "Mexica/Aztec power peaks in central Mexico",
+      "significance": "A dense Mesoamerican empire concentrates people, tribute, and ritual power before European contact.",
+      "when": {
+        "amount": 1428,
+        "unit": "CE",
+        "label": "~1428 CE"
+      },
+      "era": "early_modern",
+      "type": "politics",
+      "region": "Americas",
+      "geography": "Central Mexico",
+      "scale": "imperial",
+      "domain": [
+        "state"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "state",
+      "stakes": "regional_empire"
+    },
+    {
+      "id": "cand-atlantic-slave-trade",
+      "title": "Atlantic slave trade becomes a system",
+      "significance": "Forced African labor fuels New World plantations and reshapes demographics on three continents.",
+      "when": {
+        "amount": 1600,
+        "unit": "CE",
+        "label": "~1600 CE"
+      },
+      "era": "early_modern",
+      "type": "politics",
+      "region": "Global",
+      "geography": "Atlantic world",
+      "scale": "intercontinental",
+      "domain": [
+        "economy",
+        "coercion"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "system",
+      "stakes": "mass_coercion"
+    },
+    {
+      "id": "cand-voc-joint-stock",
+      "title": "Dutch East India Company pioneers the joint-stock empire firm",
+      "significance": "Investors pool capital for global trade and colonial power under a corporate charter.",
+      "when": {
+        "amount": 1602,
+        "unit": "CE",
+        "label": "1602 CE"
+      },
+      "era": "early_modern",
+      "type": "politics",
+      "region": "Europe",
+      "geography": "Netherlands / Indian Ocean",
+      "scale": "global",
+      "domain": [
+        "economy",
+        "empire"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "institution",
+      "stakes": "corporate_empire"
+    },
+    {
+      "id": "cand-enlightenment",
+      "title": "Enlightenment ideas challenge old authority",
+      "significance": "Reason, rights, and skepticism of absolute rule reshape politics and science across the Atlantic world.",
+      "when": {
+        "amount": 1750,
+        "unit": "CE",
+        "label": "~1750 CE"
+      },
+      "era": "early_modern",
+      "type": "politics",
+      "region": "Europe",
+      "geography": "Europe (and Atlantic)",
+      "scale": "civilizational",
+      "domain": [
+        "ideas",
+        "politics"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "collective",
+      "stakes": "ideological_shift"
+    },
+    {
+      "id": "cand-steam-engine",
+      "title": "Practical steam power takes off",
+      "significance": "Engines that turn heat into motion unlock factories, mines, and railways.",
+      "when": {
+        "amount": 1775,
+        "unit": "CE",
+        "label": "~1775 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Europe",
+      "geography": "Britain",
+      "scale": "civilizational",
+      "domain": [
+        "technology",
+        "industry"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "inventors",
+      "stakes": "energy_revolution"
+    },
+    {
+      "id": "cand-abolition-britain",
+      "title": "Britain abolishes the slave trade",
+      "significance": "A major imperial power bans slave trafficking, accelerating a global turn against legal slavery.",
+      "when": {
+        "amount": 1807,
+        "unit": "CE",
+        "label": "1807 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "geography": "British Empire / Atlantic",
+      "scale": "global",
+      "domain": [
+        "rights",
+        "law"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "state",
+      "stakes": "legal_emancipation"
+    },
+    {
+      "id": "cand-meiji-restoration",
+      "title": "Meiji Restoration remakes Japan",
+      "significance": "Japan overturns feudal rule and industrializes into a modern great power within decades.",
+      "when": {
+        "amount": 1868,
+        "unit": "CE",
+        "label": "1868 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Asia",
+      "geography": "Japan",
+      "scale": "national",
+      "domain": [
+        "state",
+        "industrialization"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "state",
+      "stakes": "rapid_modernization"
+    },
+    {
+      "id": "cand-germ-theory",
+      "title": "Germ theory remakes medicine",
+      "significance": "Proving microbes cause disease enables hygiene, vaccines, and surgery that slash death rates.",
+      "when": {
+        "amount": 1860,
+        "unit": "CE",
+        "label": "~1860s CE"
+      },
+      "era": "recent",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "Europe then world",
+      "scale": "civilizational",
+      "domain": [
+        "science",
+        "medicine"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "scientists",
+      "stakes": "public_health"
+    },
+    {
+      "id": "cand-darwin-evolution",
+      "title": "Darwin publishes evolution by natural selection",
+      "significance": "A unifying theory of life\u2019s diversity reshapes biology and how humans see their place in nature.",
+      "when": {
+        "amount": 1859,
+        "unit": "CE",
+        "label": "1859 CE"
+      },
+      "era": "recent",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "Britain / science world",
+      "scale": "civilizational",
+      "domain": [
+        "science",
+        "biology"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "named_scientist",
+      "stakes": "scientific_paradigm"
+    },
+    {
+      "id": "cand-electric-power",
+      "title": "Electric power enters daily life",
+      "significance": "Generated electricity lights cities and runs motors, remaking work and night.",
+      "when": {
+        "amount": 1880,
+        "unit": "CE",
+        "label": "~1880 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "geography": "industrial cities",
+      "scale": "civilizational",
+      "domain": [
+        "technology",
+        "energy"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "process",
+      "stakes": "energy_infrastructure"
+    },
+    {
+      "id": "cand-telegraph-global",
+      "title": "Telegraph cables shrink the world",
+      "significance": "Near-instant messages across oceans let governments and markets act at global speed.",
+      "when": {
+        "amount": 1866,
+        "unit": "CE",
+        "label": "1866 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "geography": "Atlantic / world oceans",
+      "scale": "global",
+      "domain": [
+        "communication"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "infrastructure",
+      "stakes": "instant_communication"
+    },
+    {
+      "id": "cand-scramble-africa",
+      "title": "European powers partition Africa",
+      "significance": "Colonial carve-up imposes foreign borders and extraction regimes across nearly an entire continent.",
+      "when": {
+        "amount": 1885,
+        "unit": "CE",
+        "label": "~1885 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Africa",
+      "geography": "Africa",
+      "scale": "continental",
+      "domain": [
+        "empire",
+        "colonialism"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "states",
+      "stakes": "colonial_domination"
+    },
+    {
+      "id": "cand-powered-flight",
+      "title": "Powered airplane flight begins",
+      "significance": "Humans leave the ground under engine power, launching modern air travel and air war.",
+      "when": {
+        "amount": 1903,
+        "unit": "CE",
+        "label": "1903 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Americas",
+      "geography": "United States",
+      "scale": "civilizational",
+      "domain": [
+        "technology",
+        "transport"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "inventors",
+      "stakes": "new_domain"
+    },
+    {
+      "id": "cand-spanish-flu",
+      "title": "1918 influenza pandemic",
+      "significance": "A global flu kills tens of millions and exposes the vulnerability of a connected world.",
+      "when": {
+        "amount": 1918,
+        "unit": "CE",
+        "label": "1918 CE"
+      },
+      "era": "recent",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "worldwide",
+      "scale": "global",
+      "domain": [
+        "disease",
+        "demography"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "pathogen",
+      "stakes": "mass_death"
+    },
+    {
+      "id": "cand-penicillin",
+      "title": "Antibiotics enter medicine",
+      "significance": "Drugs that kill bacteria turn once-fatal infections into treatable illnesses.",
+      "when": {
+        "amount": 1941,
+        "unit": "CE",
+        "label": "~1941 CE"
+      },
+      "era": "recent",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "Britain / Allied medicine",
+      "scale": "civilizational",
+      "domain": [
+        "medicine"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "scientists",
+      "stakes": "public_health"
+    },
+    {
+      "id": "cand-nuclear-age",
+      "title": "Nuclear weapons usher in the atomic age",
+      "significance": "Humanity gains the means to destroy cities\u2014and deter great-power war\u2014with a single bomb.",
+      "when": {
+        "amount": 1945,
+        "unit": "CE",
+        "label": "1945 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "geography": "world",
+      "scale": "planetary",
+      "domain": [
+        "military",
+        "technology"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "states",
+      "stakes": "existential_power"
+    },
+    {
+      "id": "cand-dna-structure",
+      "title": "DNA\u2019s double helix is revealed",
+      "significance": "The molecule of heredity is mapped, founding modern genetics and biotech.",
+      "when": {
+        "amount": 1953,
+        "unit": "CE",
+        "label": "1953 CE"
+      },
+      "era": "recent",
+      "type": "natural_history",
+      "region": "Global",
+      "geography": "science labs (Cambridge)",
+      "scale": "civilizational",
+      "domain": [
+        "science",
+        "biology"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "scientists",
+      "stakes": "scientific_paradigm"
+    },
+    {
+      "id": "cand-sputnik",
+      "title": "Sputnik opens the Space Age",
+      "significance": "An artificial satellite proves spaceflight is real and triggers a global tech race.",
+      "when": {
+        "amount": 1957,
+        "unit": "CE",
+        "label": "1957 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "geography": "Earth orbit",
+      "scale": "planetary",
+      "domain": [
+        "space",
+        "technology"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "state",
+      "stakes": "new_frontier"
+    },
+    {
+      "id": "cand-prc-1949",
+      "title": "People\u2019s Republic of China is founded",
+      "significance": "The world\u2019s most populous country remakes itself under Communist Party rule.",
+      "when": {
+        "amount": 1949,
+        "unit": "CE",
+        "label": "1949 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Asia",
+      "geography": "China",
+      "scale": "national",
+      "domain": [
+        "revolution",
+        "state"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "party_state",
+      "stakes": "regime_change"
+    },
+    {
+      "id": "cand-india-independence",
+      "title": "India wins independence (and Partition)",
+      "significance": "British rule ends and a new democracy is born amid mass displacement and new borders.",
+      "when": {
+        "amount": 1947,
+        "unit": "CE",
+        "label": "1947 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Asia",
+      "geography": "South Asia",
+      "scale": "civilizational",
+      "domain": [
+        "decolonization",
+        "state"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "collective",
+      "stakes": "end_of_empire"
+    },
+    {
+      "id": "cand-green-revolution",
+      "title": "Green Revolution multiplies harvests",
+      "significance": "High-yield crops and fertilizers avert famine for hundreds of millions.",
+      "when": {
+        "amount": 1960,
+        "unit": "CE",
+        "label": "~1960s CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "geography": "Mexico, India, Asia",
+      "scale": "global",
+      "domain": [
+        "agriculture",
+        "technology"
+      ],
+      "importance": 5,
+      "popularity": 3,
+      "actorKind": "scientists",
+      "stakes": "food_security"
+    },
+    {
+      "id": "cand-internet",
+      "title": "Internet protocols connect computers worldwide",
+      "significance": "A shared network turns isolated machines into a global information system.",
+      "when": {
+        "amount": 1983,
+        "unit": "CE",
+        "label": "~1983 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Global",
+      "geography": "worldwide",
+      "scale": "global",
+      "domain": [
+        "technology",
+        "communication"
+      ],
+      "importance": 5,
+      "popularity": 5,
+      "actorKind": "engineers",
+      "stakes": "information_age"
+    },
+    {
+      "id": "cand-apartheid-ends",
+      "title": "Apartheid ends in South Africa",
+      "significance": "A racial caste system falls and a negotiated democracy replaces minority rule.",
+      "when": {
+        "amount": 1994,
+        "unit": "CE",
+        "label": "1994 CE"
+      },
+      "era": "recent",
+      "type": "politics",
+      "region": "Africa",
+      "geography": "South Africa",
+      "scale": "national",
+      "domain": [
+        "rights",
+        "politics"
+      ],
+      "importance": 5,
+      "popularity": 4,
+      "actorKind": "collective",
+      "stakes": "regime_change"
+    }
+  ],
+  "batches": {
+    "batch1": 50,
+    "batch2": 50
+  }
+}
