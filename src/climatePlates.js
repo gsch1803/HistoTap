@@ -69,7 +69,7 @@ function buildPleistoceneClimateBands() {
  * Ordered present → past. Each band spans from the previous olderEdge to its own.
  */
 export const PLATE_CATALOG = {
-  cacheTag: "20261209f",
+  cacheTag: "20261210d",
   fadeYearsRecent: 40,
   fadeYearsAntiquity: 100,
   fadeFracPaleo: 0.025,
@@ -111,6 +111,9 @@ let moonEl = null;
 const layerEls = new Map();
 /** @type {Map<string, { w: number, h: number }>} */
 const layerSizes = new Map();
+/** Layers that already have background-image / decode started. */
+const loadedLayers = new Set();
+let idlePreloadStarted = false;
 let lastId = "";
 let resizeBound = false;
 let presentYearCached = new Date().getFullYear();
@@ -301,6 +304,8 @@ export function ensureBackgroundArt() {
   stageEl = null;
   moonEl = null;
   layerEls.clear();
+  loadedLayers.clear();
+  idlePreloadStarted = false;
   lastId = "";
 
   rootEl = document.createElement("div");
@@ -314,12 +319,12 @@ export function ensureBackgroundArt() {
   for (const id of srcById.keys()) {
     const el = document.createElement("div");
     el.className = `bg-art__layer bg-art__layer--${id}`;
-    el.style.backgroundImage = `url("${srcById.get(id)}")`;
     el.style.opacity = "0";
     stageEl.appendChild(el);
     layerEls.set(id, el);
-    preloadLayerSize(id, srcById.get(id));
   }
+  // Only decode the present-day plate on boot; others load on demand / idle.
+  ensureLayerImage("city");
 
   moonEl = document.createElement("canvas");
   moonEl.className = "bg-art__moon";
@@ -341,6 +346,44 @@ export function ensureBackgroundArt() {
   return rootEl;
 }
 
+/**
+ * Attach and decode a plate image the first time it is needed.
+ * @param {string} id
+ */
+function ensureLayerImage(id) {
+  if (!id || loadedLayers.has(id)) return;
+  const el = layerEls.get(id);
+  const src = srcById.get(id);
+  if (!el || !src) return;
+  loadedLayers.add(id);
+  el.style.backgroundImage = `url("${src}")`;
+  preloadLayerSize(id, src);
+}
+
+/** After city is ready, quietly warm the rest so scrubbing stays smooth. */
+function scheduleIdlePreload() {
+  if (idlePreloadStarted) return;
+  idlePreloadStarted = true;
+  const ids = [...srcById.keys()].filter((id) => id !== "city");
+  let i = 0;
+  const pump = () => {
+    if (i >= ids.length) return;
+    ensureLayerImage(ids[i++]);
+    if (i < ids.length) {
+      if (typeof window.requestIdleCallback === "function") {
+        window.requestIdleCallback(pump, { timeout: 1200 });
+      } else {
+        window.setTimeout(pump, 180);
+      }
+    }
+  };
+  if (typeof window.requestIdleCallback === "function") {
+    window.requestIdleCallback(pump, { timeout: 1500 });
+  } else {
+    window.setTimeout(pump, 400);
+  }
+}
+
 /** @param {string} id @param {string | undefined} src */
 function preloadLayerSize(id, src) {
   if (!src) return;
@@ -350,6 +393,10 @@ function preloadLayerSize(id, src) {
       layerSizes.set(id, { w: img.naturalWidth, h: img.naturalHeight });
       if (id === lastId || !lastId) layoutBackgroundStage();
     }
+    if (id === "city") scheduleIdlePreload();
+  };
+  img.onerror = () => {
+    if (id === "city") scheduleIdlePreload();
   };
   img.src = src;
 }
@@ -484,6 +531,7 @@ export function setBackgroundForYearsAgo(yearsAgo, presentYear) {
   let topW = -1;
   for (const [id, el] of layerEls) {
     const w = weights[id] ?? 0;
+    if (w > 0) ensureLayerImage(id);
     el.style.opacity = String(w);
     if (w > topW) {
       topW = w;

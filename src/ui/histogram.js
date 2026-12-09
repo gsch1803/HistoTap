@@ -44,7 +44,7 @@ export function renderHistogram(root, opts) {
 
   const sub = document.createElement("p");
   sub.className = "histogram-sub";
-  sub.textContent = `You · ${yourTotal}/${SCORE_MAX_TOTAL} · ~${percentile}th percentile · n=${count.toLocaleString("en-US")}`;
+  sub.textContent = `You \u00b7 ${yourTotal}/${SCORE_MAX_TOTAL} \u00b7 ~${percentile}th percentile \u00b7 n=${count.toLocaleString("en-US")}`;
 
   const chart = document.createElement("div");
   chart.className = "histogram-chart";

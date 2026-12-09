@@ -47,7 +47,7 @@ export function renderRound(root, opts) {
   const bits = [`Round ${roundIndex + 1}/5`];
   if (type) bits.push(type);
   bits.push(difficultyLabel(item.difficulty));
-  header.innerHTML = `<p class="round-label">${escapeHtml(bits.join(" · "))}</p>`;
+  header.innerHTML = `<p class="round-label">${escapeHtml(bits.join(" \u00b7 "))}</p>`;
 
   const eventText = document.createElement("h1");
   eventText.className = "round-event";

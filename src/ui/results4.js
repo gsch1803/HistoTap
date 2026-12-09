@@ -166,7 +166,7 @@ export function renderResults(root, opts) {
 }
 
 export function buildShareText(puzzleNumber, total, items, guesses) {
-  const lines = [`${GAME_NAME} #${puzzleNumber} · ${total}/${SCORE_MAX_TOTAL}`];
+  const lines = [`${GAME_NAME} #${puzzleNumber} \u00b7 ${total}/${SCORE_MAX_TOTAL}`];
   items.forEach((item, i) => {
     const g = guesses[i];
     const mult = g?.multiplier ?? multiplierForDifficulty(item.difficulty);

@@ -123,8 +123,8 @@
   }
 
   .brand {
-    font-size: clamp(2.45rem, 9vw, 3.05rem);
-    margin-top: 0.2rem;
+    font-size: clamp(2.85rem, 10.5vw, 3.55rem);
+    margin-top: 0.15rem;
     flex: 0 0 auto;
     -webkit-text-stroke: 0.45px currentColor;
     text-shadow:
@@ -136,16 +136,16 @@
   }
 
   .brand-tag {
-    margin: 0.3rem 0.55rem 0 0;
+    margin: 0.25rem 0.45rem 0 0;
     max-width: none;
-    width: 10.4rem;
+    width: 10.6rem;
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
     align-items: stretch;
     text-align: right;
-    font-size: clamp(0.82rem, 3vw, 0.95rem);
-    line-height: 1.15;
+    font-size: clamp(0.92rem, 3.35vw, 1.08rem);
+    line-height: 1.18;
     white-space: normal;
     overflow-wrap: normal;
     text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);
@@ -189,14 +189,21 @@
   }
 
   .screen-round .round-event {
-    flex: 1 1 auto;
+    flex: 0 1 auto;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
+    margin-top: 0.55rem;
+    padding-top: 0;
     max-height: none;
     -webkit-line-clamp: unset;
     line-clamp: unset;
     overflow: visible;
+  }
+
+  .screen-reveal .reveal-event {
+    margin-top: 0.05rem;
+    margin-bottom: 0.35rem;
   }
 
   /* Nudge score callout down a bit more on phone */
