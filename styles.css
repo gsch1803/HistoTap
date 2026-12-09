@@ -901,7 +901,7 @@ body {
 }
 
 .reveal-zoom__ticks.slider-ticks {
-  /* Compact by default; grows only when Guess/Answer stack vertically */
+  /* Compact by default; grows when Guess text drops below the timeline */
   height: 3.15rem;
   margin-top: 0.05rem;
   margin-bottom: 0;
@@ -910,7 +910,9 @@ body {
 }
 
 .reveal-zoom__ticks.slider-ticks.is-stacked {
-  height: 4.35rem;
+  /* Room for Guess tag+year under the timeline bottom edge */
+  height: 5.5rem;
+  margin-bottom: 0.1rem;
 }
 
 .reveal-zoom__tick-dash {
@@ -958,14 +960,25 @@ body {
   transform: translateX(calc(-50% + 2.1rem));
 }
 
-.reveal-zoom__focus-tick.stack-up {
-  transform: translate(-50%, -2.05rem);
+/* Close Guess/Answer: Answer stays under its knob; Guess text drops below timeline. */
+.reveal-zoom__focus-tick.stack-answer-aligned {
+  transform: translateX(-50%);
   z-index: 3;
 }
 
-.reveal-zoom__focus-tick.stack-down {
-  transform: translate(-50%, 1.15rem);
+.reveal-zoom__focus-tick.stack-guess-below {
+  transform: translateX(-50%);
   z-index: 3;
+}
+
+.reveal-zoom__focus-tick.stack-guess-below .reveal-zoom__tick-dash {
+  /* Dash stays under the Guess knob at the track bottom */
+  margin-bottom: 0;
+}
+
+.reveal-zoom__focus-tick.stack-guess-below .reveal-zoom__focus-tag {
+  /* Sit just under the timeline / tick-row bottom edge */
+  margin-top: 2.35rem;
 }
 
 .reveal-zoom__focus-tick .reveal-zoom__tick-dash {
@@ -979,6 +992,11 @@ body {
 
 .reveal-zoom__flavor {
   margin: 0.28rem 0.15rem 0.05rem;
+}
+
+.reveal-zoom__slider:has(.is-stacked) + .reveal-zoom__flavor {
+  /* Clear the Guess label that sits under the timeline bottom */
+  margin-top: 0.55rem;
   font-family: var(--font-display);
   font-size: clamp(0.88rem, 2.5vh, 1.12rem);
   font-weight: 650;

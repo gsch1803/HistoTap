@@ -6,7 +6,7 @@
     "answer": {
       "year": 323,
       "era": "BCE",
-      "label": "323 BCE",
+      "label": "323 BC",
       "unit": "BCE",
       "amount": 323
     },
@@ -42,7 +42,7 @@
     "answer": {
       "amount": 323,
       "unit": "BCE",
-      "label": "323 BCE"
+      "label": "323 BC"
     },
     "era": "ancient_late",
     "difficulty": "easy",
@@ -316,7 +316,7 @@
     "answer": {
       "amount": 508,
       "unit": "BCE",
-      "label": "~508 BCE"
+      "label": "~508 BC"
     },
     "era": "ancient_late",
     "difficulty": "easy",
@@ -1212,7 +1212,7 @@
     "answer": {
       "amount": 1200,
       "unit": "BCE",
-      "label": "~1200 BCE"
+      "label": "~1200 BC"
     },
     "era": "ancient_late",
     "difficulty": "easy",
@@ -1282,7 +1282,7 @@
     "answer": {
       "year": 44,
       "era": "BCE",
-      "label": "44 BCE",
+      "label": "44 BC",
       "unit": "BCE",
       "amount": 44
     },
@@ -1352,7 +1352,7 @@
     "answer": {
       "amount": 4,
       "unit": "BCE",
-      "label": "~4 BCE"
+      "label": "~4 BC"
     },
     "era": "postclassical_early",
     "difficulty": "easy",
@@ -1864,7 +1864,7 @@
     "answer": {
       "amount": 221,
       "unit": "BCE",
-      "label": "221 BCE"
+      "label": "221 BC"
     },
     "era": "ancient_late",
     "difficulty": "easy",
@@ -1932,7 +1932,7 @@
     "answer": {
       "amount": 27,
       "unit": "BCE",
-      "label": "27 BCE"
+      "label": "27 BC"
     },
     "era": "ancient_late",
     "difficulty": "easy",
@@ -1966,7 +1966,7 @@
     "answer": {
       "amount": 146,
       "unit": "BCE",
-      "label": "146 BCE"
+      "label": "146 BC"
     },
     "era": "ancient_late",
     "difficulty": "easy",
@@ -2306,7 +2306,7 @@
     "answer": {
       "amount": 5.5,
       "unit": "kya",
-      "label": "~3500 BCE"
+      "label": "~3500 BC"
     },
     "era": "ancient_early",
     "difficulty": "easy",
@@ -2504,7 +2504,7 @@
     "answer": {
       "amount": 3200,
       "unit": "BCE",
-      "label": "~3200 BCE"
+      "label": "~3200 BC"
     },
     "era": "ancient_early",
     "difficulty": "easy",
@@ -2538,7 +2538,7 @@
     "answer": {
       "amount": 550,
       "unit": "BCE",
-      "label": "~550 BCE"
+      "label": "~550 BC"
     },
     "era": "ancient_late",
     "difficulty": "medium",
@@ -2708,7 +2708,7 @@
     "answer": {
       "amount": 5,
       "unit": "kya",
-      "label": "~3000 BCE"
+      "label": "~3000 BC"
     },
     "era": "ancient_early",
     "difficulty": "medium",
@@ -2980,7 +2980,7 @@
     "answer": {
       "amount": 3100,
       "unit": "BCE",
-      "label": "~3100 BCE"
+      "label": "~3100 BC"
     },
     "era": "ancient_early",
     "difficulty": "medium",
@@ -3214,7 +3214,7 @@
     "answer": {
       "amount": 5.5,
       "unit": "kya",
-      "label": "~3500 BCE"
+      "label": "~3500 BC"
     },
     "era": "ancient_early",
     "difficulty": "medium",
@@ -3790,7 +3790,7 @@
     "answer": {
       "amount": 10000,
       "unit": "BCE",
-      "label": "~10,000 BCE"
+      "label": "~10,000 BC"
     },
     "era": "ancient_early",
     "difficulty": "hard",
@@ -3952,7 +3952,7 @@
     "answer": {
       "year": 490,
       "era": "BCE",
-      "label": "490 BCE",
+      "label": "490 BC",
       "unit": "BCE",
       "amount": 490
     },
@@ -3988,7 +3988,7 @@
     "answer": {
       "amount": 480,
       "unit": "BCE",
-      "label": "480 BCE"
+      "label": "480 BC"
     },
     "era": "ancient_late",
     "difficulty": "hard",
@@ -4502,7 +4502,7 @@
       "unit": "BCE",
       "minAmount": 1150,
       "maxAmount": 1200,
-      "label": "~1200–1150 BCE",
+      "label": "~1200–1150 BC",
       "range": {
         "from": {
           "amount": 1150,
@@ -4646,7 +4646,7 @@
     "answer": {
       "amount": 1200,
       "unit": "BCE",
-      "label": "~1200 BCE"
+      "label": "~1200 BC"
     },
     "era": "ancient_late",
     "difficulty": "hard",
@@ -4714,7 +4714,7 @@
     "answer": {
       "year": 432,
       "era": "BCE",
-      "label": "432 BCE",
+      "label": "432 BC",
       "unit": "BCE",
       "amount": 432
     },
@@ -4784,7 +4784,7 @@
     "answer": {
       "amount": 5000,
       "unit": "BCE",
-      "label": "5000 BCE"
+      "label": "5000 BC"
     },
     "era": "ancient_early",
     "difficulty": "hard",
@@ -4912,7 +4912,7 @@
     "answer": {
       "amount": 100,
       "unit": "BCE",
-      "label": "~100 BCE"
+      "label": "~100 BC"
     },
     "era": "ancient_late",
     "difficulty": "hard",
@@ -5014,7 +5014,7 @@
     "answer": {
       "year": 753,
       "era": "BCE",
-      "label": "753 BCE",
+      "label": "753 BC",
       "unit": "BCE",
       "amount": 753
     },

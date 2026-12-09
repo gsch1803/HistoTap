@@ -79,6 +79,7 @@ function pointAnswerToYearsAgo(answer, presentYear) {
     case "CE":
       return presentYear - amount;
     case "BCE":
+    case "BC":
       return presentYear + amount - 1;
     case "kya":
       return amount * 1e3;
@@ -105,7 +106,8 @@ export function precisionFromAnswer(answer) {
   const { amount, unit } = answer;
   switch (unit) {
     case "CE":
-    case "BCE": {
+    case "BCE":
+    case "BC": {
       if (!Number.isFinite(amount) || amount < 1) return 1;
       const n = Math.round(Math.abs(amount));
       let p = 1;
@@ -156,7 +158,7 @@ export function formatAnswerLabel(answer) {
   } else if (answer.amount != null && answer.unit) {
     s = `${answer.amount} ${answer.unit}`;
   }
-  return cleanAnswerDateLabel(s);
+  return displayEraAsBc(cleanAnswerDateLabel(s));
 }
 
 /**
@@ -172,7 +174,12 @@ export function cleanAnswerDateLabel(raw) {
   const m = s.match(
     /^~?[\d.,]+(?:\s*[–\-]\s*[\d.,]+)?\s*(?:BCE|CE|BC|AD|bya|mya|kya|ya|years?\s+ago|million\s+years?\s+ago|billion\s+years?\s+ago|thousand\s+years?\s+ago)?/i
   );
-  return (m ? m[0] : s).trim();
+  return displayEraAsBc((m ? m[0] : s).trim());
+}
+
+/** Prefer "BC" in UI copy; keep parsing BCE/BC interchangeably. */
+export function displayEraAsBc(raw) {
+  return String(raw || "").replace(/\bBCE\b/gi, "BC");
 }
 
 /** @param {number} amount @param {number} yearsPerUnit */

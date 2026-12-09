@@ -419,9 +419,10 @@ function buildZoomTimeline(p) {
     // Long labels ("~15,000 years ago") need a wider no-overlap band.
     if (sep < 36) {
       if (sep < 14) {
-        // Very close: stack vertically so year text never overlaps.
-        guessTick.classList.add("stack-up");
-        answerTick.classList.add("stack-down");
+        // Very close: Answer stays under its knob; Guess label drops
+        // below the timeline bottom, still centered on the Guess knob.
+        guessTick.classList.add("stack-guess-below");
+        answerTick.classList.add("stack-answer-aligned");
         tickRow.classList.add("is-stacked");
       } else if (guessPct <= answerPct) {
         guessTick.classList.add("nudge-left");
