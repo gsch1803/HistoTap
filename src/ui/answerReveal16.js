@@ -394,8 +394,9 @@ function buildZoomTimeline(p) {
   )}</span>`;
 
   const sep = Math.abs(guessPct - answerPct);
-  if (!exact && sep < 28) {
-    if (sep < 10) {
+  // Long labels ("~15,000 years ago") need a wider no-overlap band.
+  if (!exact && sep < 36) {
+    if (sep < 14) {
       // Very close: stack vertically so year text never overlaps.
       guessTick.classList.add("stack-up");
       answerTick.classList.add("stack-down");
