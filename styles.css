@@ -605,11 +605,11 @@ body {
 .slider-tick-dash {
   display: block;
   width: 0;
-  height: 1.15rem;
+  height: 1.2rem;
   /* Reach farther up into the selection track */
-  margin: -0.95rem auto 0.12rem;
-  border-left: 2px dashed currentColor;
-  opacity: 0.88;
+  margin: -1rem auto 0.12rem;
+  border-left: 2px solid currentColor;
+  opacity: 0.9;
 }
 
 .slider-tick--minor {
@@ -619,11 +619,12 @@ body {
 }
 
 .slider-tick--minor .slider-tick-dash {
-  height: 0.62rem;
-  margin-top: -0.52rem;
+  /* Exactly half the labeled tick length */
+  height: 0.6rem;
+  margin-top: -0.5rem;
   margin-bottom: 0;
-  border-left-width: 1px;
-  opacity: 0.72;
+  border-left: 2px solid currentColor;
+  opacity: 0.75;
 }
 
 .slider-tick--major {
