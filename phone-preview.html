@@ -137,6 +137,7 @@
         <option value="320x568">iPhone SE (320×568)</option>
       </select>
       <a id="open-raw" href="./index.html" target="_blank" rel="noopener">Open full page</a>
+      <a id="reset-link" href="./phone-preview.html?reset=1">Reset game</a>
     </div>
     <p class="hint">
       This mirrors phone <strong>width/height</strong> in an iframe. For the closest match
@@ -159,7 +160,14 @@
         var screen = document.getElementById("screen");
         var select = document.getElementById("device");
         var params = new URLSearchParams(location.search);
-        var src = params.get("src") || "./index.html";
+        // Build iframe URL: optional ?src=…, else index.html + forwarded play flags.
+        var game = new URL(params.get("src") || "./index.html", location.href);
+        ["reset", "random", "seed", "puzzle", "dev", "new", "author", "mockstats"].forEach(
+          function (key) {
+            if (params.has(key)) game.searchParams.set(key, params.get(key));
+          }
+        );
+        var src = game.pathname + game.search + game.hash;
         var frame = document.getElementById("frame");
         frame.src = src;
         document.getElementById("open-raw").href = src;
