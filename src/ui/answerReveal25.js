@@ -39,6 +39,26 @@ function revealPointLabel(yearsAgo, presentYear) {
   return formatYearsAgoWithFormat(ya, "calendar_axis", presentYear);
 }
 
+/**
+ * Answer mark on reveal: keep calendar/ya labels, but force mya/bya short forms.
+ * @param {object} answer
+ * @param {number} yearsAgo
+ * @param {number} presentYear
+ */
+function compactRevealAnswerLabel(answer, yearsAgo, presentYear) {
+  const ya = Math.max(0, Number(yearsAgo) || 0);
+  const unit = String(answer?.unit || "").toLowerCase();
+  if (
+    unit === "mya" ||
+    unit === "bya" ||
+    ya >= MYA_AXIS_MIN ||
+    /million\s+years|billion\s+years/i.test(String(answer?.label || ""))
+  ) {
+    return revealPointLabel(ya, presentYear);
+  }
+  return formatAnswerLabel(answer) || revealPointLabel(ya, presentYear);
+}
+
 /** CSS colors matching the Wordle-style score squares (=ƒƒ¿ Gëê bright gold). */
 function tileCssColor(baseScore) {
   if (baseScore >= TILE_GREEN) return "#22c55e";
@@ -80,9 +100,13 @@ export function renderReveal(root, opts) {
     onNext,
   } = opts;
 
-  const answerLabel =
-    formatAnswerLabel(item.answer) ||
-    revealPointLabel(answerYearsAgo, presentYear);
+  // Reveal timeline: always compact deep-time units (mya/bya) — never
+  // "million years ago", which overlaps neighboring marks.
+  const answerLabel = compactRevealAnswerLabel(
+    item.answer,
+    answerYearsAgo,
+    presentYear
+  );
   const guessLabel = revealPointLabel(guessYearsAgo, presentYear);
   const errorYears = Math.abs(guessYearsAgo - answerYearsAgo);
   const errorDistance = formatErrorDistance(
