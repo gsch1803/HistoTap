@@ -1,0 +1,1696 @@
+{
+  "version": 1,
+  "ratings": {
+    "err-1": {
+      "vote": -1,
+      "years": 1,
+      "line": "about as long as it takes Earth to circle the Sun once",
+      "ratedAt": "2026-12-09T22:12:27.546041+00:00"
+    },
+    "err-2": {
+      "vote": -1,
+      "years": 2,
+      "line": "about as long as a typical modern presidential term half-cycle… give or take",
+      "ratedAt": "2026-12-09T22:12:33.801699+00:00"
+    },
+    "err-3": {
+      "vote": -1,
+      "years": 3,
+      "line": "about as long as a standard U.S. undergraduate degree",
+      "ratedAt": "2026-12-09T22:12:37.417894+00:00"
+    },
+    "err-4": {
+      "id": "err-4",
+      "vote": 1,
+      "years": 4,
+      "line": "about as long as World War I lasted",
+      "ratedAt": "2026-12-09T22:12:40.378322+00:00"
+    },
+    "err-5": {
+      "vote": -1,
+      "years": 5,
+      "line": "about as long as a full Olympic cycle from Games to Games",
+      "ratedAt": "2026-12-09T22:12:43.161259+00:00"
+    },
+    "err-6": {
+      "id": "err-6",
+      "vote": 1,
+      "years": 6,
+      "line": "about as long as the American Civil War",
+      "ratedAt": "2026-12-09T22:12:45.609278+00:00"
+    },
+    "err-7": {
+      "vote": -1,
+      "years": 7,
+      "line": "roughly 7 years — a useful error-yardstick",
+      "ratedAt": "2026-12-09T22:12:51.321571+00:00"
+    },
+    "err-8": {
+      "id": "err-8",
+      "vote": 1,
+      "years": 8,
+      "line": "about as long as the U.S. fought in Vietnam after major escalation",
+      "ratedAt": "2026-12-09T22:13:00.201336+00:00"
+    },
+    "err-9": {
+      "vote": -1,
+      "years": 9,
+      "line": "about as long as a 9 years stretch of deep time",
+      "ratedAt": "2026-12-09T22:13:14.041286+00:00"
+    },
+    "err-10": {
+      "vote": -1,
+      "years": 10,
+      "line": "about as long as a decade — one tick on a human résumé",
+      "ratedAt": "2026-12-09T22:13:23.370973+00:00"
+    },
+    "err-12": {
+      "id": "err-12",
+      "vote": 1,
+      "years": 12,
+      "line": "longer than the golden age of the silent film era",
+      "ratedAt": "2026-12-09T22:13:27.722554+00:00"
+    },
+    "err-13": {
+      "vote": -1,
+      "years": 13,
+      "line": "longer than 13 years of recorded-or-geologic drama",
+      "ratedAt": "2026-12-09T22:13:31.257797+00:00"
+    },
+    "err-15": {
+      "id": "err-15",
+      "vote": 1,
+      "years": 15,
+      "line": "about as long as the Napoleonic Wars dragged on",
+      "ratedAt": "2026-12-09T22:13:34.442535+00:00"
+    },
+    "err-16": {
+      "vote": -1,
+      "years": 16,
+      "line": "about as long as a 16 years stretch of deep time",
+      "ratedAt": "2026-12-09T22:13:37.305732+00:00"
+    },
+    "err-18": {
+      "vote": -1,
+      "years": 18,
+      "line": "on the order of 18 years of planetary history",
+      "ratedAt": "2026-12-09T22:13:39.225950+00:00"
+    },
+    "err-20": {
+      "vote": -1,
+      "years": 20,
+      "line": "about as long as the interwar pause between World Wars",
+      "ratedAt": "2026-12-09T22:13:51.034522+00:00"
+    },
+    "err-25": {
+      "vote": -1,
+      "years": 25,
+      "line": "about as long as Queen Elizabeth II’s early reign before the 1970s vibe shift",
+      "ratedAt": "2026-12-09T22:14:26.457280+00:00"
+    },
+    "err-27": {
+      "id": "err-27",
+      "vote": 1,
+      "years": 27,
+      "line": "about as long as Alexander’s entire adult career of conquest",
+      "ratedAt": "2026-12-09T22:14:41.322631+00:00"
+    },
+    "err-30": {
+      "vote": -1,
+      "years": 30,
+      "line": "about as long as the Thirty Years’ War scarred Central Europe",
+      "ratedAt": "2026-12-09T22:14:44.377903+00:00"
+    },
+    "err-35": {
+      "id": "err-35",
+      "vote": 1,
+      "years": 35,
+      "line": "about as long as from the first moon landing to the fall of the Berlin Wall",
+      "ratedAt": "2026-12-09T22:14:52.810560+00:00"
+    },
+    "err-40": {
+      "vote": -1,
+      "years": 40,
+      "line": "longer than 40 years of recorded-or-geologic drama",
+      "ratedAt": "2026-12-09T22:14:54.617717+00:00"
+    },
+    "err-43": {
+      "id": "err-43",
+      "vote": 1,
+      "years": 43,
+      "line": "about as long as Queen Elizabeth I’s reign",
+      "ratedAt": "2026-12-09T22:14:58.810754+00:00"
+    },
+    "err-45": {
+      "vote": -1,
+      "years": 45,
+      "line": "a gap of about 45 years, depending how you squint",
+      "ratedAt": "2026-12-09T22:15:00.409810+00:00"
+    },
+    "err-50": {
+      "id": "err-50",
+      "vote": 1,
+      "years": 50,
+      "line": "about as long as from the end of WWII to the early internet boom",
+      "ratedAt": "2026-12-09T22:15:07.385946+00:00"
+    },
+    "err-55": {
+      "vote": -1,
+      "years": 55,
+      "line": "on the order of 55 years of planetary history",
+      "ratedAt": "2026-12-09T22:15:09.850258+00:00"
+    },
+    "err-60": {
+      "vote": -1,
+      "years": 60,
+      "line": "roughly 60 years — a useful error-yardstick",
+      "ratedAt": "2026-12-09T22:15:12.858786+00:00"
+    },
+    "err-64": {
+      "id": "err-64",
+      "vote": 1,
+      "years": 64,
+      "line": "longer than it took Europeans to discover—and wipe out—the dodo",
+      "ratedAt": "2026-12-09T22:15:15.866685+00:00"
+    },
+    "err-70": {
+      "vote": -1,
+      "years": 70,
+      "line": "about as long as a long human life, cradle to grave",
+      "ratedAt": "2026-12-09T22:15:18.586457+00:00"
+    },
+    "err-80": {
+      "id": "err-80",
+      "vote": 1,
+      "years": 80,
+      "line": "about as long as from the Wright brothers to the moon landing",
+      "ratedAt": "2026-12-09T22:15:22.090525+00:00"
+    },
+    "err-85": {
+      "vote": -1,
+      "years": 85,
+      "line": "about as long as a 85 years stretch of deep time",
+      "ratedAt": "2026-12-09T22:15:24.010550+00:00"
+    },
+    "err-95": {
+      "vote": -1,
+      "years": 95,
+      "line": "on the order of 95 years of planetary history",
+      "ratedAt": "2026-12-09T22:15:25.162053+00:00"
+    },
+    "err-100": {
+      "vote": -1,
+      "years": 100,
+      "line": "about as long as a short century of nation-state drama",
+      "ratedAt": "2026-12-09T22:15:28.795099+00:00"
+    },
+    "err-110": {
+      "vote": -1,
+      "years": 110,
+      "line": "roughly 110 years — a useful error-yardstick",
+      "ratedAt": "2026-12-09T22:15:30.522104+00:00"
+    },
+    "err-120": {
+      "id": "err-120",
+      "vote": 1,
+      "years": 120,
+      "line": "about as long as from Napoleon’s exile to the Cuban Missile Crisis",
+      "ratedAt": "2026-12-09T22:15:39.338875+00:00"
+    },
+    "err-135": {
+      "vote": -1,
+      "years": 135,
+      "line": "a gap of about 135 years, depending how you squint",
+      "ratedAt": "2026-12-09T22:15:40.537898+00:00"
+    },
+    "err-150": {
+      "id": "err-150",
+      "vote": 1,
+      "years": 150,
+      "line": "about as long as from the Declaration of Independence to the atomic bomb",
+      "ratedAt": "2026-12-09T22:15:45.882776+00:00"
+    },
+    "err-170": {
+      "vote": -1,
+      "years": 170,
+      "line": "on the order of 170 years of planetary history",
+      "ratedAt": "2026-12-09T22:15:55.658262+00:00"
+    },
+    "err-190": {
+      "vote": -1,
+      "years": 190,
+      "line": "roughly 190 years — a useful error-yardstick",
+      "ratedAt": "2026-12-09T22:15:57.066294+00:00"
+    },
+    "err-200": {
+      "id": "err-200",
+      "vote": 1,
+      "years": 200,
+      "line": "about as long as from Bach’s death to the birth of rock and roll",
+      "ratedAt": "2026-12-09T22:16:01.306701+00:00"
+    },
+    "err-225": {
+      "vote": -1,
+      "years": 225,
+      "line": "longer than 225 years of recorded-or-geologic drama",
+      "ratedAt": "2026-12-09T22:16:02.426261+00:00"
+    },
+    "err-250": {
+      "id": "err-250",
+      "vote": 1,
+      "years": 250,
+      "line": "about as long as from the Scientific Revolution’s early bloom to Darwin",
+      "ratedAt": "2026-12-09T22:16:10.682596+00:00"
+    },
+    "err-275": {
+      "vote": -1,
+      "years": 275,
+      "line": "about as long as a 275 years stretch of deep time",
+      "ratedAt": "2026-12-09T22:16:12.106829+00:00"
+    },
+    "err-300": {
+      "vote": -1,
+      "years": 300,
+      "line": "longer than Prussia’s great-power lifespan after 1701, give or take a mood",
+      "ratedAt": "2026-12-09T22:16:15.673773+00:00"
+    },
+    "err-325": {
+      "vote": -1,
+      "years": 325,
+      "line": "roughly 325 years — a useful error-yardstick",
+      "ratedAt": "2026-12-09T22:16:16.921774+00:00"
+    },
+    "err-350": {
+      "vote": -1,
+      "years": 350,
+      "line": "about as long as from Columbus’s first voyage to the French Revolution",
+      "ratedAt": "2026-12-09T22:16:28.506301+00:00"
+    },
+    "err-375": {
+      "vote": -1,
+      "years": 375,
+      "line": "longer than 375 years of recorded-or-geologic drama",
+      "ratedAt": "2026-12-09T22:16:29.322801+00:00"
+    },
+    "err-400": {
+      "id": "err-400",
+      "vote": 1,
+      "years": 400,
+      "line": "about as long as from Gutenberg’s press to the steam locomotive",
+      "ratedAt": "2026-12-09T22:16:38.794649+00:00"
+    },
+    "err-425": {
+      "vote": -1,
+      "years": 425,
+      "line": "a gap of about 425 years, depending how you squint",
+      "ratedAt": "2026-12-09T22:16:39.946647+00:00"
+    },
+    "err-450": {
+      "vote": -1,
+      "years": 450,
+      "line": "about as long as from Columbus’s first voyage to the eve of the American Revolution",
+      "ratedAt": "2026-12-09T22:16:44.602582+00:00"
+    },
+    "err-475": {
+      "vote": -1,
+      "years": 475,
+      "line": "about as long as a 475 years stretch of deep time",
+      "ratedAt": "2026-12-09T22:16:45.386575+00:00"
+    }
+  },
+  "accepted": [
+    {
+      "id": "err-4",
+      "vote": 1,
+      "years": 4,
+      "line": "about as long as World War I lasted",
+      "ratedAt": "2026-12-09T22:12:40.378322+00:00"
+    },
+    {
+      "id": "err-6",
+      "vote": 1,
+      "years": 6,
+      "line": "about as long as the American Civil War",
+      "ratedAt": "2026-12-09T22:12:45.609278+00:00"
+    },
+    {
+      "id": "err-8",
+      "vote": 1,
+      "years": 8,
+      "line": "about as long as the U.S. fought in Vietnam after major escalation",
+      "ratedAt": "2026-12-09T22:13:00.201336+00:00"
+    },
+    {
+      "id": "err-12",
+      "vote": 1,
+      "years": 12,
+      "line": "longer than the golden age of the silent film era",
+      "ratedAt": "2026-12-09T22:13:27.722554+00:00"
+    },
+    {
+      "id": "err-15",
+      "vote": 1,
+      "years": 15,
+      "line": "about as long as the Napoleonic Wars dragged on",
+      "ratedAt": "2026-12-09T22:13:34.442535+00:00"
+    },
+    {
+      "id": "err-27",
+      "vote": 1,
+      "years": 27,
+      "line": "about as long as Alexander’s entire adult career of conquest",
+      "ratedAt": "2026-12-09T22:14:41.322631+00:00"
+    },
+    {
+      "id": "err-35",
+      "vote": 1,
+      "years": 35,
+      "line": "about as long as from the first moon landing to the fall of the Berlin Wall",
+      "ratedAt": "2026-12-09T22:14:52.810560+00:00"
+    },
+    {
+      "id": "err-43",
+      "vote": 1,
+      "years": 43,
+      "line": "about as long as Queen Elizabeth I’s reign",
+      "ratedAt": "2026-12-09T22:14:58.810754+00:00"
+    },
+    {
+      "id": "err-50",
+      "vote": 1,
+      "years": 50,
+      "line": "about as long as from the end of WWII to the early internet boom",
+      "ratedAt": "2026-12-09T22:15:07.385946+00:00"
+    },
+    {
+      "id": "err-64",
+      "vote": 1,
+      "years": 64,
+      "line": "longer than it took Europeans to discover—and wipe out—the dodo",
+      "ratedAt": "2026-12-09T22:15:15.866685+00:00"
+    },
+    {
+      "id": "err-80",
+      "vote": 1,
+      "years": 80,
+      "line": "about as long as from the Wright brothers to the moon landing",
+      "ratedAt": "2026-12-09T22:15:22.090525+00:00"
+    },
+    {
+      "id": "err-120",
+      "vote": 1,
+      "years": 120,
+      "line": "about as long as from Napoleon’s exile to the Cuban Missile Crisis",
+      "ratedAt": "2026-12-09T22:15:39.338875+00:00"
+    },
+    {
+      "id": "err-150",
+      "vote": 1,
+      "years": 150,
+      "line": "about as long as from the Declaration of Independence to the atomic bomb",
+      "ratedAt": "2026-12-09T22:15:45.882776+00:00"
+    },
+    {
+      "id": "err-200",
+      "vote": 1,
+      "years": 200,
+      "line": "about as long as from Bach’s death to the birth of rock and roll",
+      "ratedAt": "2026-12-09T22:16:01.306701+00:00"
+    },
+    {
+      "id": "err-250",
+      "vote": 1,
+      "years": 250,
+      "line": "about as long as from the Scientific Revolution’s early bloom to Darwin",
+      "ratedAt": "2026-12-09T22:16:10.682596+00:00"
+    },
+    {
+      "id": "err-400",
+      "vote": 1,
+      "years": 400,
+      "line": "about as long as from Gutenberg’s press to the steam locomotive",
+      "ratedAt": "2026-12-09T22:16:38.794649+00:00"
+    }
+  ],
+  "history": [
+    "err-1",
+    "err-2",
+    "err-3",
+    "err-4",
+    "err-5",
+    "err-6",
+    "err-7",
+    "err-8",
+    "err-9",
+    "err-10",
+    "err-12",
+    "err-13",
+    "err-15",
+    "err-16",
+    "err-18",
+    "err-20",
+    "err-25",
+    "err-27",
+    "err-30",
+    "err-35",
+    "err-40",
+    "err-43",
+    "err-45",
+    "err-50",
+    "err-55",
+    "err-60",
+    "err-64",
+    "err-70",
+    "err-80",
+    "err-85",
+    "err-95",
+    "err-100",
+    "err-110",
+    "err-120",
+    "err-135",
+    "err-150",
+    "err-170",
+    "err-190",
+    "err-200",
+    "err-225",
+    "err-250",
+    "err-275",
+    "err-300",
+    "err-325",
+    "err-350",
+    "err-375",
+    "err-400",
+    "err-425",
+    "err-450",
+    "err-475"
+  ],
+  "candidates": [
+    {
+      "id": "err-1",
+      "years": 1,
+      "line": "about as long as it takes Earth to circle the Sun once",
+      "source": "seed"
+    },
+    {
+      "id": "err-2",
+      "years": 2,
+      "line": "about as long as a typical modern presidential term half-cycle… give or take",
+      "source": "seed"
+    },
+    {
+      "id": "err-3",
+      "years": 3,
+      "line": "about as long as a standard U.S. undergraduate degree",
+      "source": "seed"
+    },
+    {
+      "id": "err-4",
+      "years": 4,
+      "line": "about as long as World War I lasted",
+      "source": "seed"
+    },
+    {
+      "id": "err-5",
+      "years": 5,
+      "line": "about as long as a full Olympic cycle from Games to Games",
+      "source": "seed"
+    },
+    {
+      "id": "err-6",
+      "years": 6,
+      "line": "about as long as the American Civil War",
+      "source": "seed"
+    },
+    {
+      "id": "err-7",
+      "years": 7,
+      "line": "roughly 7 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-8",
+      "years": 8,
+      "line": "about as long as the U.S. fought in Vietnam after major escalation",
+      "source": "seed"
+    },
+    {
+      "id": "err-9",
+      "years": 9,
+      "line": "about as long as a 9 years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-10",
+      "years": 10,
+      "line": "about as long as a decade — one tick on a human résumé",
+      "source": "seed"
+    },
+    {
+      "id": "err-12",
+      "years": 12,
+      "line": "longer than the golden age of the silent film era",
+      "source": "seed"
+    },
+    {
+      "id": "err-13",
+      "years": 13,
+      "line": "longer than 13 years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-15",
+      "years": 15,
+      "line": "about as long as the Napoleonic Wars dragged on",
+      "source": "seed"
+    },
+    {
+      "id": "err-16",
+      "years": 16,
+      "line": "about as long as a 16 years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-18",
+      "years": 18,
+      "line": "on the order of 18 years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-20",
+      "years": 20,
+      "line": "about as long as the interwar pause between World Wars",
+      "source": "seed"
+    },
+    {
+      "id": "err-25",
+      "years": 25,
+      "line": "about as long as Queen Elizabeth II’s early reign before the 1970s vibe shift",
+      "source": "seed"
+    },
+    {
+      "id": "err-27",
+      "years": 27,
+      "line": "about as long as Alexander’s entire adult career of conquest",
+      "source": "seed"
+    },
+    {
+      "id": "err-30",
+      "years": 30,
+      "line": "about as long as the Thirty Years’ War scarred Central Europe",
+      "source": "seed"
+    },
+    {
+      "id": "err-35",
+      "years": 35,
+      "line": "about as long as from the first moon landing to the fall of the Berlin Wall",
+      "source": "seed"
+    },
+    {
+      "id": "err-40",
+      "years": 40,
+      "line": "longer than 40 years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-43",
+      "years": 43,
+      "line": "about as long as Queen Elizabeth I’s reign",
+      "source": "seed"
+    },
+    {
+      "id": "err-45",
+      "years": 45,
+      "line": "a gap of about 45 years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-50",
+      "years": 50,
+      "line": "about as long as from the end of WWII to the early internet boom",
+      "source": "seed"
+    },
+    {
+      "id": "err-55",
+      "years": 55,
+      "line": "on the order of 55 years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-60",
+      "years": 60,
+      "line": "roughly 60 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-64",
+      "years": 64,
+      "line": "longer than it took Europeans to discover—and wipe out—the dodo",
+      "source": "seed"
+    },
+    {
+      "id": "err-70",
+      "years": 70,
+      "line": "about as long as a long human life, cradle to grave",
+      "source": "seed"
+    },
+    {
+      "id": "err-80",
+      "years": 80,
+      "line": "about as long as from the Wright brothers to the moon landing",
+      "source": "seed"
+    },
+    {
+      "id": "err-85",
+      "years": 85,
+      "line": "about as long as a 85 years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-95",
+      "years": 95,
+      "line": "on the order of 95 years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-100",
+      "years": 100,
+      "line": "about as long as a short century of nation-state drama",
+      "source": "seed"
+    },
+    {
+      "id": "err-110",
+      "years": 110,
+      "line": "roughly 110 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-120",
+      "years": 120,
+      "line": "about as long as from Napoleon’s exile to the Cuban Missile Crisis",
+      "source": "seed"
+    },
+    {
+      "id": "err-135",
+      "years": 135,
+      "line": "a gap of about 135 years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-150",
+      "years": 150,
+      "line": "about as long as from the Declaration of Independence to the atomic bomb",
+      "source": "seed"
+    },
+    {
+      "id": "err-170",
+      "years": 170,
+      "line": "on the order of 170 years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-190",
+      "years": 190,
+      "line": "roughly 190 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-200",
+      "years": 200,
+      "line": "about as long as from Bach’s death to the birth of rock and roll",
+      "source": "seed"
+    },
+    {
+      "id": "err-225",
+      "years": 225,
+      "line": "longer than 225 years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-250",
+      "years": 250,
+      "line": "about as long as from the Scientific Revolution’s early bloom to Darwin",
+      "source": "seed"
+    },
+    {
+      "id": "err-275",
+      "years": 275,
+      "line": "about as long as a 275 years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-300",
+      "years": 300,
+      "line": "longer than Prussia’s great-power lifespan after 1701, give or take a mood",
+      "source": "seed"
+    },
+    {
+      "id": "err-325",
+      "years": 325,
+      "line": "roughly 325 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-350",
+      "years": 350,
+      "line": "about as long as from Columbus’s first voyage to the French Revolution",
+      "source": "seed"
+    },
+    {
+      "id": "err-375",
+      "years": 375,
+      "line": "longer than 375 years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-400",
+      "years": 400,
+      "line": "about as long as from Gutenberg’s press to the steam locomotive",
+      "source": "seed"
+    },
+    {
+      "id": "err-425",
+      "years": 425,
+      "line": "a gap of about 425 years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-450",
+      "years": 450,
+      "line": "about as long as from Columbus’s first voyage to the eve of the American Revolution",
+      "source": "seed"
+    },
+    {
+      "id": "err-475",
+      "years": 475,
+      "line": "about as long as a 475 years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-500",
+      "years": 500,
+      "line": "about as long as half a millennium of empire reshuffling",
+      "source": "seed"
+    },
+    {
+      "id": "err-525",
+      "years": 525,
+      "line": "on the order of 525 years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-575",
+      "years": 575,
+      "line": "roughly 575 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-600",
+      "years": 600,
+      "line": "about as long as from the First Crusade to the Reformation",
+      "source": "seed"
+    },
+    {
+      "id": "err-650",
+      "years": 650,
+      "line": "longer than 650 years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-700",
+      "years": 700,
+      "line": "about as long as from Magna Carta to the Industrial Revolution",
+      "source": "seed"
+    },
+    {
+      "id": "err-725",
+      "years": 725,
+      "line": "a gap of about 725 years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-800",
+      "years": 800,
+      "line": "about as long as from Charlemagne’s heirs quarreling to Columbus sailing",
+      "source": "seed"
+    },
+    {
+      "id": "err-825",
+      "years": 825,
+      "line": "about as long as a 825 years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-900",
+      "years": 900,
+      "line": "on the order of 900 years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-1000",
+      "years": 1000,
+      "line": "about as long as from the crowning of Charlemagne to the fall of Constantinople",
+      "source": "seed"
+    },
+    {
+      "id": "err-1025",
+      "years": 1025,
+      "line": "roughly 1,025 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-1150",
+      "years": 1150,
+      "line": "longer than 1,150 years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-1200",
+      "years": 1200,
+      "line": "about as long as from Muhammad’s lifetime to the Enlightenment",
+      "source": "seed"
+    },
+    {
+      "id": "err-1275",
+      "years": 1275,
+      "line": "a gap of about 1,275 years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-1425",
+      "years": 1425,
+      "line": "about as long as a 1,425 years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-1500",
+      "years": 1500,
+      "line": "about as long as from the later Roman Empire to the smartphone",
+      "source": "seed"
+    },
+    {
+      "id": "err-1600",
+      "years": 1600,
+      "line": "on the order of 1,600 years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-1775",
+      "years": 1775,
+      "line": "roughly 1,775 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-2000",
+      "years": 2000,
+      "line": "roughly the span from Augustus to the steam engine",
+      "source": "seed"
+    },
+    {
+      "id": "err-2200",
+      "years": 2200,
+      "line": "a gap of about 2,200 years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-2500",
+      "years": 2500,
+      "line": "about as long as from the Persian Wars to the present",
+      "source": "seed"
+    },
+    {
+      "id": "err-2800",
+      "years": 2800,
+      "line": "on the order of 2,800 years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-3000",
+      "years": 3000,
+      "line": "about as long as from the New Kingdom of Egypt to today",
+      "source": "seed"
+    },
+    {
+      "id": "err-3100",
+      "years": 3100,
+      "line": "roughly 3,100 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-3500",
+      "years": 3500,
+      "line": "longer than 3,500 years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-3900",
+      "years": 3900,
+      "line": "a gap of about 3,900 years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-4000",
+      "years": 4000,
+      "line": "about as long as from the pyramids’ heyday to your phone’s lock screen",
+      "source": "seed"
+    },
+    {
+      "id": "err-4300",
+      "years": 4300,
+      "line": "about as long as a 4,300 years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-4900",
+      "years": 4900,
+      "line": "on the order of 4,900 years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-5000",
+      "years": 5000,
+      "line": "about as long as from the first cities of Sumer to today",
+      "source": "seed"
+    },
+    {
+      "id": "err-5400",
+      "years": 5400,
+      "line": "roughly 5,400 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-6000",
+      "years": 6000,
+      "line": "about as long as from early farming villages to skyscrapers",
+      "source": "seed"
+    },
+    {
+      "id": "err-6100",
+      "years": 6100,
+      "line": "longer than 6,100 years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-6800",
+      "years": 6800,
+      "line": "a gap of about 6,800 years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-7600",
+      "years": 7600,
+      "line": "about as long as a 7,600 years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-8000",
+      "years": 8000,
+      "line": "about as long as from the spread of agriculture in the Fertile Crescent to now",
+      "source": "seed"
+    },
+    {
+      "id": "err-8500",
+      "years": 8500,
+      "line": "on the order of 8,500 years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-9500",
+      "years": 9500,
+      "line": "roughly 9,500 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-10000",
+      "years": 10000,
+      "line": "about as long as from the end of the last Ice Age’s deep freeze to now",
+      "source": "seed"
+    },
+    {
+      "id": "err-10600",
+      "years": 10600,
+      "line": "longer than 10,600 years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-11900",
+      "years": 11900,
+      "line": "a gap of about 11,900 years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-12000",
+      "years": 12000,
+      "line": "about as long as the whole of the Holocene so far",
+      "source": "seed"
+    },
+    {
+      "id": "err-13300",
+      "years": 13300,
+      "line": "about as long as a 13,300 years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-14900",
+      "years": 14900,
+      "line": "on the order of 14,900 years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-15000",
+      "years": 15000,
+      "line": "on the order of time since the earliest durable pottery traditions",
+      "source": "seed"
+    },
+    {
+      "id": "err-16600",
+      "years": 16600,
+      "line": "roughly 16,600 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-18600",
+      "years": 18600,
+      "line": "longer than 18,600 years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-20000",
+      "years": 20000,
+      "line": "about as long as since the Last Glacial Maximum’s cold peak",
+      "source": "seed"
+    },
+    {
+      "id": "err-21000",
+      "years": 21000,
+      "line": "a gap of about 21,000 years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-23000",
+      "years": 23000,
+      "line": "about as long as a 23,000 years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-26000",
+      "years": 26000,
+      "line": "on the order of 26,000 years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-29000",
+      "years": 29000,
+      "line": "roughly 29,000 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-30000",
+      "years": 30000,
+      "line": "on the order of how long some European cave-art traditions persisted",
+      "source": "seed"
+    },
+    {
+      "id": "err-32000",
+      "years": 32000,
+      "line": "longer than 32,000 years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-36000",
+      "years": 36000,
+      "line": "a gap of about 36,000 years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-40000",
+      "years": 40000,
+      "line": "about as long as since modern humans’ major expansion into Europe",
+      "source": "seed"
+    },
+    {
+      "id": "err-41000",
+      "years": 41000,
+      "line": "about as long as a 41,000 years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-45000",
+      "years": 45000,
+      "line": "on the order of 45,000 years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-50000",
+      "years": 50000,
+      "line": "on the order of how long modern humans have been painting caves",
+      "source": "seed"
+    },
+    {
+      "id": "err-51000",
+      "years": 51000,
+      "line": "roughly 51,000 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-57000",
+      "years": 57000,
+      "line": "longer than 57,000 years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-63000",
+      "years": 63000,
+      "line": "a gap of about 63,000 years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-70000",
+      "years": 70000,
+      "line": "about as long as since the Toba eruption’s debated climate punch",
+      "source": "seed"
+    },
+    {
+      "id": "err-71000",
+      "years": 71000,
+      "line": "about as long as a 71,000 years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-79000",
+      "years": 79000,
+      "line": "on the order of 79,000 years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-89000",
+      "years": 89000,
+      "line": "roughly 89,000 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-99000",
+      "years": 99000,
+      "line": "longer than 99,000 years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-100000",
+      "years": 100000,
+      "line": "about as long as a glacial–interglacial heartbeat",
+      "source": "seed"
+    },
+    {
+      "id": "err-111000",
+      "years": 111000,
+      "line": "a gap of about 111,000 years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-124000",
+      "years": 124000,
+      "line": "about as long as a 124,000 years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-139000",
+      "years": 139000,
+      "line": "on the order of 139,000 years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-150000",
+      "years": 150000,
+      "line": "on the scale of time since early Homo sapiens fossils in Africa",
+      "source": "seed"
+    },
+    {
+      "id": "err-155000",
+      "years": 155000,
+      "line": "roughly 155,000 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-173000",
+      "years": 173000,
+      "line": "longer than 173,000 years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-194000",
+      "years": 194000,
+      "line": "a gap of about 194,000 years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-200000",
+      "years": 200000,
+      "line": "about as long as Homo sapiens has existed",
+      "source": "seed"
+    },
+    {
+      "id": "err-220000",
+      "years": 220000,
+      "line": "about as long as a 220,000 years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-240000",
+      "years": 240000,
+      "line": "on the order of 240,000 years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-270000",
+      "years": 270000,
+      "line": "roughly 270,000 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-300000",
+      "years": 300000,
+      "line": "about as long as since the earliest known Homo sapiens fossils",
+      "source": "seed"
+    },
+    {
+      "id": "err-340000",
+      "years": 340000,
+      "line": "a gap of about 340,000 years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-380000",
+      "years": 380000,
+      "line": "about as long as a 380,000 years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-420000",
+      "years": 420000,
+      "line": "on the order of 420,000 years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-470000",
+      "years": 470000,
+      "line": "roughly 470,000 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-500000",
+      "years": 500000,
+      "line": "about as long as since fire use became a widespread human habit",
+      "source": "seed"
+    },
+    {
+      "id": "err-530000",
+      "years": 530000,
+      "line": "longer than 530,000 years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-590000",
+      "years": 590000,
+      "line": "a gap of about 590,000 years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-660000",
+      "years": 660000,
+      "line": "about as long as a 660,000 years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-740000",
+      "years": 740000,
+      "line": "on the order of 740,000 years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-800000",
+      "years": 800000,
+      "line": "on the scale of Mid-Pleistocene climate cycling",
+      "source": "seed"
+    },
+    {
+      "id": "err-830000",
+      "years": 830000,
+      "line": "roughly 830,000 years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-930000",
+      "years": 930000,
+      "line": "longer than 930,000 years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-1000000",
+      "years": 1000000,
+      "line": "about as long as a million trips around the Sun",
+      "source": "seed"
+    },
+    {
+      "id": "err-1040000",
+      "years": 1040000,
+      "line": "a gap of about 1.04 million years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-1160000",
+      "years": 1160000,
+      "line": "about as long as a 1.16 million years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-1290000",
+      "years": 1290000,
+      "line": "on the order of 1.29 million years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-1450000",
+      "years": 1450000,
+      "line": "roughly 1.45 million years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-1500000",
+      "years": 1500000,
+      "line": "about as long as since early Acheulean hand-axe cultures",
+      "source": "seed"
+    },
+    {
+      "id": "err-1620000",
+      "years": 1620000,
+      "line": "longer than 1.62 million years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-1810000",
+      "years": 1810000,
+      "line": "a gap of about 1.81 million years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-2000000",
+      "years": 2000000,
+      "line": "about as long as the genus Homo has been walking around",
+      "source": "seed"
+    },
+    {
+      "id": "err-2300000",
+      "years": 2300000,
+      "line": "on the order of 2.3 million years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-2500000",
+      "years": 2500000,
+      "line": "about as long as since stone tools become common in the record",
+      "source": "seed"
+    },
+    {
+      "id": "err-2800000",
+      "years": 2800000,
+      "line": "longer than 2.8 million years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-3000000",
+      "years": 3000000,
+      "line": "about as long as since Australopithecus made headlines in textbook chapters",
+      "source": "seed"
+    },
+    {
+      "id": "err-3200000",
+      "years": 3200000,
+      "line": "a gap of about 3.2 million years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-3500000",
+      "years": 3500000,
+      "line": "about as long as a 3.5 million years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-4000000",
+      "years": 4000000,
+      "line": "on the order of time since early bipedal hominins left footprints in myth and mud",
+      "source": "seed"
+    },
+    {
+      "id": "err-4400000",
+      "years": 4400000,
+      "line": "roughly 4.4 million years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-4900000",
+      "years": 4900000,
+      "line": "longer than 4.9 million years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-5000000",
+      "years": 5000000,
+      "line": "about as long as since the human and chimp lineages split, give or take",
+      "source": "seed"
+    },
+    {
+      "id": "err-5500000",
+      "years": 5500000,
+      "line": "a gap of about 5.5 million years, depending how you squint",
+      "source": "generated"
+    },
+    {
+      "id": "err-6200000",
+      "years": 6200000,
+      "line": "about as long as a 6.2 million years stretch of deep time",
+      "source": "generated"
+    },
+    {
+      "id": "err-6900000",
+      "years": 6900000,
+      "line": "on the order of 6.9 million years of planetary history",
+      "source": "generated"
+    },
+    {
+      "id": "err-7000000",
+      "years": 7000000,
+      "line": "on the scale of the earliest proposed hominin fossils",
+      "source": "seed"
+    },
+    {
+      "id": "err-7700000",
+      "years": 7700000,
+      "line": "roughly 7.7 million years — a useful error-yardstick",
+      "source": "generated"
+    },
+    {
+      "id": "err-8600000",
+      "years": 8600000,
+      "line": "longer than 8.6 million years of recorded-or-geologic drama",
+      "source": "generated"
+    },
+    {
+      "id": "err-10000000",
+      "years": 10000000,
+      "line": "about as long as a lingering Miocene afternoon for apes",
+      "source": "seed"
+    },
+    {
+      "id": "err-15000000",
+      "years": 15000000,
+      "line": "about as long as since great-ape lineages were diversifying",
+      "source": "seed"
+    },
+    {
+      "id": "err-20000000",
+      "years": 20000000,
+      "line": "about as long as since early Miocene forests hosted ape experiments",
+      "source": "seed"
+    },
+    {
+      "id": "err-25000000",
+      "years": 25000000,
+      "line": "about as long as since the Oligocene–Miocene transition reshaped climates",
+      "source": "seed"
+    },
+    {
+      "id": "err-34000000",
+      "years": 34000000,
+      "line": "about as long as since Antarctica iced over in a serious way",
+      "source": "seed"
+    },
+    {
+      "id": "err-40000000",
+      "years": 40000000,
+      "line": "on the scale of mid-Cenozoic mammal takeovers",
+      "source": "seed"
+    },
+    {
+      "id": "err-50000000",
+      "years": 50000000,
+      "line": "about as long as since early horses were fox-sized forest browsers",
+      "source": "seed"
+    },
+    {
+      "id": "err-56000000",
+      "years": 56000000,
+      "line": "about as long as since the Paleocene–Eocene Thermal Maximum’s fever",
+      "source": "seed"
+    },
+    {
+      "id": "err-66000000",
+      "years": 66000000,
+      "line": "about as long as since the asteroid that ended the non-avian dinosaurs",
+      "source": "seed"
+    },
+    {
+      "id": "err-80000000",
+      "years": 80000000,
+      "line": "about as long as a late-Cretaceous dinosaur dynasty",
+      "source": "seed"
+    },
+    {
+      "id": "err-100000000",
+      "years": 100000000,
+      "line": "about as long as since flowering plants began their takeover",
+      "source": "seed"
+    },
+    {
+      "id": "err-150000000",
+      "years": 150000000,
+      "line": "about as long as since birds first figured out being dinosaurs with manners",
+      "source": "seed"
+    },
+    {
+      "id": "err-200000000",
+      "years": 200000000,
+      "line": "about as long as since the dawn of the dinosaurs’ long shift",
+      "source": "seed"
+    },
+    {
+      "id": "err-250000000",
+      "years": 250000000,
+      "line": "about as long as since the end-Permian wipe nearly cleared the board",
+      "source": "seed"
+    },
+    {
+      "id": "err-300000000",
+      "years": 300000000,
+      "line": "on the scale of time since coal forests dominated the Carboniferous",
+      "source": "seed"
+    },
+    {
+      "id": "err-360000000",
+      "years": 360000000,
+      "line": "about as long as since tetrapods first flopped onto land",
+      "source": "seed"
+    },
+    {
+      "id": "err-400000000",
+      "years": 400000000,
+      "line": "about as long as since early forests and jaws remade ecosystems",
+      "source": "seed"
+    },
+    {
+      "id": "err-450000000",
+      "years": 450000000,
+      "line": "about as long as since Ordovician seas hosted armored oddities",
+      "source": "seed"
+    },
+    {
+      "id": "err-500000000",
+      "years": 500000000,
+      "line": "on the scale of time since the Cambrian explosion of animal life",
+      "source": "seed"
+    },
+    {
+      "id": "err-540000000",
+      "years": 540000000,
+      "line": "about as long as since complex animals become obvious in stone",
+      "source": "seed"
+    },
+    {
+      "id": "err-600000000",
+      "years": 600000000,
+      "line": "about as long as since Ediacaran enigmas quilted the seafloor",
+      "source": "seed"
+    },
+    {
+      "id": "err-700000000",
+      "years": 700000000,
+      "line": "on the order of Cryogenian iceball-Earth experiments",
+      "source": "seed"
+    },
+    {
+      "id": "err-800000000",
+      "years": 800000000,
+      "line": "about as long as a long Proterozoic quiet stretch with occasional drama",
+      "source": "seed"
+    },
+    {
+      "id": "err-1000000000",
+      "years": 1000000000,
+      "line": "about as long as a billion years — a full planetary era",
+      "source": "seed"
+    },
+    {
+      "id": "err-1200000000",
+      "years": 1200000000,
+      "line": "on the scale of early eukaryotic cell experiments",
+      "source": "seed"
+    },
+    {
+      "id": "err-1500000000",
+      "years": 1500000000,
+      "line": "about as long as since complex cells started looking less weird",
+      "source": "seed"
+    },
+    {
+      "id": "err-2000000000",
+      "years": 2000000000,
+      "line": "about as long as since oxygen began permanently bullying the atmosphere",
+      "source": "seed"
+    },
+    {
+      "id": "err-2500000000",
+      "years": 2500000000,
+      "line": "about as long as since the Great Oxidation Event’s long hangover",
+      "source": "seed"
+    },
+    {
+      "id": "err-3000000000",
+      "years": 3000000000,
+      "line": "about as long as since photosynthesis was already an old trick",
+      "source": "seed"
+    },
+    {
+      "id": "err-3500000000",
+      "years": 3500000000,
+      "line": "about as long as since the oldest widely accepted traces of life",
+      "source": "seed"
+    },
+    {
+      "id": "err-4000000000",
+      "years": 4000000000,
+      "line": "on the scale of the Hadean–Archean transition’s cooling world",
+      "source": "seed"
+    },
+    {
+      "id": "err-4500000000",
+      "years": 4500000000,
+      "line": "getting uncomfortably close to the age of the Earth itself",
+      "source": "seed"
+    }
+  ],
+  "exportedAt": "2026-12-09T22:16:54.106869+00:00",
+  "counts": {
+    "rated": 50,
+    "liked": 16,
+    "disliked": 34,
+    "candidates": 200
+  }
+}

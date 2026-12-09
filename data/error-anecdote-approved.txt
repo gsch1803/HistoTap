@@ -1,0 +1,47 @@
+Years: 4
+Remark: about as long as World War I lasted
+
+Years: 6
+Remark: about as long as the American Civil War
+
+Years: 8
+Remark: about as long as the U.S. fought in Vietnam after major escalation
+
+Years: 12
+Remark: longer than the golden age of the silent film era
+
+Years: 15
+Remark: about as long as the Napoleonic Wars dragged on
+
+Years: 27
+Remark: about as long as Alexander’s entire adult career of conquest
+
+Years: 35
+Remark: about as long as from the first moon landing to the fall of the Berlin Wall
+
+Years: 43
+Remark: about as long as Queen Elizabeth I’s reign
+
+Years: 50
+Remark: about as long as from the end of WWII to the early internet boom
+
+Years: 64
+Remark: longer than it took Europeans to discover—and wipe out—the dodo
+
+Years: 80
+Remark: about as long as from the Wright brothers to the moon landing
+
+Years: 120
+Remark: about as long as from Napoleon’s exile to the Cuban Missile Crisis
+
+Years: 150
+Remark: about as long as from the Declaration of Independence to the atomic bomb
+
+Years: 200
+Remark: about as long as from Bach’s death to the birth of rock and roll
+
+Years: 250
+Remark: about as long as from the Scientific Revolution’s early bloom to Darwin
+
+Years: 400
+Remark: about as long as from Gutenberg’s press to the steam locomotive
