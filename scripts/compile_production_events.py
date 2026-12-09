@@ -43,20 +43,36 @@ def slugify(title: str) -> str:
 
 
 def parse_txt(path: Path) -> list[dict]:
-    """Parse Event|Prompt|Clarification rows; last wording wins on duplicate titles."""
+    """Parse Event|Prompt|Clarification[|Date] rows; prefer the revised list section."""
+    text = path.read_text(encoding="utf-8")
+    marker = "Here's the revised list"
+    if marker in text:
+        text = text[text.find(marker) :]
     by_title: dict[str, dict] = {}
     order: list[str] = []
-    for line in path.read_text(encoding="utf-8").splitlines():
+    for line in text.splitlines():
         line = line.strip()
         if not line or line.lower().startswith("format"):
+            continue
+        if line.startswith("Please ") or line.startswith("If you send"):
+            continue
+        if line.startswith("Duplicates:") or line.startswith("Possible date"):
+            continue
+        if line.startswith("Missing specifics") or line.startswith("Some things"):
+            continue
+        if "|" not in line:
             continue
         parts = [p.strip() for p in line.split("|")]
         if len(parts) < 2:
             continue
+        title = parts[0]
+        if not title or title.startswith("Here's") or title.startswith("Please"):
+            continue
         row = {
-            "title": parts[0],
+            "title": title,
             "prompt": parts[1],
             "hint": parts[2] if len(parts) > 2 else "",
+            "date": parts[3] if len(parts) > 3 else "",
         }
         key = norm(row["title"])
         if key not in by_title:
@@ -70,10 +86,70 @@ def load_json(path: Path):
 
 
 def parse_answer_string(ans: str):
-    """Best-effort parse of rating 'answer' labels into events.json shape."""
+    """Best-effort parse of rating 'answer' labels into events.json shape.
+
+    Ranges like ``1200–1150 BCE`` become minAmount/maxAmount (inclusive).
+    Any guess in that window scores as exact.
+    """
     if not ans:
         return {"amount": 0, "unit": "CE", "label": ""}
     s = str(ans).strip()
+    # Normalize common dash mojibake / variants to an en dash in labels.
+    s = (
+        s.replace("\u00e2\u0080\u0093", "\u2013")
+        .replace("\u2014", "\u2013")
+        .replace(" - ", "\u2013")
+        .replace("~-", "~\u2013")
+    )
+    s = re.sub(r"(?<=\d)\s*-\s*(?=\d)", "\u2013", s)
+    label = s
+
+    def num(x: str) -> float:
+        return float(x.replace(",", ""))
+
+    # Range: 1200–1150 BCE / 66-65 mya / 2.5–2.3 billion years ago
+    m = re.search(
+        r"~?\s*([\d.,]+)\s*[–\-]\s*([\d.,]+)\s*"
+        r"(BCE|CE|BC|AD|bya|mya|kya|ya|"
+        r"billion\s+years?\s+ago|million\s+years?\s+ago|thousand\s+years?\s+ago|"
+        r"years?\s+ago)?",
+        s,
+        re.I,
+    )
+    if m:
+        a, b = num(m.group(1)), num(m.group(2))
+        unit_raw = (m.group(3) or "CE").strip().lower()
+        if unit_raw in ("bc", "bce"):
+            unit = "BCE"
+        elif unit_raw in ("ad", "ce") or unit_raw == "":
+            unit = "CE"
+        elif "billion" in unit_raw:
+            unit = "bya"
+        elif "million" in unit_raw:
+            unit = "mya"
+        elif "thousand" in unit_raw:
+            unit = "kya"
+        elif unit_raw in ("bya", "mya", "kya", "ya"):
+            unit = unit_raw
+        elif "year" in unit_raw:
+            unit = "ya"
+        else:
+            unit = "CE"
+        lo, hi = (a, b) if a <= b else (b, a)
+        mid = (lo + hi) / 2
+        amount = int(mid) if unit in ("CE", "BCE") and mid == int(mid) else mid
+        return {
+            "amount": amount,
+            "unit": unit,
+            "minAmount": lo if unit not in ("CE", "BCE") else int(lo),
+            "maxAmount": hi if unit not in ("CE", "BCE") else int(hi),
+            "label": label,
+            "range": {
+                "from": {"amount": lo if unit not in ("CE", "BCE") else int(lo), "unit": unit},
+                "to": {"amount": hi if unit not in ("CE", "BCE") else int(hi), "unit": unit},
+            },
+        }
+
     # ~34 million years ago / 66 million years ago
     m = re.search(
         r"~?\s*([\d.,]+)\s*(billion|million|thousand)?\s*years?\s*ago",
@@ -81,32 +157,32 @@ def parse_answer_string(ans: str):
         re.I,
     )
     if m:
-        n = float(m.group(1).replace(",", ""))
+        n = num(m.group(1))
         scale = (m.group(2) or "").lower()
         if scale.startswith("billion"):
-            return {"amount": n, "unit": "bya", "label": s}
+            return {"amount": n, "unit": "bya", "label": label}
         if scale.startswith("million"):
-            return {"amount": n, "unit": "mya", "label": s}
+            return {"amount": n, "unit": "mya", "label": label}
         if scale.startswith("thousand"):
-            return {"amount": n, "unit": "kya", "label": s}
-        return {"amount": n, "unit": "ya", "label": s}
-    # 1994 CE / 323 BCE / ~1200-1150 BCE
-    m = re.search(r"~?\s*(\d{1,4})(?:\s*[–\-]\s*\d{1,4})?\s*(BCE|CE|BC|AD)?\s*$", s, re.I)
+            return {"amount": n, "unit": "kya", "label": label}
+        return {"amount": n, "unit": "ya", "label": label}
+    # 1994 CE / 323 BCE
+    m = re.search(r"~?\s*([\d.,]+)\s*(BCE|CE|BC|AD)\b", s, re.I)
     if m:
-        year = int(m.group(1))
-        era = (m.group(2) or "CE").upper()
+        year = int(float(m.group(1).replace(",", "")))
+        era = m.group(2).upper()
         if era in ("BC", "BCE"):
-            return {"amount": year, "unit": "BCE", "label": s}
-        return {"amount": year, "unit": "CE", "label": s}
-    # 66 mya style already structured elsewhere
+            return {"amount": year, "unit": "BCE", "label": label}
+        return {"amount": year, "unit": "CE", "label": label}
+    # 66 mya style
     m = re.search(r"([\d.]+)\s*(bya|mya|kya|ya)\b", s, re.I)
     if m:
         return {
             "amount": float(m.group(1)),
             "unit": m.group(2).lower(),
-            "label": s,
+            "label": label,
         }
-    return {"amount": 0, "unit": "CE", "label": s}
+    return {"amount": 0, "unit": "CE", "label": label}
 
 
 def when_from_candidate(raw: dict | None, answer_label: str):
@@ -279,13 +355,23 @@ def main() -> int:
         else:
             report["unmatchedMedia"].append(title)
 
-        answer_label = (acc or {}).get("answer") or (
-            (cand or {}).get("when") or {}
-        ).get("label", "")
+        answer_label = (
+            row.get("date")
+            or (acc or {}).get("answer")
+            or ((cand or {}).get("when") or {}).get("label", "")
+        )
         if isinstance(answer_label, dict):
             answer = when_from_candidate({"when": answer_label}, "")
         else:
-            answer = when_from_candidate(cand, str(answer_label or ""))
+            label_s = str(answer_label or "")
+            # Prefer explicit range parse from the label when present.
+            if re.search(r"\d\s*[–\-]\s*\d", label_s):
+                answer = parse_answer_string(label_s)
+            else:
+                answer = when_from_candidate(cand, label_s)
+                # Keep human label text when candidate when lacked one.
+                if label_s and not answer.get("label"):
+                    answer["label"] = label_s
 
         difficulty = (acc or {}).get("difficulty") or "medium"
         era = (acc or {}).get("era") or (cand or {}).get("era") or "recent"
@@ -323,7 +409,18 @@ def main() -> int:
             "answer": {
                 k: v
                 for k, v in answer.items()
-                if k in ("amount", "unit", "year", "era", "label") and v is not None
+                if k
+                in (
+                    "amount",
+                    "unit",
+                    "year",
+                    "era",
+                    "label",
+                    "minAmount",
+                    "maxAmount",
+                    "range",
+                )
+                and v is not None
             },
             "era": era,
             "difficulty": difficulty,

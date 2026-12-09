@@ -10,7 +10,11 @@ import {
   YA_DISPLAY_MIN,
 } from "./config.js";
 import { nearestAxisScaleStep } from "./axisScale3.js";
-import { answerToYearsAgo, yearsAgoToCalendar } from "./dates.js";
+import {
+  answerToYearsAgo,
+  answerYearsAgoBounds,
+  yearsAgoToCalendar,
+} from "./dates.js";
 import { stepForSpan } from "./scoring.js";
 
 /**
@@ -28,7 +32,9 @@ import { stepForSpan } from "./scoring.js";
  * @returns {{ leftYearsAgo: number, rightYearsAgo: 0, span: number, step: number, age: number, f: number, modern: boolean }}
  */
 export function getRange(item, puzzleNumber, presentYear) {
-  const age = answerToYearsAgo(item.answer, presentYear);
+  // Use the older end of a ranged answer so the whole window stays on-track.
+  const bounds = answerYearsAgoBounds(item.answer, presentYear);
+  const age = Math.max(bounds.hi, answerToYearsAgo(item.answer, presentYear));
   const seedStr = `${puzzleNumber}:${item.id}`;
   const rng = mulberry32(hashString(seedStr));
   const f = logUniform(rng, RANGE_F_MIN, RANGE_F_MAX);

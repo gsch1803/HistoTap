@@ -5,6 +5,7 @@
 import { GAME_NAME, SCORE_VERSION } from "./config.js";
 import {
   answerToYearsAgo,
+  answerYearsAgoBounds,
   displayFormatForYearsAgo,
   precisionFromAnswer,
   snapYearsAgo,
@@ -28,7 +29,7 @@ import {
 } from "./tasteStore.js";
 import {
   multiplierForDifficulty,
-  scoreGuess,
+  scoreGuessBounds,
   snapStepForGuess,
   weightedScore,
 } from "./scoring.js";
@@ -262,7 +263,8 @@ function showRound(items, state, puzzleNumber, presentYear, playerId) {
     initialGuess: prior,
     onLock(guessYearsAgo) {
       const answerYearsAgo = canonicalAnswerYearsAgo(item, presentYear);
-      const baseScore = scoreGuess(guessYearsAgo, answerYearsAgo, {
+      const bounds = answerYearsAgoBounds(item.answer, presentYear);
+      const baseScore = scoreGuessBounds(guessYearsAgo, bounds, {
         era: item.era,
         unit: item.answer.unit,
       });

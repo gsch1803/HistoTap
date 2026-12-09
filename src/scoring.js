@@ -68,6 +68,24 @@ export function scoreGuess(guessYearsAgo, answerYearsAgo, ctxOrSpan = {}) {
 }
 
 /**
+ * Score a guess against a point or inclusive yearsAgo window.
+ * Any guess inside [lo, hi] is exact (100).
+ * @param {number} guessYearsAgo
+ * @param {{ lo: number, hi: number }} bounds
+ * @param {{ unit?: string, era?: string }} [ctx]
+ * @returns {number}
+ */
+export function scoreGuessBounds(guessYearsAgo, bounds, ctx = {}) {
+  const lo = Math.min(bounds.lo, bounds.hi);
+  const hi = Math.max(bounds.lo, bounds.hi);
+  if (guessYearsAgo >= lo && guessYearsAgo <= hi) return 100;
+  const error = guessYearsAgo < lo ? lo - guessYearsAgo : guessYearsAgo - hi;
+  const answerYearsAgo = (lo + hi) / 2;
+  const scale = scaleForContext({ ...ctx, answerYearsAgo });
+  return scoreAbsoluteError(error, scale);
+}
+
+/**
  * Build sorted unique (errorYears, score) anchors from a scale object.
  * @param {{
  *   linearEnd: number,

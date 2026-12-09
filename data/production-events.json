@@ -4546,9 +4546,21 @@
     "event": "Date the Late Bronze Age collapse, when palace states from Greece to the Levant fell.",
     "hint": "",
     "answer": {
-      "amount": 1177,
+      "amount": 1175,
       "unit": "BCE",
-      "label": "~1200–1150 BCE"
+      "minAmount": 1150,
+      "maxAmount": 1200,
+      "label": "~1200–1150 BCE",
+      "range": {
+        "from": {
+          "amount": 1150,
+          "unit": "BCE"
+        },
+        "to": {
+          "amount": 1200,
+          "unit": "BCE"
+        }
+      }
     },
     "era": "ancient_late",
     "difficulty": "hard",
@@ -5157,42 +5169,6 @@
     "fromCandidate": "cand-tetrapods",
     "fromAcceptedId": "prompt-cand-tetrapods",
     "fromEventsId": "evt-tetrapods",
-    "pool": "production"
-  },
-  {
-    "id": "prod-please-go-htrough-and-only-include-the-clarification-if-necessary-to-the",
-    "event": "Date the first crewed Moon landing, when humans first walked on another world.",
-    "hint": "Apollo 11 touchdown, not launch",
-    "answer": {
-      "year": 1969,
-      "era": "CE",
-      "label": "1969 CE",
-      "unit": "CE",
-      "amount": 1969
-    },
-    "era": "recent",
-    "difficulty": "easy",
-    "type": "science_tech",
-    "region": "Global",
-    "emoji": "🚀",
-    "story": "On 20 July 1969, Neil Armstrong and Buzz Aldrin left the lunar module Eagle while Michael Collins orbited above in Columbia. Armstrong's first step and the planted flag became defining images of the Space Race's public climax for a worldwide television audience.",
-    "source": {
-      "title": "Apollo 11 — Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Apollo_11"
-    },
-    "status": "verified",
-    "image": {
-      "src": "media/events/apollo-11.jpg",
-      "alt": "Date the first crewed Moon landing, when humans first walked on another world.",
-      "credit": "Wikipedia — Apollo 11"
-    },
-    "importance": 5,
-    "popularity": 5,
-    "phrasing": "revised",
-    "productionTitle": "Please go htrough and only include the clarification if necessary, to the clarification of the event being dated this is not needed, my game only has 1 year resolution max for guesses so this doesnt make sense: Apollo 11 lands on the Moon",
-    "fromCandidate": "evt-cand3-apollo-11",
-    "fromAcceptedId": "prompt-cand3-apollo-11",
-    "fromEventsId": "apollo-11",
     "pool": "production"
   }
 ]

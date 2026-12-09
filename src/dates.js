@@ -23,11 +23,57 @@ import {
 
 /**
  * Convert an answer { amount, unit } to yearsAgo relative to presentYear.
- * @param {{ amount: number, unit: string }} answer
+ * For ranged answers, returns the midpoint (use answerYearsAgoBounds for scoring).
+ * @param {{ amount: number, unit: string, range?: object, minAmount?: number, maxAmount?: number }} answer
  * @param {number} presentYear
  * @returns {number}
  */
 export function answerToYearsAgo(answer, presentYear) {
+  const bounds = answerYearsAgoBounds(answer, presentYear);
+  return (bounds.lo + bounds.hi) / 2;
+}
+
+/**
+ * Inclusive yearsAgo window for an answer. Point answers have lo === hi.
+ * Supports:
+ *   - answer.range: { from: {amount,unit}, to: {amount,unit} }
+ *   - answer.minAmount / maxAmount with the same unit
+ * @param {{ amount?: number, unit?: string, range?: { from: object, to: object }, minAmount?: number, maxAmount?: number }} answer
+ * @param {number} presentYear
+ * @returns {{ lo: number, hi: number }}
+ */
+export function answerYearsAgoBounds(answer, presentYear) {
+  if (!answer || typeof answer !== "object") {
+    throw new Error("Invalid answer");
+  }
+  if (answer.range?.from && answer.range?.to) {
+    const a = pointAnswerToYearsAgo(answer.range.from, presentYear);
+    const b = pointAnswerToYearsAgo(answer.range.to, presentYear);
+    return { lo: Math.min(a, b), hi: Math.max(a, b) };
+  }
+  if (
+    answer.minAmount != null &&
+    answer.maxAmount != null &&
+    answer.unit &&
+    Number.isFinite(Number(answer.minAmount)) &&
+    Number.isFinite(Number(answer.maxAmount))
+  ) {
+    const a = pointAnswerToYearsAgo(
+      { amount: Number(answer.minAmount), unit: answer.unit },
+      presentYear
+    );
+    const b = pointAnswerToYearsAgo(
+      { amount: Number(answer.maxAmount), unit: answer.unit },
+      presentYear
+    );
+    return { lo: Math.min(a, b), hi: Math.max(a, b) };
+  }
+  const y = pointAnswerToYearsAgo(answer, presentYear);
+  return { lo: y, hi: y };
+}
+
+/** @param {{ amount: number, unit: string }} answer @param {number} presentYear */
+function pointAnswerToYearsAgo(answer, presentYear) {
   const { amount, unit } = answer;
   switch (unit) {
     case "CE":
@@ -40,6 +86,8 @@ export function answerToYearsAgo(answer, presentYear) {
       return amount * 1e6;
     case "bya":
       return amount * 1e9;
+    case "ya":
+      return amount;
     default:
       throw new Error(`Unknown unit: ${unit}`);
   }
@@ -47,11 +95,13 @@ export function answerToYearsAgo(answer, presentYear) {
 
 /**
  * Stated precision of an answer, in years, from how the amount is written.
+ * Ranged answers use 1y so any year in the window is hittable.
  * e.g. 9500 BCE → 100y, 753 BCE → 1y, 36 kya → 1000y, 3.2 mya → 100_000y.
- * @param {{ amount: number, unit: string }} answer
+ * @param {{ amount: number, unit: string, range?: object, minAmount?: number, maxAmount?: number }} answer
  * @returns {number}
  */
 export function precisionFromAnswer(answer) {
+  if (answerHasRange(answer)) return 1;
   const { amount, unit } = answer;
   switch (unit) {
     case "CE":
@@ -75,6 +125,37 @@ export function precisionFromAnswer(answer) {
     default:
       return 1;
   }
+}
+
+/** @param {object} answer */
+export function answerHasRange(answer) {
+  if (!answer || typeof answer !== "object") return false;
+  if (answer.range?.from && answer.range?.to) return true;
+  return (
+    answer.minAmount != null &&
+    answer.maxAmount != null &&
+    Number(answer.minAmount) !== Number(answer.maxAmount)
+  );
+}
+
+/**
+ * Human label for an answer (prefers stored label; formats ranges).
+ * @param {object} answer
+ * @returns {string}
+ */
+export function formatAnswerLabel(answer) {
+  if (!answer) return "";
+  if (answer.label) return String(answer.label);
+  if (answerHasRange(answer) && answer.unit) {
+    const a = answer.range?.from?.amount ?? answer.minAmount;
+    const b = answer.range?.to?.amount ?? answer.maxAmount;
+    const unit = answer.range?.from?.unit || answer.unit;
+    return `${a}\u2013${b} ${unit}`;
+  }
+  if (answer.amount != null && answer.unit) {
+    return `${answer.amount} ${answer.unit}`;
+  }
+  return "";
 }
 
 /** @param {number} amount @param {number} yearsPerUnit */

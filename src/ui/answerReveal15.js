@@ -134,7 +134,9 @@ export function renderReveal(root, opts) {
     onNext,
   } = opts;
 
-  const answerLabel = revealPointLabel(answerYearsAgo, presentYear);
+  const answerLabel =
+    (item.answer && item.answer.label) ||
+    revealPointLabel(answerYearsAgo, presentYear);
   const guessLabel = revealPointLabel(guessYearsAgo, presentYear);
   const errorYears = Math.abs(guessYearsAgo - answerYearsAgo);
   const errorDistance = formatErrorDistance(

@@ -183,6 +183,7 @@ export function buildShareText(puzzleNumber, total, items, guesses) {
  * @param {number} presentYear
  */
 function formatItemAnswer(item, presentYear) {
+  if (item.answer?.label) return String(item.answer.label);
   const raw = answerToYearsAgo(item.answer, presentYear);
   const precision = precisionFromAnswer(item.answer);
   const step = snapStepForGuess(raw, presentYear, precision, raw);
