@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HistoTap — iPhone preview</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bezel: #1a1a1c;
+        --lip: #0b0b0d;
+        --screen: #000;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        font-family: "Segoe UI", system-ui, sans-serif;
+        background:
+          radial-gradient(ellipse at 50% 0%, #2a3140 0%, transparent 55%),
+          #12141a;
+        color: #e8eaef;
+        display: grid;
+        place-items: center;
+        padding: 1.25rem;
+        gap: 1rem;
+      }
+      .toolbar {
+        width: min(100%, 28rem);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem 0.75rem;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+      }
+      .toolbar label {
+        opacity: 0.85;
+      }
+      .toolbar select,
+      .toolbar a {
+        font: inherit;
+        color: inherit;
+      }
+      .toolbar select {
+        background: #1e2430;
+        border: 1px solid #3a4254;
+        border-radius: 0.4rem;
+        padding: 0.35rem 0.5rem;
+      }
+      .toolbar a {
+        color: #9ec1ff;
+      }
+      .hint {
+        width: min(100%, 28rem);
+        text-align: center;
+        font-size: 0.8rem;
+        opacity: 0.7;
+        line-height: 1.35;
+      }
+      .phone {
+        position: relative;
+        background: var(--bezel);
+        border-radius: 2.6rem;
+        padding: 0.72rem;
+        box-shadow:
+          0 0 0 2px #3a3a40,
+          0 18px 50px rgba(0, 0, 0, 0.55);
+      }
+      .phone__notch {
+        position: absolute;
+        top: 0.85rem;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 7.2rem;
+        height: 1.55rem;
+        background: var(--lip);
+        border-radius: 999px;
+        z-index: 2;
+        pointer-events: none;
+      }
+      .phone__screen {
+        width: var(--w, 390px);
+        height: var(--h, 844px);
+        max-width: calc(100vw - 2.5rem);
+        max-height: calc(100dvh - 7rem);
+        background: var(--screen);
+        border-radius: 2rem;
+        overflow: hidden;
+        border: 1px solid #000;
+      }
+      .phone__screen iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #000;
+        display: block;
+      }
+      @media (max-width: 440px) {
+        .phone {
+          border-radius: 0;
+          padding: 0;
+          box-shadow: none;
+          width: 100%;
+        }
+        .phone__notch {
+          display: none;
+        }
+        .phone__screen {
+          width: 100vw;
+          height: 100dvh;
+          max-width: none;
+          max-height: none;
+          border-radius: 0;
+        }
+        body {
+          padding: 0;
+          display: block;
+        }
+        .toolbar,
+        .hint {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toolbar">
+      <label for="device">Device</label>
+      <select id="device" aria-label="Phone size">
+        <option value="390x844" selected>iPhone 14 / 15 (390×844)</option>
+        <option value="393x852">iPhone 14/15 Pro (393×852)</option>
+        <option value="430x932">iPhone 14/15 Plus/Pro Max</option>
+        <option value="375x812">iPhone X / 11 Pro (375×812)</option>
+        <option value="320x568">iPhone SE (320×568)</option>
+      </select>
+      <a id="open-raw" href="./index.html" target="_blank" rel="noopener">Open full page</a>
+    </div>
+    <p class="hint">
+      This mirrors phone <strong>width/height</strong> in an iframe. For the closest match
+      (Safari quirks, fonts, touch), also use Chrome/Edge DevTools → device toolbar → iPhone,
+      or open the live URL on your phone.
+    </p>
+    <div class="phone" id="phone">
+      <div class="phone__notch" aria-hidden="true"></div>
+      <div class="phone__screen" id="screen">
+        <iframe
+          id="frame"
+          title="HistoTap phone preview"
+          src="./index.html"
+          allow="clipboard-write"
+        ></iframe>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var screen = document.getElementById("screen");
+        var select = document.getElementById("device");
+        var params = new URLSearchParams(location.search);
+        var src = params.get("src") || "./index.html";
+        var frame = document.getElementById("frame");
+        frame.src = src;
+        document.getElementById("open-raw").href = src;
+
+        function apply(size) {
+          var parts = String(size).split("x");
+          var w = parts[0] || "390";
+          var h = parts[1] || "844";
+          screen.style.setProperty("--w", w + "px");
+          screen.style.setProperty("--h", h + "px");
+        }
+        if (params.get("size") && select.querySelector('option[value="' + params.get("size") + '"]')) {
+          select.value = params.get("size");
+        }
+        apply(select.value);
+        select.addEventListener("change", function () {
+          apply(select.value);
+          var u = new URL(location.href);
+          u.searchParams.set("size", select.value);
+          history.replaceState(null, "", u);
+        });
+      })();
+    </script>
+  </body>
+</html>
