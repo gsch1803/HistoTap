@@ -52,6 +52,28 @@ export function minTickGapPct() {
 }
 
 /**
+ * One notch finer than a labeled axis step for unlabeled dash marks.
+ * Examples: 100→50, 50→10, 200→100, 500→100, 1000→500, 5000→1000.
+ * @param {number} step
+ * @returns {number}
+ */
+export function finerAxisStep(step) {
+  const s = Math.max(1, Number(step) || 1);
+  const exp = Math.floor(Math.log10(s));
+  const base = 10 ** exp;
+  const mant = s / base;
+  if (mant >= 4.5) return Math.max(1, Math.round(s / 5));
+  return Math.max(1, Math.round(s / 2));
+}
+
+/** Label step used for a track of the given length (years ago). */
+export function axisLabelStep(leftYearsAgo) {
+  return nearestAxisScaleStep(
+    Math.max(1, Number(leftYearsAgo) || 1) / axisSpanDivisor()
+  );
+}
+
+/**
  * Drop labels that sit too close on the track (phone needs more air).
  * Keeps "Today" (yearsAgo ≈ 0) and prefers older ticks when thinning.
  * @param {{ yearsAgo: number, label: string }[]} ticks

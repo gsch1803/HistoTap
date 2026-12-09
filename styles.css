@@ -581,23 +581,57 @@ body {
 
 .slider-ticks {
   position: relative;
-  height: 1.7rem;
-  margin-top: 0.65rem;
+  height: 1.85rem;
+  margin-top: 0.2rem;
   font-family: var(--font-display);
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--ink);
+  overflow: visible;
 }
 
 .slider-tick {
   position: absolute;
   top: 0;
   transform: translateX(-50%);
-  max-width: 5.75rem;
+  max-width: none;
+  width: max-content;
   text-align: center;
   white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  overflow: visible;
+  line-height: 1.15;
+}
+
+.slider-tick-dash {
+  display: block;
+  width: 0;
+  height: 0.62rem;
+  /* Reach up so the dash meets the bottom of the selection track */
+  margin: -0.42rem auto 0.12rem;
+  border-left: 2px dashed currentColor;
+  opacity: 0.85;
+}
+
+.slider-tick--minor {
+  z-index: 0;
+  pointer-events: none;
+  color: color-mix(in srgb, var(--ink) 55%, var(--muted));
+}
+
+.slider-tick--minor .slider-tick-dash {
+  height: 0.34rem;
+  margin-top: -0.28rem;
+  margin-bottom: 0;
+  border-left-width: 1px;
+  opacity: 0.7;
+}
+
+.slider-tick--major {
+  z-index: 1;
+}
+
+.slider-tick-label {
+  display: block;
 }
 
 .slider-tick.is-start {
@@ -605,9 +639,19 @@ body {
   text-align: left;
 }
 
+.slider-tick.is-start .slider-tick-dash {
+  margin-left: 0;
+  margin-right: auto;
+}
+
 .slider-tick.is-end {
   transform: translateX(-100%);
   text-align: right;
+}
+
+.slider-tick.is-end .slider-tick-dash {
+  margin-left: auto;
+  margin-right: 0;
 }
 
 .slider-live {

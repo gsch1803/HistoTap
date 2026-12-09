@@ -14,4 +14,6 @@ export {
   minTickGapPct,
   thinTicksByMinGap,
   nearestAxisScaleStep,
+  finerAxisStep,
+  axisLabelStep,
 } from "./axisScale3.js";
