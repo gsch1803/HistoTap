@@ -336,6 +336,17 @@ body {
   padding-bottom: 0.35rem;
 }
 
+/* Reveal Next button is in-flow (not fixed like Lock in) — use the full height. */
+#app:has(.screen-reveal) {
+  padding-bottom: calc(0.4rem + env(safe-area-inset-bottom, 0px));
+}
+
+.screen-reveal {
+  height: 100%;
+  max-height: 100%;
+  padding-bottom: calc(0.25rem + env(safe-area-inset-bottom, 0px));
+}
+
 .screen {
   display: flex;
   flex-direction: column;
