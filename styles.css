@@ -328,20 +328,7 @@ body.is-start .site-header {
   }
 }
 
-/* White pixel halo used on cover brand / tag / pitch */
-.start-pixel-glow {
-  text-shadow:
-    2px 0 0 rgba(255, 255, 255, 0.92),
-    -2px 0 0 rgba(255, 255, 255, 0.92),
-    0 2px 0 rgba(255, 255, 255, 0.92),
-    0 -2px 0 rgba(255, 255, 255, 0.92),
-    2px 2px 0 rgba(255, 255, 255, 0.78),
-    -2px 2px 0 rgba(255, 255, 255, 0.78),
-    2px -2px 0 rgba(255, 255, 255, 0.78),
-    -2px -2px 0 rgba(255, 255, 255, 0.78),
-    0 0 10px rgba(255, 255, 255, 0.55);
-}
-
+/* Same outline as the in-game header brand / tagline over the city art */
 .start-brand {
   font-family: var(--font-display);
   font-weight: 400;
@@ -350,21 +337,13 @@ body.is-start .site-header {
   line-height: 0.92;
   margin: 0;
   text-align: center;
-  -webkit-text-stroke: 0.55px currentColor;
+  -webkit-text-stroke: 0.45px currentColor;
   text-shadow:
-    1.5px 0 0 currentColor,
-    -1.5px 0 0 currentColor,
+    1px 0 0 currentColor,
+    -1px 0 0 currentColor,
     0 1px 0 currentColor,
     0 -1px 0 currentColor,
-    2px 0 0 rgba(255, 255, 255, 0.9),
-    -2px 0 0 rgba(255, 255, 255, 0.9),
-    0 2px 0 rgba(255, 255, 255, 0.9),
-    0 -2px 0 rgba(255, 255, 255, 0.9),
-    2px 2px 0 rgba(255, 255, 255, 0.75),
-    -2px 2px 0 rgba(255, 255, 255, 0.75),
-    2px -2px 0 rgba(255, 255, 255, 0.75),
-    -2px -2px 0 rgba(255, 255, 255, 0.75),
-    0 0 12px rgba(255, 255, 255, 0.5);
+    0 1px 2px rgba(255, 255, 255, 0.55);
   animation: start-brand-in 0.85s ease-out both;
 }
 
@@ -388,16 +367,13 @@ body.is-start .site-header {
   line-height: 1.2;
   text-align: center;
   text-wrap: balance;
+  -webkit-text-stroke: 0.45px currentColor;
   text-shadow:
-    2px 0 0 rgba(255, 255, 255, 0.92),
-    -2px 0 0 rgba(255, 255, 255, 0.92),
-    0 2px 0 rgba(255, 255, 255, 0.92),
-    0 -2px 0 rgba(255, 255, 255, 0.92),
-    2px 2px 0 rgba(255, 255, 255, 0.78),
-    -2px 2px 0 rgba(255, 255, 255, 0.78),
-    2px -2px 0 rgba(255, 255, 255, 0.78),
-    -2px -2px 0 rgba(255, 255, 255, 0.78),
-    0 0 10px rgba(255, 255, 255, 0.55);
+    1px 0 0 currentColor,
+    -1px 0 0 currentColor,
+    0 1px 0 currentColor,
+    0 -1px 0 currentColor,
+    0 1px 2px rgba(255, 255, 255, 0.65);
 }
 
 .start-tag__line {
@@ -413,16 +389,13 @@ body.is-start .site-header {
   text-align: center;
   text-wrap: balance;
   color: var(--ink);
+  -webkit-text-stroke: 0.45px currentColor;
   text-shadow:
-    2px 0 0 rgba(255, 255, 255, 0.92),
-    -2px 0 0 rgba(255, 255, 255, 0.92),
-    0 2px 0 rgba(255, 255, 255, 0.92),
-    0 -2px 0 rgba(255, 255, 255, 0.92),
-    2px 2px 0 rgba(255, 255, 255, 0.78),
-    -2px 2px 0 rgba(255, 255, 255, 0.78),
-    2px -2px 0 rgba(255, 255, 255, 0.78),
-    -2px -2px 0 rgba(255, 255, 255, 0.78),
-    0 0 10px rgba(255, 255, 255, 0.55);
+    1px 0 0 currentColor,
+    -1px 0 0 currentColor,
+    0 1px 0 currentColor,
+    0 -1px 0 currentColor,
+    0 1px 2px rgba(255, 255, 255, 0.65);
 }
 
 .start-actions {
@@ -1601,7 +1574,7 @@ body.is-start .site-header {
 
 .results-event {
   font-family: var(--font-pixel);
-  font-size: clamp(1.15rem, 3.4vw, 1.4rem);
+  font-size: clamp(1.35rem, 4.2vw, 1.7rem);
   line-height: 1.2;
   letter-spacing: 0.02em;
   width: 100%;
@@ -1631,7 +1604,7 @@ body.is-start .site-header {
 .results-diff {
   display: inline;
   font-family: var(--font-display);
-  font-size: clamp(1.05rem, 3.2vw, 1.3rem);
+  font-size: clamp(1.35rem, 4.2vw, 1.7rem);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin: 0;

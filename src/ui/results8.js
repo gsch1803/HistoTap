@@ -75,8 +75,8 @@ export function renderResults(root, opts) {
     const mult = g?.multiplier ?? multiplierForDifficulty(item.difficulty);
     const base = resolveBaseScore(g, mult);
     const tile = tileForScore(base);
-    const scoreLabel =
-      mult > 1 ? `${tile} ${base} (×${mult})` : `${tile} ${base}`;
+    // Multiplier already shown via difficulty on the left — score is points only.
+    const scoreLabel = `${tile} ${base}`;
     const answerLabel = formatItemAnswer(item, presentYear);
     const guessLabel = formatYearsLabel(g?.guessYearsAgo, presentYear);
     const sourceUrl = item.source?.url || "";
