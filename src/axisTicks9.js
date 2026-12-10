@@ -621,17 +621,113 @@ export function labelsCollide(labels, opts) {
 }
 
 /**
+ * Plan labels inside an already-resolved left edge (display path).
+ * Never expands left — getRange owns expansion/resampling.
+ * @param {object} opts
+ */
+export function planAxisForFixedWindow(opts) {
+  const leftYa = Math.max(0, Number(opts.leftYa ?? opts.sampledLeftYa) || 0);
+  const rightYa = Math.max(0, Number(opts.rightYa) || 0);
+  const presentYear = Number(opts.presentYear) || 2026;
+  const trackWidthPx = Math.max(120, Number(opts.trackWidthPx) || 360);
+  const font = opts.font || AXIS_LABEL_FONT;
+  const padPx = opts.padPx ?? LABEL_PAD_PX;
+  const reserved = opts.reserved || [];
+
+  const span0 = Math.max(1, leftYa - rightYa);
+  let step = Math.max(1, niceStepNear(span0 / TARGET_DIVISOR));
+
+  const collideOpts = {
+    leftYa,
+    rightYa,
+    trackWidthPx,
+    font,
+    padPx,
+    reserved,
+  };
+
+  const tryFixed = (stepUse, anchor) => {
+    const labels = tagEdges(
+      buildLabels({
+        leftYa,
+        rightYa,
+        presentYear,
+        step: stepUse,
+        anchor,
+      }).filter((t) => t.yearsAgo <= leftYa + 1e-6 && t.yearsAgo >= rightYa - 1e-9),
+      leftYa,
+      rightYa
+    );
+    return {
+      labels,
+      stepUse,
+      collided: labelsCollide(labels, collideOpts),
+    };
+  };
+
+  // Pass 1: Today-anchored at span/5.
+  {
+    const draft = tryFixed(step, "today");
+    if (draft.labels.length >= MIN_LABEL_COUNT && !draft.collided) {
+      return {
+        leftYa,
+        rightYa,
+        labels: draft.labels,
+        labelStep: step,
+        needsResample: false,
+      };
+    }
+  }
+
+  // Pass 2+: coarser steps, still locked to this left edge.
+  let guard = 0;
+  let last = null;
+  while (guard++ < 16) {
+    const bigger = nextNiceStep(step);
+    if (!(bigger > step)) break;
+    if (bigger * 2 > span0 * 2.5) break;
+    step = bigger;
+    const draft = tryFixed(step, "left");
+    last = draft;
+    if (draft.labels.length >= MIN_LABEL_COUNT && !draft.collided) {
+      return {
+        leftYa,
+        rightYa,
+        labels: draft.labels,
+        labelStep: step,
+        needsResample: false,
+      };
+    }
+  }
+
+  const fallback = last || tryFixed(step, "left");
+  const labels =
+    fallback.labels.length >= MIN_LABEL_COUNT
+      ? forceFitLabels(fallback.labels, collideOpts)
+      : forceFitLabels(
+          tryFixed(Math.max(1, niceStepNear(span0 / TARGET_DIVISOR)), "left")
+            .labels,
+          collideOpts
+        );
+  return {
+    leftYa,
+    rightYa,
+    labels,
+    labelStep: fallback.stepUse || step,
+    needsResample: true,
+  };
+}
+
+/**
  * Full marks (labels + minors) for a resolved window.
+ * Uses the fixed-window planner so display never re-expands past getRange's left.
  * @param {object} opts
  * @returns {{ marks: AxisMark[], labelStep: number, minorStep: number, leftYa: number, needsResample: boolean }}
  */
 export function buildTimelineAxisMarks(opts) {
-  const sampledLeftYa = Math.max(
-    0,
-    Number(opts.leftYa ?? opts.sampledLeftYa) || 0
-  );
-  const plan = planAxisFromSampledLeft({
-    sampledLeftYa,
+  const leftYa = Math.max(0, Number(opts.leftYa ?? opts.sampledLeftYa) || 0);
+  const plan = planAxisForFixedWindow({
+    leftYa,
     rightYa: opts.rightYa,
     presentYear: opts.presentYear,
     trackWidthPx: opts.trackWidthPx,
@@ -656,6 +752,7 @@ export function buildTimelineAxisMarks(opts) {
       minorStep,
     });
     for (const ya of minors) {
+      if (ya > plan.leftYa + 1e-6 || ya < plan.rightYa - 1e-9) continue;
       if (
         plan.labels.some(
           (t) => Math.abs(t.yearsAgo - ya) < Math.max(1, minorStep * 0.2)

@@ -610,9 +610,9 @@ body {
 }
 
 .slider-track {
-  /* Above .slider-ticks so the handle overlaps hashes/labels while scrubbing. */
+  /* Below tick hashes so dashes can hang into the bar; handle layer stacks above. */
   position: relative;
-  z-index: 3;
+  z-index: 1;
   height: clamp(3.1rem, 7.8vh, 4rem);
   border-radius: var(--radius);
   background: var(--track);
@@ -674,9 +674,29 @@ body {
   height: 1.7rem;
   margin-top: 0;
   margin-bottom: 0;
-  /* Below the track/handle stacking context so the scrubber overlaps ticks. */
+  /* Above the track so hanging dashes paint over the bar. */
   position: relative;
-  z-index: 1;
+  z-index: 3;
+}
+
+/* Handle lives outside the track stacking context so it can sit above ticks. */
+.slider-handle-layer {
+  position: absolute;
+  left: 1.4rem;
+  right: 1.4rem;
+  bottom: 0;
+  height: clamp(3.1rem, 7.8vh, 4rem);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.slider-handle-layer .slider-handle {
+  pointer-events: auto;
+}
+
+.reveal-zoom__slider.slider-main-wrap > .slider-handle-layer {
+  left: 1.05rem;
+  right: 1.05rem;
 }
 
 .slider-tick {

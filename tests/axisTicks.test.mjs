@@ -72,6 +72,33 @@ describe("planAxisFromSampledLeft (user algorithm)", () => {
     assert.ok(marks.some((m) => m.minor), "expected intermediate minor hashes");
   });
 
+  it("display marks stay inside a resolved Confucius-like left (no re-expand)", () => {
+    // getRange may snap sample ~4971 → left 6025 (4000BC). Display must not
+    // replan into 10,000BC|5000BC|Today off the left edge.
+    const leftYa = 6025;
+    const { marks, leftYa: plannedLeft } = buildTimelineAxisMarks({
+      leftYa,
+      rightYa: 0,
+      presentYear: PRESENT,
+      trackWidthPx: 360,
+    });
+    assert.equal(plannedLeft, leftYa);
+    const labeled = marks.filter((m) => !m.minor && m.label);
+    assert.ok(labeled.length >= MIN_LABEL_COUNT, labeled.map((t) => t.label).join("|"));
+    assert.ok(marks.every((m) => m.yearsAgo <= leftYa + 1e-6));
+    const start = labeled.find((t) => t.edge === "start") || labeled[0];
+    assert.ok(
+      Math.abs(start.yearsAgo - leftYa) < 1,
+      `left label ${start.label}@${start.yearsAgo} not on left edge ${leftYa}`
+    );
+    assert.ok(labeled.some((t) => t.label === "Today"));
+    assert.ok(
+      labeled.some((t) => t.label !== "Today" && t.edge !== "start"),
+      "expected at least one intermediate label"
+    );
+    assert.ok(marks.some((m) => m.minor), "expected minor hashes");
+  });
+
   it("never accepts a 2-label modern axis like 1000|Today", () => {
     for (const left of [PRESENT - 1000, PRESENT - 1500, PRESENT - 1800, 500]) {
       const plan = planAxisFromSampledLeft({

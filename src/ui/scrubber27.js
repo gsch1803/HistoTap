@@ -122,7 +122,11 @@ export function createSlider(container, opts) {
   const mainFill = el("div", "slider-fill");
   const mainHandle = el("div", "slider-handle");
   mainHandle.setAttribute("aria-hidden", "true");
-  mainTrack.append(mainFill, mainHandle);
+  // Fill stays in the track; handle is a sibling layer so it can stack above
+  // hanging tick hashes without burying those hashes under the track paint.
+  mainTrack.append(mainFill);
+  const handleLayer = el("div", "slider-handle-layer");
+  handleLayer.append(mainHandle);
 
   const tickRow = el("div", "slider-ticks");
   tickRow.classList.add("slider-ticks--above");
@@ -166,8 +170,8 @@ export function createSlider(container, opts) {
 
   const live = el("p", "slider-live");
   live.setAttribute("aria-live", "polite");
-  // Play layout: year readout, then ticks/labels, then track (ticks hang into the bar).
-  mainWrap.append(live, tickRow, mainTrack);
+  // Play layout: year readout, then ticks/labels, then track; handle layer on top.
+  mainWrap.append(live, tickRow, mainTrack, handleLayer);
   container.append(mainWrap);
   rebuildAxisMarks();
 
