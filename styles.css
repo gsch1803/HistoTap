@@ -107,6 +107,20 @@ html[data-era="recent"] {
   --handle: #1a2430;
 }
 
+/* Exact hit — whole reveal page goes green */
+html[data-era="exact"] {
+  --bg: #e7f2e4;
+  --bg-accent: #d0e4c8;
+  --ink: #1a2a18;
+  --muted: #4d6550;
+  --line: #a8c09c;
+  --accent: #2f8a45;
+  --accent-ink: #f3faf4;
+  --track: #b9d0b0;
+  --fill: #2f8a45;
+  --handle: #1a2a18;
+}
+
 @media (prefers-color-scheme: dark) {
   html[data-era="prehistory"] {
     --bg: #121a14;
@@ -171,6 +185,19 @@ html[data-era="recent"] {
     --track: #243040;
     --fill: #6aa0d0;
     --handle: #e6eef4;
+  }
+
+  html[data-era="exact"] {
+    --bg: #121a14;
+    --bg-accent: #1c2a1e;
+    --ink: #e4f0e4;
+    --muted: #92a894;
+    --line: #314636;
+    --accent: #6fcf8a;
+    --accent-ink: #0c1a10;
+    --track: #243328;
+    --fill: #6fcf8a;
+    --handle: #e4f0e4;
   }
 }
 
@@ -456,7 +483,8 @@ body.is-start .site-header {
 }
 
 .start-cta {
-  width: 100%;
+  width: 88%;
+  max-width: 20rem;
   animation: start-cta-breathe 2.8s ease-in-out infinite;
   transform-origin: center;
 }
@@ -491,7 +519,7 @@ body.is-start .site-header {
   max-width: 100%;
   min-height: 0;
   padding: 0.22rem 0.8rem;
-  font-size: 0.72em;
+  font-size: 0.62em;
   line-height: 1.1;
   white-space: nowrap;
   background: color-mix(in srgb, var(--bg) 55%, var(--bg-accent) 45%);
@@ -694,8 +722,9 @@ body.is-start .site-header {
 .reveal-image {
   display: block;
   width: 100%;
-  max-height: min(28vh, 16rem);
-  object-fit: cover;
+  height: auto;
+  max-height: min(55vh, 28rem);
+  object-fit: contain;
   object-position: center;
   border-radius: var(--radius);
   border: var(--pixel-border);
@@ -1069,13 +1098,7 @@ body.is-start .site-header {
 }
 
 .slider-live__digits {
-  /* Soft white pixel outline on digits only (units/era stay plain). */
-  text-shadow:
-    1px 0 0 rgba(255, 255, 255, 0.75),
-    -1px 0 0 rgba(255, 255, 255, 0.75),
-    0 1px 0 rgba(255, 255, 255, 0.75),
-    0 -1px 0 rgba(255, 255, 255, 0.75),
-    0 0 6px rgba(255, 255, 255, 0.3);
+  text-shadow: none;
 }
 
 .slider-live__era {

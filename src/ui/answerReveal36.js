@@ -159,6 +159,7 @@ function tileCssColor(baseScore) {
 }
 
 import { ERROR_ANECDOTES } from "../errorAnecdotes.js";
+import { applyEraTheme } from "../theme.js";
 import { attachRevealTutorialCoach } from "./tutorialCoach.js";
 
 /**
@@ -233,10 +234,14 @@ export function renderReveal(root, opts) {
     ? "Not even a calendar page between you and the truth."
     : errorComparisonQuip(errorYears);
 
+  // Exact hits: whole page uses the green "exact" theme (not the era palette).
+  applyEraTheme(exactHit ? "exact" : item.era);
+
   root.innerHTML = "";
   const screen = document.createElement("section");
   screen.className = "screen screen-reveal";
   if (tutorial) screen.classList.add("is-tutorial");
+  if (exactHit) screen.classList.add("is-exact-hit");
 
   const header = document.createElement("header");
   header.className = "round-header";
