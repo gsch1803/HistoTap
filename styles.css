@@ -426,6 +426,11 @@ body {
   white-space: nowrap;
 }
 
+.round-label__k + .round-label__v,
+.round-label__diff-name + .round-label__diff-mult {
+  margin-left: 0.08em;
+}
+
 .round-label__sep {
   display: inline-block;
   margin: 0 0.18em;
@@ -519,8 +524,8 @@ body {
 
 .screen-reveal .reveal-event,
 .screen-round .round-event {
-  /* Negative top offsets the lowered round-label so the prompt stays put. */
-  margin: -0.6rem 0 0.1rem;
+  /* Nudge prompt slightly down from the round-header line. */
+  margin: -0.28rem 0 0.1rem;
   max-height: none;
   overflow: visible;
   display: block;
@@ -756,16 +761,30 @@ body {
   white-space: nowrap;
 }
 
+/* Deep time: number on its own line, unit below (slightly larger than before). */
+.slider-live:has(.slider-live__unit) {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.06em;
+  white-space: normal;
+  line-height: 1;
+}
+
 .slider-live__num {
+  display: block;
   white-space: nowrap;
+  line-height: 1;
 }
 
 .slider-live__unit {
-  font-size: 0.4em;
+  display: block;
+  font-size: 0.52em;
   letter-spacing: 0.03em;
   white-space: nowrap;
-  margin-left: 0.18em;
-  vertical-align: 0.12em;
+  margin-left: 0;
+  line-height: 1.1;
 }
 
 .slider-track.is-scrubbing {
@@ -816,6 +835,14 @@ body {
 .results-footer .results-replay {
   margin: 0;
   width: 100%;
+}
+
+.results-footer .results-replay {
+  font-size: clamp(1.25rem, 4vh, 1.7rem);
+  letter-spacing: 0.04em;
+  min-height: clamp(2.75rem, 7vh, 3.4rem);
+  padding: 0.65rem 1rem;
+  white-space: nowrap;
 }
 
 .btn-lock {

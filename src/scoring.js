@@ -351,7 +351,24 @@ export function difficultyLabel(difficulty) {
   const name = key.charAt(0).toUpperCase() + key.slice(1);
   const mult = multiplierForDifficulty(key);
   if (mult <= 1) return name;
-  return `${name} (${mult}×)`;
+  // Hair space keeps the multiplier tight against the difficulty word.
+  return `${name}\u200A(${mult}×)`;
+}
+
+/**
+ * Structured difficulty bits for compact round-header markup.
+ * @param {string} [difficulty]
+ * @returns {{ name: string, multLabel: string | null }}
+ */
+export function difficultyParts(difficulty) {
+  const key = difficulty || "easy";
+  if (key === "unrated") return { name: "Unrated", multLabel: null };
+  const name = key.charAt(0).toUpperCase() + key.slice(1);
+  const mult = multiplierForDifficulty(key);
+  return {
+    name,
+    multLabel: mult > 1 ? `(${mult}×)` : null,
+  };
 }
 
 /**

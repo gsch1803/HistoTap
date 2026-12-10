@@ -49,9 +49,9 @@ import {
   whenBackgroundReady,
 } from "./climatePlates.js";
 import { applyEraTheme } from "./theme.js";
-import { renderReveal } from "./ui/answerReveal28.js";
-import { renderResults } from "./ui/results7.js";
-import { renderRound } from "./ui/playRound12.js";
+import { renderReveal } from "./ui/answerReveal29.js";
+import { renderResults } from "./ui/results8.js";
+import { renderRound } from "./ui/playRound13.js";
 
 const params = new URLSearchParams(location.search);
 

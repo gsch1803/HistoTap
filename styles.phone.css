@@ -213,7 +213,7 @@
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    margin-top: -0.6rem;
+    margin-top: -0.28rem;
     padding-top: 0;
     max-height: none;
     -webkit-line-clamp: unset;
@@ -222,7 +222,7 @@
   }
 
   .screen-reveal .reveal-event {
-    margin-top: -0.6rem;
+    margin-top: -0.28rem;
     margin-bottom: 0.35rem;
   }
 
