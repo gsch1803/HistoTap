@@ -289,10 +289,10 @@ body {
   font-family: var(--font-display);
   /* VT323 is single-weight — faux-bold via stroke + shadow */
   font-weight: 400;
-  font-size: clamp(2.85rem, 9vh, 4rem);
+  font-size: clamp(3.15rem, 9.8vh, 4.35rem);
   letter-spacing: 0.05em;
   line-height: 0.95;
-  margin: 0;
+  margin: 0.2rem 0 0;
   -webkit-text-stroke: 0.6px currentColor;
   text-shadow:
     1.5px 0 0 currentColor,
@@ -770,6 +770,7 @@ body {
   justify-content: center;
   gap: 0;
   line-height: 1;
+  width: 100%;
 }
 
 .slider-live__num {
@@ -780,13 +781,16 @@ body {
 
 .slider-live__unit {
   display: block;
-  /* Larger than 0.52em, but absolute clamp so long units fit phone widths. */
-  font-size: clamp(1.15rem, 5.2vw, 1.95rem);
+  /* Font size set in JS to fill available width (capped vs number size). */
+  font-size: 1.6rem;
   letter-spacing: 0.02em;
   white-space: nowrap;
   margin: 0;
   line-height: 1.05;
   max-width: 100%;
+  width: 100%;
+  text-align: center;
+  box-sizing: border-box;
 }
 
 .slider-track.is-scrubbing {

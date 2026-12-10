@@ -126,8 +126,8 @@
   }
 
   .brand {
-    font-size: clamp(2.85rem, 10.5vw, 3.55rem);
-    margin-top: 0.15rem;
+    font-size: clamp(3.1rem, 11.5vw, 3.85rem);
+    margin-top: 0.28rem;
     flex: 0 0 auto;
     max-width: calc(100% - min(50vw, 13.2rem) - 0.75rem);
     -webkit-text-stroke: 0.45px currentColor;
