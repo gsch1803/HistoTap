@@ -196,17 +196,26 @@ export function attachRoundTutorialCoach(screen, opts) {
  *   (call before appending the zoom timeline so the tip sits above it)
  */
 export function attachRevealTutorialCoach(screen, anchorEl) {
+  const wrap = document.createElement("div");
+  wrap.className = "tutorial-reveal-coach-wrap";
+
   const box = document.createElement("div");
   box.className = "tutorial-reveal-coach";
   box.innerHTML =
     `<p class="tutorial-reveal-coach__title">GOOD JOB!</p>` +
-    `<p class="tutorial-reveal-coach__body">Scroll to learn about this event and move to the next one.</p>` +
-    `<span class="tutorial-reveal-coach__arrow" aria-hidden="true">↓</span>`;
+    `<p class="tutorial-reveal-coach__body">Scroll to learn about this event and move to the next one.</p>`;
+
+  const arrow = document.createElement("span");
+  arrow.className = "tutorial-reveal-coach__arrow";
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = "↓";
+
+  wrap.append(box, arrow);
 
   if (anchorEl?.parentNode) {
-    anchorEl.insertAdjacentElement("afterend", box);
+    anchorEl.insertAdjacentElement("afterend", wrap);
   } else {
-    screen.append(box);
+    screen.append(wrap);
   }
 
   const scrollRoots = new Set();
@@ -228,10 +237,10 @@ export function attachRevealTutorialCoach(screen, anchorEl) {
     }
 
     if (scrolled > 72) {
-      box.classList.add("is-faded");
+      wrap.classList.add("is-faded");
     }
     if (rect.bottom < 40 && scrolled > 8) {
-      box.classList.add("is-gone");
+      wrap.classList.add("is-gone");
     }
   };
 
@@ -246,7 +255,7 @@ export function attachRevealTutorialCoach(screen, anchorEl) {
       for (const root of scrollRoots) {
         root.removeEventListener("scroll", onScroll);
       }
-      box.remove();
+      wrap.remove();
     },
   };
 }

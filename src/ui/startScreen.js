@@ -67,13 +67,66 @@ export function renderStartScreen(root, opts) {
   screen.append(top, bottom);
   root.append(screen);
 
+  const stopWave = attachRandomBrandWave(brand);
+
   todayBtn.addEventListener("click", () => onToday());
   randomBtn.addEventListener("click", () => onRandom());
 
   return {
     destroy() {
+      stopWave();
       root.innerHTML = "";
     },
+  };
+}
+
+/**
+ * Trigger a short letter-wave on a random 2–8s cadence.
+ * @param {HTMLElement} brand
+ */
+function attachRandomBrandWave(brand) {
+  const chars = [...brand.querySelectorAll(".start-brand__ch")];
+  if (!chars.length) return () => {};
+
+  const reduced =
+    typeof matchMedia === "function" &&
+    matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) return () => {};
+
+  let waitTimer = 0;
+  let clearTimer = 0;
+  let stopped = false;
+
+  function waveOnce() {
+    for (const ch of chars) {
+      ch.classList.remove("is-waving");
+    }
+    // Force reflow so re-adding the class restarts the animation.
+    void brand.offsetWidth;
+    for (const ch of chars) {
+      ch.classList.add("is-waving");
+    }
+    clearTimer = window.setTimeout(() => {
+      for (const ch of chars) ch.classList.remove("is-waving");
+    }, 750);
+  }
+
+  function scheduleNext() {
+    if (stopped) return;
+    const waitMs = 2000 + Math.random() * 6000; // 2–8 seconds
+    waitTimer = window.setTimeout(() => {
+      if (stopped) return;
+      waveOnce();
+      scheduleNext();
+    }, waitMs);
+  }
+
+  scheduleNext();
+
+  return () => {
+    stopped = true;
+    window.clearTimeout(waitTimer);
+    window.clearTimeout(clearTimer);
   };
 }
 

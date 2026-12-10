@@ -204,7 +204,7 @@
 
   .screen-round .round-label,
   .screen-reveal .round-label {
-    margin-top: 1.05rem;
+    margin-top: 0.55rem;
     letter-spacing: 0.02em;
   }
 
@@ -213,7 +213,7 @@
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    margin-top: -0.28rem;
+    margin-top: -0.55rem;
     padding-top: 0;
     max-height: none;
     -webkit-line-clamp: unset;
@@ -222,7 +222,7 @@
   }
 
   .screen-reveal .reveal-event {
-    margin-top: -0.28rem;
+    margin-top: -0.55rem;
     margin-bottom: 0.35rem;
   }
 
