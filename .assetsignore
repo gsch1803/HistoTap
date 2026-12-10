@@ -38,3 +38,7 @@ data/prompt-taste-profile.json
 .assetsignore
 wrangler.jsonc
 README.md
+
+# Compress scratch files
+**/*.tmp.jpeg
+**/*.tmp.jpg

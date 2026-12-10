@@ -1,5 +1,5 @@
 {
-  "cacheTag": "20261210w",
+  "cacheTag": "20261211t",
   "fadeYearsRecent": 40,
   "fadeYearsAntiquity": 100,
   "fadeFracPaleo": 0.025,
@@ -7,7 +7,7 @@
   "fadeYaMax": 2000000,
   "fadeYaMaxGlacial": 5000,
   "fadeFracGlacial": 0.01,
-  "comment": "Ordered present to past. Pleistocene iceAge/eemian cycles; deep time: carboniferous, devonían, proterozoic, archean, lateHadean (also used for anything older).",
+  "comment": "Ordered present to past. Includes artDeco/renaissance and deep Hadean\u2192accretion\u2192emptySpace. Pleistocene iceAge/eemian cycles.",
   "bands": [
     {
       "id": "city",
@@ -17,10 +17,24 @@
       }
     },
     {
+      "id": "artDeco",
+      "file": "artdeco.jpeg",
+      "olderEdge": {
+        "calendarYear": 1920
+      }
+    },
+    {
       "id": "industrial",
       "file": "industrial.jpeg",
       "olderEdge": {
         "calendarYear": 1800
+      }
+    },
+    {
+      "id": "renaissance",
+      "file": "renaissance.jpeg",
+      "olderEdge": {
+        "calendarYear": 1400
       }
     },
     {
@@ -872,7 +886,28 @@
     },
     {
       "id": "lateHadean",
-      "file": "latehadean.jpeg",
+      "file": "latehadean2.jpeg",
+      "olderEdge": {
+        "yearsAgo": 4100000000
+      }
+    },
+    {
+      "id": "hadean",
+      "file": "hadean.jpeg",
+      "olderEdge": {
+        "yearsAgo": 4500000000
+      }
+    },
+    {
+      "id": "accretion",
+      "file": "accretion.jpeg",
+      "olderEdge": {
+        "yearsAgo": 4600000000
+      }
+    },
+    {
+      "id": "emptySpace",
+      "file": "emptyspace.jpeg",
       "olderEdge": null
     }
   ]
