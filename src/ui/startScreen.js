@@ -18,12 +18,19 @@ export function renderStartScreen(root, opts) {
   const screen = document.createElement("section");
   screen.className = "screen screen-start";
 
-  const hero = document.createElement("div");
-  hero.className = "start-hero";
+  const top = document.createElement("div");
+  top.className = "start-top";
 
   const brand = document.createElement("h1");
   brand.className = "start-brand";
-  brand.textContent = GAME_NAME;
+  brand.setAttribute("aria-label", GAME_NAME);
+  // Per-letter spans drive the periodic wave animation.
+  brand.innerHTML = [...String(GAME_NAME)]
+    .map((ch, i) => {
+      const safe = ch === " " ? "&nbsp;" : escapeHtml(ch);
+      return `<span class="start-brand__ch" style="--i:${i}">${safe}</span>`;
+    })
+    .join("");
 
   const tag = document.createElement("p");
   tag.className = "start-tag";
@@ -31,6 +38,11 @@ export function renderStartScreen(root, opts) {
     '<span class="start-tag__line">Build an understanding</span> ' +
     '<span class="start-tag__line">of history, one</span> ' +
     '<span class="start-tag__line">day at a time</span>';
+
+  top.append(brand, tag);
+
+  const bottom = document.createElement("div");
+  bottom.className = "start-bottom";
 
   const pitch = document.createElement("p");
   pitch.className = "start-pitch";
@@ -51,8 +63,8 @@ export function renderStartScreen(root, opts) {
   randomBtn.textContent = "Random game";
 
   actions.append(todayBtn, randomBtn);
-  hero.append(brand, tag, pitch, actions);
-  screen.append(hero);
+  bottom.append(pitch, actions);
+  screen.append(top, bottom);
   root.append(screen);
 
   todayBtn.addEventListener("click", () => onToday());
@@ -63,4 +75,12 @@ export function renderStartScreen(root, opts) {
       root.innerHTML = "";
     },
   };
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }

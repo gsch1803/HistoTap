@@ -302,11 +302,12 @@ body.is-start .site-header {
   min-height: 0;
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
+  justify-content: space-between;
   padding: clamp(1.1rem, 4.5vh, 2.4rem) 0 1.25rem;
 }
 
-.start-hero {
+.start-top,
+.start-bottom {
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -315,6 +316,12 @@ body.is-start .site-header {
   width: 100%;
   margin: 0 auto;
   animation: start-rise 0.7s ease-out both;
+}
+
+.start-bottom {
+  margin-top: auto;
+  padding-bottom: 0.15rem;
+  animation-delay: 0.08s;
 }
 
 @keyframes start-rise {
@@ -328,7 +335,6 @@ body.is-start .site-header {
   }
 }
 
-/* Same outline as the in-game header brand / tagline over the city art */
 .start-brand {
   font-family: var(--font-display);
   font-weight: 400;
@@ -337,14 +343,33 @@ body.is-start .site-header {
   line-height: 0.92;
   margin: 0;
   text-align: center;
-  -webkit-text-stroke: 0.45px currentColor;
+  -webkit-text-stroke: 0.55px currentColor;
+  /* Strong white pixel outline + ink stroke for city-art contrast */
   text-shadow:
-    1px 0 0 currentColor,
-    -1px 0 0 currentColor,
+    1.5px 0 0 currentColor,
+    -1.5px 0 0 currentColor,
     0 1px 0 currentColor,
     0 -1px 0 currentColor,
-    0 1px 2px rgba(255, 255, 255, 0.55);
+    3px 0 0 rgba(255, 255, 255, 0.98),
+    -3px 0 0 rgba(255, 255, 255, 0.98),
+    0 3px 0 rgba(255, 255, 255, 0.98),
+    0 -3px 0 rgba(255, 255, 255, 0.98),
+    3px 3px 0 rgba(255, 255, 255, 0.92),
+    -3px 3px 0 rgba(255, 255, 255, 0.92),
+    3px -3px 0 rgba(255, 255, 255, 0.92),
+    -3px -3px 0 rgba(255, 255, 255, 0.92),
+    2px 0 0 rgba(255, 255, 255, 1),
+    -2px 0 0 rgba(255, 255, 255, 1),
+    0 2px 0 rgba(255, 255, 255, 1),
+    0 -2px 0 rgba(255, 255, 255, 1),
+    0 0 14px rgba(255, 255, 255, 0.7);
   animation: start-brand-in 0.85s ease-out both;
+}
+
+.start-brand__ch {
+  display: inline-block;
+  animation: start-brand-wave 4.5s ease-in-out infinite;
+  animation-delay: calc(var(--i, 0) * 0.07s);
 }
 
 @keyframes start-brand-in {
@@ -358,22 +383,43 @@ body.is-start .site-header {
   }
 }
 
+/* Quiet pause, then a short letter wave every few seconds */
+@keyframes start-brand-wave {
+  0%,
+  72%,
+  100% {
+    transform: translateY(0);
+  }
+  78% {
+    transform: translateY(-0.14em);
+  }
+  84% {
+    transform: translateY(0.05em);
+  }
+  90% {
+    transform: translateY(-0.04em);
+  }
+  96% {
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-brand__ch {
+    animation: none;
+  }
+}
+
 .start-tag {
   margin: 0;
   color: var(--ink);
   font-family: var(--font-display);
   font-size: clamp(1.25rem, 3.8vh, 1.65rem);
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.2;
   text-align: center;
   text-wrap: balance;
-  -webkit-text-stroke: 0.45px currentColor;
-  text-shadow:
-    1px 0 0 currentColor,
-    -1px 0 0 currentColor,
-    0 1px 0 currentColor,
-    0 -1px 0 currentColor,
-    0 1px 2px rgba(255, 255, 255, 0.65);
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.55);
 }
 
 .start-tag__line {
@@ -381,37 +427,34 @@ body.is-start .site-header {
 }
 
 .start-pitch {
-  margin: 0.2rem 0 0.45rem;
+  margin: 0.15rem 0 0.35rem;
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 3.6vh, 1.55rem);
-  font-weight: 600;
+  font-size: clamp(1.15rem, 3.4vh, 1.45rem);
+  font-weight: 400;
   line-height: 1.25;
   text-align: center;
   text-wrap: balance;
   color: var(--ink);
-  -webkit-text-stroke: 0.45px currentColor;
-  text-shadow:
-    1px 0 0 currentColor,
-    -1px 0 0 currentColor,
-    0 1px 0 currentColor,
-    0 -1px 0 currentColor,
-    0 1px 2px rgba(255, 255, 255, 0.65);
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.55);
 }
 
 .start-actions {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
-  margin-top: 0.35rem;
-  animation: start-rise 0.75s ease-out 0.12s both;
+  align-items: center;
+  gap: 0.55rem;
+  margin-top: 0.2rem;
 }
 
-.start-cta,
-.start-random {
+.start-cta {
   width: 100%;
 }
 
 .start-random {
+  width: 78%;
+  max-width: 16rem;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.92em;
   background: color-mix(in srgb, var(--bg) 55%, var(--bg-accent) 45%);
 }
 
