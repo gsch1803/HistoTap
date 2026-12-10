@@ -1506,7 +1506,7 @@ body.is-start .site-header {
 
 .results-total {
   font-family: var(--font-display);
-  font-size: clamp(3.2rem, 14vw, 4.6rem);
+  font-size: clamp(4rem, 17vw, 5.6rem);
   margin: 0.35rem 0 0.55rem;
   letter-spacing: -0.03em;
   line-height: 1;
@@ -1555,7 +1555,7 @@ body.is-start .site-header {
 }
 
 .results-emoji {
-  font-size: clamp(1.75rem, 5vw, 2.15rem);
+  font-size: clamp(2.25rem, 6.5vw, 2.85rem);
   line-height: 1;
 }
 
@@ -1570,10 +1570,12 @@ body.is-start .site-header {
 .results-years {
   display: flex;
   flex-direction: column;
-  gap: 0.12rem;
-  margin-top: 0.35rem;
-  font-size: 0.92em;
+  gap: 0.18rem;
+  margin-top: 0.4rem;
+  font-family: var(--font-pixel);
+  font-size: clamp(1.35rem, 4.2vw, 1.7rem);
   line-height: 1.2;
+  letter-spacing: 0.02em;
 }
 
 .results-years-answer {
@@ -1589,7 +1591,7 @@ body.is-start .site-header {
 .results-diff {
   display: inline;
   font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: clamp(1.05rem, 3.2vw, 1.3rem);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   margin: 0;
@@ -1597,7 +1599,7 @@ body.is-start .site-header {
 
 .results-score {
   font-family: var(--font-pixel);
-  font-size: clamp(1.55rem, 5vw, 2.05rem);
+  font-size: clamp(2.05rem, 6.5vw, 2.65rem);
   font-weight: 700;
   white-space: nowrap;
   line-height: 1.05;
@@ -1614,7 +1616,7 @@ body.is-start .site-header {
   cursor: pointer;
   list-style: none;
   font-family: var(--font-display);
-  font-size: 0.95rem;
+  font-size: clamp(1.2rem, 3.6vw, 1.45rem);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--accent);
@@ -1645,7 +1647,7 @@ body.is-start .site-header {
 .results-anecdote-body {
   margin: 0;
   font-family: var(--font-pixel);
-  font-size: clamp(1.05rem, 3.2vw, 1.25rem);
+  font-size: clamp(1.2rem, 3.6vw, 1.45rem);
   line-height: 1.25;
   letter-spacing: 0.02em;
 }
