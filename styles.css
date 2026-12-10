@@ -1201,8 +1201,12 @@ body.is-start .site-header {
 }
 
 .reveal-zoom.is-exact .reveal-zoom__panel {
-  /* Cream-sage exact panel — same transparency feel, less neon green */
-  background: color-mix(in srgb, #c9d6b0 32%, transparent);
+  /* Same 70% opacity as the normal panel, just cream-sage tinted */
+  background: color-mix(
+    in srgb,
+    color-mix(in srgb, var(--bg) 58%, #c9d6b0 42%) 70%,
+    transparent
+  );
 }
 
 .reveal-zoom.is-exact .slider-fill {
