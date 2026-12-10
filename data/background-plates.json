@@ -1,5 +1,5 @@
 {
-  "cacheTag": "20261211v",
+  "cacheTag": "20261211w",
   "fadeYearsRecent": 18,
   "fadeYearsAntiquity": 45,
   "fadeFracPaleo": 0.012,
@@ -18,7 +18,7 @@
     },
     {
       "id": "artDeco",
-      "file": "artdeco.jpeg",
+      "file": "artdeco2.jpeg",
       "olderEdge": {
         "calendarYear": 1920
       }
