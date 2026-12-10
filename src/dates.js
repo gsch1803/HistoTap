@@ -281,13 +281,18 @@ export function formatYearsAgoWithFormat(yearsAgo, format, presentYear = ERA_REF
       return `${formatNumber(Math.round(y))} years ago`;
     }
     case "ya_short": {
-      // Axis tick labels
-      return `${formatNumber(Math.round(y))} ya`;
+      // Axis tick labels — no space: "10,000ya"
+      return `${formatNumber(Math.round(y))}ya`;
     }
     case "kya": {
       const k = y / 1000;
       const rounded = roundNice(k);
       return `${formatNumber(rounded)} thousand years ago`;
+    }
+    case "kya_short": {
+      // Compact reveal/axis: "16kya", "20kya"
+      const k = y / 1000;
+      return `${formatNumber(roundNice(k))}kya`;
     }
     case "mya": {
       const m = y / 1e6;

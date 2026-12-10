@@ -40,24 +40,75 @@ function compactRevealUnitLabel(label) {
   return s;
 }
 
-/** Compact guess/answer labels on the reveal timeline (prefer mya over long ya). */
-function revealPointLabel(yearsAgo, presentYear) {
+/**
+ * Metric used for Guess/Answer focus labels. Prefer the answer's unit so
+ * "16kya" pairs with "20kya", not "20,000ya".
+ * @param {object} answer
+ * @param {string} answerLabel
+ * @param {number} answerYearsAgo
+ * @returns {"bya"|"mya"|"kya"|"ya"|"calendar"}
+ */
+function revealMetricKind(answer, answerLabel, answerYearsAgo) {
+  const unit = String(answer?.unit || "").toLowerCase();
+  const lab = String(answerLabel || "").toLowerCase();
+  if (unit === "bya" || /bya$/.test(lab) || answerYearsAgo >= 1e9) return "bya";
+  if (
+    unit === "mya" ||
+    /mya$/.test(lab) ||
+    answerYearsAgo >= MYA_AXIS_MIN ||
+    /million\s+years|billion\s+years/i.test(String(answer?.label || ""))
+  ) {
+    return "mya";
+  }
+  if (unit === "kya" || /kya$/.test(lab)) return "kya";
+  if (
+    unit === "ya" ||
+    (/\dya$/.test(lab) && !/(?:k|m|b)ya$/.test(lab)) ||
+    answerYearsAgo >= 20_000
+  ) {
+    return "ya";
+  }
+  return "calendar";
+}
+
+/**
+ * @param {number} yearsAgo
+ * @param {"bya"|"mya"|"kya"|"ya"|"calendar"} kind
+ * @param {number} presentYear
+ */
+function formatRevealByMetric(yearsAgo, kind, presentYear) {
   const ya = Math.max(0, Number(yearsAgo) || 0);
   let raw;
-  if (ya >= 1e9) {
-    raw = formatYearsAgoWithFormat(ya, "bya_short", presentYear);
-  } else if (ya >= MYA_AXIS_MIN) {
-    raw = formatYearsAgoWithFormat(ya, "mya_short", presentYear);
-  } else if (ya >= 20_000) {
-    raw = formatYearsAgoWithFormat(ya, "ya_short", presentYear);
-  } else {
-    raw = formatYearsAgoWithFormat(ya, "calendar_axis", presentYear);
+  switch (kind) {
+    case "bya":
+      raw = formatYearsAgoWithFormat(ya, "bya_short", presentYear);
+      break;
+    case "mya":
+      raw = formatYearsAgoWithFormat(ya, "mya_short", presentYear);
+      break;
+    case "kya":
+      raw = formatYearsAgoWithFormat(ya, "kya_short", presentYear);
+      break;
+    case "ya":
+      raw = formatYearsAgoWithFormat(ya, "ya_short", presentYear);
+      break;
+    default:
+      raw = formatYearsAgoWithFormat(ya, "calendar_axis", presentYear);
   }
   return compactRevealUnitLabel(raw);
 }
 
+/** Compact guess/answer labels on the reveal timeline (prefer mya over long ya). */
+function revealPointLabel(yearsAgo, presentYear) {
+  const ya = Math.max(0, Number(yearsAgo) || 0);
+  if (ya >= 1e9) return formatRevealByMetric(ya, "bya", presentYear);
+  if (ya >= MYA_AXIS_MIN) return formatRevealByMetric(ya, "mya", presentYear);
+  if (ya >= 20_000) return formatRevealByMetric(ya, "ya", presentYear);
+  return formatRevealByMetric(ya, "calendar", presentYear);
+}
+
 /**
- * Answer mark on reveal: keep calendar/ya labels, but force mya/bya short forms.
+ * Answer mark on reveal: keep calendar/ya/kya labels, but force mya/bya short forms.
  * @param {object} answer
  * @param {number} yearsAgo
  * @param {number} presentYear
@@ -127,7 +178,12 @@ export function renderReveal(root, opts) {
     answerYearsAgo,
     presentYear
   );
-  const guessLabel = revealPointLabel(guessYearsAgo, presentYear);
+  // Guess uses the same metric as the answer (16kya → 20kya, not 20,000ya).
+  const guessLabel = formatRevealByMetric(
+    guessYearsAgo,
+    revealMetricKind(item.answer, answerLabel, answerYearsAgo),
+    presentYear
+  );
   const errorYears = Math.abs(guessYearsAgo - answerYearsAgo);
   const errorDistance = formatErrorDistance(
     guessYearsAgo,
