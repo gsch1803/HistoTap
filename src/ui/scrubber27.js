@@ -20,45 +20,22 @@ import { snapStepForGuess } from "../scoring.js";
 const TAP_MOVE_PX = 8;
 
 /**
- * Chase-drag tunables (easy to tweak):
- * - CHASE_FULL_CROSS_SEC: at max speed, seconds to cross the whole timeline (~0.6–1).
- * - CHASE_SLOW_RAMP_TICKS: ease-in covers this many tap-nudge/tick steps.
- * - CHASE_SLOW_RAMP_SEC: wall time to cover those ticks (keeps ramp feel tick-consistent).
- * - CHASE_SLOW_ACCEL_TIME_SEC / CHASE_CRUISE_ACCEL_TIME_SEC: peak-accel times for ramp vs cruise climb.
- * - CHASE_ACCEL_EASE_POWER: ease-in curve for accel (2=quadratic, 3=cubic, 4=quartic).
- * - CHASE_ACCEL_FLOOR: starting accel as a fraction of peak (keeps motion leaving rest).
- * - CHASE_BRAKE_MULT: braking accel as a multiple of peak accel (stop on target).
- * - CHASE_SETTLE_SPAN_FRAC: snap when within this fraction of the span (and nearly stopped).
+ * Chase-drag (simplified, span-space only):
+ * - vmax = span / CHASE_FULL_CROSS_SEC
+ * - amax = vmax / CHASE_ACCEL_TIME_SEC  (same peak magnitude as prior cruise climb)
+ * - Force vs finger distance is nonlinear (power > 1): soft near the handle, stronger farther
+ * - Dead-stop when the handle reaches the finger
  */
 const CHASE_FULL_CROSS_SEC = 0.8;
+/** Time to reach vmax under peak accel from rest (locks amax = vmax / this). */
+const CHASE_ACCEL_TIME_SEC = 1.2;
 /**
- * Grab-distance scaling for the slow initial ramp:
- * - Near grab (≈0 span): longer phase (NEAR_*) + slower accel than baseline.
- * - Far grab (≥ CHASE_GRAB_FAR_FRAC of span): ramp → 0s, rates = baseline (FAR_*).
+ * Force shape: accel = amax * sign(err) * (|err|/span)^POWER.
+ * POWER>1 → small force when close, rises faster as the finger gets farther.
  */
-const CHASE_GRAB_FAR_FRAC = 1 / 3;
-/** Near-grab slow ramp length (tick units) — “current” long feel. */
-const CHASE_NEAR_RAMP_TICKS = 1.5;
-const CHASE_NEAR_RAMP_SEC = 0.135;
-/** Near-grab peak-accel time (larger = slower rate than baseline). */
-const CHASE_NEAR_SLOW_ACCEL_TIME_SEC = 0.32;
-/** Far-grab: ramp collapses; rates match the prior baseline. */
-const CHASE_FAR_RAMP_TICKS = 0;
-const CHASE_FAR_RAMP_SEC = 0;
-const CHASE_FAR_SLOW_ACCEL_TIME_SEC = 0.135;
-/**
- * After the slow ramp, time to close the remaining speed gap (cruiseVmax − slowVmax).
- * Larger = slower second-phase acceleration (velocity continues from ramp exit).
- */
-const CHASE_CRUISE_ACCEL_TIME_SEC = 1.2;
-const CHASE_ACCEL_EASE_POWER = 4;
-const CHASE_ACCEL_FLOOR = 0.03;
-const CHASE_BRAKE_MULT = 1.25;
+const CHASE_FORCE_POWER = 2.2;
+/** Snap / dead-stop band as a fraction of timeline span. */
 const CHASE_SETTLE_SPAN_FRAC = 0.00035;
-
-function lerp(a, b, t) {
-  return a + (b - a) * t;
-}
 
 /** Before first hold-nudge (distinguishes from drag start). */
 const HOLD_ARM_MS = 130;
@@ -113,14 +90,6 @@ export function createSlider(container, opts) {
   let holdLastTs = 0;
   /** Chase velocity in yearsAgo / sec (+ = older / left). */
   let chaseVel = 0;
-  /** Tick units traveled during the current forward-accel ease-in ramp. */
-  let chaseAccelTicks = 0;
-  /** True while we are applying forward ease-in accel (not braking/reversing). */
-  let chaseAccelArmed = false;
-  /** After drag starts, first tick is applied instantly before the ease-in ramp. */
-  let chaseNeedsFirstTick = false;
-  /** |pointer−handle|/span at scrub start — scales slow-ramp length & rate. */
-  let chaseGrabSpanFrac = 0;
   /** Cached fit-to-width px for deep-time unit strings (keyed by unit|availWidth). */
   const deepUnitFitCache = new Map();
 
@@ -342,26 +311,6 @@ export function createSlider(container, opts) {
     return full;
   }
 
-  /** Instant one-tick jump toward the pointer when a drag begins. */
-  function applyInstantFirstTick() {
-    const target = yearsAgoFromClientX(pointerX);
-    const err = target - continuous;
-    if (!(Math.abs(err) > 1e-12)) return;
-    const dir = Math.sign(err);
-    // Same tick unit as a tap nudge (precision step at this position).
-    const step = Math.max(1e-12, stepAt(continuous));
-    const jump = Math.min(step, Math.abs(err));
-    continuous = clampYears(continuous + dir * jump);
-    chaseVel = 0;
-    // Instant first tick is NOT part of the slow ramp — ramp progress starts at 0
-    // and then advances only by ticks traveled (Δyears / stepAt).
-    chaseAccelTicks = 0;
-    chaseAccelArmed = true;
-    guess = snapValue(continuous);
-    onChange(continuous);
-    render();
-  }
-
   function commit(ya, { snap = true } = {}) {
     continuous = clampYears(ya);
     if (snap) {
@@ -475,76 +424,18 @@ export function createSlider(container, opts) {
     }, HOLD_PAUSE_MS);
   }
 
-  function resetChaseAccelRamp() {
-    chaseAccelTicks = 0;
-    chaseAccelArmed = false;
-  }
-
-  /**
-   * Ease-in 0→1 (power 2=quadratic, 3=cubic). Used to ramp forward accel
-   * from a low floor up toward peak while keeping vmax / settle unchanged.
-   * @param {number} t
-   * @param {number} power
-   */
-  function easeIn01(t, power) {
-    const x = Math.min(1, Math.max(0, t));
-    return x ** power;
-  }
-
   function tick(ts) {
     if (!scrubbing) return;
-    if (chaseNeedsFirstTick) {
-      chaseNeedsFirstTick = false;
-      applyInstantFirstTick();
-      lastTs = ts;
-      raf = requestAnimationFrame(tick);
-      return;
-    }
     if (!lastTs) lastTs = ts;
     const dt = Math.min(0.05, (ts - lastTs) / 1000);
     lastTs = ts;
 
     const target = yearsAgoFromClientX(pointerX);
-    const stepNow = Math.max(1e-12, stepAt(continuous));
-    const cruiseVmax = Math.max(1e-9, span / CHASE_FULL_CROSS_SEC);
-    // Near grab → long/slow ramp; far grab (≥1/3 span) → ramp≈0, baseline rates.
-    const grabT = Math.min(
-      1,
-      Math.max(0, chaseGrabSpanFrac / CHASE_GRAB_FAR_FRAC)
-    );
-    const rampTicksRaw = lerp(
-      CHASE_NEAR_RAMP_TICKS,
-      CHASE_FAR_RAMP_TICKS,
-      grabT
-    );
-    const rampSec = lerp(CHASE_NEAR_RAMP_SEC, CHASE_FAR_RAMP_SEC, grabT);
-    const slowAccelTime = lerp(
-      CHASE_NEAR_SLOW_ACCEL_TIME_SEC,
-      CHASE_FAR_SLOW_ACCEL_TIME_SEC,
-      grabT
-    );
-    const rampTicks = Math.max(0, rampTicksRaw);
-    const skipSlowRamp = rampTicks < 0.05 || rampSec < 0.02;
-    // Tick-local slow-ramp exit speed from the blended ramp window.
-    const rampDist = Math.max(rampTicks, 1e-6) * stepNow;
-    const slowVmax = skipSlowRamp
-      ? 0
-      : Math.max(
-          stepNow / 0.2,
-          rampDist / Math.max(0.05, rampSec)
-        );
-    const inSlowRamp =
-      !skipSlowRamp && chaseAccelTicks < rampTicks - 1e-9;
-    const vmax = inSlowRamp ? Math.min(cruiseVmax, slowVmax) : cruiseVmax;
-    // Phase 1: ease up to slowVmax. Phase 2: keep exit speed and climb to cruise.
-    const accelPeak = inSlowRamp
-      ? slowVmax / Math.max(1e-3, slowAccelTime)
-      : Math.max(0, cruiseVmax - (skipSlowRamp ? 0 : slowVmax)) /
-        Math.max(1e-3, CHASE_CRUISE_ACCEL_TIME_SEC);
-    const brake =
-      (cruiseVmax / Math.max(1e-3, CHASE_CRUISE_ACCEL_TIME_SEC)) *
-      CHASE_BRAKE_MULT;
-    const settleEps = Math.max(span * CHASE_SETTLE_SPAN_FRAC, 1e-9);
+    const timelineLen = Math.max(1e-9, span);
+    // Span-space caps (same magnitudes as the prior cruise climb).
+    const vmax = timelineLen / CHASE_FULL_CROSS_SEC;
+    const amax = vmax / Math.max(1e-3, CHASE_ACCEL_TIME_SEC);
+    const settleEps = Math.max(timelineLen * CHASE_SETTLE_SPAN_FRAC, 1e-9);
 
     let pos = continuous;
     let vel = chaseVel;
@@ -552,84 +443,31 @@ export function createSlider(container, opts) {
     const dist = Math.abs(err);
     const dir = Math.sign(err);
     const velDir = Math.sign(vel);
-    const sameDir = velDir === 0 || velDir === dir;
-    const stopDist = (vel * vel) / (2 * Math.max(brake, 1e-12));
 
-    if (dist <= settleEps && Math.abs(vel) < cruiseVmax * 0.02) {
+    // Dead-stop once we reach the finger.
+    if (dist <= settleEps) {
       continuous = target;
       chaseVel = 0;
-      resetChaseAccelRamp();
     } else {
       let a = 0;
-      if (!sameDir) {
-        // Wrong way — brake, then reverse toward the pointer.
-        resetChaseAccelRamp();
-        a = -velDir * brake;
-      } else if (dist <= stopDist) {
-        // Decelerate so we stop exactly on the cursor/finger.
-        resetChaseAccelRamp();
-        if (dist > 1e-12) {
-          const ideal = (vel * vel) / (2 * dist);
-          a = -dir * Math.min(Math.max(ideal, brake * 0.15), brake * 2);
-        } else {
-          a = -dir * brake;
-        }
-      } else if (Math.abs(vel) < vmax) {
-        // Forward accel: ease-in over the slow ramp, then hold phase-2 rate.
-        if (!chaseAccelArmed) {
-          const speedFrac = Math.min(
-            1,
-            Math.abs(vel) / Math.max(slowVmax, 1e-9)
-          );
-          const inv =
-            CHASE_ACCEL_EASE_POWER <= 0
-              ? speedFrac
-              : speedFrac ** (1 / CHASE_ACCEL_EASE_POWER);
-          chaseAccelTicks = rampTicks * inv;
-          chaseAccelArmed = true;
-        }
-        if (inSlowRamp) {
-          const tNorm = Math.min(1, chaseAccelTicks / rampTicks);
-          const shaped =
-            CHASE_ACCEL_FLOOR +
-            (1 - CHASE_ACCEL_FLOOR) *
-              easeIn01(tNorm, CHASE_ACCEL_EASE_POWER);
-          a = dir * accelPeak * shaped;
-        } else {
-          // Second stage: continue from ramp-exit velocity at the slower rate.
-          a = dir * accelPeak;
-        }
+      if (velDir !== 0 && velDir !== dir) {
+        // Wrong way — brake at peak accel, then reverse.
+        a = -velDir * amax;
       } else {
-        a = 0;
-        vel = dir * vmax;
-        if (!inSlowRamp) chaseAccelTicks = rampTicks;
-        chaseAccelArmed = true;
+        // Nonlinear seek force: soft when close, stronger farther (|err|/span)^p.
+        const frac = Math.min(1, dist / timelineLen);
+        const forceFrac = frac ** CHASE_FORCE_POWER;
+        a = dir * amax * forceFrac;
       }
 
       vel += a * dt;
-      if (sameDir && dist > stopDist && Math.abs(vel) > vmax) {
-        vel = dir * vmax;
-      }
+      if (Math.abs(vel) > vmax) vel = Math.sign(vel) * vmax;
 
       const next = pos + vel * dt;
-      // Slow-ramp progress is strictly tick-space: years moved ÷ current tap-tick step.
-      if (
-        !skipSlowRamp &&
-        chaseAccelArmed &&
-        sameDir &&
-        dist > stopDist
-      ) {
-        const ticksMoved = Math.abs(next - pos) / stepNow;
-        chaseAccelTicks = Math.min(
-          rampTicks,
-          chaseAccelTicks + ticksMoved
-        );
-      }
-      // Clamp overshoot when approaching the live pointer target.
+      // Crossing the finger → hard stop on it.
       if (dir !== 0 && Math.sign(target - next) !== dir) {
         continuous = target;
         chaseVel = 0;
-        resetChaseAccelRamp();
       } else {
         continuous = clampYears(next);
         if (
@@ -637,7 +475,6 @@ export function createSlider(container, opts) {
           (continuous >= leftYearsAgo && vel > 0)
         ) {
           chaseVel = 0;
-          resetChaseAccelRamp();
         } else {
           chaseVel = vel;
         }
@@ -661,7 +498,6 @@ export function createSlider(container, opts) {
     scrubbing = false;
     holding = false;
     chaseVel = 0;
-    resetChaseAccelRamp();
     moveDist = 0;
     pointerX = ev.clientX;
     downX = ev.clientX;
@@ -685,20 +521,10 @@ export function createSlider(container, opts) {
       stopHolding();
       scrubbing = true;
       chaseVel = 0;
-      chaseAccelTicks = 0;
-      chaseAccelArmed = false;
-      chaseNeedsFirstTick = true;
       lastTs = 0;
-      // Scale slow ramp by how far the finger is from the handle at grab.
-      const grabTarget = yearsAgoFromClientX(pointerX);
-      chaseGrabSpanFrac = Math.min(
-        1,
-        Math.abs(grabTarget - continuous) / Math.max(1e-9, span)
-      );
       mainTrack.classList.add("is-scrubbing");
       mainWrap.classList.add("is-scrubbing");
       cancelAnimationFrame(raf);
-      // First tick applies immediately on the next frame, then the ease-in ramp.
       raf = requestAnimationFrame(tick);
     }
   };
@@ -709,9 +535,7 @@ export function createSlider(container, opts) {
     const wasScrubbing = scrubbing;
     const wasHolding = holding;
     scrubbing = false;
-    chaseNeedsFirstTick = false;
     chaseVel = 0;
-    resetChaseAccelRamp();
     mainTrack.classList.remove("is-scrubbing");
     mainWrap.classList.remove("is-scrubbing");
     cancelAnimationFrame(raf);
