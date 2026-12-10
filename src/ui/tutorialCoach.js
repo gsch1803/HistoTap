@@ -19,110 +19,128 @@ export function attachRoundTutorialCoach(screen, opts) {
   layer.setAttribute("aria-live", "polite");
   screen.append(layer);
 
-  const promptWrap = document.createElement("div");
-  promptWrap.className = "tutorial-prompt-wrap";
-  // Outline sits around the prompt without moving layout much.
   promptEl.classList.add("tutorial-prompt-target");
+
   const promptCallout = document.createElement("div");
   promptCallout.className = "tutorial-callout tutorial-callout--prompt";
   promptCallout.textContent =
     "Slide back in time to the date of this event";
   layer.append(promptCallout);
 
-  const rippleHost = document.createElement("div");
-  rippleHost.className = "tutorial-ripple-host";
-  rippleHost.setAttribute("aria-hidden", "true");
-  layer.append(rippleHost);
+  const knobRippleHost = document.createElement("div");
+  knobRippleHost.className = "tutorial-ripple-host tutorial-ripple-host--knob";
+  knobRippleHost.setAttribute("aria-hidden", "true");
+  layer.append(knobRippleHost);
 
   const lockCallout = document.createElement("div");
   lockCallout.className = "tutorial-callout tutorial-callout--lock";
   lockCallout.hidden = true;
   lockCallout.textContent = "Lock your answer in when you are ready";
   layer.append(lockCallout);
-  lockBtn.classList.add("tutorial-lock-target");
 
-  let stopped = false;
+  const lockRippleHost = document.createElement("div");
+  lockRippleHost.className = "tutorial-ripple-host tutorial-ripple-host--lock";
+  lockRippleHost.setAttribute("aria-hidden", "true");
+  lockRippleHost.hidden = true;
+  layer.append(lockRippleHost);
+
+  let phase = "knob"; // knob → lock → done
   let rippleTimer = 0;
   let positionRaf = 0;
 
   function placePromptCallout() {
     const r = promptEl.getBoundingClientRect();
     const sr = screen.getBoundingClientRect();
-    promptCallout.style.left = `${Math.max(8, r.left - sr.left)}px`;
-    promptCallout.style.width = `${Math.min(r.width, sr.width - 16)}px`;
-    promptCallout.style.top = `${r.bottom - sr.top + 8}px`;
+    const left = Math.max(8, r.left - sr.left);
+    const width = Math.min(r.width, sr.width - left - 8);
+    promptCallout.style.left = `${left}px`;
+    promptCallout.style.width = `${width}px`;
+    promptCallout.style.top = `${r.bottom - sr.top + 6}px`;
+    promptCallout.style.transform = "";
   }
 
-  function placeRippleHost() {
-    const handle = getHandleEl();
-    if (!handle) return;
-    const hr = handle.getBoundingClientRect();
+  function placeRippleHost(host, target) {
+    if (!target || host.hidden) return;
+    const hr = target.getBoundingClientRect();
     const sr = screen.getBoundingClientRect();
     const size = Math.max(hr.width, hr.height);
-    rippleHost.style.width = `${size}px`;
-    rippleHost.style.height = `${size}px`;
-    rippleHost.style.left = `${hr.left - sr.left + hr.width / 2}px`;
-    rippleHost.style.top = `${hr.top - sr.top + hr.height / 2}px`;
+    host.style.width = `${size}px`;
+    host.style.height = `${size}px`;
+    host.style.left = `${hr.left - sr.left + hr.width / 2}px`;
+    host.style.top = `${hr.top - sr.top + hr.height / 2}px`;
   }
 
   function placeLockCallout() {
-    const r = lockBtn.getBoundingClientRect();
+    const live =
+      screen.querySelector(".slider-live") ||
+      screen.querySelector(".slider-main-wrap");
+    if (!live) return;
+    const r = live.getBoundingClientRect();
     const sr = screen.getBoundingClientRect();
+    const width = Math.min(r.width, sr.width - 24);
     lockCallout.style.left = "50%";
-    lockCallout.style.width = `${Math.min(r.width + 24, sr.width - 24)}px`;
-    lockCallout.style.top = `${r.top - sr.top - 12}px`;
-    lockCallout.style.transform = "translate(-50%, -100%)";
+    lockCallout.style.width = `${width}px`;
+    lockCallout.style.top = `${r.bottom - sr.top + 6}px`;
+    lockCallout.style.transform = "translateX(-50%)";
   }
 
-  function spawnRipple() {
-    if (stopped) return;
+  function spawnRipple(host) {
+    if (phase === "done" || host.hidden) return;
     const ring = document.createElement("span");
     ring.className = "tutorial-ripple";
-    rippleHost.append(ring);
+    host.append(ring);
     window.setTimeout(() => ring.remove(), 1100);
   }
 
   function tickPositions() {
-    placePromptCallout();
-    placeRippleHost();
-    if (!lockCallout.hidden) placeLockCallout();
+    if (phase === "knob") {
+      placePromptCallout();
+      placeRippleHost(knobRippleHost, getHandleEl());
+    } else if (phase === "lock") {
+      placeLockCallout();
+      placeRippleHost(lockRippleHost, lockBtn);
+    }
     positionRaf = requestAnimationFrame(tickPositions);
   }
 
-  function stopRipplesAndShowLock() {
-    if (stopped) return;
-    stopped = true;
+  function stopKnobAndShowLock() {
+    if (phase !== "knob") return;
+    phase = "lock";
     window.clearInterval(rippleTimer);
-    rippleHost.replaceChildren();
-    rippleHost.hidden = true;
+    knobRippleHost.replaceChildren();
+    knobRippleHost.hidden = true;
     promptCallout.hidden = true;
     promptEl.classList.remove("tutorial-prompt-target");
+
     lockCallout.hidden = false;
+    lockRippleHost.hidden = false;
     placeLockCallout();
+    placeRippleHost(lockRippleHost, lockBtn);
+    spawnRipple(lockRippleHost);
+    rippleTimer = window.setInterval(() => spawnRipple(lockRippleHost), 1000);
     onScrubStart?.();
   }
 
   placePromptCallout();
-  placeRippleHost();
-  spawnRipple();
-  rippleTimer = window.setInterval(spawnRipple, 500);
+  placeRippleHost(knobRippleHost, getHandleEl());
+  spawnRipple(knobRippleHost);
+  rippleTimer = window.setInterval(() => spawnRipple(knobRippleHost), 1000);
   positionRaf = requestAnimationFrame(tickPositions);
 
-  // First scrub interaction stops knob pulses and shows lock tip.
+  // First scrub interaction stops knob pulses and shows lock tip + lock ripples.
   const scrubRoot =
     screen.querySelector(".slider-main-wrap") ||
     screen.querySelector(".slider-host");
-  const onPointerDown = () => stopRipplesAndShowLock();
+  const onPointerDown = () => stopKnobAndShowLock();
   scrubRoot?.addEventListener("pointerdown", onPointerDown, { passive: true });
 
   return {
     destroy() {
-      stopped = true;
+      phase = "done";
       window.clearInterval(rippleTimer);
       cancelAnimationFrame(positionRaf);
       scrubRoot?.removeEventListener("pointerdown", onPointerDown);
       promptEl.classList.remove("tutorial-prompt-target");
-      lockBtn.classList.remove("tutorial-lock-target");
       layer.remove();
     },
   };
@@ -131,7 +149,8 @@ export function attachRoundTutorialCoach(screen, opts) {
 /**
  * Reveal coach: scrolls away with the page.
  * @param {HTMLElement} screen
- * @param {HTMLElement} [anchorEl]  insert after this node (usually timeline)
+ * @param {HTMLElement} [anchorEl]  insert after this node; omit to append now
+ *   (call before appending the zoom timeline so the tip sits above it)
  */
 export function attachRevealTutorialCoach(screen, anchorEl) {
   const box = document.createElement("div");
@@ -147,27 +166,43 @@ export function attachRevealTutorialCoach(screen, anchorEl) {
     screen.append(box);
   }
 
+  const scrollRoots = new Set();
+  const app = document.getElementById("app");
+  if (app) scrollRoots.add(app);
+  scrollRoots.add(screen);
+  scrollRoots.add(window);
+
   const onScroll = () => {
-    const app = document.getElementById("app");
-    const scrolled = app ? app.scrollTop : window.scrollY;
+    const rect = box.getBoundingClientRect();
+    // Skip until laid out — zero rect would falsely hide the coach.
+    if (!(rect.height > 0) || !(rect.width > 0)) return;
+
+    let scrolled = 0;
+    if (app) scrolled = Math.max(scrolled, app.scrollTop || 0);
+    scrolled = Math.max(scrolled, screen.scrollTop || 0);
+    if (typeof window.scrollY === "number") {
+      scrolled = Math.max(scrolled, window.scrollY);
+    }
+
     if (scrolled > 72) {
       box.classList.add("is-faded");
     }
-    const rect = box.getBoundingClientRect();
-    if (rect.bottom < 40) {
+    if (rect.bottom < 40 && scrolled > 8) {
       box.classList.add("is-gone");
     }
   };
 
-  const app = document.getElementById("app");
-  app?.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+  for (const root of scrollRoots) {
+    root.addEventListener("scroll", onScroll, { passive: true });
+  }
+  // After layout, not before — avoids zero-rect false hide.
+  requestAnimationFrame(() => requestAnimationFrame(onScroll));
 
   return {
     destroy() {
-      app?.removeEventListener("scroll", onScroll);
-      window.removeEventListener("scroll", onScroll);
+      for (const root of scrollRoots) {
+        root.removeEventListener("scroll", onScroll);
+      }
       box.remove();
     },
   };

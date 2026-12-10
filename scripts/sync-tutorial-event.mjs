@@ -53,7 +53,7 @@ const tutorialProps = {
   image: {
     src: "media/events/evt-wwii-end.jpg",
     alt: prompt,
-    credit: "Wikipedia — Japanese Instrument of Surrender",
+    credit: "Wikipedia — Surrender of Japan aboard USS Missouri",
   },
   importance: 5,
   popularity: 5,

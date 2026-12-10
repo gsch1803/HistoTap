@@ -271,6 +271,13 @@ export function renderReveal(root, opts) {
     screen.append(hintEl);
   }
 
+  let revealCoach = null;
+  if (tutorial) {
+    // Place above the zoom timeline so "GOOD JOB / scroll" is on-screen
+    // without needing to scroll first.
+    revealCoach = attachRevealTutorialCoach(screen);
+  }
+
   const zoomEl = buildZoomTimeline({
     guessYearsAgo,
     answerYearsAgo,
@@ -284,11 +291,6 @@ export function renderReveal(root, opts) {
     exact: exactHit,
   });
   screen.append(zoomEl);
-
-  let revealCoach = null;
-  if (tutorial) {
-    revealCoach = attachRevealTutorialCoach(screen, zoomEl);
-  }
 
   const sourceUrl = item.source?.url || "";
   const sourceTitle = item.source?.title || "Wikipedia";
