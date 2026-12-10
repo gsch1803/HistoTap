@@ -343,26 +343,18 @@ body.is-start .site-header {
   line-height: 0.92;
   margin: 0;
   text-align: center;
-  -webkit-text-stroke: 0.55px currentColor;
-  /* Strong white pixel outline + ink stroke for city-art contrast */
+  -webkit-text-stroke: 0.45px currentColor;
+  /* Lighter white pixel outline + ink stroke for city-art contrast */
   text-shadow:
-    1.5px 0 0 currentColor,
-    -1.5px 0 0 currentColor,
+    1px 0 0 currentColor,
+    -1px 0 0 currentColor,
     0 1px 0 currentColor,
     0 -1px 0 currentColor,
-    3px 0 0 rgba(255, 255, 255, 0.98),
-    -3px 0 0 rgba(255, 255, 255, 0.98),
-    0 3px 0 rgba(255, 255, 255, 0.98),
-    0 -3px 0 rgba(255, 255, 255, 0.98),
-    3px 3px 0 rgba(255, 255, 255, 0.92),
-    -3px 3px 0 rgba(255, 255, 255, 0.92),
-    3px -3px 0 rgba(255, 255, 255, 0.92),
-    -3px -3px 0 rgba(255, 255, 255, 0.92),
-    2px 0 0 rgba(255, 255, 255, 1),
-    -2px 0 0 rgba(255, 255, 255, 1),
-    0 2px 0 rgba(255, 255, 255, 1),
-    0 -2px 0 rgba(255, 255, 255, 1),
-    0 0 14px rgba(255, 255, 255, 0.7);
+    1.5px 0 0 rgba(255, 255, 255, 0.85),
+    -1.5px 0 0 rgba(255, 255, 255, 0.85),
+    0 1.5px 0 rgba(255, 255, 255, 0.85),
+    0 -1.5px 0 rgba(255, 255, 255, 0.85),
+    0 0 8px rgba(255, 255, 255, 0.4);
   animation: start-brand-in 0.85s ease-out both;
 }
 
@@ -427,15 +419,11 @@ body.is-start .site-header {
   text-align: center;
   text-wrap: balance;
   text-shadow:
-    2px 0 0 rgba(255, 255, 255, 0.95),
-    -2px 0 0 rgba(255, 255, 255, 0.95),
-    0 2px 0 rgba(255, 255, 255, 0.95),
-    0 -2px 0 rgba(255, 255, 255, 0.95),
-    2px 2px 0 rgba(255, 255, 255, 0.85),
-    -2px 2px 0 rgba(255, 255, 255, 0.85),
-    2px -2px 0 rgba(255, 255, 255, 0.85),
-    -2px -2px 0 rgba(255, 255, 255, 0.85),
-    0 0 10px rgba(255, 255, 255, 0.55);
+    1px 0 0 rgba(255, 255, 255, 0.8),
+    -1px 0 0 rgba(255, 255, 255, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.8),
+    0 -1px 0 rgba(255, 255, 255, 0.8),
+    0 0 6px rgba(255, 255, 255, 0.35);
 }
 
 .start-tag__line {
@@ -452,15 +440,11 @@ body.is-start .site-header {
   text-wrap: balance;
   color: var(--ink);
   text-shadow:
-    2px 0 0 rgba(255, 255, 255, 0.95),
-    -2px 0 0 rgba(255, 255, 255, 0.95),
-    0 2px 0 rgba(255, 255, 255, 0.95),
-    0 -2px 0 rgba(255, 255, 255, 0.95),
-    2px 2px 0 rgba(255, 255, 255, 0.85),
-    -2px 2px 0 rgba(255, 255, 255, 0.85),
-    2px -2px 0 rgba(255, 255, 255, 0.85),
-    -2px -2px 0 rgba(255, 255, 255, 0.85),
-    0 0 10px rgba(255, 255, 255, 0.55);
+    1px 0 0 rgba(255, 255, 255, 0.8),
+    -1px 0 0 rgba(255, 255, 255, 0.8),
+    0 1px 0 rgba(255, 255, 255, 0.8),
+    0 -1px 0 rgba(255, 255, 255, 0.8),
+    0 0 6px rgba(255, 255, 255, 0.35);
 }
 
 .start-actions {
@@ -473,6 +457,8 @@ body.is-start .site-header {
 
 .start-cta {
   width: 100%;
+  animation: start-cta-breathe 2.8s ease-in-out infinite;
+  transform-origin: center;
 }
 
 .start-cta--resume {
@@ -483,13 +469,30 @@ body.is-start .site-header {
   white-space: nowrap;
 }
 
+@keyframes start-cta-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .start-cta {
+    animation: none;
+  }
+}
+
 .start-random {
   width: auto;
   min-width: 0;
   max-width: 100%;
-  padding: 0.38rem 0.85rem;
-  font-size: 0.78em;
-  line-height: 1.15;
+  min-height: 0;
+  padding: 0.22rem 0.8rem;
+  font-size: 0.72em;
+  line-height: 1.1;
   white-space: nowrap;
   background: color-mix(in srgb, var(--bg) 55%, var(--bg-accent) 45%);
 }
@@ -1065,6 +1068,20 @@ body.is-start .site-header {
   line-height: 1;
 }
 
+.slider-live__digits {
+  /* Soft white pixel outline on digits only (units/era stay plain). */
+  text-shadow:
+    1px 0 0 rgba(255, 255, 255, 0.75),
+    -1px 0 0 rgba(255, 255, 255, 0.75),
+    0 1px 0 rgba(255, 255, 255, 0.75),
+    0 -1px 0 rgba(255, 255, 255, 0.75),
+    0 0 6px rgba(255, 255, 255, 0.3);
+}
+
+.slider-live__era {
+  text-shadow: none;
+}
+
 .slider-live__unit {
   display: block;
   /* Font size set in JS to fill available width (capped vs number size). */
@@ -1080,6 +1097,7 @@ body.is-start .site-header {
   width: 100%;
   text-align: center;
   box-sizing: border-box;
+  text-shadow: none;
 }
 
 .slider-track.is-scrubbing {

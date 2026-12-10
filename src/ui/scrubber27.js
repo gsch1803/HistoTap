@@ -315,10 +315,25 @@ export function createSlider(container, opts) {
    * Live label: number always on the top line; unit phrase below for ya/mya/bya
    * so "164,000" + "years ago" matches "800" + "million years ago" placement.
    */
+  /** Digits get the white outline; era/unit suffixes stay plain. */
+  function setLiveDigits(numEl, digits, eraSuffix = "") {
+    numEl.replaceChildren();
+    const dig = document.createElement("span");
+    dig.className = "slider-live__digits";
+    dig.textContent = digits;
+    numEl.append(dig);
+    if (eraSuffix) {
+      const era = document.createElement("span");
+      era.className = "slider-live__era";
+      era.textContent = eraSuffix;
+      numEl.append(era);
+    }
+  }
+
   function renderLiveLabel(ya) {
     const { num, unit } = ensureLiveParts();
     if (ya < 0.5) {
-      num.textContent = "Today";
+      setLiveDigits(num, "Today");
       setLiveUnit(unit, "");
       return "Today";
     }
@@ -332,7 +347,7 @@ export function createSlider(container, opts) {
         /^(.*?)\s+(years ago|million years ago|billion years ago)\s*$/i
       );
       if (m) {
-        num.textContent = m[1].trim();
+        setLiveDigits(num, m[1].trim());
         setLiveUnit(unit, m[2]);
         return full;
       }
@@ -342,11 +357,27 @@ export function createSlider(container, opts) {
           : fmt === "mya"
             ? "million years ago"
             : "years ago";
-      num.textContent = full.replace(new RegExp(`\\s*${fallbackUnit}\\s*$`, "i"), "").trim() || full;
+      setLiveDigits(
+        num,
+        full.replace(new RegExp(`\\s*${fallbackUnit}\\s*$`, "i"), "").trim() ||
+          full
+      );
       setLiveUnit(unit, fallbackUnit);
       return full;
     }
-    num.textContent = full;
+    // Calendar: digits outlined; BC stays on the same line without the glow.
+    if (fmt === "calendar") {
+      const cal = full.match(/^(.*?)\s*(BC|BCE)\s*$/i);
+      if (cal) {
+        setLiveDigits(num, cal[1].trim(), ` ${cal[2].toUpperCase() === "BCE" ? "BC" : cal[2]}`);
+        setLiveUnit(unit, "");
+        return full;
+      }
+      setLiveDigits(num, full);
+      setLiveUnit(unit, "");
+      return full;
+    }
+    setLiveDigits(num, full);
     setLiveUnit(unit, "");
     return full;
   }
