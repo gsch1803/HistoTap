@@ -333,7 +333,6 @@ export function createSlider(container, opts) {
     const accelPeak = vmax / Math.max(1e-3, CHASE_ACCEL_TIME_SEC);
     const brake = accelPeak * CHASE_BRAKE_MULT;
     const settleEps = Math.max(span * CHASE_SETTLE_SPAN_FRAC, 1e-9);
-    const tickUnit = Math.max(1e-12, stepAt(continuous));
     const rampTicks = Math.max(1e-6, CHASE_SLOW_RAMP_TICKS);
 
     let pos = continuous;
