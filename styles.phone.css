@@ -129,7 +129,7 @@
     font-size: clamp(2.85rem, 10.5vw, 3.55rem);
     margin-top: 0.15rem;
     flex: 0 0 auto;
-    max-width: calc(100% - min(48vw, 12.2rem) - 0.75rem);
+    max-width: calc(100% - min(50vw, 13.2rem) - 0.75rem);
     -webkit-text-stroke: 0.45px currentColor;
     text-shadow:
       1px 0 0 currentColor,
@@ -144,15 +144,15 @@
     top: max(0.75rem, env(safe-area-inset-top, 0px));
     right: max(0.55rem, env(safe-area-inset-right, 0px));
     margin: 0;
-    max-width: min(48vw, 12.2rem);
+    max-width: min(50vw, 13.2rem);
     width: max-content;
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
     text-align: right;
-    font-size: clamp(0.9rem, 3.2vw, 1.05rem);
-    line-height: 1.18;
+    font-size: clamp(1.02rem, 3.7vw, 1.22rem);
+    line-height: 1.16;
     white-space: normal;
     overflow-wrap: normal;
     text-shadow: 0 1px 2px rgba(255, 255, 255, 0.65);

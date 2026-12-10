@@ -305,10 +305,10 @@ body {
   margin: 0;
   color: var(--muted);
   font-family: var(--font-display);
-  font-size: clamp(1.05rem, 3.2vh, 1.35rem);
+  font-size: clamp(1.2rem, 3.6vh, 1.55rem);
   font-weight: 600;
-  line-height: 1.2;
-  max-width: 14rem;
+  line-height: 1.18;
+  max-width: 15.5rem;
   text-align: right;
 }
 
@@ -474,10 +474,10 @@ body {
 .reveal-event,
 .screen-empty h1 {
   font-family: var(--font-pixel);
-  font-size: clamp(1.35rem, 4vh, 2rem);
+  font-size: clamp(1.5rem, 4.45vh, 2.25rem);
   font-weight: 700;
   letter-spacing: 0.02em;
-  line-height: 1.2;
+  line-height: 1.08;
   margin: 0;
   text-wrap: balance;
   flex: 0 1 auto;
@@ -520,7 +520,8 @@ body {
 
 .slider-host {
   margin-top: 0.35rem;
-  margin-bottom: 0.2rem;
+  /* Extra air above the fixed Lock in button. */
+  margin-bottom: 1rem;
   flex: 1 1 auto;
   min-height: 0;
   display: flex;
@@ -536,12 +537,12 @@ body {
 }
 
 .slider-main-wrap {
-  /* Handle is 2rem wide and centered on the thumb point, so ~1rem overhangs
+  /* Handle is 2.4rem wide and centered on the thumb point, so ~1.2rem overhangs
      each track end. Parents (#app / .screen-round) clip overflow — this padding
      keeps the full square visible at Today and at the left end. */
   position: relative;
   overflow: visible;
-  padding: 0 1.15rem;
+  padding: 0 1.35rem;
   touch-action: none;
   cursor: pointer;
 }
@@ -549,6 +550,9 @@ body {
 .reveal-zoom__slider.slider-main-wrap {
   /* Same overhang room for guess/answer squares on the result timeline. */
   padding: 0 1.05rem;
+  /* Reveal timeline is not a scrubber — allow vertical page scroll. */
+  touch-action: pan-y;
+  cursor: default;
 }
 
 .slider-main-wrap.is-scrubbing {
@@ -557,7 +561,7 @@ body {
 
 .slider-track {
   position: relative;
-  height: clamp(2.5rem, 6.5vh, 3.25rem);
+  height: clamp(2.85rem, 7.2vh, 3.7rem);
   border-radius: var(--radius);
   background: var(--track);
   touch-action: none;
@@ -581,10 +585,10 @@ body {
   position: absolute;
   top: 50%;
   left: 0;
-  width: 2rem;
-  height: 2rem;
-  margin-left: -1rem;
-  margin-top: -1rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-left: -1.2rem;
+  margin-top: -1.2rem;
   border-radius: 2px;
   background: var(--accent);
   border: var(--pixel-border);
@@ -843,6 +847,7 @@ body {
 .reveal-zoom__track.slider-track {
   height: clamp(3.4rem, 9vh, 4.5rem);
   cursor: default;
+  touch-action: pan-y;
   /* Focus Guess/Answer labels hang below the bar; must not clip. */
   overflow: visible;
 }
@@ -878,6 +883,7 @@ body {
 .reveal-zoom__handle {
   pointer-events: none;
   cursor: default;
+  touch-action: pan-y;
   z-index: 3;
 }
 
