@@ -12,7 +12,7 @@ import {
   niceStepNear,
   nextNiceStep,
   planAxisFromSampledLeft,
-} from "../src/axisTicks7.js";
+} from "../src/axisTicks8.js";
 
 const PRESENT = 2026;
 
@@ -57,6 +57,19 @@ describe("planAxisFromSampledLeft (user algorithm)", () => {
       }),
       false
     );
+  });
+
+  it("always labels 1BC when the window crosses the era seam", () => {
+    const leftYa = PRESENT + 2000 - 1;
+    const { marks } = buildTimelineAxisMarks({
+      leftYa,
+      rightYa: 0,
+      presentYear: PRESENT,
+      trackWidthPx: 720,
+    });
+    const labels = marks.filter((m) => !m.minor).map((m) => m.label);
+    assert.ok(labels.includes("1BC"), `missing 1BC in ${labels.join(",")}`);
+    assert.ok(marks.some((m) => m.minor), "expected intermediate minor hashes");
   });
 
   it("narrow width steps up and may expand left", () => {

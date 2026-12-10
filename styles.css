@@ -609,6 +609,7 @@ body {
 
 .slider-track {
   position: relative;
+  z-index: 1;
   height: clamp(3.1rem, 7.8vh, 4rem);
   border-radius: var(--radius);
   background: var(--track);
@@ -669,6 +670,9 @@ body {
   height: 1.7rem;
   margin-top: 0;
   margin-bottom: 0;
+  /* Paint tick hashes above the track so they stay visible hanging into it. */
+  position: relative;
+  z-index: 3;
 }
 
 .slider-tick {
@@ -707,23 +711,23 @@ body {
 }
 
 .slider-tick--minor {
-  z-index: 0;
+  z-index: 2;
   pointer-events: none;
-  color: color-mix(in srgb, var(--ink) 55%, var(--muted));
+  color: color-mix(in srgb, var(--ink) 70%, var(--muted));
 }
 
 .slider-tick--minor .slider-tick-dash {
-  /* Exactly half the labeled tick length */
-  height: 0.875rem;
-  margin-top: -0.72rem;
+  /* Half the labeled tick length; still hangs into the bar */
+  height: 0.95rem;
+  margin-top: -0.8rem;
   margin-bottom: 0;
   border-left: 2px solid currentColor;
-  opacity: 0.75;
+  opacity: 0.85;
 }
 
 .slider-ticks--above .slider-tick--minor .slider-tick-dash {
   margin-top: 0.08rem;
-  margin-bottom: -0.72rem;
+  margin-bottom: -0.85rem;
 }
 
 .slider-tick--major {
