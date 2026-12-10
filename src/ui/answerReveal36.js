@@ -434,18 +434,59 @@ function formatLoose(years) {
  *   exact?: boolean,
  * }} p
  */
+function isAdEraRevealLabel(label) {
+  const s = String(label || "").trim();
+  if (!s || /^today$/i.test(s)) return false;
+  if (/\b(?:BC|BCE|ya|kya|mya|bya)\b/i.test(s)) return false;
+  if (/\b(?:AD|CE)\b/i.test(s)) return true;
+  // calendar_axis CE years are bare numerals
+  return /^~?[\d,]+$/.test(s);
+}
+
+function stripAdSuffix(label) {
+  return String(label || "")
+    .replace(/\s*AD\b/gi, "")
+    .replace(/\s*CE\b/gi, "")
+    .trim();
+}
+
 function buildZoomTimeline(p) {
   const {
     guessYearsAgo,
     answerYearsAgo,
-    guessLabel,
-    answerLabel,
     errorLabel,
     comparisonQuip,
     scoreHtml,
     tileColor,
     presentYear,
   } = p;
+  let guessLabel = p.guessLabel;
+  let answerLabel = p.answerLabel;
+
+  const revealAxis = planRevealZoomAxis({
+    answerYa: answerYearsAgo,
+    guessYa: guessYearsAgo,
+    presentYear,
+  });
+  const { leftYa, rightYa } = revealAxis;
+  const leftEdgeLabel =
+    revealAxis.marks.find((m) => m.edge === "start")?.label || "";
+
+  // When guess, answer, and the left timeline edge are all AD/CE, drop the
+  // redundant AD suffix so marks read as bare years.
+  if (
+    isAdEraRevealLabel(guessLabel) &&
+    isAdEraRevealLabel(answerLabel) &&
+    isAdEraRevealLabel(leftEdgeLabel)
+  ) {
+    guessLabel = stripAdSuffix(guessLabel);
+    answerLabel = stripAdSuffix(answerLabel);
+    for (const m of revealAxis.marks) {
+      if (m.label && isAdEraRevealLabel(m.label)) {
+        m.label = stripAdSuffix(m.label);
+      }
+    }
+  }
 
   const wrap = document.createElement("div");
   wrap.className = "reveal-zoom";
@@ -456,13 +497,6 @@ function buildZoomTimeline(p) {
       ? `Exact answer ${answerLabel}`
       : `Answer ${answerLabel}, your guess ${guessLabel}, ${errorLabel}`
   );
-
-  const revealAxis = planRevealZoomAxis({
-    answerYa: answerYearsAgo,
-    guessYa: guessYearsAgo,
-    presentYear,
-  });
-  const { leftYa, rightYa } = revealAxis;
   const windowSpan = Math.max(1e-9, leftYa - rightYa);
   const yaToPct = (ya) => {
     if (!(windowSpan > 0)) return 50;

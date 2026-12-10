@@ -42,11 +42,14 @@ export function attachRoundTutorialCoach(screen, opts) {
   lockCallout.textContent = "Lock your answer in when you are ready";
   layer.append(lockCallout);
 
+  // Fixed to the viewport (not the transformed .screen) so pulses sit above
+  // the slider and match the real Lock-in button rectangle.
   const lockRippleHost = document.createElement("div");
-  lockRippleHost.className = "tutorial-ripple-host tutorial-ripple-host--lock";
+  lockRippleHost.className =
+    "tutorial-ripple-host tutorial-ripple-host--lock tutorial-ripple-host--fixed";
   lockRippleHost.setAttribute("aria-hidden", "true");
   lockRippleHost.hidden = true;
-  layer.append(lockRippleHost);
+  document.body.append(lockRippleHost);
 
   let phase = "knob"; // knob → lock → done
   let rippleTimer = 0;
@@ -71,7 +74,14 @@ export function attachRoundTutorialCoach(screen, opts) {
       right = Math.max(right, r.right);
       bottom = Math.max(bottom, r.bottom);
     }
-    return { left, top, right, bottom, width: right - left, height: bottom - top };
+    return {
+      left,
+      top,
+      right,
+      bottom,
+      width: right - left,
+      height: bottom - top,
+    };
   }
 
   function placePromptChrome() {
@@ -91,23 +101,36 @@ export function attachRoundTutorialCoach(screen, opts) {
     promptOutline.style.width = `${width}px`;
     promptOutline.style.height = `${height}px`;
 
-    const calloutLeft = Math.max(8, left);
-    const calloutWidth = Math.min(width, sr.width - calloutLeft - 8);
-    promptCallout.style.left = `${calloutLeft}px`;
-    promptCallout.style.width = `${calloutWidth}px`;
+    // Snug to copy: size to content, center under the prompt text.
+    const center = left + width / 2;
+    promptCallout.style.left = `${center}px`;
+    promptCallout.style.width = "max-content";
+    promptCallout.style.maxWidth = `${Math.min(width + 24, sr.width - 16)}px`;
     promptCallout.style.top = `${bottom + 6}px`;
-    promptCallout.style.transform = "";
+    promptCallout.style.transform = "translateX(-50%)";
   }
 
-  function placeRippleHost(host, target) {
-    if (!target || host.hidden) return;
-    const hr = target.getBoundingClientRect();
+  function placeKnobRippleHost() {
+    const handle = getHandleEl();
+    if (!handle) return;
+    const hr = handle.getBoundingClientRect();
     const sr = screen.getBoundingClientRect();
     const size = Math.max(hr.width, hr.height);
-    host.style.width = `${size}px`;
-    host.style.height = `${size}px`;
-    host.style.left = `${hr.left - sr.left + hr.width / 2}px`;
-    host.style.top = `${hr.top - sr.top + hr.height / 2}px`;
+    knobRippleHost.style.width = `${size}px`;
+    knobRippleHost.style.height = `${size}px`;
+    knobRippleHost.style.left = `${hr.left - sr.left + hr.width / 2}px`;
+    knobRippleHost.style.top = `${hr.top - sr.top + hr.height / 2}px`;
+  }
+
+  function placeLockRippleHost() {
+    if (lockRippleHost.hidden) return;
+    const hr = lockBtn.getBoundingClientRect();
+    lockRippleHost.style.width = `${hr.width}px`;
+    lockRippleHost.style.height = `${hr.height}px`;
+    lockRippleHost.style.left = `${hr.left + hr.width / 2}px`;
+    lockRippleHost.style.top = `${hr.top + hr.height / 2}px`;
+    const radius = getComputedStyle(lockBtn).borderRadius || "4px";
+    lockRippleHost.style.setProperty("--tutorial-lock-radius", radius);
   }
 
   function placeLockCallout() {
@@ -117,10 +140,9 @@ export function attachRoundTutorialCoach(screen, opts) {
     if (!live) return;
     const r = live.getBoundingClientRect();
     const sr = screen.getBoundingClientRect();
-    const width = Math.min(16.5 * 16, sr.width - 28);
-    // Sit above the year readout so it clears the timeline more.
     lockCallout.style.left = "50%";
-    lockCallout.style.width = `${width}px`;
+    lockCallout.style.width = "max-content";
+    lockCallout.style.maxWidth = `${Math.min(sr.width - 28, 18 * 16)}px`;
     lockCallout.style.top = `${r.top - sr.top - 6}px`;
     lockCallout.style.transform = "translate(-50%, -100%)";
   }
@@ -139,10 +161,10 @@ export function attachRoundTutorialCoach(screen, opts) {
   function tickPositions() {
     if (phase === "knob") {
       placePromptChrome();
-      placeRippleHost(knobRippleHost, getHandleEl());
+      placeKnobRippleHost();
     } else if (phase === "lock") {
       placeLockCallout();
-      placeRippleHost(lockRippleHost, lockBtn);
+      placeLockRippleHost();
     }
     positionRaf = requestAnimationFrame(tickPositions);
   }
@@ -159,14 +181,14 @@ export function attachRoundTutorialCoach(screen, opts) {
     lockCallout.hidden = false;
     lockRippleHost.hidden = false;
     placeLockCallout();
-    placeRippleHost(lockRippleHost, lockBtn);
+    placeLockRippleHost();
     spawnRipple(lockRippleHost);
     rippleTimer = window.setInterval(() => spawnRipple(lockRippleHost), 1000);
     onScrubStart?.();
   }
 
   placePromptChrome();
-  placeRippleHost(knobRippleHost, getHandleEl());
+  placeKnobRippleHost();
   spawnRipple(knobRippleHost);
   rippleTimer = window.setInterval(() => spawnRipple(knobRippleHost), 1000);
   positionRaf = requestAnimationFrame(tickPositions);
@@ -184,6 +206,7 @@ export function attachRoundTutorialCoach(screen, opts) {
       window.clearInterval(rippleTimer);
       cancelAnimationFrame(positionRaf);
       scrubRoot?.removeEventListener("pointerdown", onPointerDown);
+      lockRippleHost.remove();
       layer.remove();
     },
   };

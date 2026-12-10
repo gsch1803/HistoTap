@@ -468,11 +468,13 @@ body.is-start .site-header {
 }
 
 .start-random {
-  width: 62%;
-  max-width: 12.5rem;
-  padding: 0.38rem 0.7rem;
-  font-size: 0.8em;
-  line-height: 1.2;
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.38rem 0.85rem;
+  font-size: 0.78em;
+  line-height: 1.15;
+  white-space: nowrap;
   background: color-mix(in srgb, var(--bg) 55%, var(--bg-accent) 45%);
 }
 
@@ -2214,24 +2216,32 @@ body.is-start .site-header {
   position: absolute;
   z-index: 41;
   box-sizing: border-box;
-  padding: 0.28rem 0.55rem;
+  width: max-content;
+  max-width: min(18rem, calc(100vw - 1.5rem));
+  padding: 0.28rem 0.48rem;
   background: color-mix(in srgb, var(--bg) 52%, transparent);
   color: var(--ink);
   border: 2px solid var(--ink);
   border-radius: 8px;
   font-family: var(--font-pixel);
-  font-size: clamp(0.92rem, 2.6vh, 1.08rem);
-  font-weight: 400;
+  font-size: clamp(1.05rem, 3vh, 1.22rem);
+  font-weight: 700;
   letter-spacing: 0.02em;
   line-height: 1.15;
   text-align: center;
   text-wrap: balance;
   box-shadow: none;
   backdrop-filter: blur(2px);
+  -webkit-text-stroke: 0.45px currentColor;
+  text-shadow:
+    0.6px 0 0 currentColor,
+    -0.6px 0 0 currentColor,
+    0 0.6px 0 currentColor,
+    0 -0.6px 0 currentColor;
 }
 
 .tutorial-callout--lock {
-  max-width: min(16.5rem, 88vw);
+  max-width: min(17rem, calc(100vw - 1.5rem));
 }
 
 .tutorial-ripple-host {
@@ -2243,6 +2253,12 @@ body.is-start .site-header {
   z-index: 42;
 }
 
+.tutorial-ripple-host--fixed {
+  position: fixed;
+  z-index: 80;
+  pointer-events: none;
+}
+
 .tutorial-ripple {
   position: absolute;
   inset: 0;
@@ -2250,6 +2266,7 @@ body.is-start .site-header {
   border-radius: 4px;
   opacity: 0.95;
   animation: tutorial-ripple-out 1s ease-out forwards;
+  pointer-events: none;
 }
 
 @keyframes tutorial-ripple-out {
@@ -2266,8 +2283,9 @@ body.is-start .site-header {
   }
 }
 
-/* Lock-in ripples stay close to the button */
+/* Lock-in ripples match the button rectangle and stay short-range */
 .tutorial-ripple--lock {
+  border-radius: var(--tutorial-lock-radius, 4px);
   animation-name: tutorial-ripple-lock;
 }
 
@@ -2280,7 +2298,7 @@ body.is-start .site-header {
     opacity: 0.5;
   }
   100% {
-    transform: scale(1.28);
+    transform: scale(1.22);
     opacity: 0;
   }
 }
