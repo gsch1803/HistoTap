@@ -546,13 +546,14 @@ async function showResults(items, state, puzzleNumber, presentYear) {
     guesses: state.guesses,
     distribution,
     presentYear: presentYear ?? new Date().getFullYear(),
-    // Back to cover screen (clears run state via ?reset=1).
+    // Fresh random deal — same path as cover "Random game".
     onReplay() {
+      const seed = freshSeed();
       const url = new URL(location.href);
-      url.searchParams.set("reset", "1");
-      url.searchParams.delete("random");
+      url.searchParams.set("random", "1");
+      url.searchParams.set("seed", String(seed));
       url.searchParams.delete("puzzle");
-      url.searchParams.delete("seed");
+      url.searchParams.delete("reset");
       location.assign(url.pathname + url.search + url.hash);
     },
   });

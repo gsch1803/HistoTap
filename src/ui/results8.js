@@ -158,13 +158,13 @@ export function renderResults(root, opts) {
 
   footer.append(shareBtn);
 
-  // Return to the cover screen (Today's Quest / Random).
+  // Jump straight into a new random game.
   if (typeof onReplay === "function") {
     const replayBtn = document.createElement("button");
     replayBtn.type = "button";
     replayBtn.className = "btn btn-secondary results-replay";
-    replayBtn.textContent = "Play again";
-    replayBtn.title = "Back to the start screen";
+    replayBtn.textContent = "Random Game";
+    replayBtn.title = "Play a random game";
     replayBtn.addEventListener("click", () => onReplay());
     footer.append(replayBtn);
   }
