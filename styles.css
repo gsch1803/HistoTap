@@ -992,7 +992,8 @@ body {
   height: 0;
   overflow: visible;
   pointer-events: none;
-  z-index: 5;
+  /* Below handles so marker squares paint over the stem lines. */
+  z-index: 2;
 }
 
 .reveal-zoom__focus-layer .reveal-zoom__focus-tick {
@@ -1016,7 +1017,8 @@ body {
   pointer-events: none;
   cursor: default;
   touch-action: pan-y;
-  z-index: 3;
+  /* Above focus stems so lines run under the markers, not over them. */
+  z-index: 5;
 }
 
 .reveal-zoom__handle--guess {
@@ -1034,7 +1036,7 @@ body {
   margin-left: -1.075rem;
   margin-top: -1.075rem;
   background: var(--accent);
-  z-index: 4;
+  z-index: 6;
 }
 
 .reveal-zoom__callout {
@@ -1116,17 +1118,17 @@ body {
 }
 
 .reveal-zoom__ticks.slider-ticks {
-  /* Axis labels sit tight under the bar; extra height reserves Guess/Answer below. */
-  height: 4.4rem;
+  /* Axis labels tight under the bar; room for Guess/Answer stems + copy. */
+  height: 3.6rem;
   margin-top: 0;
   margin-bottom: 0;
-  font-size: 0.9rem;
+  font-size: 1.05rem;
   overflow: visible;
 }
 
 .reveal-zoom__ticks.slider-ticks.is-stacked {
   /* Extra room when Guess drops further under Answer */
-  height: 6.4rem;
+  height: 5.4rem;
   margin-bottom: 0.1rem;
 }
 
@@ -1142,7 +1144,7 @@ body {
 
 .reveal-zoom__context-tick {
   color: var(--muted);
-  font-size: clamp(0.72rem, 1.9vh, 0.88rem);
+  font-size: clamp(0.95rem, 2.5vh, 1.2rem);
   font-weight: 600;
   opacity: 0.92;
   white-space: nowrap;
@@ -1205,23 +1207,33 @@ body {
   text-align: center;
 }
 
-/* Guess/Answer copy sits below the tight axis edge labels. */
+/* Guess/Answer copy sits just under the axis edge labels. */
 .reveal-zoom__focus-tick .reveal-zoom__focus-tag {
-  margin-top: 1.55rem;
+  margin-top: 0.7rem;
 }
 
 .reveal-zoom__focus-tick.stack-guess-below .reveal-zoom__focus-tag {
   /* Further under Answer when the two marks are close */
-  margin-top: 3.35rem;
+  margin-top: 2.45rem;
 }
 
 .reveal-zoom__track.is-stacked-focus ~ .reveal-zoom__ticks {
   /* Reserve vertical room for the dropped Guess label */
-  height: 6.4rem;
+  height: 5.4rem;
 }
 
 .reveal-zoom__focus-tick .reveal-zoom__tick-dash {
   border-left-style: dashed;
+  /* Stem from marker (into the bar) down to the Guess/Answer text. */
+  height: 1.95rem;
+  margin-top: -1.15rem;
+  margin-bottom: 0;
+  z-index: 0;
+}
+
+.reveal-zoom__focus-tick.stack-guess-below .reveal-zoom__tick-dash {
+  height: 3.7rem;
+  margin-top: -1.15rem;
 }
 
 .reveal-zoom__focus-tick--answer .reveal-zoom__tick-dash {

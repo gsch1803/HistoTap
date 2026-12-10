@@ -6,6 +6,7 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 
 import {
+  MAX_LABEL_COUNT,
   MIN_LABEL_COUNT,
   buildTimelineAxisMarks,
   labelsCollide,
@@ -94,6 +95,25 @@ describe("planAxisFromSampledLeft (user algorithm)", () => {
         .map((t) => t.label)
         .join("|")})`
     );
+  });
+
+  it("caps labeled ticks at 6 (4000BC→Today steps up from 1000 to 2000)", () => {
+    const leftYa = PRESENT + 4000 - 1;
+    const { marks, labelStep } = buildTimelineAxisMarks({
+      leftYa,
+      rightYa: 0,
+      presentYear: PRESENT,
+      trackWidthPx: 720,
+    });
+    const labeled = marks.filter((m) => !m.minor && m.label);
+    assert.ok(
+      labeled.length <= MAX_LABEL_COUNT,
+      `too many labels (${labeled.length}): ${labeled.map((t) => t.label).join("|")}`
+    );
+    assert.ok(labelStep >= 2000, `expected step≥2000, got ${labelStep}`);
+    const names = labeled.map((t) => t.label);
+    assert.ok(names.includes("4000BC") || names[0]?.includes("4000"));
+    assert.ok(names.includes("Today"));
   });
 
   it("display marks stay inside a resolved Confucius-like left (no re-expand)", () => {

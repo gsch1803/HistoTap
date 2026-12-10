@@ -23,10 +23,12 @@ import { finerAxisStep } from "./axisScale4.js";
 
 export const TARGET_DIVISOR = 5;
 export const MIN_LABEL_COUNT = 3;
+/** Prefer ≤6 labeled ticks; denser plans step up (e.g. 1000→2000). */
+export const MAX_LABEL_COUNT = 6;
 /** Game page: viewport inset (px) when a centered edge label would clip the window. */
 export const GAME_EDGE_LABEL_BUFFER_PX = 10;
 /** Reveal page: inset (px) from the timeline box when a centered edge label would clip. */
-export const REVEAL_EDGE_LABEL_BUFFER_PX = 10;
+export const REVEAL_EDGE_LABEL_BUFFER_PX = 3;
 /** @deprecated use GAME_ / REVEAL_ specifically */
 export const EDGE_LABEL_BUFFER_PX = GAME_EDGE_LABEL_BUFFER_PX;
 
@@ -179,6 +181,7 @@ export function planAxisFromSampledLeft(opts) {
     };
     if (
       fitted.length >= MIN_LABEL_COUNT &&
+      fitted.length <= MAX_LABEL_COUNT &&
       !labelsCollide(fitted, collideOpts)
     ) {
       return {
@@ -191,7 +194,7 @@ export function planAxisFromSampledLeft(opts) {
     }
   }
 
-  // --- Pass 2+: larger steps, snap span UP, require ≥3 labels. ---
+  // --- Pass 2+: larger steps, snap span UP, require 3–6 labels. ---
   // Only accept plans that clear the *full* pad — loose pad shortcuts were
   // letting dense axes like 1000|1200|…|Today ship as "ok" then collide in UI.
   let guard = 0;
@@ -205,7 +208,11 @@ export function planAxisFromSampledLeft(opts) {
     const leftYa = snapLeftUp(span0, rightYa, step, presentYear);
     const draft = tryPlan(leftYa, step, "left");
     last = draft;
-    if (!draft.collided && draft.labels.length >= MIN_LABEL_COUNT) {
+    if (
+      !draft.collided &&
+      draft.labels.length >= MIN_LABEL_COUNT &&
+      draft.labels.length <= MAX_LABEL_COUNT
+    ) {
       return {
         leftYa,
         rightYa,
@@ -666,10 +673,14 @@ export function planAxisForFixedWindow(opts) {
     };
   };
 
-  // Pass 1: Today-anchored at span/5.
+  // Pass 1: Today-anchored at span/5 (reject > MAX_LABEL_COUNT — step up).
   {
     const draft = tryFixed(step, "today");
-    if (draft.labels.length >= MIN_LABEL_COUNT && !draft.collided) {
+    if (
+      draft.labels.length >= MIN_LABEL_COUNT &&
+      draft.labels.length <= MAX_LABEL_COUNT &&
+      !draft.collided
+    ) {
       return {
         leftYa,
         rightYa,
@@ -690,7 +701,11 @@ export function planAxisForFixedWindow(opts) {
     step = bigger;
     const draft = tryFixed(step, "left");
     last = draft;
-    if (draft.labels.length >= MIN_LABEL_COUNT && !draft.collided) {
+    if (
+      draft.labels.length >= MIN_LABEL_COUNT &&
+      draft.labels.length <= MAX_LABEL_COUNT &&
+      !draft.collided
+    ) {
       return {
         leftYa,
         rightYa,
@@ -710,12 +725,27 @@ export function planAxisForFixedWindow(opts) {
             .labels,
           collideOpts
         );
+  // Cap denser force-fits at MAX_LABEL_COUNT (keep edges + prefer 1BC/center).
+  let capped = labels;
+  if (capped.length > MAX_LABEL_COUNT) {
+    capped = forceFitLabels(capped, collideOpts);
+    while (capped.length > MAX_LABEL_COUNT) {
+      const middles = capped.filter(
+        (t) => t.edge !== "start" && t.edge !== "end" && t.label !== "Today"
+      );
+      if (!middles.length) break;
+      const drop = middles[middles.length - 1];
+      capped = capped.filter((t) => t !== drop);
+    }
+  }
   const stillBad =
-    labels.length < MIN_LABEL_COUNT || labelsCollide(labels, collideOpts);
+    capped.length < MIN_LABEL_COUNT ||
+    capped.length > MAX_LABEL_COUNT ||
+    labelsCollide(capped, collideOpts);
   return {
     leftYa,
     rightYa,
-    labels,
+    labels: capped,
     labelStep: fallback.stepUse || step,
     needsResample: stillBad,
   };
