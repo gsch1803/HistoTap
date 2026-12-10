@@ -21,7 +21,7 @@ const TAP_MOVE_PX = 8;
  * - CHASE_FULL_CROSS_SEC: at max speed, seconds to cross the whole timeline (~0.6–1).
  * - CHASE_SLOW_RAMP_TICKS: ease-in covers this many tap-nudge/tick steps.
  * - CHASE_SLOW_RAMP_SEC: wall time to cover those ticks (keeps ramp feel tick-consistent).
- * - CHASE_ACCEL_TIME_SEC: time to reach cruise vmax under *peak* accel after the ramp.
+ * - CHASE_SLOW_ACCEL_TIME_SEC / CHASE_CRUISE_ACCEL_TIME_SEC: peak-accel times for ramp vs cruise climb.
  * - CHASE_ACCEL_EASE_POWER: ease-in curve for accel (2=quadratic, 3=cubic, 4=quartic).
  * - CHASE_ACCEL_FLOOR: starting accel as a fraction of peak (keeps motion leaving rest).
  * - CHASE_BRAKE_MULT: braking accel as a multiple of peak accel (stop on target).
@@ -29,14 +29,16 @@ const TAP_MOVE_PX = 8;
  */
 const CHASE_FULL_CROSS_SEC = 0.8;
 /** Slow initial accel phase length, in current tick units (same as one tap nudge). */
-const CHASE_SLOW_RAMP_TICKS = 2;
+const CHASE_SLOW_RAMP_TICKS = 1;
 /**
  * Wall-clock seconds to cover the slow ramp (N tick steps) from rest.
- * Shorter + higher accel in-window (see slowVmax) keeps the ease-in snappy.
- * Cruise vmax still scales with span (~CHASE_FULL_CROSS_SEC full cross).
+ * Short window; cruise climb uses CHASE_CRUISE_ACCEL_TIME_SEC (gentler).
  */
-const CHASE_SLOW_RAMP_SEC = 0.16;
-const CHASE_ACCEL_TIME_SEC = 0.22;
+const CHASE_SLOW_RAMP_SEC = 0.09;
+/** Time to reach cruise vmax under peak accel *after* the slow ramp (larger = gentler). */
+const CHASE_CRUISE_ACCEL_TIME_SEC = 0.55;
+/** Peak-accel time used inside the slow-ramp window only. */
+const CHASE_SLOW_ACCEL_TIME_SEC = 0.1;
 const CHASE_ACCEL_EASE_POWER = 4;
 const CHASE_ACCEL_FLOOR = 0.03;
 const CHASE_BRAKE_MULT = 1.25;
@@ -131,6 +133,23 @@ export function createSlider(container, opts) {
   const tickRow = el("div", "slider-ticks");
   tickRow.classList.add("slider-ticks--above");
 
+  /** Center leftmost label on its tick; nudge right if it would clip the frame. */
+  function layoutEdgeLabels() {
+    const bufferPx = 4;
+    const rowRect = tickRow.getBoundingClientRect();
+    if (!(rowRect.width > 0)) return;
+    for (const t of tickRow.querySelectorAll(".slider-tick.is-start")) {
+      const lab = t.querySelector(".slider-tick-label");
+      if (!(lab instanceof HTMLElement)) continue;
+      lab.style.removeProperty("--label-nudge");
+      const labRect = lab.getBoundingClientRect();
+      if (labRect.left < rowRect.left + bufferPx) {
+        const shift = rowRect.left + bufferPx - labRect.left;
+        lab.style.setProperty("--label-nudge", `${shift}px`);
+      }
+    }
+  }
+
   function rebuildAxisMarks() {
     const trackWidthPx = Math.max(
       120,
@@ -161,11 +180,12 @@ export function createSlider(container, opts) {
         leftYearsAgo > 0 ? (1 - tick.yearsAgo / leftYearsAgo) * 100 : 100;
       t.style.left = `${pct}%`;
       if (!isMinor) {
-        if (tick.edge === "start" || pct <= 8) t.classList.add("is-start");
+        if (tick.edge === "start" || pct <= 0.5) t.classList.add("is-start");
         else if (tick.edge === "end" || pct >= 92) t.classList.add("is-end");
       }
       tickRow.append(t);
     }
+    layoutEdgeLabels();
   }
 
   const live = el("p", "slider-live");
@@ -463,11 +483,14 @@ export function createSlider(container, opts) {
     );
     const inSlowRamp = chaseAccelTicks < rampTicks - 1e-9;
     const vmax = inSlowRamp ? Math.min(cruiseVmax, slowVmax) : cruiseVmax;
+    const accelTime = inSlowRamp
+      ? CHASE_SLOW_ACCEL_TIME_SEC
+      : CHASE_CRUISE_ACCEL_TIME_SEC;
     const accelPeak =
-      (inSlowRamp ? slowVmax : cruiseVmax) /
-      Math.max(1e-3, CHASE_ACCEL_TIME_SEC);
+      (inSlowRamp ? slowVmax : cruiseVmax) / Math.max(1e-3, accelTime);
     const brake =
-      (cruiseVmax / Math.max(1e-3, CHASE_ACCEL_TIME_SEC)) * CHASE_BRAKE_MULT;
+      (cruiseVmax / Math.max(1e-3, CHASE_CRUISE_ACCEL_TIME_SEC)) *
+      CHASE_BRAKE_MULT;
     const settleEps = Math.max(span * CHASE_SETTLE_SPAN_FRAC, 1e-9);
 
     let pos = continuous;

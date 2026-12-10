@@ -467,17 +467,36 @@ function buildZoomTimeline(p) {
     if (isMinor) {
       el.innerHTML = `<span class="reveal-zoom__tick-dash" aria-hidden="true"></span>`;
     } else {
-      el.innerHTML = `<span class="reveal-zoom__tick-dash" aria-hidden="true"></span><span class="reveal-zoom__tick-label">${escapeHtml(
+      el.innerHTML = `<span class="reveal-zoom__tick-dash" aria-hidden="true"></span><span class="reveal-zoom__tick-label slider-tick-label">${escapeHtml(
         t.label || ""
       )}</span>`;
     }
     if (!isMinor) {
-      if (t.edge === "start" || pct <= 8) el.classList.add("is-start");
+      if (t.edge === "start" || pct <= 0.5) el.classList.add("is-start");
       else if (t.edge === "end" || pct >= 92) el.classList.add("is-end");
     }
     tickRow.append(el);
   }
   mainWrap.append(tickRow);
+
+  // Center leftmost label on its tick; nudge right if it would clip the frame.
+  requestAnimationFrame(() => {
+    const bufferPx = 4;
+    const rowRect = tickRow.getBoundingClientRect();
+    if (!(rowRect.width > 0)) return;
+    for (const startEl of tickRow.querySelectorAll(".slider-tick.is-start")) {
+      const lab = startEl.querySelector(".slider-tick-label, .reveal-zoom__tick-label");
+      if (!(lab instanceof HTMLElement)) continue;
+      lab.style.removeProperty("--label-nudge");
+      const labRect = lab.getBoundingClientRect();
+      if (labRect.left < rowRect.left + bufferPx) {
+        lab.style.setProperty(
+          "--label-nudge",
+          `${rowRect.left + bufferPx - labRect.left}px`
+        );
+      }
+    }
+  });
 
   const flavorEl = document.createElement("p");
   flavorEl.className = "reveal-zoom__flavor";

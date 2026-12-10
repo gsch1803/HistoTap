@@ -72,6 +72,28 @@ describe("planAxisFromSampledLeft (user algorithm)", () => {
     assert.ok(marks.some((m) => m.minor), "expected intermediate minor hashes");
   });
 
+  it("places a minor hash at 1BC when 1BC is not a major label", () => {
+    // Wide BC window with coarse majors that skip labeling 1BC.
+    const leftYa = PRESENT + 8000 - 1;
+    const { marks, labelStep } = buildTimelineAxisMarks({
+      leftYa,
+      rightYa: 0,
+      presentYear: PRESENT,
+      trackWidthPx: 360,
+    });
+    const labeled = marks.filter((m) => !m.minor && m.label);
+    const hasOneBcLabel = labeled.some((t) => t.label === "1BC");
+    const hasOneBcMinor = marks.some(
+      (m) => m.minor && Math.abs(m.yearsAgo - PRESENT) < 0.5
+    );
+    assert.ok(
+      hasOneBcLabel || hasOneBcMinor,
+      `expected 1BC label or minor (step=${labelStep}, labels=${labeled
+        .map((t) => t.label)
+        .join("|")})`
+    );
+  });
+
   it("display marks stay inside a resolved Confucius-like left (no re-expand)", () => {
     // getRange may snap sample ~4971 → left 6025 (4000BC). Display must not
     // replan into 10,000BC|5000BC|Today off the left edge.

@@ -762,18 +762,24 @@ body {
   display: block;
 }
 
+/* Leftmost: keep dash centered on the year; label may nudge via --label-nudge. */
 .slider-tick.is-start {
-  transform: translateX(0);
-  text-align: left;
+  transform: translateX(-50%);
+  text-align: center;
 }
 
 .slider-ticks--above .slider-tick.is-start {
-  align-items: flex-start;
+  align-items: center;
 }
 
 .slider-tick.is-start .slider-tick-dash {
-  margin-left: 0;
+  margin-left: auto;
   margin-right: auto;
+}
+
+.slider-tick.is-start .slider-tick-label {
+  position: relative;
+  left: var(--label-nudge, 0px);
 }
 
 .slider-tick.is-end {
@@ -1151,6 +1157,11 @@ body {
 
 .reveal-zoom__tick-label {
   display: block;
+}
+
+.slider-tick.is-start .reveal-zoom__tick-label {
+  position: relative;
+  left: var(--label-nudge, 0px);
 }
 
 .reveal-zoom__focus-tick {

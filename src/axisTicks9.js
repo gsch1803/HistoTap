@@ -23,6 +23,8 @@ import { finerAxisStep } from "./axisScale4.js";
 
 export const TARGET_DIVISOR = 5;
 export const MIN_LABEL_COUNT = 3;
+/** Keep leftmost labels a few px inside the track frame when centered. */
+export const EDGE_LABEL_BUFFER_PX = 4;
 
 export const AXIS_LABEL_FONT =
   '600 16.8px "VT323", "Courier New", monospace';
@@ -598,6 +600,8 @@ export function labelsCollide(labels, opts) {
     boxes.push({ lo: p - half, hi: p + half });
   }
 
+  const edgeBufPct = (EDGE_LABEL_BUFFER_PX / Math.max(1, trackWidthPx)) * 100;
+
   for (const t of labels) {
     if (!t.label) continue;
     const w = measureLabelPx(t.label, font) + padPx;
@@ -606,8 +610,12 @@ export function labelsCollide(labels, opts) {
     let lo = p - half;
     let hi = p + half;
     if (t.edge === "start" || (t.anchor && t.yearsAgo >= leftYa - 1e-6)) {
-      lo = 0;
-      hi = (w / trackWidthPx) * 100;
+      // Match UI: center on the left tick, then shift right to clear the frame.
+      if (lo < edgeBufPct) {
+        const shift = edgeBufPct - lo;
+        lo += shift;
+        hi += shift;
+      }
     } else if (t.edge === "end" || (t.anchor && t.yearsAgo <= rightYa + 1e-6)) {
       hi = 100;
       lo = 100 - (w / trackWidthPx) * 100;
@@ -745,11 +753,12 @@ export function buildTimelineAxisMarks(opts) {
     minor: false,
   }));
 
+  const presentYear = opts.presentYear || 2026;
   if (minorStep > 0 && minorStep < plan.labelStep - 1e-9) {
     const minors = buildMinors({
       leftYa: plan.leftYa,
       rightYa: plan.rightYa,
-      presentYear: opts.presentYear || 2026,
+      presentYear,
       step: plan.labelStep,
       minorStep,
     });
@@ -765,6 +774,9 @@ export function buildTimelineAxisMarks(opts) {
       marks.push({ yearsAgo: ya, minor: true });
     }
   }
+
+  // Era seam: allow a minor hash at 1 BC even when it is off the nice minor grid.
+  ensureMinorOneBC(marks, plan.labels, plan.leftYa, plan.rightYa, presentYear);
 
   marks.sort((a, b) => b.yearsAgo - a.yearsAgo);
   return {
@@ -801,6 +813,9 @@ function buildMinors(p) {
     for (; y >= minorStep - 1e-9; y -= minorStep) {
       push(yaOf(Math.round(y / minorStep) * minorStep, "BCE"));
     }
+    // Year 1 BC is the real era seam (there is no year 0) — include it as a
+    // candidate minor whenever the window reaches it.
+    push(yaOf(1, "BCE"));
   }
   const yMax = Math.floor((presentYear - 1) / minorStep) * minorStep;
   let y =
@@ -812,6 +827,31 @@ function buildMinors(p) {
     push(yaOf(Math.round(y / minorStep) * minorStep, "CE"));
   }
   return out;
+}
+
+/**
+ * Ensure a minor hash at 1 BC when the window crosses eras and 1 BC is not labeled.
+ * @param {AxisMark[]} marks
+ * @param {AxisMark[]} labels
+ * @param {number} leftYa
+ * @param {number} rightYa
+ * @param {number} presentYear
+ */
+function ensureMinorOneBC(marks, labels, leftYa, rightYa, presentYear) {
+  if (axisModeForWindow(leftYa, rightYa) === "deep_ya") return;
+  const ya1 = presentYear; // 1 BCE
+  if (!(ya1 < leftYa - 1e-6 && ya1 > rightYa + 1e-6)) return;
+  const left = yearsAgoToCalendar(leftYa, presentYear);
+  if (left.era !== "BCE" && leftYa < ya1) return;
+  if (
+    labels.some(
+      (t) => t.label === "1BC" || Math.abs(t.yearsAgo - ya1) < 0.5
+    )
+  ) {
+    return;
+  }
+  if (marks.some((t) => Math.abs(t.yearsAgo - ya1) < 0.5)) return;
+  marks.push({ yearsAgo: ya1, minor: true });
 }
 
 export { finerAxisStep, NICE_MANTISSAS };
