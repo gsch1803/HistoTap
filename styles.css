@@ -391,12 +391,14 @@ body {
   font-weight: 600;
 }
 
-/* Reveal header only — nudge down + bold; prompt nudged up separately. */
-.screen-reveal .round-header {
+/* Play + reveal: round/difficulty down a bit, prompt nudged up. */
+.screen-reveal .round-header,
+.screen-round .round-header {
   margin-bottom: 0.05rem;
 }
 
-.screen-reveal .round-label {
+.screen-reveal .round-label,
+.screen-round .round-label {
   margin-top: 0.55rem;
   font-weight: 700;
   color: color-mix(in srgb, var(--ink) 72%, var(--muted));
@@ -486,7 +488,8 @@ body {
   -webkit-line-clamp: 5;
 }
 
-.screen-reveal .reveal-event {
+.screen-reveal .reveal-event,
+.screen-round .round-event {
   margin: -0.1rem 0 0.1rem;
   max-height: none;
   overflow: visible;

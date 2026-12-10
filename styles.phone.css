@@ -197,21 +197,22 @@
     width: 100%;
   }
 
+  .screen-round .round-label,
+  .screen-reveal .round-label {
+    margin-top: 0.55rem;
+  }
+
   .screen-round .round-event {
     flex: 0 1 auto;
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    margin-top: 0.55rem;
+    margin-top: -0.12rem;
     padding-top: 0;
     max-height: none;
     -webkit-line-clamp: unset;
     line-clamp: unset;
     overflow: visible;
-  }
-
-  .screen-reveal .round-label {
-    margin-top: 0.55rem;
   }
 
   .screen-reveal .reveal-event {
