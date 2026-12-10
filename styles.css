@@ -483,23 +483,8 @@ body.is-start .site-header {
 }
 
 .start-cta {
-  width: auto;
-  min-width: 0;
-  max-width: min(14.5rem, 78vw);
-  padding: 0.7rem 1rem;
-  font-size: clamp(1.35rem, 4.4vh, 1.85rem);
-  letter-spacing: 0.04em;
-  white-space: nowrap;
   animation: start-cta-breathe 2.8s ease-in-out infinite;
   transform-origin: center;
-}
-
-.start-cta--resume {
-  font-size: clamp(1.05rem, 3.4vh, 1.4rem);
-  letter-spacing: 0.03em;
-  padding: 0.65rem 0.85rem;
-  max-width: min(16rem, 82vw);
-  white-space: nowrap;
 }
 
 @keyframes start-cta-breathe {
@@ -518,18 +503,7 @@ body.is-start .site-header {
   }
 }
 
-.start-random {
-  width: auto;
-  min-width: 0;
-  max-width: 100%;
-  min-height: 0;
-  padding: 0.16rem 0.65rem;
-  font-size: 0.52em;
-  letter-spacing: 0.04em;
-  line-height: 1.05;
-  white-space: nowrap;
-  background: color-mix(in srgb, var(--bg) 55%, var(--bg-accent) 45%);
-}
+/* Sizing lives with .btn.start-* below — .btn comes later in this file. */
 
 .brand {
   font-family: var(--font-display);
@@ -1176,6 +1150,45 @@ body.is-start .site-header {
 .btn-secondary {
   background: color-mix(in srgb, var(--bg-accent) 88%, var(--ink) 12%);
   color: var(--ink);
+}
+
+/* Cover CTAs must beat .btn (same specificity otherwise loses to later .btn). */
+.btn.start-cta {
+  width: auto;
+  min-width: 0;
+  max-width: min(14.5rem, 78vw);
+  min-height: 0;
+  padding: 0.7rem 1rem;
+  font-size: clamp(1.35rem, 4.4vh, 1.85rem);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+
+.btn.start-cta.start-cta--resume {
+  font-size: clamp(1.05rem, 3.4vh, 1.4rem);
+  letter-spacing: 0.03em;
+  padding: 0.65rem 0.85rem;
+  max-width: min(16rem, 82vw);
+}
+
+.btn.start-random {
+  width: auto;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 0;
+  height: auto;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 color-mix(in srgb, var(--ink) 22%, transparent);
+  background: color-mix(in srgb, var(--bg) 55%, var(--bg-accent) 45%);
+}
+
+.btn.start-random:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 color-mix(in srgb, var(--ink) 22%, transparent);
 }
 
 .results-footer .btn-secondary,
