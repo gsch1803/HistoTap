@@ -238,10 +238,10 @@ export function createSlider(container, opts) {
     const numPx = numEl
       ? parseFloat(getComputedStyle(numEl).fontSize) || 48
       : 48;
-    // Cap well below the year size so short "years ago" matches the visual
-    // weight/placement of longer "million/billion years ago" unit lines.
-    const maxPx = Math.min(avail * 0.995, numPx * 0.48);
-    const minPx = Math.max(11, Math.min(maxPx, numPx * 0.28));
+    // Unit line is smaller than the year but large enough to read; short
+    // "years ago" and long "million years ago" share this cap.
+    const maxPx = Math.min(avail * 0.995, numPx * 0.68);
+    const minPx = Math.max(13, Math.min(maxPx, numPx * 0.34));
     let lo = minPx;
     let hi = maxPx;
     let best = minPx;

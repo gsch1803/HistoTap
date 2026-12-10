@@ -847,14 +847,14 @@ body {
 .slider-live__unit {
   display: block;
   /* Font size set in JS to fill available width (capped vs number size). */
-  font-size: 1.6rem;
+  font-size: 1.85rem;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  /* Pull up under the year number — deep-time readout should feel tight. */
-  margin: -0.28em 0 0;
-  line-height: 0.92;
+  /* Sit below the year (number stays pinned); a little air above the unit. */
+  margin: 0.14em 0 0;
+  line-height: 0.95;
   /* Reserve unit-line height even when hidden so calendar years stay pinned. */
-  min-height: 1.35em;
+  min-height: 1.65em;
   max-width: 100%;
   width: 100%;
   text-align: center;

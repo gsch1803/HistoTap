@@ -233,6 +233,32 @@ describe("planRevealZoomAxis", () => {
     assert.equal(labeled[0].label, "160BC");
     assert.equal(labeled[1].label, "120BC");
   });
+
+  it("does not park guess or answer on a labeled extreme (rounds past 1000)", () => {
+    // 1000 CE answer, 500 CE guess: step 500 would otherwise put guess on 500.
+    const answerYa = PRESENT - 1000;
+    const guessYa = PRESENT - 500;
+    const plan = planRevealZoomAxis({
+      answerYa,
+      guessYa,
+      presentYear: PRESENT,
+    });
+    assert.equal(plan.labelStep, 500);
+    assert.ok(
+      Math.abs(plan.leftYa - guessYa) > 1e-6,
+      `left edge must round past guess; left=${plan.leftYa} guess=${guessYa}`
+    );
+    assert.ok(
+      Math.abs(plan.rightYa - guessYa) > 1e-6 || plan.rightYa < 0.5,
+      `right edge must not equal guess; right=${plan.rightYa}`
+    );
+    assert.ok(
+      Math.abs(plan.leftYa - answerYa) > 1e-6,
+      `left edge must not equal answer; left=${plan.leftYa}`
+    );
+    assert.ok(plan.leftYa > guessYa + 1e-6);
+    assert.ok(plan.rightYa < answerYa - 1e-6 || plan.rightYa < 0.5);
+  });
 });
 
 describe("buildTimelineAxisMarks across spans", () => {

@@ -963,8 +963,13 @@ export function planRevealZoomAxis(opts) {
     answerYa >= YA_DISPLAY_MIN ||
     guessYa >= YA_DISPLAY_MIN ||
     axisModeForWindow(answerYa + step, 0) === "deep_ya";
-  const contains = (ya, left, right) =>
-    ya <= left + 1e-6 && ya >= right - 1e-6;
+  /** On-track, but not sitting on a labeled extreme (Today right edge allowed). */
+  const fitsInterior = (ya, left, right) => {
+    if (!(ya <= left + 1e-6 && ya >= right - 1e-6)) return false;
+    if (Math.abs(ya - left) <= 1e-6) return false;
+    if (right > 0.5 && Math.abs(ya - right) <= 1e-6) return false;
+    return true;
+  };
 
   const answerCal = yearsAgoToCalendar(answerYa, presentYear);
   const guessCal = yearsAgoToCalendar(guessYa, presentYear);
@@ -981,7 +986,10 @@ export function planRevealZoomAxis(opts) {
       const leftGrid = answerGrid - n * step;
       const left = revealGridYearToYa(leftGrid, presentYear);
       const right = 0;
-      if (contains(answerYa, left, right) && contains(guessYa, left, right)) {
+      if (
+        fitsInterior(answerYa, left, right) &&
+        fitsInterior(guessYa, left, right)
+      ) {
         return {
           leftYa: left,
           rightYa: right,
@@ -1003,9 +1011,11 @@ export function planRevealZoomAxis(opts) {
         rightYa = snappedCenter - halfSteps * step;
         if (rightYa < 0) {
           rightYa = 0;
+          // Round older extreme past the farthest mark (not onto it).
+          const needOld = Math.max(answerYa, guessYa, step);
           leftYa = Math.max(
             leftYa,
-            Math.ceil(Math.max(answerYa, guessYa, step) / step) * step
+            Math.floor(needOld / step) * step + step
           );
         }
       } else {
@@ -1029,8 +1039,8 @@ export function planRevealZoomAxis(opts) {
         rightYa = Math.max(0, rightYa);
       }
       if (
-        contains(answerYa, leftYa, rightYa) &&
-        contains(guessYa, leftYa, rightYa)
+        fitsInterior(answerYa, leftYa, rightYa) &&
+        fitsInterior(guessYa, leftYa, rightYa)
       ) {
         return { leftYa, rightYa, centerYa: snappedCenter };
       }
