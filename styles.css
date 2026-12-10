@@ -694,16 +694,16 @@ body {
 .slider-tick-dash {
   display: block;
   width: 0;
-  height: 1.2rem;
+  height: 1.75rem;
   /* Reach farther up into the selection track */
-  margin: -1rem auto 0.12rem;
+  margin: -1.45rem auto 0.12rem;
   border-left: 2px solid currentColor;
   opacity: 0.9;
 }
 
 .slider-ticks--above .slider-tick-dash {
-  /* Hang down into the track below */
-  margin: 0.1rem auto -1rem;
+  /* Hang further down into the track below */
+  margin: 0.1rem auto -1.45rem;
 }
 
 .slider-tick--minor {
@@ -714,8 +714,8 @@ body {
 
 .slider-tick--minor .slider-tick-dash {
   /* Exactly half the labeled tick length */
-  height: 0.6rem;
-  margin-top: -0.5rem;
+  height: 0.875rem;
+  margin-top: -0.72rem;
   margin-bottom: 0;
   border-left: 2px solid currentColor;
   opacity: 0.75;
@@ -723,7 +723,7 @@ body {
 
 .slider-ticks--above .slider-tick--minor .slider-tick-dash {
   margin-top: 0.08rem;
-  margin-bottom: -0.5rem;
+  margin-bottom: -0.72rem;
 }
 
 .slider-tick--major {
@@ -1091,11 +1091,11 @@ body {
 .reveal-zoom__tick-dash {
   display: block;
   width: 0;
-  height: 0.7rem;
-  /* Half into the track, half below */
-  margin: -0.35rem auto 0.08rem;
-  border-left: 2px dashed currentColor;
-  opacity: 0.8;
+  height: 1.75rem;
+  /* Reach further into the reveal timeline bar */
+  margin: -1.45rem auto 0.08rem;
+  border-left: 2px solid currentColor;
+  opacity: 0.85;
 }
 
 .reveal-zoom__context-tick {
@@ -1107,11 +1107,18 @@ body {
 }
 
 .reveal-zoom__context-tick .reveal-zoom__tick-dash {
-  border-left-style: dashed;
-  border-left-width: 1px;
-  height: 0.65rem;
-  margin-top: -0.32rem;
+  border-left-style: solid;
+  border-left-width: 2px;
+  height: 1.75rem;
+  margin-top: -1.45rem;
   margin-bottom: 0.06rem;
+}
+
+.reveal-zoom__context-tick--minor .reveal-zoom__tick-dash,
+.reveal-zoom__context-tick.slider-tick--minor .reveal-zoom__tick-dash {
+  height: 0.875rem;
+  margin-top: -0.72rem;
+  opacity: 0.7;
 }
 
 .reveal-zoom__tick-label {

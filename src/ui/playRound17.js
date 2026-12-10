@@ -1,2 +1,2 @@
-/** Compatibility shim — round UI moved to playRound18.js for cache bust. */
-export { renderRound } from "./playRound18.js";
+/** Compatibility shim — round UI moved to playRound19.js for cache bust. */
+export { renderRound } from "./playRound19.js";
