@@ -1,2 +1,2 @@
-/** Compatibility shim — scrubber moved to scrubber10.js for cache bust. */
-export { createSlider } from "./scrubber10.js";
+/** Compatibility shim — scrubber moved to scrubber11.js for cache bust. */
+export { createSlider } from "./scrubber11.js";
