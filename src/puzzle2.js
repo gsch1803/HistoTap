@@ -21,7 +21,7 @@ export function localYmd(now = new Date()) {
 /**
  * Whole local calendar days between EPOCH_DATE and target, using Date.UTC
  * from local components so DST cannot cause off-by-one.
- * puzzleNumber = daysBetween + 1.
+ * puzzleNumber = daysBetween (epoch day is #0).
  *
  * @param {{ year: number, month: number, day: number }} [target]
  * @returns {number}
@@ -29,18 +29,17 @@ export function localYmd(now = new Date()) {
 export function puzzleNumberForDate(target = localYmd()) {
   const epochUtc = Date.UTC(EPOCH_DATE.year, EPOCH_DATE.month - 1, EPOCH_DATE.day);
   const targetUtc = Date.UTC(target.year, target.month - 1, target.day);
-  const days = Math.floor((targetUtc - epochUtc) / 86_400_000);
-  return days + 1;
+  return Math.floor((targetUtc - epochUtc) / 86_400_000);
 }
 
 /**
- * Calendar date of puzzle N (EPOCH + N-1 days), as local Y-M-D components.
+ * Calendar date of puzzle N (EPOCH + N days), as local Y-M-D components.
  * @param {number} puzzleNumber
  * @returns {{ year: number, month: number, day: number }}
  */
 export function dateForPuzzleNumber(puzzleNumber) {
   const epochUtc = Date.UTC(EPOCH_DATE.year, EPOCH_DATE.month - 1, EPOCH_DATE.day);
-  const targetUtc = epochUtc + (puzzleNumber - 1) * 86_400_000;
+  const targetUtc = epochUtc + Number(puzzleNumber) * 86_400_000;
   const d = new Date(targetUtc);
   return {
     year: d.getUTCFullYear(),
@@ -61,7 +60,7 @@ export function dateForPuzzleNumber(puzzleNumber) {
 export function resolvePuzzleContext(puzzleOverride = null, now = new Date()) {
   let puzzleNumber;
   let puzzleDate;
-  if (puzzleOverride != null && Number.isFinite(puzzleOverride) && puzzleOverride >= 1) {
+  if (puzzleOverride != null && Number.isFinite(puzzleOverride) && puzzleOverride >= 0) {
     puzzleNumber = Math.floor(puzzleOverride);
     puzzleDate = dateForPuzzleNumber(puzzleNumber);
   } else {

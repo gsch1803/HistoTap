@@ -262,8 +262,8 @@ if (!schedule || typeof schedule !== "object") {
   fail("schedule.json must be an object");
 } else {
   for (const [key, idsArr] of Object.entries(schedule)) {
-    if (!/^\d+$/.test(key) || Number(key) < 1) {
-      fail(`schedule key must be puzzle number >= 1, got "${key}"`);
+    if (!/^\d+$/.test(key) || Number(key) < 0) {
+      fail(`schedule key must be puzzle number >= 0, got "${key}"`);
       continue;
     }
     if (!Array.isArray(idsArr) || idsArr.length !== 5) {

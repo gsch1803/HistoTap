@@ -54,7 +54,7 @@ async function boot() {
     schedule: mergeSchedule(scheduleRaw, readAuthorSchedule()),
     committed,
     drafts: readAuthorOverrides(),
-    puzzleNumber: Math.max(1, puzzleNumberForDate(localYmd())),
+    puzzleNumber: Math.max(0, puzzleNumberForDate(localYmd())),
     status: "",
   };
 
@@ -62,7 +62,7 @@ async function boot() {
   const params = new URLSearchParams(location.search);
   if (params.has("puzzle")) {
     const n = Number(params.get("puzzle"));
-    if (Number.isFinite(n) && n >= 1) state.puzzleNumber = Math.floor(n);
+    if (Number.isFinite(n) && n >= 0) state.puzzleNumber = Math.floor(n);
   }
 
   render(state);

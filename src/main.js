@@ -2,7 +2,7 @@
  * HistoTap app entry — wires puzzle load, screens, persistence.
  */
 
-import { GAME_NAME, SCORE_VERSION } from "./config.js";
+import { GAME_NAME, SCORE_VERSION, TUTORIAL_PUZZLE_ID } from "./config.js";
 import {
   answerToYearsAgo,
   answerYearsAgoBounds,
@@ -333,8 +333,8 @@ async function startTutorial(eventsById, schedule) {
     return;
   }
 
-  const puzzleNumber = 0; // tutorial run id (not a daily puzzle)
-  const range = getRange(item, puzzleNumber || 1, presentYear);
+  const puzzleNumber = TUTORIAL_PUZZLE_ID; // reserved; daily starts at #0
+  const range = getRange(item, 1, presentYear);
   applyEraTheme(item.era);
 
   teardown();

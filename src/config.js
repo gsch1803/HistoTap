@@ -7,8 +7,11 @@ export const GAME_NAME = "HistoTap";
 /** Production URL (Cloudflare Workers). */
 export const GAME_URL = "https://histotap.gschueller10.workers.dev";
 
-/** Local calendar date of puzzle #1 (YYYY-MM-DD components). */
-export const EPOCH_DATE = Object.freeze({ year: 2026, month: 12, day: 7 });
+/** Local calendar date of puzzle #0 (YYYY-MM-DD components). */
+export const EPOCH_DATE = Object.freeze({ year: 2026, month: 12, day: 10 });
+
+/** Reserved play-state id for the first-play tutorial (not a daily puzzle). */
+export const TUTORIAL_PUZZLE_ID = -1;
 
 export const SCORE_VERSION = 4;
 

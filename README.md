@@ -125,7 +125,8 @@ Relative paths only — no absolute site root required.
 
 - `GAME_NAME` = `"HistoTap"`
 - `GAME_URL` = placeholder — swap at deploy
-- `EPOCH_DATE` = 2026-12-07 (puzzle #1)
+- `EPOCH_DATE` = 2026-12-10 (puzzle #0; next day is #1)
+- Tutorial play-state id = `-1` (not a daily puzzle number)
 - localStorage keys: `histotap:v1:…`
 
 ## Scoring (v2)
