@@ -47,11 +47,11 @@ import {
   resetBackgroundArt,
   setBackgroundForYearsAgo,
   whenBackgroundReady,
-} from "./climatePlates2.js";
+} from "./climatePlates3.js";
 import { applyEraTheme } from "./theme.js";
 import { renderReveal } from "./ui/answerReveal29.js";
 import { renderResults } from "./ui/results8.js";
-import { renderRound } from "./ui/playRound16.js";
+import { renderRound } from "./ui/playRound17.js";
 
 const params = new URLSearchParams(location.search);
 

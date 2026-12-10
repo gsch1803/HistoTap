@@ -1,12 +1,12 @@
 {
-  "cacheTag": "20261211t",
-  "fadeYearsRecent": 40,
-  "fadeYearsAntiquity": 100,
-  "fadeFracPaleo": 0.025,
-  "fadeYaMin": 800,
-  "fadeYaMax": 2000000,
-  "fadeYaMaxGlacial": 5000,
-  "fadeFracGlacial": 0.01,
+  "cacheTag": "20261211v",
+  "fadeYearsRecent": 18,
+  "fadeYearsAntiquity": 45,
+  "fadeFracPaleo": 0.012,
+  "fadeYaMin": 400,
+  "fadeYaMax": 900000,
+  "fadeYaMaxGlacial": 2200,
+  "fadeFracGlacial": 0.005,
   "comment": "Ordered present to past. Includes artDeco/renaissance and deep Hadean\u2192accretion\u2192emptySpace. Pleistocene iceAge/eemian cycles.",
   "bands": [
     {
