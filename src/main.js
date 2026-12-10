@@ -541,10 +541,13 @@ function showRound(items, state, puzzleNumber, presentYear, playerId) {
         puzzleNumber,
         itemId: item.id,
         guessYearsAgo,
+        answerYearsAgo,
         baseScore,
         multiplier,
+        difficulty: item.difficulty,
         score,
         scoreVersion: SCORE_VERSION,
+        mode: puzzleNumber >= 900000 ? "random" : "daily",
         timestamp: new Date().toISOString(),
       };
       saveResult(record);

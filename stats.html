@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HistoTap · Guess stats</title>
+    <link rel="stylesheet" href="./styles.css?v=stats1" />
+    <style>
+      .stats-page {
+        max-width: 52rem;
+        margin: 0 auto;
+        padding: 1.25rem 1rem 3rem;
+      }
+      .stats-page h1 {
+        font-family: var(--font-pixel), monospace;
+        font-size: clamp(1.6rem, 5vw, 2.2rem);
+        margin: 0 0 0.35rem;
+      }
+      .stats-page h2 {
+        font-family: var(--font-pixel), monospace;
+        font-size: 1.25rem;
+        margin: 1.4rem 0 0.5rem;
+      }
+      .stats-auth,
+      .stats-controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        margin: 0.75rem 0 1rem;
+      }
+      .stats-auth input,
+      .stats-controls input,
+      .stats-controls select {
+        font: inherit;
+        padding: 0.45rem 0.55rem;
+        border: var(--pixel-border);
+        border-radius: var(--radius);
+        background: var(--bg);
+        color: var(--ink);
+        min-width: 8rem;
+      }
+      .stats-auth input[type="password"] {
+        min-width: 12rem;
+        flex: 1;
+      }
+      .stats-card {
+        border: var(--pixel-border);
+        border-radius: var(--radius);
+        padding: 0.75rem 0.9rem;
+        background: color-mix(in srgb, var(--bg) 70%, var(--bg-accent) 30%);
+        margin: 0.5rem 0;
+      }
+      .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+        gap: 0.55rem;
+      }
+      .stats-metric strong {
+        display: block;
+        font-size: 1.35rem;
+        font-family: var(--font-pixel), monospace;
+      }
+      .stats-metric span {
+        font-size: 0.85rem;
+        opacity: 0.8;
+      }
+      .stats-table-wrap {
+        overflow-x: auto;
+        border: var(--pixel-border);
+        border-radius: var(--radius);
+      }
+      table.stats-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.82rem;
+      }
+      .stats-table th,
+      .stats-table td {
+        text-align: left;
+        padding: 0.35rem 0.45rem;
+        border-bottom: 1px solid color-mix(in srgb, var(--ink) 18%, transparent);
+        vertical-align: top;
+      }
+      .stats-table th {
+        font-family: var(--font-pixel), monospace;
+        background: color-mix(in srgb, var(--bg-accent) 80%, transparent);
+      }
+      .stats-status {
+        min-height: 1.25rem;
+        margin: 0.35rem 0;
+        color: color-mix(in srgb, var(--ink) 75%, #b91c1c 25%);
+      }
+      .stats-muted {
+        opacity: 0.75;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stats-page">
+      <h1>HistoTap guess stats</h1>
+      <p class="stats-muted">
+        Author-only view of stored daily/random guesses. Secret stays in this
+        browser only.
+      </p>
+
+      <form class="stats-auth" id="auth-form">
+        <input
+          id="secret"
+          type="password"
+          name="secret"
+          autocomplete="current-password"
+          placeholder="ADMIN_SECRET"
+          required
+        />
+        <button class="btn btn-primary" type="submit">Unlock</button>
+      </form>
+      <p class="stats-status" id="status" role="status"></p>
+
+      <div id="app" hidden>
+        <div class="stats-controls">
+          <label>
+            Puzzle #
+            <input id="puzzle" type="number" min="0" step="1" placeholder="all" />
+          </label>
+          <label>
+            Mode
+            <select id="mode">
+              <option value="">all</option>
+              <option value="daily">daily</option>
+              <option value="random">random</option>
+            </select>
+          </label>
+          <button class="btn btn-secondary" type="button" id="refresh">
+            Refresh
+          </button>
+          <a class="btn btn-secondary" id="export" href="#">Export CSV</a>
+        </div>
+
+        <h2>Overview</h2>
+        <div class="stats-card stats-grid" id="totals"></div>
+
+        <h2>This puzzle</h2>
+        <div class="stats-card" id="puzzle-summary">
+          <p class="stats-muted">Pick a puzzle # to see completions and per-prompt averages.</p>
+        </div>
+
+        <h2>Per prompt</h2>
+        <div class="stats-table-wrap">
+          <table class="stats-table" id="by-item">
+            <thead>
+              <tr>
+                <th>item</th>
+                <th>n</th>
+                <th>players</th>
+                <th>avg guess ya</th>
+                <th>answer ya</th>
+                <th>avg base</th>
+                <th>avg score</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <h2>Recent guesses</h2>
+        <div class="stats-table-wrap">
+          <table class="stats-table" id="guesses">
+            <thead>
+              <tr>
+                <th>when</th>
+                <th>puzzle</th>
+                <th>mode</th>
+                <th>item</th>
+                <th>guess ya</th>
+                <th>answer ya</th>
+                <th>base</th>
+                <th>score</th>
+                <th>player</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <h2>Puzzle index</h2>
+        <div class="stats-table-wrap">
+          <table class="stats-table" id="puzzles">
+            <thead>
+              <tr>
+                <th>puzzle</th>
+                <th>mode</th>
+                <th>guess rows</th>
+                <th>players</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+    <script type="module">
+      const SECRET_KEY = "histotap:adminSecret";
+      const statusEl = document.getElementById("status");
+      const appEl = document.getElementById("app");
+      const secretInput = document.getElementById("secret");
+      const puzzleInput = document.getElementById("puzzle");
+      const modeSelect = document.getElementById("mode");
+      const exportLink = document.getElementById("export");
+
+      secretInput.value = sessionStorage.getItem(SECRET_KEY) || "";
+
+      document.getElementById("auth-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        sessionStorage.setItem(SECRET_KEY, secretInput.value.trim());
+        loadAll();
+      });
+      document.getElementById("refresh").addEventListener("click", () => loadAll());
+
+      function secret() {
+        return sessionStorage.getItem(SECRET_KEY) || "";
+      }
+
+      function setStatus(msg) {
+        statusEl.textContent = msg || "";
+      }
+
+      async function api(path) {
+        const url = new URL(path, location.origin);
+        url.searchParams.set("secret", secret());
+        const res = await fetch(url, { cache: "no-store" });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          const err = new Error(data.message || data.error || res.statusText);
+          err.status = res.status;
+          err.data = data;
+          throw err;
+        }
+        return data;
+      }
+
+      function metric(label, value) {
+        return `<div class="stats-metric"><strong>${escapeHtml(
+          value == null ? "—" : String(value)
+        )}</strong><span>${escapeHtml(label)}</span></div>`;
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function shortId(id) {
+        const s = String(id || "");
+        return s.length <= 12 ? s : `${s.slice(0, 8)}…`;
+      }
+
+      function fillTable(tableId, rowsHtml) {
+        const tb = document.querySelector(`#${tableId} tbody`);
+        tb.innerHTML = rowsHtml || `<tr><td colspan="12">No rows</td></tr>`;
+      }
+
+      async function loadAll() {
+        if (!secret()) {
+          setStatus("Enter ADMIN_SECRET to unlock.");
+          appEl.hidden = true;
+          return;
+        }
+        setStatus("Loading…");
+        try {
+          const puzzle = puzzleInput.value.trim();
+          const mode = modeSelect.value;
+          const summaryQs = new URLSearchParams();
+          if (puzzle !== "") summaryQs.set("puzzle", puzzle);
+          const summary = await api(`/api/admin/summary?${summaryQs}`);
+
+          const guessQs = new URLSearchParams({ limit: "150" });
+          if (puzzle !== "") guessQs.set("puzzle", puzzle);
+          if (mode) guessQs.set("mode", mode);
+          const guesses = await api(`/api/admin/guesses?${guessQs}`);
+
+          const t = summary.totals || {};
+          document.getElementById("totals").innerHTML = [
+            metric("guess rows", t.guess_rows),
+            metric("unique players", t.unique_players),
+            metric("daily players", t.daily_players),
+            metric("random players", t.random_players),
+          ].join("");
+
+          const p = summary.puzzle;
+          const puzzleBox = document.getElementById("puzzle-summary");
+          if (!p) {
+            puzzleBox.innerHTML =
+              '<p class="stats-muted">Pick a puzzle # to see completions and per-prompt averages.</p>';
+            fillTable("by-item", "");
+          } else {
+            puzzleBox.innerHTML = `<div class="stats-grid">${[
+              metric("guess rows", p.guess_rows),
+              metric("players", p.unique_players),
+              metric("completed runs", p.completed_runs),
+              metric("avg round score", p.avg_round_score),
+              metric("avg base", p.avg_base_score),
+              metric("items", p.items),
+            ].join("")}</div>`;
+            fillTable(
+              "by-item",
+              (p.byItem || [])
+                .map(
+                  (r) => `<tr>
+                  <td>${escapeHtml(r.item_id)}</td>
+                  <td>${escapeHtml(r.n)}</td>
+                  <td>${escapeHtml(r.players)}</td>
+                  <td>${escapeHtml(r.avg_guess_ya)}</td>
+                  <td>${escapeHtml(r.avg_answer_ya)}</td>
+                  <td>${escapeHtml(r.avg_base)}</td>
+                  <td>${escapeHtml(r.avg_score)}</td>
+                </tr>`
+                )
+                .join("")
+            );
+          }
+
+          fillTable(
+            "guesses",
+            (guesses.guesses || [])
+              .map(
+                (r) => `<tr>
+                <td>${escapeHtml(String(r.created_at || "").replace("T", " ").slice(0, 19))}</td>
+                <td>${escapeHtml(r.puzzle_number)}</td>
+                <td>${escapeHtml(r.mode)}</td>
+                <td>${escapeHtml(r.item_id)}</td>
+                <td>${escapeHtml(r.guess_years_ago)}</td>
+                <td>${escapeHtml(r.answer_years_ago)}</td>
+                <td>${escapeHtml(r.base_score)}</td>
+                <td>${escapeHtml(r.score)}</td>
+                <td title="${escapeHtml(r.player_id)}">${escapeHtml(shortId(r.player_id))}</td>
+              </tr>`
+              )
+              .join("")
+          );
+
+          fillTable(
+            "puzzles",
+            (summary.recentPuzzles || [])
+              .map(
+                (r) => `<tr>
+                <td>${escapeHtml(r.puzzle_number)}</td>
+                <td>${escapeHtml(r.mode)}</td>
+                <td>${escapeHtml(r.guess_rows)}</td>
+                <td>${escapeHtml(r.players)}</td>
+              </tr>`
+              )
+              .join("")
+          );
+
+          const exportUrl = new URL("/api/admin/export.csv", location.origin);
+          exportUrl.searchParams.set("secret", secret());
+          if (puzzle !== "") exportUrl.searchParams.set("puzzle", puzzle);
+          exportLink.href = exportUrl.toString();
+
+          appEl.hidden = false;
+          setStatus("");
+        } catch (err) {
+          appEl.hidden = true;
+          if (err.status === 401) setStatus("Wrong secret.");
+          else if (err.data?.error === "admin_secret_unset")
+            setStatus(
+              "ADMIN_SECRET is not set on the Worker yet. Add it in Cloudflare → Worker → Settings → Variables."
+            );
+          else if (err.data?.error === "database_unbound")
+            setStatus(
+              "D1 is not bound yet. Create histotap-results and put its UUID in wrangler.jsonc."
+            );
+          else setStatus(String(err.message || err));
+        }
+      }
+
+      if (secret()) loadAll();
+    </script>
+  </body>
+</html>

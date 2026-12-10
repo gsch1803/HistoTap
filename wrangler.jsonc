@@ -1,9 +1,20 @@
 {
-  // Static site for Cloudflare Workers/Pages Git deploy.
+  // Static site + API worker for Cloudflare Workers Git deploy.
   // Project name in the dashboard must match "name" below.
   "name": "histotap",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-09",
   "assets": {
-    "directory": "./"
+    "directory": "./",
+    "binding": "ASSETS",
+    // Only /api/* hits the Worker first; everything else is static assets.
+    "run_worker_first": ["/api/*"]
   }
+  // After creating D1 "histotap-results", add:
+  // "d1_databases": [{
+  //   "binding": "DB",
+  //   "database_name": "histotap-results",
+  //   "database_id": "<paste-uuid>",
+  //   "migrations_dir": "migrations"
+  // }]
 }

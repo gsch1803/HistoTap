@@ -1,0 +1,432 @@
+/**
+ * HistoTap API worker: store guesses, score distribution, admin export.
+ * Static assets are served by the ASSETS binding for non-/api routes
+ * (see wrangler.jsonc run_worker_first).
+ */
+
+const HISTOGRAM_BUCKET_SIZE = 50;
+const SCORE_MAX_TOTAL = 1000;
+const MAX_BODY_BYTES = 8_192;
+
+export default {
+  /**
+   * @param {Request} request
+   * @param {{ DB?: D1Database, ASSETS?: { fetch: typeof fetch }, ADMIN_SECRET?: string }} env
+   */
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    if (!url.pathname.startsWith("/api/")) {
+      if (env.ASSETS) return env.ASSETS.fetch(request);
+      return new Response("Not found", { status: 404 });
+    }
+
+    try {
+      if (!env.DB) {
+        return json(
+          {
+            error: "database_unbound",
+            message:
+              "D1 binding DB is missing. Create histotap-results and set database_id in wrangler.jsonc.",
+          },
+          503
+        );
+      }
+
+      if (url.pathname === "/api/results" && request.method === "POST") {
+        return await postResult(request, env);
+      }
+      if (url.pathname === "/api/distribution" && request.method === "GET") {
+        return await getDistribution(url, env);
+      }
+      if (url.pathname === "/api/admin/summary" && request.method === "GET") {
+        return await adminSummary(url, env);
+      }
+      if (url.pathname === "/api/admin/guesses" && request.method === "GET") {
+        return await adminGuesses(url, env);
+      }
+      if (url.pathname === "/api/admin/export.csv" && request.method === "GET") {
+        return await adminExportCsv(url, env);
+      }
+      if (url.pathname === "/api/health" && request.method === "GET") {
+        return json({ ok: true });
+      }
+
+      return json({ error: "not_found" }, 404);
+    } catch (err) {
+      console.error(err);
+      return json(
+        { error: "server_error", message: String(err?.message || err) },
+        500
+      );
+    }
+  },
+};
+
+/**
+ * @param {Request} request
+ * @param {{ DB: D1Database }} env
+ */
+async function postResult(request, env) {
+  const text = await request.text();
+  if (text.length > MAX_BODY_BYTES) {
+    return json({ error: "payload_too_large" }, 413);
+  }
+
+  let body;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+
+  const playerId = String(body.playerId || "").slice(0, 80);
+  const puzzleNumber = Number(body.puzzleNumber);
+  const itemId = String(body.itemId || "").slice(0, 120);
+  const guessYearsAgo = Number(body.guessYearsAgo);
+  const score = Math.round(Number(body.score));
+
+  if (
+    !playerId ||
+    !itemId ||
+    !Number.isFinite(puzzleNumber) ||
+    !Number.isFinite(guessYearsAgo) ||
+    !Number.isFinite(score)
+  ) {
+    return json({ error: "invalid_fields" }, 400);
+  }
+
+  // Skip tutorial reserved id.
+  if (puzzleNumber === -1) {
+    return json({ ok: true, skipped: "tutorial" });
+  }
+
+  const answerYearsAgo =
+    body.answerYearsAgo == null ? null : Number(body.answerYearsAgo);
+  const baseScore =
+    body.baseScore == null ? null : Math.round(Number(body.baseScore));
+  const multiplier =
+    body.multiplier == null ? null : Number(body.multiplier);
+  const scoreVersion =
+    body.scoreVersion == null ? null : Math.round(Number(body.scoreVersion));
+  const difficulty =
+    body.difficulty == null ? null : String(body.difficulty).slice(0, 32);
+  const mode =
+    puzzleNumber >= 900000
+      ? "random"
+      : body.mode
+        ? String(body.mode).slice(0, 32)
+        : "daily";
+  const createdAt =
+    typeof body.timestamp === "string" && body.timestamp
+      ? body.timestamp.slice(0, 40)
+      : new Date().toISOString();
+
+  await env.DB.prepare(
+    `INSERT INTO guesses (
+      player_id, puzzle_number, item_id, guess_years_ago, answer_years_ago,
+      base_score, multiplier, score, score_version, difficulty, mode, created_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(player_id, puzzle_number, item_id) DO UPDATE SET
+      guess_years_ago = excluded.guess_years_ago,
+      answer_years_ago = excluded.answer_years_ago,
+      base_score = excluded.base_score,
+      multiplier = excluded.multiplier,
+      score = excluded.score,
+      score_version = excluded.score_version,
+      difficulty = excluded.difficulty,
+      mode = excluded.mode,
+      created_at = excluded.created_at`
+  )
+    .bind(
+      playerId,
+      Math.floor(puzzleNumber),
+      itemId,
+      guessYearsAgo,
+      Number.isFinite(answerYearsAgo) ? answerYearsAgo : null,
+      Number.isFinite(baseScore) ? baseScore : null,
+      Number.isFinite(multiplier) ? multiplier : null,
+      score,
+      Number.isFinite(scoreVersion) ? scoreVersion : null,
+      difficulty,
+      mode,
+      createdAt
+    )
+    .run();
+
+  return json({ ok: true });
+}
+
+/**
+ * @param {URL} url
+ * @param {{ DB: D1Database }} env
+ */
+async function getDistribution(url, env) {
+  const puzzleNumber = Number(url.searchParams.get("puzzle"));
+  if (!Number.isFinite(puzzleNumber)) {
+    return json({ error: "puzzle_required" }, 400);
+  }
+
+  // Completed daily runs only: 5 locked rounds → sum weighted scores.
+  const { results } = await env.DB.prepare(
+    `SELECT player_id, SUM(score) AS total
+     FROM guesses
+     WHERE puzzle_number = ? AND mode = 'daily'
+     GROUP BY player_id
+     HAVING COUNT(*) >= 5`
+  )
+    .bind(Math.floor(puzzleNumber))
+    .all();
+
+  const bucketCount = Math.ceil(SCORE_MAX_TOTAL / HISTOGRAM_BUCKET_SIZE);
+  const buckets = new Array(bucketCount).fill(0);
+  let count = 0;
+  for (const row of results || []) {
+    let total = Math.round(Number(row.total) || 0);
+    total = Math.max(0, Math.min(SCORE_MAX_TOTAL, total));
+    const idx = Math.min(
+      bucketCount - 1,
+      Math.floor(total / HISTOGRAM_BUCKET_SIZE)
+    );
+    buckets[idx]++;
+    count++;
+  }
+
+  if (!count) return json(null);
+  return json({ buckets, count });
+}
+
+/**
+ * @param {URL} url
+ * @param {{ DB: D1Database, ADMIN_SECRET?: string }} env
+ */
+async function adminSummary(url, env) {
+  const denied = requireAdmin(url, env);
+  if (denied) return denied;
+
+  const puzzleParam = url.searchParams.get("puzzle");
+  const puzzleFilter =
+    puzzleParam != null && puzzleParam !== ""
+      ? Math.floor(Number(puzzleParam))
+      : null;
+
+  const totals = await env.DB.prepare(
+    `SELECT
+       COUNT(*) AS guess_rows,
+       COUNT(DISTINCT player_id) AS unique_players,
+       COUNT(DISTINCT CASE WHEN mode = 'daily' THEN player_id END) AS daily_players,
+       COUNT(DISTINCT CASE WHEN mode = 'random' THEN player_id END) AS random_players
+     FROM guesses`
+  ).first();
+
+  let puzzleStats = null;
+  if (Number.isFinite(puzzleFilter)) {
+    puzzleStats = await env.DB.prepare(
+      `SELECT
+         COUNT(*) AS guess_rows,
+         COUNT(DISTINCT player_id) AS unique_players,
+         COUNT(DISTINCT item_id) AS items,
+         (
+           SELECT COUNT(*) FROM (
+             SELECT player_id FROM guesses
+             WHERE puzzle_number = ? AND mode = 'daily'
+             GROUP BY player_id HAVING COUNT(*) >= 5
+           )
+         ) AS completed_runs,
+         ROUND(AVG(score), 1) AS avg_round_score,
+         ROUND(AVG(base_score), 1) AS avg_base_score
+       FROM guesses
+       WHERE puzzle_number = ?`
+    )
+      .bind(puzzleFilter, puzzleFilter)
+      .first();
+
+    const byItem = await env.DB.prepare(
+      `SELECT
+         item_id,
+         COUNT(*) AS n,
+         COUNT(DISTINCT player_id) AS players,
+         ROUND(AVG(guess_years_ago), 2) AS avg_guess_ya,
+         ROUND(AVG(answer_years_ago), 2) AS avg_answer_ya,
+         ROUND(AVG(base_score), 1) AS avg_base,
+         ROUND(AVG(score), 1) AS avg_score
+       FROM guesses
+       WHERE puzzle_number = ?
+       GROUP BY item_id
+       ORDER BY n DESC`
+    )
+      .bind(puzzleFilter)
+      .all();
+
+    puzzleStats = { ...puzzleStats, byItem: byItem.results || [] };
+  }
+
+  const recentPuzzles = await env.DB.prepare(
+    `SELECT
+       puzzle_number,
+       mode,
+       COUNT(*) AS guess_rows,
+       COUNT(DISTINCT player_id) AS players
+     FROM guesses
+     GROUP BY puzzle_number, mode
+     ORDER BY puzzle_number DESC
+     LIMIT 40`
+  ).all();
+
+  return json({
+    totals,
+    puzzle: puzzleStats,
+    recentPuzzles: recentPuzzles.results || [],
+  });
+}
+
+/**
+ * @param {URL} url
+ * @param {{ DB: D1Database, ADMIN_SECRET?: string }} env
+ */
+async function adminGuesses(url, env) {
+  const denied = requireAdmin(url, env);
+  if (denied) return denied;
+
+  const puzzle = url.searchParams.get("puzzle");
+  const itemId = url.searchParams.get("item");
+  const mode = url.searchParams.get("mode");
+  const limit = Math.min(
+    500,
+    Math.max(1, Math.floor(Number(url.searchParams.get("limit") || 100)))
+  );
+
+  const where = [];
+  const binds = [];
+  if (puzzle != null && puzzle !== "" && Number.isFinite(Number(puzzle))) {
+    where.push("puzzle_number = ?");
+    binds.push(Math.floor(Number(puzzle)));
+  }
+  if (itemId) {
+    where.push("item_id = ?");
+    binds.push(String(itemId).slice(0, 120));
+  }
+  if (mode === "daily" || mode === "random") {
+    where.push("mode = ?");
+    binds.push(mode);
+  }
+  const sql = `SELECT
+      id, player_id, puzzle_number, item_id, guess_years_ago, answer_years_ago,
+      base_score, multiplier, score, score_version, difficulty, mode, created_at
+    FROM guesses
+    ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
+    ORDER BY created_at DESC, id DESC
+    LIMIT ?`;
+  binds.push(limit);
+
+  const { results } = await env.DB.prepare(sql)
+    .bind(...binds)
+    .all();
+  return json({ guesses: results || [] });
+}
+
+/**
+ * @param {URL} url
+ * @param {{ DB: D1Database, ADMIN_SECRET?: string }} env
+ */
+async function adminExportCsv(url, env) {
+  const denied = requireAdmin(url, env);
+  if (denied) return denied;
+
+  const puzzle = url.searchParams.get("puzzle");
+  const where = [];
+  const binds = [];
+  if (puzzle != null && puzzle !== "" && Number.isFinite(Number(puzzle))) {
+    where.push("puzzle_number = ?");
+    binds.push(Math.floor(Number(puzzle)));
+  }
+
+  const { results } = await env.DB.prepare(
+    `SELECT
+      id, player_id, puzzle_number, item_id, guess_years_ago, answer_years_ago,
+      base_score, multiplier, score, score_version, difficulty, mode, created_at
+     FROM guesses
+     ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
+     ORDER BY puzzle_number ASC, created_at ASC, id ASC
+     LIMIT 20000`
+  )
+    .bind(...binds)
+    .all();
+
+  const header = [
+    "id",
+    "player_id",
+    "puzzle_number",
+    "item_id",
+    "guess_years_ago",
+    "answer_years_ago",
+    "base_score",
+    "multiplier",
+    "score",
+    "score_version",
+    "difficulty",
+    "mode",
+    "created_at",
+  ];
+  const lines = [header.join(",")];
+  for (const row of results || []) {
+    lines.push(
+      header
+        .map((k) => csvCell(row[k]))
+        .join(",")
+    );
+  }
+
+  return new Response(lines.join("\n") + "\n", {
+    status: 200,
+    headers: {
+      "content-type": "text/csv; charset=utf-8",
+      "content-disposition": `attachment; filename="histotap-guesses${
+        Number.isFinite(Number(puzzle)) ? `-p${Math.floor(Number(puzzle))}` : ""
+      }.csv"`,
+      "cache-control": "no-store",
+    },
+  });
+}
+
+/**
+ * @param {URL} url
+ * @param {{ ADMIN_SECRET?: string }} env
+ */
+function requireAdmin(url, env) {
+  const secret = env.ADMIN_SECRET;
+  if (!secret) {
+    return json(
+      {
+        error: "admin_secret_unset",
+        message:
+          "Set Worker secret ADMIN_SECRET in the Cloudflare dashboard, then open stats.html.",
+      },
+      503
+    );
+  }
+  const provided = url.searchParams.get("secret") || "";
+  if (provided !== secret) {
+    return json({ error: "unauthorized" }, 401);
+  }
+  return null;
+}
+
+/** @param {unknown} v */
+function csvCell(v) {
+  if (v == null) return "";
+  const s = String(v);
+  if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
+  return s;
+}
+
+/** @param {unknown} data @param {number} [status] */
+function json(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+    },
+  });
+}

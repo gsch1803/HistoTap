@@ -1,0 +1,10 @@
+// Paste this block into wrangler.jsonc (as a top-level "d1_databases" key)
+// after creating the D1 database in Cloudflare.
+[
+  {
+    "binding": "DB",
+    "database_name": "histotap-results",
+    "database_id": "PASTE_UUID_HERE",
+    "migrations_dir": "migrations"
+  }
+]

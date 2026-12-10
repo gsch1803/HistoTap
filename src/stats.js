@@ -1,12 +1,12 @@
 /**
- * Stats provider interface for score distribution.
+ * Stats provider interface for score distribution + guess logging.
  *
- * Future backend contract (documented in README):
  *   POST /api/results  — body: result record
- *   GET  /api/distribution?puzzle=N  — { buckets: number[], count: number }
+ *   GET  /api/distribution?puzzle=N  — { buckets: number[], count: number } | null
  *
- * Default provider is a no-op returning null (UI hides the chart).
- * ?mockstats=1 uses a fake bell-shaped distribution.
+ * Production uses the same-origin HTTP provider.
+ * ?mockstats=1 → fake bell curve (no network writes).
+ * ?nostats=1 → no-op (local quiet mode).
  */
 
 import { HISTOGRAM_BUCKET_SIZE, SCORE_MAX_TOTAL } from "./config.js";
@@ -63,11 +63,46 @@ export function createMockProvider() {
 }
 
 /**
+ * Same-origin Worker API provider.
+ * @param {string} [baseUrl]  default "" (relative /api/…)
+ * @returns {StatsProvider}
+ */
+export function createHttpProvider(baseUrl = "") {
+  const root = String(baseUrl || "").replace(/\/$/, "");
+
+  return {
+    async submitResult(record) {
+      const res = await fetch(`${root}/api/results`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(record),
+        keepalive: true,
+      });
+      if (!res.ok) {
+        throw new Error(`submitResult ${res.status}`);
+      }
+    },
+    async getDistribution(puzzleNumber) {
+      const url = `${root}/api/distribution?puzzle=${encodeURIComponent(
+        String(puzzleNumber)
+      )}`;
+      const res = await fetch(url, { cache: "no-store" });
+      if (res.status === 204) return null;
+      if (!res.ok) return null;
+      const data = await res.json();
+      if (!data || !Array.isArray(data.buckets) || !data.count) return null;
+      return data;
+    },
+  };
+}
+
+/**
  * Pick provider from query flags.
  * @param {URLSearchParams} params
  * @returns {StatsProvider}
  */
 export function selectProvider(params) {
+  if (params.get("nostats") === "1") return noopProvider;
   if (params.get("mockstats") === "1") return createMockProvider();
-  return noopProvider;
+  return createHttpProvider("");
 }

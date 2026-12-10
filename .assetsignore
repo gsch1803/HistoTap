@@ -24,6 +24,10 @@ scripts
 scripts/**
 tests
 tests/**
+worker
+worker/**
+migrations
+migrations/**
 *.test.mjs
 validate.mjs
 data/production-pool-ratings.json

@@ -137,21 +137,31 @@ Absolute error in years (not relative to the timeline span). Piecewise by scale:
 
 **Deeper eras** use the same shape with different anchors in `SCORE_SCALES` (`mid`, `deep_kya`, `deep_mya`). Deep time example: 1 my off → 99, 100 my off → 10. Those deeper curves are provisional and meant to be tuned.
 
-## Future backend contract (not built)
+## Results backend (guess logging)
 
-`src/stats.js` defines a provider interface:
+Live play POSTs each lock-in to `/api/results` (same Worker as the static site). Rows land in D1 (`histotap-results`). Author UI: [`stats.html`](./stats.html).
 
-- `submitResult(record)` — fire-and-forget after each round
-- `getDistribution(puzzleNumber)` → `{ buckets: number[], count: number } | null`
+### One-time Cloudflare setup
 
-Default provider is a no-op (`null` → UI shows “Global stats coming soon”). Intended HTTP shape later:
+1. **Create D1**  
+   Dashboard → Workers & Pages → D1 → Create database named `histotap-results`  
+   (or `wrangler d1 create histotap-results` while logged in).
+2. **Paste the database UUID** into `wrangler.jsonc` → `d1_databases[0].database_id` (replace `REPLACE_WITH_D1_UUID`), commit, push `main`.
+3. **Apply migrations** (if Git deploy does not auto-migrate):  
+   `wrangler d1 migrations apply histotap-results --remote`
+4. **Set admin secret**  
+   Worker `histotap` → Settings → Variables → Encrypt `ADMIN_SECRET` to a long random string.
+5. Open `https://histotap.gschueller10.workers.dev/stats.html` and unlock with that secret.
 
-- `POST /api/results` — body:  
-  `{ playerId, puzzleNumber, itemId, guessYearsAgo, score, scoreVersion, timestamp }`
-- `GET /api/distribution?puzzle=N` — `{ buckets: number[20], count: number }`  
-  (50-point buckets covering totals 0–1000)
+API sketch:
 
-Anonymous `playerId` (UUID) is created on first load and stored locally. Puzzle numbers and stable item ids are the join keys for any future leaderboard.
+- `POST /api/results` — `{ playerId, puzzleNumber, itemId, guessYearsAgo, answerYearsAgo, score, … }`
+- `GET /api/distribution?puzzle=N` — histogram for completed daily runs
+- `GET /api/admin/summary?secret=…&puzzle=N`
+- `GET /api/admin/guesses?secret=…`
+- `GET /api/admin/export.csv?secret=…`
+
+`?nostats=1` disables network stats; `?mockstats=1` fakes the results histogram.
 
 ## Architecture notes
 
