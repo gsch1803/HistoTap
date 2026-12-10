@@ -7,7 +7,7 @@ import {
   answerToYearsAgo,
   answerYearsAgoBounds,
   displayFormatForYearsAgo,
-  precisionFromAnswer,
+  precisionForItem,
   snapYearsAgo,
 } from "./dates.js";
 import {
@@ -188,10 +188,11 @@ async function bootInner() {
 
   // Don't let a slow backdrop image keep the phone on "Loading…" forever.
   const bgReady = whenBackgroundReady({ minMs: 200, timeoutMs: 1200 });
-  const [events, scheduleRaw, committed] = await Promise.all([
+  const [events, scheduleRaw, committed, approved] = await Promise.all([
     fetchJson("./data/events.json"),
     fetchJson("./data/schedule.json"),
     loadCommittedOverrides(fetchJson),
+    fetchJson("./data/approvedEvents.json").catch(() => null),
   ]);
   await Promise.race([
     bgReady,
@@ -202,6 +203,7 @@ async function bootInner() {
     committed,
     useAuthorDrafts,
   });
+  applyApprovedTimelineResolutions(eventsById, approved);
   const schedule = mergeSchedule(
     scheduleRaw,
     useAuthorDrafts ? readAuthorSchedule() : {}
@@ -423,10 +425,27 @@ async function showResults(items, state, puzzleNumber, presentYear) {
  */
 function canonicalAnswerYearsAgo(item, presentYear) {
   const raw = answerToYearsAgo(item.answer, presentYear);
-  const precision = precisionFromAnswer(item.answer);
+  const precision = precisionForItem(item);
   const step = snapStepForGuess(raw, presentYear, precision, raw);
   const fmt = displayFormatForYearsAgo(raw);
   return snapYearsAgo(raw, step, presentYear, fmt);
+}
+
+/**
+ * Stamp scrub snap resolution from approvedEvents.json onto matching events.
+ * @param {Map<string, object>} eventsById
+ * @param {{ events?: object[] } | null | undefined} approved
+ */
+function applyApprovedTimelineResolutions(eventsById, approved) {
+  const list = approved?.events;
+  if (!Array.isArray(list) || !eventsById) return;
+  for (const row of list) {
+    const id = row?.id;
+    if (!id || !eventsById.has(id)) continue;
+    const years = Number(row.timelineResolutionYears);
+    if (!(Number.isFinite(years) && years > 0)) continue;
+    eventsById.get(id).timelineResolutionYears = years;
+  }
 }
 
 function showMessage(title, body) {

@@ -8,7 +8,7 @@ import {
   displayFormatForYearsAgo,
   formatAnswerLabel,
   formatYearsAgoWithFormat,
-  precisionFromAnswer,
+  precisionForItem,
   snapYearsAgo,
 } from "../dates.js";
 import { displayEmoji } from "../emoji.js";
@@ -203,7 +203,7 @@ function formatItemAnswer(item, presentYear) {
   const cleaned = formatAnswerLabel(item.answer);
   if (cleaned) return cleaned;
   const raw = answerToYearsAgo(item.answer, presentYear);
-  const precision = precisionFromAnswer(item.answer);
+  const precision = precisionForItem(item);
   const step = snapStepForGuess(raw, presentYear, precision, raw);
   const snapFmt = displayFormatForYearsAgo(raw);
   const ya = snapYearsAgo(raw, step, presentYear, snapFmt);

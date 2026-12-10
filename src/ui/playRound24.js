@@ -6,7 +6,7 @@ import {
   ensureBackgroundArt,
   setBackgroundForYearsAgo,
 } from "../climatePlates5.js";
-import { answerToYearsAgo, precisionFromAnswer } from "../dates.js";
+import { answerToYearsAgo, precisionForItem } from "../dates.js";
 import { difficultyParts } from "../scoring.js";
 import { createSlider } from "./scrubber27.js";
 
@@ -105,7 +105,7 @@ export function renderRound(root, opts) {
     span: range.span,
     step: range.step,
     presentYear,
-    answerPrecision: precisionFromAnswer(item.answer),
+    answerPrecision: precisionForItem(item),
     answerYearsAgo: answerToYearsAgo(item.answer, presentYear),
     initialGuess,
     onChange(yearsAgo) {

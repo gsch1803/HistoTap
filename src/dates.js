@@ -106,6 +106,7 @@ export function precisionFromAnswer(answer) {
   const { amount, unit } = answer;
   switch (unit) {
     case "CE":
+    case "AD":
     case "BCE":
     case "BC": {
       if (!Number.isFinite(amount) || amount < 1) return 1;
@@ -127,6 +128,19 @@ export function precisionFromAnswer(answer) {
     default:
       return 1;
   }
+}
+
+/**
+ * Scrub/snap resolution for an event. Prefer `timelineResolutionYears` from
+ * approvedEvents.json (stamped onto the item at boot); fall back to the
+ * answer's stated precision.
+ * @param {{ answer?: object, timelineResolutionYears?: number } | null | undefined} item
+ * @returns {number}
+ */
+export function precisionForItem(item) {
+  const listed = Number(item?.timelineResolutionYears);
+  if (Number.isFinite(listed) && listed > 0) return listed;
+  return precisionFromAnswer(item?.answer);
 }
 
 /** @param {object} answer */
