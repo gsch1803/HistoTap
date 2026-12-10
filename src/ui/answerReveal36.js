@@ -432,26 +432,27 @@ function buildZoomTimeline(p) {
   answerTick.className =
     "slider-tick reveal-zoom__focus-tick reveal-zoom__focus-tick--answer";
   answerTick.style.left = `${answerPct}%`;
-  answerTick.innerHTML = `<span class="reveal-zoom__tick-dash" aria-hidden="true"></span><span class="reveal-zoom__focus-tag">Answer</span><span class="reveal-zoom__focus-year">${escapeHtml(
+  answerTick.innerHTML = `<span class="reveal-zoom__tick-dash" aria-hidden="true"></span><span class="reveal-zoom__focus-copy"><span class="reveal-zoom__focus-tag">Answer</span><span class="reveal-zoom__focus-year">${escapeHtml(
     answerLabel
-  )}</span>`;
+  )}</span></span>`;
 
   let stacked = false;
+  /** @type {HTMLElement | null} */
+  let guessTick = null;
   if (exact) {
     focusLayer.append(answerTick);
   } else {
-    const guessTick = document.createElement("span");
+    guessTick = document.createElement("span");
     guessTick.className =
       "slider-tick reveal-zoom__focus-tick reveal-zoom__focus-tick--guess";
     guessTick.style.left = `${guessPct}%`;
-    guessTick.innerHTML = `<span class="reveal-zoom__tick-dash" aria-hidden="true"></span><span class="reveal-zoom__focus-tag">Guess</span><span class="reveal-zoom__focus-year">${escapeHtml(
+    guessTick.innerHTML = `<span class="reveal-zoom__tick-dash" aria-hidden="true"></span><span class="reveal-zoom__focus-copy"><span class="reveal-zoom__focus-tag">Guess</span><span class="reveal-zoom__focus-year">${escapeHtml(
       guessLabel
-    )}</span>`;
+    )}</span></span>`;
 
     const sep = Math.abs(guessPct - answerPct);
-    // Keep labels centered under their knobs (no horizontal nudge).
-    // When close, drop Guess text below the timeline so the two don't collide.
-    if (sep < 18) {
+    // When very close, also drop Guess below so vertical stack helps.
+    if (sep < 14) {
       guessTick.classList.add("stack-guess-below");
       answerTick.classList.add("stack-answer-aligned");
       stacked = true;
@@ -491,11 +492,14 @@ function buildZoomTimeline(p) {
   }
   mainWrap.append(tickRow);
 
-  // Center edge labels on timeline ends; nudge only if they clip the timeline box.
+  // Edge labels: center on ends, clamp to timeline box; separate overlapping
+  // Guess/Answer year copy horizontally (markers/dashes stay fixed).
   requestAnimationFrame(() => {
     const bufferPx = REVEAL_EDGE_LABEL_BUFFER_PX;
+    const yearGapPx = 10;
     const box = mainWrap.getBoundingClientRect();
     if (!(box.width > 0)) return;
+
     for (const edgeEl of tickRow.querySelectorAll(
       ".slider-tick.is-start, .slider-tick.is-end"
     )) {
@@ -517,6 +521,54 @@ function buildZoomTimeline(p) {
           "--label-nudge",
           `${box.right - bufferPx - labRect.right}px`
         );
+      }
+    }
+
+    // Push overlapping axis edge year texts apart (dashes stay on the ends).
+    const edgeLabs = [
+      ...tickRow.querySelectorAll(
+        ".slider-tick.is-start .reveal-zoom__tick-label, .slider-tick.is-end .reveal-zoom__tick-label"
+      ),
+    ].filter((n) => n instanceof HTMLElement);
+    if (edgeLabs.length >= 2) {
+      const leftLab = edgeLabs[0];
+      const rightLab = edgeLabs[edgeLabs.length - 1];
+      const lr = leftLab.getBoundingClientRect();
+      const rr = rightLab.getBoundingClientRect();
+      const overlap = lr.right + yearGapPx - rr.left;
+      if (overlap > 0) {
+        const half = overlap / 2;
+        const leftNudge =
+          Number.parseFloat(leftLab.style.getPropertyValue("--label-nudge")) ||
+          0;
+        const rightNudge =
+          Number.parseFloat(rightLab.style.getPropertyValue("--label-nudge")) ||
+          0;
+        leftLab.style.setProperty("--label-nudge", `${leftNudge - half}px`);
+        rightLab.style.setProperty("--label-nudge", `${rightNudge + half}px`);
+      }
+    }
+
+    // Guess / Answer year copy: separate horizontally; stems stay on markers.
+    if (guessTick && !stacked) {
+      const aCopy = answerTick.querySelector(".reveal-zoom__focus-copy");
+      const gCopy = guessTick.querySelector(".reveal-zoom__focus-copy");
+      if (aCopy instanceof HTMLElement && gCopy instanceof HTMLElement) {
+        aCopy.style.removeProperty("--focus-nudge");
+        gCopy.style.removeProperty("--focus-nudge");
+        const ar = aCopy.getBoundingClientRect();
+        const gr = gCopy.getBoundingClientRect();
+        const aLeft = ar.left <= gr.left;
+        const leftEl = aLeft ? aCopy : gCopy;
+        const rightEl = aLeft ? gCopy : aCopy;
+        const leftR = leftEl.getBoundingClientRect();
+        const rightR = rightEl.getBoundingClientRect();
+        const gap = rightR.left - leftR.right;
+        if (gap < yearGapPx) {
+          const push = (yearGapPx - gap) / 2;
+          leftEl.style.setProperty("--focus-nudge", `${-push}px`);
+          rightEl.style.setProperty("--focus-nudge", `${push}px`);
+        }
       }
     }
   });

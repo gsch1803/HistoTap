@@ -962,59 +962,102 @@ export function planRevealZoomAxis(opts) {
     answerYa >= YA_DISPLAY_MIN ||
     guessYa >= YA_DISPLAY_MIN ||
     axisModeForWindow(answerYa + step, 0) === "deep_ya";
-  const centerYa = snapRevealCenterYa(answerYa, step, presentYear);
   const contains = (ya, left, right) =>
     ya <= left + 1e-6 && ya >= right - 1e-6;
 
-  let halfSteps = 1;
-  let leftYa = centerYa + step;
-  let rightYa = Math.max(0, centerYa - step);
+  const answerCal = yearsAgoToCalendar(answerYa, presentYear);
+  const guessCal = yearsAgoToCalendar(guessYa, presentYear);
+  const bothBce = answerCal.era === "BCE" && guessCal.era === "BCE";
 
-  const boundsFor = (hs) => {
-    if (deep) {
-      let left = centerYa + hs * step;
-      let right = centerYa - hs * step;
-      if (right < 0) {
-        right = 0;
-        left = Math.max(
-          left,
-          Math.ceil(Math.max(answerYa, guessYa, step) / step) * step
-        );
+  /**
+   * Today-anchored BCE window: left = answerGrid − n·step, right = Today.
+   * e.g. answer 5000BC, step 10000 → 15000BC … Today (covers a 10300BC guess).
+   */
+  const todayAnchoredFromAnswer = () => {
+    if (deep || answerCal.era !== "BCE") return null;
+    const answerGrid = revealGridYear(answerYa, presentYear);
+    for (let n = 1; n < 64; n++) {
+      const leftGrid = answerGrid - n * step;
+      const left = revealGridYearToYa(leftGrid, presentYear);
+      const right = 0;
+      if (contains(answerYa, left, right) && contains(guessYa, left, right)) {
+        return {
+          leftYa: left,
+          rightYa: right,
+          centerYa: answerYa,
+        };
       }
-      return { leftYa: left, rightYa: right };
     }
-    const centerGrid = revealGridYear(centerYa, presentYear);
-    let leftGrid = centerGrid - hs * step;
-    let rightGrid = centerGrid + hs * step;
-    let left = revealGridYearToYa(leftGrid, presentYear);
-    let right = revealGridYearToYa(rightGrid, presentYear);
-    if (right < 0) {
-      right = 0;
-      // Keep nice left grid that still covers both points.
-      const needOld = Math.max(answerYa, guessYa);
-      leftGrid = Math.min(
-        leftGrid,
-        revealGridYear(needOld, presentYear) - step
-      );
-      // Snap leftGrid down onto the step lattice relative to center.
-      const delta = centerGrid - leftGrid;
-      const stepsNeeded = Math.max(hs, Math.ceil(delta / step));
-      leftGrid = centerGrid - stepsNeeded * step;
-      left = revealGridYearToYa(leftGrid, presentYear);
-    }
-    return { leftYa: left, rightYa: Math.max(0, right) };
+    return null;
   };
 
-  while (halfSteps < 64) {
-    ({ leftYa, rightYa } = boundsFor(halfSteps));
-    if (
-      contains(answerYa, leftYa, rightYa) &&
-      contains(guessYa, leftYa, rightYa)
-    ) {
-      break;
+  const snappedCenter = snapRevealCenterYa(answerYa, step, presentYear);
+  const symmetricBounds = () => {
+    let halfSteps = 1;
+    let leftYa = snappedCenter + step;
+    let rightYa = Math.max(0, snappedCenter - step);
+    for (; halfSteps < 64; halfSteps++) {
+      if (deep) {
+        leftYa = snappedCenter + halfSteps * step;
+        rightYa = snappedCenter - halfSteps * step;
+        if (rightYa < 0) {
+          rightYa = 0;
+          leftYa = Math.max(
+            leftYa,
+            Math.ceil(Math.max(answerYa, guessYa, step) / step) * step
+          );
+        }
+      } else {
+        const centerGrid = revealGridYear(snappedCenter, presentYear);
+        let leftGrid = centerGrid - halfSteps * step;
+        let rightGrid = centerGrid + halfSteps * step;
+        leftYa = revealGridYearToYa(leftGrid, presentYear);
+        rightYa = revealGridYearToYa(rightGrid, presentYear);
+        if (rightYa < 0) {
+          rightYa = 0;
+          const needOld = Math.max(answerYa, guessYa);
+          leftGrid = Math.min(
+            leftGrid,
+            revealGridYear(needOld, presentYear) - step
+          );
+          const delta = centerGrid - leftGrid;
+          const stepsNeeded = Math.max(halfSteps, Math.ceil(delta / step));
+          leftGrid = centerGrid - stepsNeeded * step;
+          leftYa = revealGridYearToYa(leftGrid, presentYear);
+        }
+        rightYa = Math.max(0, rightYa);
+      }
+      if (
+        contains(answerYa, leftYa, rightYa) &&
+        contains(guessYa, leftYa, rightYa)
+      ) {
+        return { leftYa, rightYa, centerYa: snappedCenter };
+      }
     }
-    halfSteps += 1;
+    return {
+      leftYa: snappedCenter + step,
+      rightYa: Math.max(0, snappedCenter - step),
+      centerYa: snappedCenter,
+    };
+  };
+
+  // Prefer answer−n·step … Today when both marks are BCE (avoids snapping
+  // 5000BC→1BC then exploding to 20000BC…Today).
+  let chosen =
+    !deep && bothBce ? todayAnchoredFromAnswer() : null;
+  if (!chosen) chosen = symmetricBounds();
+  // If symmetric still spans into CE while both points are BCE, prefer Today anchor.
+  if (
+    !deep &&
+    bothBce &&
+    chosen.rightYa > 0.5 &&
+    yearsAgoToCalendar(chosen.rightYa, presentYear).era === "CE"
+  ) {
+    const todayWin = todayAnchoredFromAnswer();
+    if (todayWin) chosen = todayWin;
   }
+
+  const { leftYa, rightYa, centerYa } = chosen;
 
   const fmtFor = (ya) => {
     if (ya < 0.5) return "Today";

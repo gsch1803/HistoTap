@@ -1260,6 +1260,13 @@ body {
   margin-top: 0.25rem;
 }
 
+.reveal-zoom__focus-copy {
+  display: block;
+  position: relative;
+  left: var(--focus-nudge, 0px);
+  text-align: center;
+}
+
 .reveal-zoom__focus-tag {
   display: block;
   font-size: 0.68rem;

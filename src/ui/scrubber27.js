@@ -31,9 +31,9 @@ const CHASE_FULL_CROSS_SEC = 0.8;
 const CHASE_ACCEL_TIME_SEC = 1.2;
 /**
  * Force shape: accel = amax * sign(err) * (|err|/span)^POWER.
- * POWER>1 → small force when close, rises faster as the finger gets farther.
+ * Lower POWER → force ramps up quicker at small finger distances.
  */
-const CHASE_FORCE_POWER = 2.2;
+const CHASE_FORCE_POWER = 1.25;
 /** Snap / dead-stop band as a fraction of timeline span. */
 const CHASE_SETTLE_SPAN_FRAC = 0.00035;
 

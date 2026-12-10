@@ -176,6 +176,22 @@ describe("planAxisFromSampledLeft (user algorithm)", () => {
 });
 
 describe("planRevealZoomAxis", () => {
+  it("5000BC answer vs 10300BC guess → 15000BC…Today at step 10000", () => {
+    const answerYa = PRESENT + 5000 - 1;
+    const guessYa = PRESENT + 10300 - 1;
+    const plan = planRevealZoomAxis({
+      answerYa,
+      guessYa,
+      presentYear: PRESENT,
+    });
+    assert.equal(plan.labelStep, 10000);
+    assert.equal(Math.round(plan.rightYa), 0);
+    assert.equal(Math.round(plan.leftYa), PRESENT + 15000 - 1); // 15000 BC
+    const labeled = plan.marks.filter((m) => m.label);
+    assert.match(labeled[0].label, /^15,?000BC$/);
+    assert.equal(labeled[1].label, "Today");
+  });
+
   it("79 AD answer vs 133 BC guess → 500-year extremes at 500BC and 500", () => {
     const answerYa = PRESENT - 79;
     const guessYa = PRESENT + 133 - 1;
