@@ -242,6 +242,13 @@ describe("precisionFromAnswer / snapStepForGuess", () => {
     assert.equal(snapStepForGuess(66e6, presentYear, precision), 1_000_000);
     assert.equal(snapStepForGuess(100, presentYear, precision), 1_000_000);
   });
+
+  it("honors approved 100y resolution inside the <10kya band (Bronze Age)", () => {
+    const answerYa = presentYear + 3000 - 1; // ~3000 BC
+    assert.equal(snapStepForGuess(answerYa, presentYear, 100, answerYa), 100);
+    assert.equal(snapStepForGuess(4_000, presentYear, 100, answerYa), 100);
+    assert.equal(snapStepForGuess(500, presentYear, 100, answerYa), 100);
+  });
 });
 
 describe("snapYearsAgo calendar", () => {

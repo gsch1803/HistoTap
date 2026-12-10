@@ -815,7 +815,8 @@ body {
 }
 
 .slider-live {
-  margin: 0 0 0.2rem;
+  /* Lift the year readout further above the ticks/track. */
+  margin: 0 0 1.35rem;
   font-family: var(--font-pixel);
   font-size: clamp(3rem, 9.5vh, 4.6rem);
   font-weight: 400;

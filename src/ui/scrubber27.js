@@ -22,18 +22,19 @@ const TAP_MOVE_PX = 8;
 /**
  * Chase-drag (simplified, span-space only):
  * - vmax = span / CHASE_FULL_CROSS_SEC
- * - amax = vmax / CHASE_ACCEL_TIME_SEC  (same peak magnitude as prior cruise climb)
- * - Force vs finger distance is nonlinear (power > 1): soft near the handle, stronger farther
+ * - amax = vmax / CHASE_ACCEL_TIME_SEC
+ * - Force uses pixel reach toward the track end in the pull direction so peak
+ *   accel is only hit when the finger is at that side of the screen/track
  * - Dead-stop when the handle reaches the finger
  */
-const CHASE_FULL_CROSS_SEC = 0.8;
+const CHASE_FULL_CROSS_SEC = 0.45;
 /** Time to reach vmax under peak accel from rest (locks amax = vmax / this). */
-const CHASE_ACCEL_TIME_SEC = 1.2;
+const CHASE_ACCEL_TIME_SEC = 0.55;
 /**
- * Force shape: accel = amax * sign(err) * (|err|/span)^POWER.
- * Lower POWER → force ramps up quicker at small finger distances.
+ * Force shape: accel = amax * sign(err) * (pixelReach)^POWER.
+ * Higher POWER → soft near the handle; peak only near full-side pull.
  */
-const CHASE_FORCE_POWER = 1.25;
+const CHASE_FORCE_POWER = 1.85;
 /** Snap / dead-stop band as a fraction of timeline span. */
 const CHASE_SETTLE_SPAN_FRAC = 0.00035;
 
@@ -471,7 +472,6 @@ export function createSlider(container, opts) {
 
     const target = yearsAgoFromClientX(pointerX);
     const timelineLen = Math.max(1e-9, span);
-    // Span-space caps (same magnitudes as the prior cruise climb).
     const vmax = timelineLen / CHASE_FULL_CROSS_SEC;
     const amax = vmax / Math.max(1e-3, CHASE_ACCEL_TIME_SEC);
     const settleEps = Math.max(timelineLen * CHASE_SETTLE_SPAN_FRAC, 1e-9);
@@ -493,8 +493,18 @@ export function createSlider(container, opts) {
         // Wrong way — brake at peak accel, then reverse.
         a = -velDir * amax;
       } else {
-        // Nonlinear seek force: soft when close, stronger farther (|err|/span)^p.
-        const frac = Math.min(1, dist / timelineLen);
+        // Peak accel only when finger is pulled to the track end in that direction.
+        const trackRect = mainTrack.getBoundingClientRect();
+        const trackW = Math.max(1, trackRect.width);
+        const handlePct =
+          leftYearsAgo > 0 ? 1 - pos / leftYearsAgo : 1;
+        const handleX = trackRect.left + handlePct * trackW;
+        const pullDir = Math.sign(pointerX - handleX);
+        const edgeX =
+          pullDir >= 0 ? trackRect.right : trackRect.left;
+        const maxReachPx = Math.max(1, Math.abs(edgeX - handleX));
+        const fingerDistPx = Math.abs(pointerX - handleX);
+        const frac = Math.min(1, fingerDistPx / maxReachPx);
         const forceFrac = frac ** CHASE_FORCE_POWER;
         a = dir * amax * forceFrac;
       }

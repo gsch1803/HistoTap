@@ -256,16 +256,10 @@ export function stepForDepth(yearsAgo, _presentYear) {
 
 /**
  * Snap step for a guess.
- * - Coarse answers (kya/mya/…, precision ≥ 1000y) use that measurement grid
- *   everywhere (dinosaur → 1,000,000y steps, not year-by-year digits).
- * - Calendar answers: 1y in the recent band; deeper, prefer the answer's
- *   stated precision when finer than the depth default (9500 BCE → 100y).
- * @param {number} yearsAgo
- * @param {number} presentYear
- * @param {number} [answerPrecisionYears]
- * @returns {number}
- */
-/**
+ * - Explicit resolution > 1 (approvedEvents timelineResolutionYears, or stated
+ *   kya/mya precision) is the scrub grid for the whole track.
+ * - Fine answers (precision 1): 1y in the recent band; deeper uses depth default.
+ * - Answers more recent than 6000 BCE: coarsest scrub step is 100y.
  * @param {number} yearsAgo
  * @param {number} presentYear
  * @param {number} [answerPrecisionYears]
@@ -277,12 +271,16 @@ export function snapStepForGuess(
   answerPrecisionYears = 1,
   answerYearsAgo = null
 ) {
-  const depth = stepForDepth(yearsAgo, presentYear);
   const prec = Math.max(1, answerPrecisionYears || 1);
   let step;
-  if (prec >= 1_000) step = prec;
-  else if (depth <= 1) step = 1;
-  else step = Math.min(depth, prec);
+  if (prec > 1) {
+    // Honor approved / stated measurement grid (e.g. Bronze Age → 100y).
+    // Do not collapse to 1y just because the handle is in the <10kya band.
+    step = prec;
+  } else {
+    const depth = stepForDepth(yearsAgo, presentYear);
+    step = depth <= 1 ? 1 : depth;
+  }
 
   // Answers more recent than 6000 BCE: coarsest scrub step is 100y
   // (e.g. a 1000y grid is forced down to 100).
