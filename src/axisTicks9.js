@@ -709,12 +709,14 @@ export function planAxisForFixedWindow(opts) {
             .labels,
           collideOpts
         );
+  const stillBad =
+    labels.length < MIN_LABEL_COUNT || labelsCollide(labels, collideOpts);
   return {
     leftYa,
     rightYa,
     labels,
     labelStep: fallback.stepUse || step,
-    needsResample: true,
+    needsResample: stillBad,
   };
 }
 
