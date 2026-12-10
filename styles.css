@@ -332,6 +332,12 @@ body {
   flex-direction: column;
 }
 
+/* Play: pull the timeline closer to the screen edges (handle padding still applies). */
+#app:has(.screen-round) {
+  padding-left: 0.4rem;
+  padding-right: 0.4rem;
+}
+
 #app:has(.screen-results) {
   padding-bottom: 0.35rem;
 }
@@ -553,7 +559,7 @@ body {
      keeps the full square visible at Today and at the left end. */
   position: relative;
   overflow: visible;
-  padding: 0 1.45rem;
+  padding: 0 1.4rem;
   touch-action: none;
   cursor: pointer;
 }

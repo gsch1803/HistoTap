@@ -171,6 +171,11 @@
     padding-right: 0.85rem;
   }
 
+  #app:has(.screen-round) {
+    padding-left: 0.3rem;
+    padding-right: 0.3rem;
+  }
+
   .round-header {
     flex: 0 0 auto;
     min-width: 0;
@@ -289,17 +294,19 @@
 
   .orient-lock__title {
     margin: 0;
-    font-family: var(--font-display), "VT323", monospace;
-    font-size: clamp(1.8rem, 6vw, 2.4rem);
+    font-family: var(--font-pixel), "VT323", monospace;
+    font-size: clamp(2.6rem, 9vw, 3.5rem);
     letter-spacing: 0.04em;
+    line-height: 1.05;
   }
 
   .orient-lock__body {
     margin: 0;
-    font-family: var(--font-body), "Nunito", sans-serif;
-    font-size: 1.05rem;
-    line-height: 1.35;
-    max-width: 22rem;
+    font-family: var(--font-pixel), "VT323", monospace;
+    font-size: clamp(1.55rem, 5.2vw, 2.05rem);
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    max-width: 26rem;
     justify-self: center;
   }
 
