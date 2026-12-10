@@ -758,17 +758,17 @@ body {
   text-align: center;
   line-height: 1.05;
   flex: 0 0 auto;
-  white-space: nowrap;
+  /* BC / "N years ago" may wrap naturally (e.g. number then "years ago"). */
+  white-space: normal;
 }
 
-/* Deep time: number on its own line, unit below (slightly larger than before). */
-.slider-live:has(.slider-live__unit) {
+/* Deep time only: number on its line; "million/billion years ago" one line below. */
+.slider-live--deep {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.06em;
-  white-space: normal;
+  gap: 0;
   line-height: 1;
 }
 
@@ -780,11 +780,13 @@ body {
 
 .slider-live__unit {
   display: block;
-  font-size: 0.52em;
-  letter-spacing: 0.03em;
+  /* Larger than 0.52em, but absolute clamp so long units fit phone widths. */
+  font-size: clamp(1.15rem, 5.2vw, 1.95rem);
+  letter-spacing: 0.02em;
   white-space: nowrap;
-  margin-left: 0;
-  line-height: 1.1;
+  margin: 0;
+  line-height: 1.05;
+  max-width: 100%;
 }
 
 .slider-track.is-scrubbing {
