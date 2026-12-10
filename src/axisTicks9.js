@@ -23,7 +23,7 @@ import { finerAxisStep } from "./axisScale4.js";
 
 export const TARGET_DIVISOR = 5;
 export const MIN_LABEL_COUNT = 3;
-/** Keep edge labels a couple px inside the track frame when centered. */
+/** Page-window inset (px) when a centered edge label would clip the viewport. */
 export const EDGE_LABEL_BUFFER_PX = 1;
 
 export const AXIS_LABEL_FONT =
@@ -600,26 +600,15 @@ export function labelsCollide(labels, opts) {
     boxes.push({ lo: p - half, hi: p + half });
   }
 
-  const edgeBufPct = (EDGE_LABEL_BUFFER_PX / Math.max(1, trackWidthPx)) * 100;
-
   for (const t of labels) {
     if (!t.label) continue;
     const w = measureLabelPx(t.label, font) + padPx;
     const half = ((w / 2) / trackWidthPx) * 100;
-    let p = pctOf(t.yearsAgo);
-    let lo = p - half;
-    let hi = p + half;
-    if (t.edge === "start" || (t.anchor && t.yearsAgo >= leftYa - 1e-6)) {
-      // Match UI: center on the left tick, then shift right to clear the frame.
-      if (lo < edgeBufPct) {
-        const shift = edgeBufPct - lo;
-        lo += shift;
-        hi += shift;
-      }
-    } else if (t.edge === "end" || (t.anchor && t.yearsAgo <= rightYa + 1e-6)) {
-      hi = 100;
-      lo = 100 - (w / trackWidthPx) * 100;
-    }
+    const p = pctOf(t.yearsAgo);
+    // Prefer centered-on-tick boxes. Window-edge nudging is a visual-only
+    // post-pass and is not modeled here (viewport width ≠ track width).
+    const lo = p - half;
+    const hi = p + half;
     for (const b of boxes) {
       if (!(hi <= b.lo || b.hi <= lo)) return true;
     }

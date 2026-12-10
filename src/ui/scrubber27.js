@@ -29,16 +29,19 @@ const TAP_MOVE_PX = 8;
  */
 const CHASE_FULL_CROSS_SEC = 0.8;
 /** Slow initial accel phase length, in current tick units (same as one tap nudge). */
-const CHASE_SLOW_RAMP_TICKS = 1;
+const CHASE_SLOW_RAMP_TICKS = 2;
 /**
  * Wall-clock seconds to cover the slow ramp (N tick steps) from rest.
- * Short window; cruise climb uses CHASE_CRUISE_ACCEL_TIME_SEC (gentler).
+ * Cruise climb uses CHASE_CRUISE_ACCEL_TIME_SEC from the ramp-exit speed upward.
  */
-const CHASE_SLOW_RAMP_SEC = 0.09;
-/** Time to reach cruise vmax under peak accel *after* the slow ramp (larger = gentler). */
-const CHASE_CRUISE_ACCEL_TIME_SEC = 0.55;
+const CHASE_SLOW_RAMP_SEC = 0.18;
+/**
+ * After the slow ramp, time to close the remaining speed gap (cruiseVmax − slowVmax).
+ * Larger = slower second-phase acceleration (velocity continues from ramp exit).
+ */
+const CHASE_CRUISE_ACCEL_TIME_SEC = 1.2;
 /** Peak-accel time used inside the slow-ramp window only. */
-const CHASE_SLOW_ACCEL_TIME_SEC = 0.1;
+const CHASE_SLOW_ACCEL_TIME_SEC = 0.18;
 const CHASE_ACCEL_EASE_POWER = 4;
 const CHASE_ACCEL_FLOOR = 0.03;
 const CHASE_BRAKE_MULT = 1.25;
@@ -133,11 +136,16 @@ export function createSlider(container, opts) {
   const tickRow = el("div", "slider-ticks");
   tickRow.classList.add("slider-ticks--above");
 
-  /** Center edge labels on their ticks; nudge inward if they would clip the frame. */
+  /**
+   * Edge labels stay centered on the timeline ends. Only if a label would
+   * paint past the *page window* edge do we nudge it inward by a small buffer.
+   */
   function layoutEdgeLabels() {
     const bufferPx = 1;
-    const rowRect = tickRow.getBoundingClientRect();
-    if (!(rowRect.width > 0)) return;
+    const vv = window.visualViewport;
+    const viewLeft = vv ? vv.offsetLeft : 0;
+    const viewRight = vv ? vv.offsetLeft + vv.width : window.innerWidth;
+    if (!(viewRight > viewLeft)) return;
     for (const t of tickRow.querySelectorAll(
       ".slider-tick.is-start, .slider-tick.is-end"
     )) {
@@ -146,16 +154,16 @@ export function createSlider(container, opts) {
       lab.style.removeProperty("--label-nudge");
       const labRect = lab.getBoundingClientRect();
       if (t.classList.contains("is-start")) {
-        if (labRect.left < rowRect.left + bufferPx) {
+        if (labRect.left < viewLeft + bufferPx) {
           lab.style.setProperty(
             "--label-nudge",
-            `${rowRect.left + bufferPx - labRect.left}px`
+            `${viewLeft + bufferPx - labRect.left}px`
           );
         }
-      } else if (labRect.right > rowRect.right - bufferPx) {
+      } else if (labRect.right > viewRight - bufferPx) {
         lab.style.setProperty(
           "--label-nudge",
-          `${rowRect.right - bufferPx - labRect.right}px`
+          `${viewRight - bufferPx - labRect.right}px`
         );
       }
     }
@@ -494,11 +502,12 @@ export function createSlider(container, opts) {
     );
     const inSlowRamp = chaseAccelTicks < rampTicks - 1e-9;
     const vmax = inSlowRamp ? Math.min(cruiseVmax, slowVmax) : cruiseVmax;
-    const accelTime = inSlowRamp
-      ? CHASE_SLOW_ACCEL_TIME_SEC
-      : CHASE_CRUISE_ACCEL_TIME_SEC;
-    const accelPeak =
-      (inSlowRamp ? slowVmax : cruiseVmax) / Math.max(1e-3, accelTime);
+    // Phase 1: ease up to slowVmax. Phase 2: keep that exit speed and climb
+    // the remaining gap to cruiseVmax at a gentler constant rate.
+    const accelPeak = inSlowRamp
+      ? slowVmax / Math.max(1e-3, CHASE_SLOW_ACCEL_TIME_SEC)
+      : Math.max(0, cruiseVmax - slowVmax) /
+        Math.max(1e-3, CHASE_CRUISE_ACCEL_TIME_SEC);
     const brake =
       (cruiseVmax / Math.max(1e-3, CHASE_CRUISE_ACCEL_TIME_SEC)) *
       CHASE_BRAKE_MULT;
@@ -533,9 +542,12 @@ export function createSlider(container, opts) {
           a = -dir * brake;
         }
       } else if (Math.abs(vel) < vmax) {
-        // Forward accel: ease-in over CHASE_SLOW_RAMP_TICKS tick units.
+        // Forward accel: ease-in over the slow ramp, then hold phase-2 rate.
         if (!chaseAccelArmed) {
-          const speedFrac = Math.min(1, Math.abs(vel) / Math.max(vmax, 1e-9));
+          const speedFrac = Math.min(
+            1,
+            Math.abs(vel) / Math.max(slowVmax, 1e-9)
+          );
           const inv =
             CHASE_ACCEL_EASE_POWER <= 0
               ? speedFrac
@@ -543,12 +555,17 @@ export function createSlider(container, opts) {
           chaseAccelTicks = rampTicks * inv;
           chaseAccelArmed = true;
         }
-        const tNorm = Math.min(1, chaseAccelTicks / rampTicks);
-        const shaped =
-          CHASE_ACCEL_FLOOR +
-          (1 - CHASE_ACCEL_FLOOR) *
-            easeIn01(tNorm, CHASE_ACCEL_EASE_POWER);
-        a = dir * accelPeak * shaped;
+        if (inSlowRamp) {
+          const tNorm = Math.min(1, chaseAccelTicks / rampTicks);
+          const shaped =
+            CHASE_ACCEL_FLOOR +
+            (1 - CHASE_ACCEL_FLOOR) *
+              easeIn01(tNorm, CHASE_ACCEL_EASE_POWER);
+          a = dir * accelPeak * shaped;
+        } else {
+          // Second stage: continue from ramp-exit velocity at the slower rate.
+          a = dir * accelPeak;
+        }
       } else {
         a = 0;
         vel = dir * vmax;

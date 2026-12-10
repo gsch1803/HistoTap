@@ -473,11 +473,13 @@ function buildZoomTimeline(p) {
   }
   mainWrap.append(tickRow);
 
-  // Center edge labels on their ticks; nudge inward if they would clip the frame.
+  // Center edge labels on timeline ends; nudge only if they clip the page window.
   requestAnimationFrame(() => {
     const bufferPx = EDGE_LABEL_BUFFER_PX;
-    const rowRect = tickRow.getBoundingClientRect();
-    if (!(rowRect.width > 0)) return;
+    const vv = window.visualViewport;
+    const viewLeft = vv ? vv.offsetLeft : 0;
+    const viewRight = vv ? vv.offsetLeft + vv.width : window.innerWidth;
+    if (!(viewRight > viewLeft)) return;
     for (const edgeEl of tickRow.querySelectorAll(
       ".slider-tick.is-start, .slider-tick.is-end"
     )) {
@@ -488,16 +490,16 @@ function buildZoomTimeline(p) {
       lab.style.removeProperty("--label-nudge");
       const labRect = lab.getBoundingClientRect();
       if (edgeEl.classList.contains("is-start")) {
-        if (labRect.left < rowRect.left + bufferPx) {
+        if (labRect.left < viewLeft + bufferPx) {
           lab.style.setProperty(
             "--label-nudge",
-            `${rowRect.left + bufferPx - labRect.left}px`
+            `${viewLeft + bufferPx - labRect.left}px`
           );
         }
-      } else if (labRect.right > rowRect.right - bufferPx) {
+      } else if (labRect.right > viewRight - bufferPx) {
         lab.style.setProperty(
           "--label-nudge",
-          `${rowRect.right - bufferPx - labRect.right}px`
+          `${viewRight - bufferPx - labRect.right}px`
         );
       }
     }
