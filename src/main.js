@@ -208,11 +208,12 @@ async function bootInner() {
     useAuthorDrafts,
   });
   applyApprovedTimelineResolutions(eventsById, approved);
+  const approvedIds = approvedEventIdSet(approved);
   const schedule = mergeSchedule(
     scheduleRaw,
     useAuthorDrafts ? readAuthorSchedule() : {}
   );
-  gameCatalog = { eventsById, schedule };
+  gameCatalog = { eventsById, schedule, approvedIds };
   wireHomeBrand();
 
   const skipStart =
@@ -435,8 +436,18 @@ async function beginPuzzle(eventsById, schedule, opts = {}) {
     ({ puzzleNumber, presentYear } = resolvePuzzleContext(
       Number.isFinite(puzzleOverride) ? puzzleOverride : null
     ));
+    const approvedIds = gameCatalog?.approvedIds ?? approvedEventIdSet(null);
+    if (!approvedIds.size) {
+      showMessage(
+        "No puzzle today",
+        "Approved event list missing — daily quests need data/approvedEvents.json."
+      );
+      return;
+    }
+    // Daily must only use approvedEvents (schedule is optional if it already is).
     const loaded = loadPuzzleItems(puzzleNumber, schedule, eventsById, {
       allowDraft: allowDraft || useAuthorDrafts,
+      idAllowlist: approvedIds,
     });
     if (!loaded.error) {
       items = loaded.items;
@@ -444,9 +455,14 @@ async function beginPuzzle(eventsById, schedule, opts = {}) {
       const picked = pickRandomPuzzleItems(eventsById, {
         allowDraft: allowDraft || useAuthorDrafts,
         seed: hashString(`daily:${puzzleNumber}`),
+        idAllowlist: approvedIds,
+        excludeIds: ["tutorial-WWII"],
       });
       if (!picked.items.length) {
-        showMessage("No puzzle today", loaded.message);
+        showMessage(
+          "No puzzle today",
+          "Could not deal today's quest from the approved event list."
+        );
         return;
       }
       items = picked.items;
@@ -623,6 +639,16 @@ function canonicalAnswerYearsAgo(item, presentYear) {
   const step = snapStepForGuess(raw, presentYear, precision, raw);
   const fmt = displayFormatForYearsAgo(raw);
   return snapYearsAgo(raw, step, presentYear, fmt);
+}
+
+/**
+ * @param {{ events?: object[] } | null | undefined} approved
+ * @returns {Set<string>}
+ */
+function approvedEventIdSet(approved) {
+  const list = approved?.events;
+  if (!Array.isArray(list)) return new Set();
+  return new Set(list.map((row) => row?.id).filter(Boolean));
 }
 
 /**

@@ -81,11 +81,11 @@ export function resolvePuzzleContext(puzzleOverride = null, now = new Date()) {
  * @param {number} puzzleNumber
  * @param {Record<string, string[]>} schedule
  * @param {Map<string, object> | Record<string, object>} eventsById
- * @param {{ allowDraft?: boolean }} [opts]
+ * @param {{ allowDraft?: boolean, idAllowlist?: Set<string> | null }} [opts]
  * @returns {{ items: object[] } | { error: "missing"|"draft"|"incomplete", message: string }}
  */
 export function loadPuzzleItems(puzzleNumber, schedule, eventsById, opts = {}) {
-  const { allowDraft = false } = opts;
+  const { allowDraft = false, idAllowlist = null } = opts;
   const key = String(puzzleNumber);
   const ids = schedule[key];
   if (!ids || !Array.isArray(ids)) {
@@ -107,6 +107,12 @@ export function loadPuzzleItems(puzzleNumber, schedule, eventsById, opts = {}) {
   const items = [];
   for (let i = 0; i < ids.length; i++) {
     const id = ids[i];
+    if (idAllowlist && !idAllowlist.has(id)) {
+      return {
+        error: "incomplete",
+        message: "No puzzle today — scheduled event is not on the approved list.",
+      };
+    }
     const item = get(id);
     if (!item) {
       return {
@@ -138,7 +144,11 @@ export function loadPuzzleItems(puzzleNumber, schedule, eventsById, opts = {}) {
  * @param {{
  *   allowDraft?: boolean,
  *   seed?: number,
- *   weightFor?: (event: object) => number
+ *   weightFor?: (event: object) => number,
+ *   onlyNewPrompts?: boolean,
+ *   idAllowlist?: Set<string> | null,
+ *   excludeIds?: Set<string> | string[] | null,
+ *   preferProduction?: boolean,
  * }} [opts]
  * @returns {{ items: object[], seed: number }}
  */
@@ -148,8 +158,17 @@ export function pickRandomPuzzleItems(eventsByIdOrList, opts = {}) {
     seed = Date.now() >>> 0,
     weightFor = () => 1,
     onlyNewPrompts = false,
+    idAllowlist = null,
+    excludeIds = null,
+    preferProduction = true,
   } = opts;
   const rng = mulberry32(seed >>> 0);
+  const excluded =
+    excludeIds instanceof Set
+      ? excludeIds
+      : Array.isArray(excludeIds)
+        ? new Set(excludeIds)
+        : null;
   const list =
     eventsByIdOrList instanceof Map
       ? [...eventsByIdOrList.values()]
@@ -159,16 +178,22 @@ export function pickRandomPuzzleItems(eventsByIdOrList, opts = {}) {
 
   const base = list.filter(
     (e) =>
+      e?.id &&
+      (!idAllowlist || idAllowlist.has(e.id)) &&
+      (!excluded || !excluded.has(e.id)) &&
       (allowDraft || e.status === "verified") &&
       (allowDraft || e.difficulty !== "unrated") &&
       (!onlyNewPrompts || e.fromCandidate || e.pool === "production")
   );
-  // Random/daily deals use the revised production prompts whenever available.
-  const production = base.filter(
-    (e) => e.pool === "production" || String(e.id || "").startsWith("prod-")
-  );
+  // Random deals prefer production prompts when available; daily approved
+  // allowlists already narrow the pool so preferProduction can stay on.
+  const production = preferProduction
+    ? base.filter(
+        (e) => e.pool === "production" || String(e.id || "").startsWith("prod-")
+      )
+    : [];
   const pool =
-    production.length >= 5 ? production : base;
+    preferProduction && production.length >= 5 ? production : base;
   const eras = shuffle([...ERAS], rng);
   const used = new Set();
   const items = [];
