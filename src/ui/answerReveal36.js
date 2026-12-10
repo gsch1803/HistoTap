@@ -2,7 +2,10 @@
  * Reveal screen after lock-in - prompt, image, zoomed timeline, story.
  */
 
-import { EDGE_LABEL_BUFFER_PX, planRevealZoomAxis } from "../axisTicks9.js";
+import {
+  REVEAL_EDGE_LABEL_BUFFER_PX,
+  planRevealZoomAxis,
+} from "../axisTicks9.js";
 import {
   TILE_GREEN,
   TILE_ORANGE,
@@ -16,19 +19,31 @@ import {
 } from "../dates.js";
 import { difficultyParts, tileForScore } from "../scoring.js";
 
+/** No space between number and unit: 5000BC, 5000ya, 2mya, 1bya. */
+function compactRevealUnitLabel(label) {
+  return String(label || "")
+    .replace(/\s+BCE\b/gi, "BC")
+    .replace(/\s+BC\b/gi, "BC")
+    .replace(/\s+ya\b/gi, "ya")
+    .replace(/\s+mya\b/gi, "mya")
+    .replace(/\s+bya\b/gi, "bya")
+    .replace(/\s+kya\b/gi, "kya");
+}
+
 /** Compact guess/answer labels on the reveal timeline (prefer mya over long ya). */
 function revealPointLabel(yearsAgo, presentYear) {
   const ya = Math.max(0, Number(yearsAgo) || 0);
+  let raw;
   if (ya >= 1e9) {
-    return formatYearsAgoWithFormat(ya, "bya_short", presentYear);
+    raw = formatYearsAgoWithFormat(ya, "bya_short", presentYear);
+  } else if (ya >= MYA_AXIS_MIN) {
+    raw = formatYearsAgoWithFormat(ya, "mya_short", presentYear);
+  } else if (ya >= 20_000) {
+    raw = formatYearsAgoWithFormat(ya, "ya_short", presentYear);
+  } else {
+    raw = formatYearsAgoWithFormat(ya, "calendar_axis", presentYear);
   }
-  if (ya >= MYA_AXIS_MIN) {
-    return formatYearsAgoWithFormat(ya, "mya_short", presentYear);
-  }
-  if (ya >= 20_000) {
-    return formatYearsAgoWithFormat(ya, "ya_short", presentYear);
-  }
-  return formatYearsAgoWithFormat(ya, "calendar_axis", presentYear);
+  return compactRevealUnitLabel(raw);
 }
 
 /**
@@ -48,7 +63,10 @@ function compactRevealAnswerLabel(answer, yearsAgo, presentYear) {
   ) {
     return revealPointLabel(ya, presentYear);
   }
-  return formatAnswerLabel(answer) || revealPointLabel(ya, presentYear);
+  return (
+    compactRevealUnitLabel(formatAnswerLabel(answer)) ||
+    revealPointLabel(ya, presentYear)
+  );
 }
 
 /** CSS colors matching the Wordle-style score squares (=ƒƒ¿ Gëê bright gold). */
@@ -473,13 +491,11 @@ function buildZoomTimeline(p) {
   }
   mainWrap.append(tickRow);
 
-  // Center edge labels on timeline ends; nudge only if they clip the page window.
+  // Center edge labels on timeline ends; nudge only if they clip the timeline box.
   requestAnimationFrame(() => {
-    const bufferPx = EDGE_LABEL_BUFFER_PX;
-    const vv = window.visualViewport;
-    const viewLeft = vv ? vv.offsetLeft : 0;
-    const viewRight = vv ? vv.offsetLeft + vv.width : window.innerWidth;
-    if (!(viewRight > viewLeft)) return;
+    const bufferPx = REVEAL_EDGE_LABEL_BUFFER_PX;
+    const box = mainWrap.getBoundingClientRect();
+    if (!(box.width > 0)) return;
     for (const edgeEl of tickRow.querySelectorAll(
       ".slider-tick.is-start, .slider-tick.is-end"
     )) {
@@ -490,16 +506,16 @@ function buildZoomTimeline(p) {
       lab.style.removeProperty("--label-nudge");
       const labRect = lab.getBoundingClientRect();
       if (edgeEl.classList.contains("is-start")) {
-        if (labRect.left < viewLeft + bufferPx) {
+        if (labRect.left < box.left + bufferPx) {
           lab.style.setProperty(
             "--label-nudge",
-            `${viewLeft + bufferPx - labRect.left}px`
+            `${box.left + bufferPx - labRect.left}px`
           );
         }
-      } else if (labRect.right > viewRight - bufferPx) {
+      } else if (labRect.right > box.right - bufferPx) {
         lab.style.setProperty(
           "--label-nudge",
-          `${viewRight - bufferPx - labRect.right}px`
+          `${box.right - bufferPx - labRect.right}px`
         );
       }
     }

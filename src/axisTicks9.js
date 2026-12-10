@@ -23,8 +23,12 @@ import { finerAxisStep } from "./axisScale4.js";
 
 export const TARGET_DIVISOR = 5;
 export const MIN_LABEL_COUNT = 3;
-/** Page-window inset (px) when a centered edge label would clip the viewport. */
-export const EDGE_LABEL_BUFFER_PX = 1;
+/** Game page: viewport inset (px) when a centered edge label would clip the window. */
+export const GAME_EDGE_LABEL_BUFFER_PX = 10;
+/** Reveal page: inset (px) from the timeline box when a centered edge label would clip. */
+export const REVEAL_EDGE_LABEL_BUFFER_PX = 10;
+/** @deprecated use GAME_ / REVEAL_ specifically */
+export const EDGE_LABEL_BUFFER_PX = GAME_EDGE_LABEL_BUFFER_PX;
 
 export const AXIS_LABEL_FONT =
   '600 16.8px "VT323", "Courier New", monospace';

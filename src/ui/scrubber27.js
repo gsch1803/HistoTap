@@ -11,7 +11,10 @@ import {
   formatYearsAgoWithFormat,
   snapYearsAgo,
 } from "../dates.js";
-import { buildTimelineAxisMarks } from "../axisTicks9.js";
+import {
+  buildTimelineAxisMarks,
+  GAME_EDGE_LABEL_BUFFER_PX,
+} from "../axisTicks9.js";
 import { snapStepForGuess } from "../scoring.js";
 
 const TAP_MOVE_PX = 8;
@@ -29,19 +32,19 @@ const TAP_MOVE_PX = 8;
  */
 const CHASE_FULL_CROSS_SEC = 0.8;
 /** Slow initial accel phase length, in current tick units (same as one tap nudge). */
-const CHASE_SLOW_RAMP_TICKS = 2;
+const CHASE_SLOW_RAMP_TICKS = 1.5;
 /**
  * Wall-clock seconds to cover the slow ramp (N tick steps) from rest.
  * Cruise climb uses CHASE_CRUISE_ACCEL_TIME_SEC from the ramp-exit speed upward.
  */
-const CHASE_SLOW_RAMP_SEC = 0.18;
+const CHASE_SLOW_RAMP_SEC = 0.135;
 /**
  * After the slow ramp, time to close the remaining speed gap (cruiseVmax − slowVmax).
  * Larger = slower second-phase acceleration (velocity continues from ramp exit).
  */
 const CHASE_CRUISE_ACCEL_TIME_SEC = 1.2;
 /** Peak-accel time used inside the slow-ramp window only. */
-const CHASE_SLOW_ACCEL_TIME_SEC = 0.18;
+const CHASE_SLOW_ACCEL_TIME_SEC = 0.135;
 const CHASE_ACCEL_EASE_POWER = 4;
 const CHASE_ACCEL_FLOOR = 0.03;
 const CHASE_BRAKE_MULT = 1.25;
@@ -141,7 +144,7 @@ export function createSlider(container, opts) {
    * paint past the *page window* edge do we nudge it inward by a small buffer.
    */
   function layoutEdgeLabels() {
-    const bufferPx = 1;
+    const bufferPx = GAME_EDGE_LABEL_BUFFER_PX;
     const vv = window.visualViewport;
     const viewLeft = vv ? vv.offsetLeft : 0;
     const viewRight = vv ? vv.offsetLeft + vv.width : window.innerWidth;
