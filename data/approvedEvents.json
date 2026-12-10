@@ -1,0 +1,1971 @@
+{
+  "version": 1,
+  "description": "Approved production events. event = short title; date = answer; timelineResolutionYears = scrub/snap precision from the stated date; promptsFile/anecdotesFile hold shared prose (join anecdotes by prompt text).",
+  "count": 150,
+  "promptsFile": "data/NewProductionPoolPrompts.txt",
+  "anecdotesFile": "data/production-prompt-anecdotes.txt",
+  "events": [
+    {
+      "id": "prod-achaemenid-persian-empire",
+      "event": "Achaemenid Persian Empire",
+      "date": {
+        "amount": 550,
+        "unit": "BCE",
+        "label": "~550 BC"
+      },
+      "timelineResolutionYears": 10,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Cyrus the Great founding the Achaemenid Persian Empire, the first to span three continents."
+    },
+    {
+      "id": "prod-agricultural-revolution-begins",
+      "event": "Agricultural revolution begins",
+      "date": {
+        "amount": 10000,
+        "unit": "BCE",
+        "label": "~10,000 BC"
+      },
+      "timelineResolutionYears": 1000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the start of agriculture, which made villages, states, and cities possible."
+    },
+    {
+      "id": "prod-alexander-the-great-dies",
+      "event": "Alexander the Great dies",
+      "date": {
+        "amount": 323,
+        "unit": "BCE",
+        "label": "323 BC"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the death of Alexander the Great, which split his empire among rival generals."
+    },
+    {
+      "id": "prod-alexander-s-conquests-hellenistic-world",
+      "event": "Alexander's conquests / Hellenistic world",
+      "date": {
+        "amount": 323,
+        "unit": "BCE",
+        "label": "323 BC"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the start of the Hellenistic Age, when Greek rule and culture spread across Egypt and Asia."
+    },
+    {
+      "id": "prod-american-declaration-of-independence",
+      "event": "American Declaration of Independence",
+      "date": {
+        "amount": 1776,
+        "unit": "CE",
+        "label": "1776 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the US Declaration of Independence, which separated the colonies from Britain."
+    },
+    {
+      "id": "prod-amniotic-egg-evolves",
+      "event": "Amniotic egg evolves",
+      "date": {
+        "amount": 310,
+        "unit": "mya",
+        "label": "~310 million years ago"
+      },
+      "timelineResolutionYears": 1000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the evolution of the amniotic egg, which let vertebrates breed on dry land."
+    },
+    {
+      "id": "prod-anatomically-modern-homo-sapiens-appear",
+      "event": "Anatomically modern Homo sapiens appear",
+      "date": {
+        "amount": 300,
+        "unit": "kya",
+        "label": "~300 thousand years ago"
+      },
+      "timelineResolutionYears": 1000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the earliest anatomically modern Homo sapiens, the ancestors of all living people."
+    },
+    {
+      "id": "prod-antarctic-ice-sheet-forms-1st-entry",
+      "event": "Antarctic ice sheet forms (1st entry)",
+      "date": {
+        "amount": 34,
+        "unit": "mya",
+        "label": "34 mya"
+      },
+      "timelineResolutionYears": 1000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the formation of the Antarctic ice sheet, which began Earth's modern icehouse climate."
+    },
+    {
+      "id": "prod-antarctic-ice-sheet-forms-2nd-entry",
+      "event": "Antarctic ice sheet forms (2nd entry)",
+      "date": {
+        "amount": 34,
+        "unit": "mya",
+        "label": "34 mya"
+      },
+      "timelineResolutionYears": 1000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date when Antarctica first became permanently glaciated, locking water into ice and cooling Earth."
+    },
+    {
+      "id": "prod-antibiotics-enter-medicine",
+      "event": "Antibiotics enter medicine",
+      "date": {
+        "amount": 1941,
+        "unit": "CE",
+        "label": "~1941 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the first clinical use of penicillin as a drug, which began the antibiotic era."
+    },
+    {
+      "id": "prod-apartheid-ends-in-south-africa",
+      "event": "Apartheid ends in South Africa",
+      "date": {
+        "amount": 1994,
+        "unit": "CE",
+        "label": "1994 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date South Africa's first multiracial election, which ended apartheid and white minority rule."
+    },
+    {
+      "id": "prod-apollo-11-lands-on-the-moon",
+      "event": "Apollo 11 lands on the Moon",
+      "date": {
+        "amount": 1969,
+        "unit": "CE",
+        "label": "1969 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the first crewed Moon landing, when humans first walked on another world."
+    },
+    {
+      "id": "prod-apollo-11-moon-landing",
+      "event": "Apollo 11 Moon landing",
+      "date": {
+        "amount": 1969,
+        "unit": "CE",
+        "label": "1969 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the US Moon landing that won the Space Race against the USSR."
+    },
+    {
+      "id": "prod-attack-on-pearl-harbor",
+      "event": "Attack on Pearl Harbor",
+      "date": {
+        "amount": 1941,
+        "unit": "CE",
+        "label": "1941 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Japan's attack on Pearl Harbor, which brought the US into World War II."
+    },
+    {
+      "id": "prod-battle-of-marathon",
+      "event": "Battle of Marathon",
+      "date": {
+        "amount": 490,
+        "unit": "BCE",
+        "label": "490 BC"
+      },
+      "timelineResolutionYears": 10,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Battle of Marathon, where Athens defeated Persia's first major invasion of Greece."
+    },
+    {
+      "id": "prod-battle-of-salamis",
+      "event": "Battle of Salamis",
+      "date": {
+        "amount": 480,
+        "unit": "BCE",
+        "label": "480 BC"
+      },
+      "timelineResolutionYears": 10,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Battle of Salamis, where Greek ships beat Persia's fleet and saved Greece."
+    },
+    {
+      "id": "prod-battle-of-the-teutoburg-forest",
+      "event": "Battle of the Teutoburg Forest",
+      "date": {
+        "amount": 9,
+        "unit": "CE",
+        "label": "9 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Battle of the Teutoburg Forest, where Germanic tribes destroyed three Roman legions."
+    },
+    {
+      "id": "prod-battle-of-waterloo",
+      "event": "Battle of Waterloo",
+      "date": {
+        "amount": 1815,
+        "unit": "CE",
+        "label": "1815 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Battle of Waterloo, Napoleon's final defeat, which ended the Napoleonic Wars."
+    },
+    {
+      "id": "prod-bell-demonstrates-the-telephone",
+      "event": "Bell demonstrates the telephone",
+      "date": {
+        "amount": 1876,
+        "unit": "CE",
+        "label": "1876 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Bell's first telephone demonstration, the start of electric voice communication."
+    },
+    {
+      "id": "prod-life-of-jesus-beginning-of-christianity",
+      "event": "Birth of Jesus",
+      "date": {
+        "amount": 4,
+        "unit": "BCE",
+        "label": "~4 BC"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the birth of Jesus, the central figure of Christianity."
+    },
+    {
+      "id": "prod-black-death-pandemic",
+      "event": "Black Death pandemic",
+      "date": {
+        "amount": 1347,
+        "unit": "CE",
+        "label": "1347–1351 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the start of the Black Death in Afro-Eurasia, which transformed labor, faith, and states."
+    },
+    {
+      "id": "prod-black-death-reaches-europe",
+      "event": "Black Death reaches Europe",
+      "date": {
+        "amount": 1347,
+        "unit": "CE",
+        "label": "1347 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Black Death's arrival in Europe, which killed roughly a third or more of its people."
+    },
+    {
+      "id": "prod-bolsheviks-seize-power-in-russia",
+      "event": "Bolsheviks seize power in Russia",
+      "date": {
+        "amount": 1917,
+        "unit": "CE",
+        "label": "1917 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Bolshevik seizure of power in Petrograd, which ended Russia's provisional government."
+    },
+    {
+      "id": "prod-bronze-age-metallurgy-spreads",
+      "event": "Bronze Age metallurgy spreads",
+      "date": {
+        "amount": 5,
+        "unit": "kya",
+        "label": "~3000 BC"
+      },
+      "timelineResolutionYears": 1000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the spread of bronze metallurgy, which raised the power of early states."
+    },
+    {
+      "id": "prod-buddhism-founded-buddha-s-teaching-career",
+      "event": "Buddhism founded (Buddha's teaching career)",
+      "date": {
+        "amount": 500,
+        "unit": "BCE",
+        "label": "~500 BC"
+      },
+      "timelineResolutionYears": 100,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Buddha's teaching career, which founded Buddhism and shaped Asia."
+    },
+    {
+      "id": "prod-cambrian-explosion-of-animal-body-plans",
+      "event": "Cambrian explosion of animal body plans",
+      "date": {
+        "amount": 540,
+        "unit": "mya",
+        "label": "~540 million years ago"
+      },
+      "timelineResolutionYears": 1000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Cambrian explosion, when most major animal body plans first appeared."
+    },
+    {
+      "id": "prod-charlemagne-crowned-emperor",
+      "event": "Charlemagne crowned emperor",
+      "date": {
+        "amount": 800,
+        "unit": "CE",
+        "label": "800 CE"
+      },
+      "timelineResolutionYears": 100,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Charlemagne's coronation by the Pope, which revived a Western empire."
+    },
+    {
+      "id": "prod-chicxulub-impact",
+      "event": "Chicxulub impact",
+      "date": {
+        "amount": 66,
+        "unit": "mya",
+        "label": "66 mya"
+      },
+      "timelineResolutionYears": 1000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Chicxulub asteroid impact, which triggered the extinction of the dinosaurs."
+    },
+    {
+      "id": "prod-classical-athenian-democracy",
+      "event": "Classical Athenian democracy",
+      "date": {
+        "amount": 508,
+        "unit": "BCE",
+        "label": "~508 BC"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Cleisthenes' reforms, which created Athenian democracy and citizen self-government."
+    },
+    {
+      "id": "prod-collapse-of-the-western-roman-empire",
+      "event": "Collapse of the Western Roman Empire",
+      "date": {
+        "amount": 476,
+        "unit": "CE",
+        "label": "476 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the fall of the Western Roman Empire, which ended ancient Roman rule in the West."
+    },
+    {
+      "id": "prod-columbian-voyages-atlantic-exchange-begins",
+      "event": "Columbian voyages / Atlantic exchange begins",
+      "date": {
+        "amount": 1492,
+        "unit": "CE",
+        "label": "1492 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the start of the Columbian Exchange, which linked the hemispheres through trade and disease."
+    },
+    {
+      "id": "prod-columbus-reaches-the-caribbean",
+      "event": "Columbus reaches the Caribbean",
+      "date": {
+        "amount": 1492,
+        "unit": "CE",
+        "label": "1492 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Columbus's first landfall in the Americas, which began lasting European contact."
+    },
+    {
+      "id": "prod-confucian-tradition-takes-shape",
+      "event": "Confucian tradition takes shape",
+      "date": {
+        "amount": 500,
+        "unit": "BCE",
+        "label": "~500 BC"
+      },
+      "timelineResolutionYears": 100,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Confucius's teaching career, which founded the ethical system behind East Asian governance."
+    },
+    {
+      "id": "prod-constantine-and-christian-roman-power",
+      "event": "Constantine and Christian Roman power",
+      "date": {
+        "amount": 313,
+        "unit": "CE",
+        "label": "313 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Edict of Milan, which legalized Christianity across the Roman Empire."
+    },
+    {
+      "id": "prod-copernicus-publishes-heliocentrism",
+      "event": "Copernicus publishes heliocentrism",
+      "date": {
+        "amount": 1543,
+        "unit": "CE",
+        "label": "1543 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Copernicus's publication of heliocentrism, which placed the Sun at the cosmic center."
+    },
+    {
+      "id": "prod-crucifixion-of-jesus",
+      "event": "Crucifixion of Jesus",
+      "date": {
+        "amount": 30,
+        "unit": "CE",
+        "label": "30 CE"
+      },
+      "timelineResolutionYears": 10,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the crucifixion of Jesus, the central event of Christian faith."
+    },
+    {
+      "id": "prod-cuban-missile-crisis",
+      "event": "Cuban Missile Crisis",
+      "date": {
+        "amount": 1962,
+        "unit": "CE",
+        "label": "1962 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Cuban Missile Crisis, the closest the US and USSR came to nuclear war."
+    },
+    {
+      "id": "prod-d-day-normandy-landings",
+      "event": "D-Day Normandy landings",
+      "date": {
+        "amount": 1944,
+        "unit": "CE",
+        "label": "1944 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date D-Day, the Allied Normandy invasion that opened the Western Front against Germany."
+    },
+    {
+      "id": "prod-darwin-publishes-evolution-by-natural-selection",
+      "event": "Darwin publishes evolution by natural selection",
+      "date": {
+        "amount": 1859,
+        "unit": "CE",
+        "label": "1859 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Darwin's theory of natural selection being published, reshaping biology and humanity's place in nature."
+    },
+    {
+      "id": "prod-darwin-publishes-on-the-origin-of-species",
+      "event": "Darwin publishes On the Origin of Species",
+      "date": {
+        "amount": 1859,
+        "unit": "CE",
+        "label": "1859 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the publication of Darwin's On the Origin of Species, which introduced natural selection."
+    },
+    {
+      "id": "prod-dna-s-double-helix-is-revealed",
+      "event": "DNA's double helix is revealed",
+      "date": {
+        "amount": 1953,
+        "unit": "CE",
+        "label": "1953 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Watson and Crick's published model of DNA's double helix, the base of modern genetics."
+    },
+    {
+      "id": "prod-dogs-are-domesticated",
+      "event": "Dogs are domesticated",
+      "date": {
+        "amount": 15,
+        "unit": "kya",
+        "label": "~15,000 years ago"
+      },
+      "timelineResolutionYears": 1000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the domestication of dogs, the first animal humans domesticated."
+    },
+    {
+      "id": "prod-earth-accretes-as-a-planet",
+      "event": "Earth accretes as a planet",
+      "date": {
+        "amount": 4.54,
+        "unit": "bya",
+        "label": "~4.54 billion years ago"
+      },
+      "timelineResolutionYears": 10000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Earth's formation as a planet, the only known home of life."
+    },
+    {
+      "id": "prod-egypt-unifies-as-one-kingdom",
+      "event": "Egypt unifies as one kingdom",
+      "date": {
+        "amount": 3100,
+        "unit": "BCE",
+        "label": "~3100 BC"
+      },
+      "timelineResolutionYears": 100,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the unification of Upper and Lower Egypt, which founded pharaonic Egypt."
+    },
+    {
+      "id": "prod-einstein-publishes-special-relativity",
+      "event": "Einstein publishes special relativity",
+      "date": {
+        "amount": 1905,
+        "unit": "CE",
+        "label": "1905 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Einstein's special relativity paper, which linked space and time and reshaped physics."
+    },
+    {
+      "id": "prod-electric-power-enters-daily-life",
+      "event": "Electric power enters daily life",
+      "date": {
+        "amount": 1880,
+        "unit": "CE",
+        "label": "~1880 CE"
+      },
+      "timelineResolutionYears": 10,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the first central power stations, which began electrifying cities and industry."
+    },
+    {
+      "id": "prod-emancipation-proclamation",
+      "event": "Emancipation Proclamation",
+      "date": {
+        "amount": 1863,
+        "unit": "CE",
+        "label": "1863 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Emancipation Proclamation, which made ending slavery a US Civil War aim."
+    },
+    {
+      "id": "prod-end-of-world-war-ii-un-order",
+      "event": "End of World War II / UN order",
+      "date": {
+        "amount": 1945,
+        "unit": "CE",
+        "label": "1945 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the end of World War II, which began the UN era and the nuclear Cold War."
+    },
+    {
+      "id": "prod-end-cretaceous-extinction-non-avian-dinosaurs-die",
+      "event": "End-Cretaceous extinction (non-avian dinosaurs die)",
+      "date": {
+        "amount": 66,
+        "unit": "mya",
+        "label": "66 million years ago"
+      },
+      "timelineResolutionYears": 1000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the end-Cretaceous mass extinction that killed the non-avian dinosaurs."
+    },
+    {
+      "id": "prod-end-permian-mass-extinction",
+      "event": "End-Permian mass extinction",
+      "date": {
+        "amount": 252,
+        "unit": "mya",
+        "label": "252 million years ago"
+      },
+      "timelineResolutionYears": 1000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the end-Permian mass extinction, the largest die-off in Earth's history."
+    },
+    {
+      "id": "prod-end-triassic-mass-extinction",
+      "event": "End-Triassic mass extinction",
+      "date": {
+        "amount": 201,
+        "unit": "mya",
+        "label": "~201 million years ago"
+      },
+      "timelineResolutionYears": 1000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the end-Triassic mass extinction, which let dinosaurs come to dominate land."
+    },
+    {
+      "id": "prod-enlightenment-ideas-challenge-old-authority",
+      "event": "Enlightenment ideas challenge old authority",
+      "date": {
+        "amount": 1750,
+        "unit": "CE",
+        "label": "~1750 CE"
+      },
+      "timelineResolutionYears": 10,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the peak of the Enlightenment, when reason and rights challenged absolute monarchy."
+    },
+    {
+      "id": "prod-fall-of-the-berlin-wall",
+      "event": "Fall of the Berlin Wall",
+      "date": {
+        "amount": 1989,
+        "unit": "CE",
+        "label": "1989 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the fall of the Berlin Wall, which signaled the end of the Cold War in Europe."
+    },
+    {
+      "id": "prod-first-circumnavigation-of-earth",
+      "event": "First circumnavigation of Earth",
+      "date": {
+        "amount": 1522,
+        "unit": "CE",
+        "label": "1522 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the first circumnavigation of Earth, completed by Magellan's expedition."
+    },
+    {
+      "id": "prod-first-crusade-captures-jerusalem",
+      "event": "First Crusade captures Jerusalem",
+      "date": {
+        "amount": 1099,
+        "unit": "CE",
+        "label": "1099 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Crusader capture of Jerusalem, which created lasting Crusader states."
+    },
+    {
+      "id": "prod-first-vertebrates-appear",
+      "event": "First vertebrates appear",
+      "date": {
+        "amount": 500,
+        "unit": "mya",
+        "label": "~500 million years ago"
+      },
+      "timelineResolutionYears": 1000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the first vertebrates, animals with backbones that lead to fish and humans."
+    },
+    {
+      "id": "prod-fleming-notices-penicillin",
+      "event": "Fleming notices penicillin",
+      "date": {
+        "amount": 1928,
+        "unit": "CE",
+        "label": "1928 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Fleming's discovery of penicillin's antibacterial effect, which led to antibiotics."
+    },
+    {
+      "id": "prod-french-revolution",
+      "event": "French Revolution",
+      "date": {
+        "amount": 1789,
+        "unit": "CE",
+        "label": "1789 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the start of the French Revolution, which ended the monarchy and spread modern politics."
+    },
+    {
+      "id": "prod-galileo-turns-a-telescope-on-the-sky",
+      "event": "Galileo turns a telescope on the sky",
+      "date": {
+        "amount": 1609,
+        "unit": "CE",
+        "label": "1609 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Galileo's first telescope observations, which supported a Sun-centered cosmos."
+    },
+    {
+      "id": "prod-genghis-khan-proclaimed",
+      "event": "Genghis Khan proclaimed",
+      "date": {
+        "amount": 1206,
+        "unit": "CE",
+        "label": "1206 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Temüjin's proclamation as Genghis Khan, which united the Mongols and began their empire."
+    },
+    {
+      "id": "prod-germ-theory-remakes-medicine",
+      "event": "Germ theory remakes medicine",
+      "date": {
+        "amount": 1860,
+        "unit": "CE",
+        "label": "~1860"
+      },
+      "timelineResolutionYears": 10,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Pasteur's work establishing germ theory, which proved microbes cause disease."
+    },
+    {
+      "id": "prod-german-empire-is-proclaimed",
+      "event": "German Empire is proclaimed",
+      "date": {
+        "amount": 1871,
+        "unit": "CE",
+        "label": "1871 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the proclamation of the German Empire, which unified Germany under Prussia."
+    },
+    {
+      "id": "prod-g-bekli-tepe-s-stone-circles-rise",
+      "event": "Göbekli Tepe's stone circles rise",
+      "date": {
+        "amount": 11.5,
+        "unit": "kya",
+        "label": "11.5 kya"
+      },
+      "timelineResolutionYears": 100,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Göbekli Tepe's stone circles, monumental sites built by hunter-gatherers before farming."
+    },
+    {
+      "id": "prod-great-depression-begins",
+      "event": "Great Depression begins",
+      "date": {
+        "amount": 1929,
+        "unit": "CE",
+        "label": "1929 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the start of the Great Depression, the global economic collapse of the 1930s."
+    },
+    {
+      "id": "prod-great-oxidation-event",
+      "event": "Great Oxidation Event",
+      "date": {
+        "amount": 2.4,
+        "unit": "bya",
+        "label": "~2.4 billion years ago"
+      },
+      "timelineResolutionYears": 100000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Great Oxidation Event, when oxygen began accumulating permanently in the air."
+    },
+    {
+      "id": "prod-gunpowder-weapons-remake-warfare",
+      "event": "Gunpowder weapons remake warfare",
+      "date": {
+        "amount": 1300,
+        "unit": "CE",
+        "label": "~1300 CE"
+      },
+      "timelineResolutionYears": 100,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the spread of gunpowder weapons, which ended the dominance of castles and knights."
+    },
+    {
+      "id": "prod-gutenberg-bible-printed",
+      "event": "Gutenberg Bible printed",
+      "date": {
+        "amount": 1455,
+        "unit": "CE",
+        "label": "1455 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Gutenberg Bible's printing, the first major European book in movable type."
+    },
+    {
+      "id": "prod-haber-bosch-process-industrializes",
+      "event": "Haber–Bosch process industrializes",
+      "date": {
+        "amount": 1913,
+        "unit": "CE",
+        "label": "~1913 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the first industrial Haber–Bosch plant, which made synthetic fertilizer from air."
+    },
+    {
+      "id": "prod-haitian-revolution",
+      "event": "Haitian Revolution",
+      "date": {
+        "amount": 1804,
+        "unit": "CE",
+        "label": "1804 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Haiti's independence, the only successful slave revolt to found a state."
+    },
+    {
+      "id": "prod-horses-are-domesticated",
+      "event": "Horses are domesticated",
+      "date": {
+        "amount": 5.5,
+        "unit": "kya",
+        "label": "~3500 BC"
+      },
+      "timelineResolutionYears": 100,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the domestication of horses, which changed travel, war, and steppe societies."
+    },
+    {
+      "id": "prod-humans-control-fire",
+      "event": "Humans control fire",
+      "date": {
+        "amount": 400,
+        "unit": "kya",
+        "label": "~400,000 years ago"
+      },
+      "timelineResolutionYears": 1000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date humans' earliest controlled use of fire for cooking, warmth, and light."
+    },
+    {
+      "id": "prod-humans-enter-the-americas",
+      "event": "Humans enter the Americas",
+      "date": {
+        "amount": 16,
+        "unit": "kya",
+        "label": "16 kya"
+      },
+      "timelineResolutionYears": 1000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date humans' first entry into the Americas, which peopled two continents."
+    },
+    {
+      "id": "prod-inca-empire-unifies-the-andes",
+      "event": "Inca Empire unifies the Andes",
+      "date": {
+        "amount": 1438,
+        "unit": "CE",
+        "label": "~1438 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the start of Inca imperial expansion under Pachacuti, which unified the Andes."
+    },
+    {
+      "id": "prod-india-wins-independence-and-partition",
+      "event": "India wins independence (and Partition)",
+      "date": {
+        "amount": 1947,
+        "unit": "CE",
+        "label": "1947 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Indian independence and the Partition of British India into India and Pakistan."
+    },
+    {
+      "id": "prod-industrial-revolution-begins",
+      "event": "Industrial Revolution begins",
+      "date": {
+        "amount": 1760,
+        "unit": "CE",
+        "label": "~1760"
+      },
+      "timelineResolutionYears": 10,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the start of the Industrial Revolution, when fossil-fueled machines transformed economies."
+    },
+    {
+      "id": "prod-internet-protocols-connect-computers-worldwide",
+      "event": "Internet protocols connect computers worldwide",
+      "date": {
+        "amount": 1983,
+        "unit": "CE",
+        "label": "~1983 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the adoption of TCP/IP, the protocols that joined networks into the global Internet."
+    },
+    {
+      "id": "prod-iron-smelting-becomes-widespread",
+      "event": "Iron smelting becomes widespread",
+      "date": {
+        "amount": 1200,
+        "unit": "BCE",
+        "label": "~1200 BC"
+      },
+      "timelineResolutionYears": 100,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the widespread adoption of iron smelting, which made hard metal tools cheap."
+    },
+    {
+      "id": "prod-jenner-pioneers-vaccination",
+      "event": "Jenner pioneers vaccination",
+      "date": {
+        "amount": 1796,
+        "unit": "CE",
+        "label": "1796 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Jenner's first smallpox vaccination using cowpox, which founded modern vaccination."
+    },
+    {
+      "id": "prod-jericho-s-early-fortifications",
+      "event": "Jericho's early fortifications",
+      "date": {
+        "amount": 10,
+        "unit": "kya",
+        "label": "10 kya"
+      },
+      "timelineResolutionYears": 1000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Jericho's early walled settlement, one of the earliest fortified towns."
+    },
+    {
+      "id": "prod-john-f-kennedy-assassinated",
+      "event": "John F. Kennedy assassinated",
+      "date": {
+        "amount": 1963,
+        "unit": "CE",
+        "label": "1963 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the assassination of US President John F. Kennedy."
+    },
+    {
+      "id": "prod-julius-caesar-is-assassinated",
+      "event": "Julius Caesar is assassinated",
+      "date": {
+        "amount": 44,
+        "unit": "BCE",
+        "label": "44 BC"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the assassination of Julius Caesar, which led to the end of the Roman Republic."
+    },
+    {
+      "id": "prod-justinian-s-law-code-compiled",
+      "event": "Justinian's law code compiled",
+      "date": {
+        "amount": 534,
+        "unit": "CE",
+        "label": "534 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Justinian's Corpus Juris Civilis, the Roman law code that shaped European law."
+    },
+    {
+      "id": "prod-korean-war-begins",
+      "event": "Korean War begins",
+      "date": {
+        "amount": 1950,
+        "unit": "CE",
+        "label": "1950 CE"
+      },
+      "timelineResolutionYears": 10,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the start of the Korean War, the first major hot war of the Cold War."
+    },
+    {
+      "id": "prod-large-multicellular-life-ediacaran-biota",
+      "event": "Large multicellular life (Ediacaran biota)",
+      "date": {
+        "amount": 575,
+        "unit": "mya",
+        "label": "~575 million years ago"
+      },
+      "timelineResolutionYears": 1000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Ediacaran biota, the first large multicellular life forms."
+    },
+    {
+      "id": "prod-late-bronze-age-collapse",
+      "event": "Late Bronze Age collapse",
+      "date": {
+        "amount": 1175,
+        "unit": "BCE",
+        "label": "~1200–1150 BC",
+        "range": {
+          "from": {
+            "amount": 1150,
+            "unit": "BCE"
+          },
+          "to": {
+            "amount": 1200,
+            "unit": "BCE"
+          }
+        },
+        "minAmount": 1150,
+        "maxAmount": 1200
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Late Bronze Age collapse, when palace states from Greece to the Levant fell."
+    },
+    {
+      "id": "prod-louisiana-purchase",
+      "event": "Louisiana Purchase",
+      "date": {
+        "amount": 1803,
+        "unit": "CE",
+        "label": "1803 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Louisiana Purchase, when the US bought France's western territory and doubled in size."
+    },
+    {
+      "id": "prod-luther-posts-the-ninety-five-theses",
+      "event": "Luther posts the Ninety-five Theses",
+      "date": {
+        "amount": 1517,
+        "unit": "CE",
+        "label": "1517 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Luther's Ninety-five Theses, the public challenge that sparked the Reformation."
+    },
+    {
+      "id": "prod-magna-carta-is-sealed",
+      "event": "Magna Carta is sealed",
+      "date": {
+        "amount": 1215,
+        "unit": "CE",
+        "label": "1215 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date King John's sealing of Magna Carta, the first written limit on English royal power."
+    },
+    {
+      "id": "prod-magna-carta-reissued-under-henry-iii",
+      "event": "Magna Carta reissued under Henry III",
+      "date": {
+        "amount": 1225,
+        "unit": "CE",
+        "label": "1225 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Magna Carta's reissue under Henry III, which entrenched limits on English kings."
+    },
+    {
+      "id": "prod-mammals-originate",
+      "event": "Mammals originate",
+      "date": {
+        "amount": 210,
+        "unit": "mya",
+        "label": "~210 million years ago"
+      },
+      "timelineResolutionYears": 1000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the first mammals, warm-blooded milk-feeding animals that later dominated land."
+    },
+    {
+      "id": "prod-mayflower-pilgrims-land-in-new-england",
+      "event": "Mayflower Pilgrims land in New England",
+      "date": {
+        "amount": 1620,
+        "unit": "CE",
+        "label": "1620 CE"
+      },
+      "timelineResolutionYears": 10,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Mayflower Pilgrims' landing in New England, an early lasting English colony."
+    },
+    {
+      "id": "prod-mexica-aztec-power-peaks-in-central-mexico",
+      "event": "Mexica/Aztec power peaks in central Mexico",
+      "date": {
+        "amount": 1428,
+        "unit": "CE",
+        "label": "~1428 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Aztec Triple Alliance's formation, when Mexica power rose in central Mexico."
+    },
+    {
+      "id": "prod-modern-humans-expand-out-of-africa",
+      "event": "Modern humans expand out of Africa",
+      "date": {
+        "amount": 70,
+        "unit": "kya",
+        "label": "~50–70 thousand years ago"
+      },
+      "timelineResolutionYears": 1000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the main expansion of modern humans out of Africa, which peopled Eurasia."
+    },
+    {
+      "id": "prod-mongol-empire-expansions",
+      "event": "Mongol Empire expansions",
+      "date": {
+        "amount": 1206,
+        "unit": "CE",
+        "label": "~1206–1279"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the start of Mongol conquests, which built the largest contiguous land empire."
+    },
+    {
+      "id": "prod-moon-forms-after-a-giant-impact",
+      "event": "Moon forms after a giant impact",
+      "date": {
+        "amount": 4.5,
+        "unit": "bya",
+        "label": "~4.5 billion years ago"
+      },
+      "timelineResolutionYears": 100000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the giant impact that formed the Moon, which stabilized Earth's climate and tides."
+    },
+    {
+      "id": "prod-mount-tambora-erupts",
+      "event": "Mount Tambora erupts",
+      "date": {
+        "amount": 1815,
+        "unit": "CE",
+        "label": "1815 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Mount Tambora's eruption, the largest in recorded history, which caused global famine."
+    },
+    {
+      "id": "prod-movable-type-printing-in-europe-gutenberg",
+      "event": "Movable-type printing in Europe (Gutenberg)",
+      "date": {
+        "amount": 1455,
+        "unit": "CE",
+        "label": "~1450"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Gutenberg's movable-type printing in Europe, which enabled mass-produced books."
+    },
+    {
+      "id": "prod-napoleon-crowns-himself-emperor",
+      "event": "Napoleon crowns himself emperor",
+      "date": {
+        "amount": 1804,
+        "unit": "CE",
+        "label": "1804 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Napoleon's coronation as Emperor of the French, which ended the French Republic."
+    },
+    {
+      "id": "prod-nazis-seize-power-in-germany",
+      "event": "Nazis seize power in Germany",
+      "date": {
+        "amount": 1933,
+        "unit": "CE",
+        "label": "1933 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Hitler's appointment as German chancellor, which began the Nazi dictatorship."
+    },
+    {
+      "id": "prod-newton-publishes-the-principia",
+      "event": "Newton publishes the Principia",
+      "date": {
+        "amount": 1687,
+        "unit": "CE",
+        "label": "1687 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the publication of Newton's Principia, which set out the laws of motion and gravity."
+    },
+    {
+      "id": "prod-nixon-resigns-after-watergate",
+      "event": "Nixon resigns after Watergate",
+      "date": {
+        "amount": 1974,
+        "unit": "CE",
+        "label": "1974 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Nixon's resignation over Watergate, the only resignation of a US president."
+    },
+    {
+      "id": "prod-norman-conquest-of-england",
+      "event": "Norman Conquest of England",
+      "date": {
+        "amount": 1066,
+        "unit": "CE",
+        "label": "1066 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Norman Conquest of England, which reshaped its rulers, language, and ties to Europe."
+    },
+    {
+      "id": "prod-nuclear-weapons-usher-in-the-atomic-age",
+      "event": "Nuclear weapons usher in the atomic age",
+      "date": {
+        "amount": 1945,
+        "unit": "CE",
+        "label": "1945 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the first use of nuclear weapons in war, which began the atomic age."
+    },
+    {
+      "id": "prod-nuremberg-trials-begin",
+      "event": "Nuremberg Trials begin",
+      "date": {
+        "amount": 1945,
+        "unit": "CE",
+        "label": "1945 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the start of the Nuremberg Trials, which prosecuted Nazi leaders and shaped international law."
+    },
+    {
+      "id": "prod-oldowan-stone-tools-appear",
+      "event": "Oldowan stone tools appear",
+      "date": {
+        "amount": 2.6,
+        "unit": "mya",
+        "label": "2.6 mya"
+      },
+      "timelineResolutionYears": 100000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the earliest Oldowan stone tools, the first known toolmaking by hominins."
+    },
+    {
+      "id": "prod-olmec-civilization-rises",
+      "event": "Olmec civilization rises",
+      "date": {
+        "amount": 1200,
+        "unit": "BCE",
+        "label": "~1200 BC"
+      },
+      "timelineResolutionYears": 100,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the rise of the Olmec, Mesoamerica's first complex society and a model for later cultures."
+    },
+    {
+      "id": "prod-origin-of-life-on-earth",
+      "event": "Origin of life on Earth",
+      "date": {
+        "amount": 3.8,
+        "unit": "bya",
+        "label": "~3.5–4.0 billion years ago"
+      },
+      "timelineResolutionYears": 100000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the origin of life on Earth, the source of all living things."
+    },
+    {
+      "id": "prod-ottomans-take-constantinople",
+      "event": "Ottomans take Constantinople",
+      "date": {
+        "amount": 1453,
+        "unit": "CE",
+        "label": "1453 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Ottoman capture of Constantinople, which ended the Byzantine Empire."
+    },
+    {
+      "id": "prod-panama-canal-opens",
+      "event": "Panama Canal opens",
+      "date": {
+        "amount": 1914,
+        "unit": "CE",
+        "label": "1914 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the opening of the Panama Canal, which joined the Atlantic and Pacific for shipping."
+    },
+    {
+      "id": "prod-paper-is-invented-in-china",
+      "event": "Paper is invented in China",
+      "date": {
+        "amount": 100,
+        "unit": "CE",
+        "label": "~100 CE"
+      },
+      "timelineResolutionYears": 100,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the invention of paper in China, which made records and later printing cheap."
+    },
+    {
+      "id": "prod-parthenon-is-completed",
+      "event": "Parthenon is completed",
+      "date": {
+        "amount": 432,
+        "unit": "BCE",
+        "label": "432 BC"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Parthenon's completion, the Athenian temple that defined classical architecture."
+    },
+    {
+      "id": "prod-people-s-republic-of-china-is-founded",
+      "event": "People's Republic of China is founded",
+      "date": {
+        "amount": 1949,
+        "unit": "CE",
+        "label": "1949 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the founding of the People's Republic of China under Communist Party rule."
+    },
+    {
+      "id": "prod-photosynthesis-evolves",
+      "event": "Photosynthesis evolves",
+      "date": {
+        "amount": 3.4,
+        "unit": "bya",
+        "label": "~3.4 billion years ago"
+      },
+      "timelineResolutionYears": 100000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the evolution of photosynthesis, which began producing oxygen from sunlight."
+    },
+    {
+      "id": "prod-postwar-decolonization-wave",
+      "event": "Postwar decolonization wave",
+      "date": {
+        "amount": 1960,
+        "unit": "CE",
+        "label": "~1947–1975"
+      },
+      "timelineResolutionYears": 10,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the 'Year of Africa,' when 17 colonies gained independence in the decolonization wave."
+    },
+    {
+      "id": "prod-potato-is-domesticated",
+      "event": "Potato is domesticated",
+      "date": {
+        "amount": 5000,
+        "unit": "BCE",
+        "label": "5000 BC"
+      },
+      "timelineResolutionYears": 1000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the domestication of the potato in the Andes, later a global staple crop."
+    },
+    {
+      "id": "prod-powered-airplane-flight-begins",
+      "event": "Powered airplane flight begins",
+      "date": {
+        "amount": 1903,
+        "unit": "CE",
+        "label": "1903 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the first sustained powered airplane flight, which began the age of aviation."
+    },
+    {
+      "id": "prod-practical-steam-power-takes-off",
+      "event": "Practical steam power takes off",
+      "date": {
+        "amount": 1775,
+        "unit": "CE",
+        "label": "~1775 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Watt's steam engine entering commercial use, which powered factories, mines, and railways."
+    },
+    {
+      "id": "prod-primates-appear",
+      "event": "Primates appear",
+      "date": {
+        "amount": 55,
+        "unit": "mya",
+        "label": "~55 million years ago"
+      },
+      "timelineResolutionYears": 1000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the first primates, the tree-living mammal order that includes humans."
+    },
+    {
+      "id": "prod-protective-ozone-layer-forms",
+      "event": "Protective ozone layer forms",
+      "date": {
+        "amount": 600,
+        "unit": "mya",
+        "label": "~600 million years ago"
+      },
+      "timelineResolutionYears": 1000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the formation of Earth's ozone layer, which blocked UV and made land habitable."
+    },
+    {
+      "id": "prod-protestant-reformation",
+      "event": "Protestant Reformation",
+      "date": {
+        "amount": 1517,
+        "unit": "CE",
+        "label": "1517 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the start of the Protestant Reformation, which split Western Christianity."
+    },
+    {
+      "id": "prod-qin-unifies-china",
+      "event": "Qin unifies China",
+      "date": {
+        "amount": 221,
+        "unit": "BCE",
+        "label": "221 BC"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Qin's unification of China, which created the first centralized imperial state."
+    },
+    {
+      "id": "prod-rise-of-islam-hijra-early-community",
+      "event": "Rise of Islam (Hijra / early community)",
+      "date": {
+        "amount": 622,
+        "unit": "CE",
+        "label": "622 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Hijra, Muhammad's move to Medina, which began the Muslim community and calendar."
+    },
+    {
+      "id": "prod-roman-empire-under-augustus",
+      "event": "Roman Empire under Augustus",
+      "date": {
+        "amount": 27,
+        "unit": "BCE",
+        "label": "27 BC"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Augustus becoming Rome's first emperor, which unified the Mediterranean under one system."
+    },
+    {
+      "id": "prod-rome-destroys-carthage",
+      "event": "Rome destroys Carthage",
+      "date": {
+        "amount": 146,
+        "unit": "BCE",
+        "label": "146 BC"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Rome's destruction of Carthage, which ended its main rival in the western Mediterranean."
+    },
+    {
+      "id": "prod-russian-revolution-soviet-power",
+      "event": "Russian Revolution / Soviet power",
+      "date": {
+        "amount": 1917,
+        "unit": "CE",
+        "label": "1917 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Russian Revolution that created the Soviet state, the first lasting Marxist government."
+    },
+    {
+      "id": "prod-salk-polio-vaccine-succeeds",
+      "event": "Salk polio vaccine succeeds",
+      "date": {
+        "amount": 1955,
+        "unit": "CE",
+        "label": "1955 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the announcement that Salk's polio vaccine worked, which began polio's decline."
+    },
+    {
+      "id": "prod-sasanian-empire-collapses",
+      "event": "Sasanian Empire collapses",
+      "date": {
+        "amount": 651,
+        "unit": "CE",
+        "label": "651 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the fall of the Sasanian Empire to Arab conquest, which ended pre-Islamic Persian rule."
+    },
+    {
+      "id": "prod-scientific-revolution-copernicus-newton-arc",
+      "event": "Scientific Revolution (Copernicus-Newton arc)",
+      "date": {
+        "amount": 1687,
+        "unit": "CE",
+        "label": "~1543–1687 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the peak of the Scientific Revolution, which built modern science on math and evidence."
+    },
+    {
+      "id": "prod-silk-road-networks-link-eurasia",
+      "event": "Silk Road networks link Eurasia",
+      "date": {
+        "amount": 100,
+        "unit": "BCE",
+        "label": "~100 BC"
+      },
+      "timelineResolutionYears": 100,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the opening of the Silk Road networks, which linked Eurasia through trade, ideas, and disease."
+    },
+    {
+      "id": "prod-smallpox-declared-eradicated",
+      "event": "Smallpox declared eradicated",
+      "date": {
+        "amount": 1980,
+        "unit": "CE",
+        "label": "1980 CE"
+      },
+      "timelineResolutionYears": 10,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the WHO's declaration that smallpox was eradicated, the first disease wiped out by humans."
+    },
+    {
+      "id": "prod-soviet-union-dissolves",
+      "event": "Soviet Union dissolves",
+      "date": {
+        "amount": 1991,
+        "unit": "CE",
+        "label": "1991 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the dissolution of the Soviet Union into fifteen states, which ended the Cold War."
+    },
+    {
+      "id": "prod-spanish-armada-fails",
+      "event": "Spanish Armada fails",
+      "date": {
+        "amount": 1588,
+        "unit": "CE",
+        "label": "1588 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the defeat of the Spanish Armada by England, which shifted naval power to Protestant states."
+    },
+    {
+      "id": "prod-sputnik-opens-the-space-age",
+      "event": "Sputnik opens the Space Age",
+      "date": {
+        "amount": 1957,
+        "unit": "CE",
+        "label": "1957 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the launch of Sputnik 1, the first artificial satellite, which began the Space Age."
+    },
+    {
+      "id": "prod-state-of-israel-declared",
+      "event": "State of Israel declared",
+      "date": {
+        "amount": 1948,
+        "unit": "CE",
+        "label": "1948 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Israel's declaration of statehood, which began the first Arab-Israeli war."
+    },
+    {
+      "id": "prod-storming-of-the-bastille",
+      "event": "Storming of the Bastille",
+      "date": {
+        "amount": 1789,
+        "unit": "CE",
+        "label": "1789 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the storming of the Bastille, the Paris uprising that symbolically began the French Revolution."
+    },
+    {
+      "id": "prod-suez-canal-opens",
+      "event": "Suez Canal opens",
+      "date": {
+        "amount": 1869,
+        "unit": "CE",
+        "label": "1869 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the opening of the Suez Canal, which linked the Mediterranean and Red Seas."
+    },
+    {
+      "id": "prod-the-wheel-is-invented-for-transport",
+      "event": "The wheel is invented for transport",
+      "date": {
+        "amount": 5.5,
+        "unit": "kya",
+        "label": "~3500 BC"
+      },
+      "timelineResolutionYears": 100,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the earliest wheeled vehicles, which transformed trade and warfare."
+    },
+    {
+      "id": "prod-thirteenth-amendment-abolishes-slavery",
+      "event": "Thirteenth Amendment abolishes slavery",
+      "date": {
+        "amount": 1865,
+        "unit": "CE",
+        "label": "1865 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the ratification of the Thirteenth Amendment, which abolished slavery in the US."
+    },
+    {
+      "id": "prod-tiktaalik-bridges-fish-and-tetrapods",
+      "event": "Tiktaalik bridges fish and tetrapods",
+      "date": {
+        "amount": 375,
+        "unit": "mya",
+        "label": "375 mya"
+      },
+      "timelineResolutionYears": 1000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Tiktaalik, a fish with limb-like fins that shows the move toward land vertebrates."
+    },
+    {
+      "id": "prod-traditional-founding-of-rome",
+      "event": "Traditional founding of Rome",
+      "date": {
+        "amount": 753,
+        "unit": "BCE",
+        "label": "753 BC"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Rome's traditional founding by Romulus, according to Roman legend."
+    },
+    {
+      "id": "prod-treaty-of-versailles",
+      "event": "Treaty of Versailles",
+      "date": {
+        "amount": 1919,
+        "unit": "CE",
+        "label": "1919 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Treaty of Versailles, which ended WWI and punished Germany."
+    },
+    {
+      "id": "prod-us-civil-rights-act-passes",
+      "event": "US Civil Rights Act passes",
+      "date": {
+        "amount": 1964,
+        "unit": "CE",
+        "label": "1964 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the US Civil Rights Act, which banned segregation and discrimination by law."
+    },
+    {
+      "id": "prod-vasco-da-gama-reaches-india",
+      "event": "Vasco da Gama reaches India",
+      "date": {
+        "amount": 1498,
+        "unit": "CE",
+        "label": "1498 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Vasco da Gama's arrival in India, which opened a direct sea route from Europe to Asia."
+    },
+    {
+      "id": "prod-vertebrates-move-onto-land-tetrapods",
+      "event": "Vertebrates move onto land (tetrapods)",
+      "date": {
+        "amount": 375,
+        "unit": "mya",
+        "label": "~375 million years ago"
+      },
+      "timelineResolutionYears": 1000000,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date tetrapods' move onto land, ancestors of amphibians, reptiles, birds, and mammals."
+    },
+    {
+      "id": "prod-vesuvius-buries-pompeii",
+      "event": "Vesuvius buries Pompeii",
+      "date": {
+        "amount": 79,
+        "unit": "CE",
+        "label": "79 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date Vesuvius's eruption that buried Pompeii and Herculaneum, preserving Roman daily life."
+    },
+    {
+      "id": "prod-viking-age-raids-begin",
+      "event": "Viking Age raids begin",
+      "date": {
+        "amount": 793,
+        "unit": "CE",
+        "label": "793 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the start of the Viking Age, when Norse raiders began hitting Europe's coasts."
+    },
+    {
+      "id": "prod-world-war-i-begins",
+      "event": "World War I begins",
+      "date": {
+        "amount": 1914,
+        "unit": "CE",
+        "label": "1914 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the start of World War I, the industrial war that destroyed four empires."
+    },
+    {
+      "id": "prod-wright-brothers-first-powered-flight",
+      "event": "Wright brothers' first powered flight",
+      "date": {
+        "amount": 1903,
+        "unit": "CE",
+        "label": "1903 CE"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the Wright brothers' first controlled, powered airplane flight."
+    },
+    {
+      "id": "prod-writing-is-invented",
+      "event": "Writing is invented",
+      "date": {
+        "amount": 3200,
+        "unit": "BCE",
+        "label": "~3200 BC"
+      },
+      "timelineResolutionYears": 100,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the earliest writing, which enabled records, law, and administration."
+    },
+    {
+      "id": "prod-younger-dryas-cold-snap",
+      "event": "Younger Dryas cold snap",
+      "date": {
+        "amount": 12.9,
+        "unit": "kya",
+        "label": "~12,900 years ago"
+      },
+      "timelineResolutionYears": 100,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the start of the Younger Dryas, an abrupt cold snap during Ice Age warming."
+    }
+  ]
+}
