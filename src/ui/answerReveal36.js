@@ -637,6 +637,22 @@ function buildZoomTimeline(p) {
     const box = mainWrap.getBoundingClientRect();
     if (!(box.width > 0)) return;
 
+    // Keep the “X years off” score chip inside the timeline / viewport.
+    {
+      const pad = 8;
+      const wrapBox = wrap.getBoundingClientRect();
+      const r = callout.getBoundingClientRect();
+      let shift = 0;
+      const leftBound = Math.max(pad, wrapBox.left + pad);
+      const rightBound = Math.min(window.innerWidth - pad, wrapBox.right - pad);
+      if (r.left < leftBound) shift += leftBound - r.left;
+      if (r.right + shift > rightBound) shift -= r.right + shift - rightBound;
+      callout.style.transform =
+        shift === 0
+          ? "translateX(-50%)"
+          : `translateX(calc(-50% + ${shift}px))`;
+    }
+
     for (const edgeEl of tickRow.querySelectorAll(
       ".slider-tick.is-start, .slider-tick.is-end"
     )) {

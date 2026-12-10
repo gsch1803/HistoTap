@@ -510,6 +510,7 @@ function showRound(items, state, puzzleNumber, presentYear, playerId) {
       const guessRecord = {
         itemId: item.id,
         guessYearsAgo,
+        answerYearsAgo,
         baseScore,
         multiplier,
         difficulty: item.difficulty,

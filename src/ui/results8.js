@@ -6,7 +6,6 @@ import { GAME_NAME, GAME_URL, SCORE_MAX_TOTAL } from "../config.js";
 import {
   answerToYearsAgo,
   displayFormatForYearsAgo,
-  formatAnswerLabel,
   formatYearsAgoWithFormat,
   precisionForItem,
   snapYearsAgo,
@@ -77,7 +76,7 @@ export function renderResults(root, opts) {
     const tile = tileForScore(base);
     // Multiplier already shown via difficulty on the left — score is points only.
     const scoreLabel = `${tile} ${base}`;
-    const answerLabel = formatItemAnswer(item, presentYear);
+    const answerLabel = formatItemAnswer(item, presentYear, g);
     const guessLabel = formatYearsLabel(g?.guessYearsAgo, presentYear);
     const sourceUrl = item.source?.url || "";
     const sourceTitle = item.source?.title || "Wikipedia";
@@ -196,17 +195,24 @@ export function buildShareText(puzzleNumber, total, items, guesses) {
 }
 
 /**
+ * Show the snapped answer amount that scoring actually used — not the raw
+ * prose/label from the events file.
  * @param {object} item
  * @param {number} presentYear
+ * @param {{ answerYearsAgo?: number } | null | undefined} [guess]
  */
-function formatItemAnswer(item, presentYear) {
-  const cleaned = formatAnswerLabel(item.answer);
-  if (cleaned) return cleaned;
-  const raw = answerToYearsAgo(item.answer, presentYear);
-  const precision = precisionForItem(item);
-  const step = snapStepForGuess(raw, presentYear, precision, raw);
-  const snapFmt = displayFormatForYearsAgo(raw);
-  const ya = snapYearsAgo(raw, step, presentYear, snapFmt);
+function formatItemAnswer(item, presentYear, guess) {
+  let ya =
+    guess?.answerYearsAgo != null && Number.isFinite(Number(guess.answerYearsAgo))
+      ? Math.max(0, Number(guess.answerYearsAgo))
+      : null;
+  if (ya == null) {
+    const raw = answerToYearsAgo(item.answer, presentYear);
+    const precision = precisionForItem(item);
+    const step = snapStepForGuess(raw, presentYear, precision, raw);
+    const snapFmt = displayFormatForYearsAgo(raw);
+    ya = snapYearsAgo(raw, step, presentYear, snapFmt);
+  }
   return formatYearsLabel(ya, presentYear);
 }
 
