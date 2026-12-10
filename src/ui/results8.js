@@ -158,13 +158,13 @@ export function renderResults(root, opts) {
 
   footer.append(shareBtn);
 
-  // TEMP testing: deal a fresh random 5-round game (wired from main via onReplay).
+  // Return to the cover screen (Today's Quest / Random).
   if (typeof onReplay === "function") {
     const replayBtn = document.createElement("button");
     replayBtn.type = "button";
     replayBtn.className = "btn btn-secondary results-replay";
-    replayBtn.textContent = "Replay (new random)";
-    replayBtn.title = "Temporary test control — new random 5-question game";
+    replayBtn.textContent = "Play again";
+    replayBtn.title = "Back to the start screen";
     replayBtn.addEventListener("click", () => onReplay());
     footer.append(replayBtn);
   }
