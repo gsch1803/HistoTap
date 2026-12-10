@@ -521,7 +521,7 @@ body {
 .slider-host {
   margin-top: 0.35rem;
   /* Extra air above the fixed Lock in button. */
-  margin-bottom: 1rem;
+  margin-bottom: 1.45rem;
   flex: 1 1 auto;
   min-height: 0;
   display: flex;
@@ -537,12 +537,12 @@ body {
 }
 
 .slider-main-wrap {
-  /* Handle is 2.4rem wide and centered on the thumb point, so ~1.2rem overhangs
+  /* Handle is 2.65rem wide and centered on the thumb point, so ~1.325rem overhangs
      each track end. Parents (#app / .screen-round) clip overflow — this padding
      keeps the full square visible at Today and at the left end. */
   position: relative;
   overflow: visible;
-  padding: 0 1.35rem;
+  padding: 0 1.45rem;
   touch-action: none;
   cursor: pointer;
 }
@@ -561,7 +561,7 @@ body {
 
 .slider-track {
   position: relative;
-  height: clamp(2.85rem, 7.2vh, 3.7rem);
+  height: clamp(3.1rem, 7.8vh, 4rem);
   border-radius: var(--radius);
   background: var(--track);
   touch-action: none;
@@ -585,10 +585,10 @@ body {
   position: absolute;
   top: 50%;
   left: 0;
-  width: 2.4rem;
-  height: 2.4rem;
-  margin-left: -1.2rem;
-  margin-top: -1.2rem;
+  width: 2.65rem;
+  height: 2.65rem;
+  margin-left: -1.325rem;
+  margin-top: -1.325rem;
   border-radius: 2px;
   background: var(--accent);
   border: var(--pixel-border);
