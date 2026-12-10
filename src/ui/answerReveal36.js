@@ -19,15 +19,24 @@ import {
 } from "../dates.js";
 import { difficultyParts, tileForScore } from "../scoring.js";
 
-/** No space between number and unit: 5000BC, 5000ya, 2mya, 1bya. */
+/** No space between number and unit: 5000BC, 622AD, 5000ya, 2mya. */
 function compactRevealUnitLabel(label) {
-  return String(label || "")
+  let s = String(label || "")
     .replace(/\s+BCE\b/gi, "BC")
+    .replace(/\bBCE\b/gi, "BC")
     .replace(/\s+BC\b/gi, "BC")
+    .replace(/\s+CE\b/gi, "AD")
+    .replace(/\bCE\b/gi, "AD")
+    .replace(/\s+AD\b/gi, "AD")
     .replace(/\s+ya\b/gi, "ya")
     .replace(/\s+mya\b/gi, "mya")
     .replace(/\s+bya\b/gi, "bya")
     .replace(/\s+kya\b/gi, "kya");
+  // calendar_axis uses a bare year for CE — show compact AD on reveal marks.
+  if (/^~?[\d,]+$/.test(s.trim())) {
+    s = `${s.trim()}AD`;
+  }
+  return s;
 }
 
 /** Compact guess/answer labels on the reveal timeline (prefer mya over long ya). */

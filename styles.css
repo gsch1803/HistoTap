@@ -418,6 +418,7 @@ body {
 .screen-reveal .round-header,
 .screen-round .round-header {
   margin-bottom: 0.05rem;
+  text-align: center;
 }
 
 .screen-reveal .round-label,
@@ -426,6 +427,7 @@ body {
   font-weight: 700;
   letter-spacing: 0.03em;
   color: color-mix(in srgb, var(--ink) 72%, var(--muted));
+  text-align: center;
 }
 
 .round-label__part {
@@ -1262,7 +1264,7 @@ body {
   /* into bar + down exactly to the copy top (copy is in normal flow below). */
   height: calc(var(--focus-stem-into) + var(--focus-copy-gap));
   margin: 0;
-  border-left-style: dashed;
+  border-left-style: solid;
   border-left-width: 2px;
   z-index: 0;
   pointer-events: none;
@@ -1275,6 +1277,7 @@ body {
 
 .reveal-zoom__focus-tick--answer .reveal-zoom__tick-dash {
   border-left-style: solid;
+  border-left-width: 4px;
   border-left-color: color-mix(in srgb, var(--accent) 75%, var(--ink));
 }
 
@@ -1310,6 +1313,8 @@ body {
   font-size: clamp(0.95rem, 2.6vh, 1.15rem);
   text-transform: uppercase;
   letter-spacing: 0.06em;
+  line-height: 1;
+  margin: 0;
   color: var(--muted);
   font-weight: 400;
   image-rendering: pixelated;
@@ -1321,6 +1326,9 @@ body {
   font-size: clamp(1.25rem, 3.5vh, 1.65rem);
   font-weight: 400;
   letter-spacing: 0.02em;
+  line-height: 1;
+  /* Pull the year up tight under Guess/Answer. */
+  margin: -0.08em 0 0;
   color: var(--ink);
   white-space: nowrap;
   image-rendering: pixelated;

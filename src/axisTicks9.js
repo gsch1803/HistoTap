@@ -34,7 +34,8 @@ export const EDGE_LABEL_BUFFER_PX = GAME_EDGE_LABEL_BUFFER_PX;
 
 export const AXIS_LABEL_FONT =
   '600 16.8px "VT323", "Courier New", monospace';
-export const LABEL_PAD_PX = 10;
+/** Extra air between adjacent play-axis labels (collision pad). */
+export const LABEL_PAD_PX = 15;
 
 const NICE_MANTISSAS = [1, 2, 5];
 
