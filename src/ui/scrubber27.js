@@ -238,7 +238,9 @@ export function createSlider(container, opts) {
     const numPx = numEl
       ? parseFloat(getComputedStyle(numEl).fontSize) || 48
       : 48;
-    const maxPx = Math.min(avail * 0.995, numPx * 0.92);
+    // Cap well below the year size so short "years ago" matches the visual
+    // weight/placement of longer "million/billion years ago" unit lines.
+    const maxPx = Math.min(avail * 0.995, numPx * 0.48);
     const minPx = Math.max(11, Math.min(maxPx, numPx * 0.28));
     let lo = minPx;
     let hi = maxPx;
@@ -309,7 +311,8 @@ export function createSlider(container, opts) {
   }
 
   /**
-   * Live label: number always on the top line; unit phrase (if any) below.
+   * Live label: number always on the top line; unit phrase below for ya/mya/bya
+   * so "164,000" + "years ago" matches "800" + "million years ago" placement.
    */
   function renderLiveLabel(ya) {
     const { num, unit } = ensureLiveParts();
@@ -322,15 +325,25 @@ export function createSlider(container, opts) {
     const fmt = formatFor(snapped);
     const v = fmt === "calendar" ? Math.round(snapped) : snapped;
     const full = formatYearsAgoWithFormat(v, fmt, presentYear);
-    if (fmt === "mya" || fmt === "bya" || fmt === "ya") {
+    if (fmt === "ya" || fmt === "mya" || fmt === "bya") {
+      // Split on the unit phrase (locale-safe — number may use thin spaces).
       const m = full.match(
-        /^([\d.,]+)\s+(years ago|million years ago|billion years ago)$/i
+        /^(.*?)\s+(years ago|million years ago|billion years ago)\s*$/i
       );
       if (m) {
-        num.textContent = m[1];
+        num.textContent = m[1].trim();
         setLiveUnit(unit, m[2]);
         return full;
       }
+      const fallbackUnit =
+        fmt === "bya"
+          ? "billion years ago"
+          : fmt === "mya"
+            ? "million years ago"
+            : "years ago";
+      num.textContent = full.replace(new RegExp(`\\s*${fallbackUnit}\\s*$`, "i"), "").trim() || full;
+      setLiveUnit(unit, fallbackUnit);
+      return full;
     }
     num.textContent = full;
     setLiveUnit(unit, "");
