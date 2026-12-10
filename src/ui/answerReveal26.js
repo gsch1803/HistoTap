@@ -461,7 +461,11 @@ function buildZoomTimeline(p) {
 
   const flavorEl = document.createElement("p");
   flavorEl.className = "reveal-zoom__flavor";
-  flavorEl.textContent = comparisonQuip;
+  // Lead with the miss distance, then the comparison quip.
+  // e.g. "4 years off — longer than World War I"
+  flavorEl.textContent = exact
+    ? comparisonQuip
+    : `${errorLabel} \u2014 ${comparisonQuip}`;
 
   // Quip below the timeline, still inside the timeline panel.
   panel.append(mainWrap, flavorEl);
