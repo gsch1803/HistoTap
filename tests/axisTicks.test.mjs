@@ -216,6 +216,23 @@ describe("planRevealZoomAxis", () => {
     );
     assert.equal(snapRevealCenterYa(answerYa, 500, PRESENT), PRESENT);
   });
+
+  it("146BC answer vs 158BC guess → step 20, center 140BC, extremes 160BC…120BC", () => {
+    const answerYa = PRESENT + 146 - 1;
+    const guessYa = PRESENT + 158 - 1;
+    const plan = planRevealZoomAxis({
+      answerYa,
+      guessYa,
+      presentYear: PRESENT,
+    });
+    assert.equal(plan.labelStep, 20);
+    assert.equal(Math.round(plan.centerYa), PRESENT + 140 - 1); // 140 BC
+    assert.equal(Math.round(plan.leftYa), PRESENT + 160 - 1); // 160 BC
+    assert.equal(Math.round(plan.rightYa), PRESENT + 120 - 1); // 120 BC
+    const labeled = plan.marks.filter((m) => m.label);
+    assert.equal(labeled[0].label, "160BC");
+    assert.equal(labeled[1].label, "120BC");
+  });
 });
 
 describe("buildTimelineAxisMarks across spans", () => {

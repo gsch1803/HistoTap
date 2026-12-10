@@ -1042,20 +1042,20 @@ export function planRevealZoomAxis(opts) {
     };
   };
 
-  // Prefer answer−n·step … Today when both marks are BCE (avoids snapping
-  // 5000BC→1BC then exploding to 20000BC…Today).
-  let chosen =
-    !deep && bothBce ? todayAnchoredFromAnswer() : null;
-  if (!chosen) chosen = symmetricBounds();
-  // If symmetric still spans into CE while both points are BCE, prefer Today anchor.
-  if (
-    !deep &&
-    bothBce &&
-    chosen.rightYa > 0.5 &&
-    yearsAgoToCalendar(chosen.rightYa, presentYear).era === "CE"
-  ) {
-    const todayWin = todayAnchoredFromAnswer();
-    if (todayWin) chosen = todayWin;
+  // Default: center ± n·step (e.g. 146BC miss 12 → step 20 → 160BC…120BC).
+  // Only when both marks are BCE and the young extreme would land in CE (or
+  // Today) do we switch to answer−n·step … Today — that covers wide BCE misses
+  // like 5000BC vs 10300BC (15000BC…Today) without hijacking close BCE windows.
+  let chosen = symmetricBounds();
+  if (!deep && bothBce) {
+    const rightIsToday = chosen.rightYa < 0.5;
+    const rightIsCe =
+      chosen.rightYa > 0.5 &&
+      yearsAgoToCalendar(chosen.rightYa, presentYear).era === "CE";
+    if (rightIsToday || rightIsCe) {
+      const todayWin = todayAnchoredFromAnswer();
+      if (todayWin) chosen = todayWin;
+    }
   }
 
   const { leftYa, rightYa, centerYa } = chosen;
