@@ -136,17 +136,15 @@ function freshSeed() {
 try {
   if (params.get("reset") === "1") {
     clearAll();
-    // Same-document reseeds: avoid a non-booting intermediate page that can
-    // stick on "Loading…" if navigation is delayed or cached oddly on mobile.
+    // Clear play deep-links and land on the cover screen.
     const url = new URL(location.href);
     url.searchParams.delete("reset");
     url.searchParams.delete("puzzle");
-    url.searchParams.set("random", "1");
-    const seed = freshSeed();
-    url.searchParams.set("seed", String(seed));
+    url.searchParams.delete("random");
+    url.searchParams.delete("seed");
     history.replaceState(null, "", url.pathname + url.search + url.hash);
-    forceRandom = true;
-    randomSeed = seed;
+    forceRandom = false;
+    randomSeed = NaN;
     puzzleOverride = null;
   } else if (forceRandom && !Number.isFinite(randomSeed)) {
     randomSeed = freshSeed();
@@ -457,11 +455,11 @@ async function showResults(items, state, puzzleNumber, presentYear) {
     guesses: state.guesses,
     distribution,
     presentYear: presentYear ?? new Date().getFullYear(),
-    // TEMP phone testing: new random 5-question deal.
+    // Back to cover screen (clears run state via ?reset=1).
     onReplay() {
       const url = new URL(location.href);
       url.searchParams.set("reset", "1");
-      url.searchParams.set("random", "1");
+      url.searchParams.delete("random");
       url.searchParams.delete("puzzle");
       url.searchParams.delete("seed");
       location.assign(url.pathname + url.search + url.hash);
