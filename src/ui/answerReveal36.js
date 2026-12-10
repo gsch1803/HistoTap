@@ -26,6 +26,7 @@ function compactRevealUnitLabel(label) {
     .replace(/\bBCE\b/gi, "BC")
     .replace(/\s+BC\b/gi, "BC")
     .replace(/\s+CE\b/gi, "AD")
+    .replace(/(\d)CE\b/gi, "$1AD")
     .replace(/\bCE\b/gi, "AD")
     .replace(/\s+AD\b/gi, "AD")
     .replace(/\s+ya\b/gi, "ya")
