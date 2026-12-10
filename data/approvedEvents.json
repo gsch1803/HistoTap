@@ -10,8 +10,8 @@
       "event": "Achaemenid Persian Empire",
       "date": {
         "amount": 550,
-        "unit": "BCE",
-        "label": "~550 BC"
+        "unit": "BC",
+        "label": "~550BC"
       },
       "timelineResolutionYears": 10,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -23,8 +23,8 @@
       "event": "Agricultural revolution begins",
       "date": {
         "amount": 10000,
-        "unit": "BCE",
-        "label": "~10,000 BC"
+        "unit": "BC",
+        "label": "~10,000BC"
       },
       "timelineResolutionYears": 1000,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -36,8 +36,8 @@
       "event": "Alexander the Great dies",
       "date": {
         "amount": 323,
-        "unit": "BCE",
-        "label": "323 BC"
+        "unit": "BC",
+        "label": "323BC"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -49,8 +49,8 @@
       "event": "Alexander's conquests / Hellenistic world",
       "date": {
         "amount": 323,
-        "unit": "BCE",
-        "label": "323 BC"
+        "unit": "BC",
+        "label": "323BC"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -62,8 +62,8 @@
       "event": "American Declaration of Independence",
       "date": {
         "amount": 1776,
-        "unit": "CE",
-        "label": "1776 CE"
+        "unit": "AD",
+        "label": "1776AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -102,7 +102,7 @@
       "date": {
         "amount": 34,
         "unit": "mya",
-        "label": "34 mya"
+        "label": "34mya"
       },
       "timelineResolutionYears": 1000000,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -115,7 +115,7 @@
       "date": {
         "amount": 34,
         "unit": "mya",
-        "label": "34 mya"
+        "label": "34mya"
       },
       "timelineResolutionYears": 1000000,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -127,8 +127,8 @@
       "event": "Antibiotics enter medicine",
       "date": {
         "amount": 1941,
-        "unit": "CE",
-        "label": "~1941 CE"
+        "unit": "AD",
+        "label": "~1941AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -140,8 +140,8 @@
       "event": "Apartheid ends in South Africa",
       "date": {
         "amount": 1994,
-        "unit": "CE",
-        "label": "1994 CE"
+        "unit": "AD",
+        "label": "1994AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -153,8 +153,8 @@
       "event": "Apollo 11 lands on the Moon",
       "date": {
         "amount": 1969,
-        "unit": "CE",
-        "label": "1969 CE"
+        "unit": "AD",
+        "label": "1969AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -166,8 +166,8 @@
       "event": "Apollo 11 Moon landing",
       "date": {
         "amount": 1969,
-        "unit": "CE",
-        "label": "1969 CE"
+        "unit": "AD",
+        "label": "1969AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -179,8 +179,8 @@
       "event": "Attack on Pearl Harbor",
       "date": {
         "amount": 1941,
-        "unit": "CE",
-        "label": "1941 CE"
+        "unit": "AD",
+        "label": "1941AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -192,10 +192,10 @@
       "event": "Battle of Marathon",
       "date": {
         "amount": 490,
-        "unit": "BCE",
-        "label": "490 BC"
+        "unit": "BC",
+        "label": "490BC"
       },
-      "timelineResolutionYears": 10,
+      "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
       "anecdotesFile": "data/production-prompt-anecdotes.txt",
       "prompt": "Date the Battle of Marathon, where Athens defeated Persia's first major invasion of Greece."
@@ -205,10 +205,10 @@
       "event": "Battle of Salamis",
       "date": {
         "amount": 480,
-        "unit": "BCE",
-        "label": "480 BC"
+        "unit": "BC",
+        "label": "480BC"
       },
-      "timelineResolutionYears": 10,
+      "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
       "anecdotesFile": "data/production-prompt-anecdotes.txt",
       "prompt": "Date the Battle of Salamis, where Greek ships beat Persia's fleet and saved Greece."
@@ -218,8 +218,8 @@
       "event": "Battle of the Teutoburg Forest",
       "date": {
         "amount": 9,
-        "unit": "CE",
-        "label": "9 CE"
+        "unit": "AD",
+        "label": "9AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -231,8 +231,8 @@
       "event": "Battle of Waterloo",
       "date": {
         "amount": 1815,
-        "unit": "CE",
-        "label": "1815 CE"
+        "unit": "AD",
+        "label": "1815AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -244,8 +244,8 @@
       "event": "Bell demonstrates the telephone",
       "date": {
         "amount": 1876,
-        "unit": "CE",
-        "label": "1876 CE"
+        "unit": "AD",
+        "label": "1876AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -257,8 +257,8 @@
       "event": "Birth of Jesus",
       "date": {
         "amount": 4,
-        "unit": "BCE",
-        "label": "~4 BC"
+        "unit": "BC",
+        "label": "~4BC"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -270,8 +270,8 @@
       "event": "Black Death pandemic",
       "date": {
         "amount": 1347,
-        "unit": "CE",
-        "label": "1347–1351 CE"
+        "unit": "AD",
+        "label": "1347–1351AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -283,8 +283,8 @@
       "event": "Black Death reaches Europe",
       "date": {
         "amount": 1347,
-        "unit": "CE",
-        "label": "1347 CE"
+        "unit": "AD",
+        "label": "1347AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -296,8 +296,8 @@
       "event": "Bolsheviks seize power in Russia",
       "date": {
         "amount": 1917,
-        "unit": "CE",
-        "label": "1917 CE"
+        "unit": "AD",
+        "label": "1917AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -310,9 +310,9 @@
       "date": {
         "amount": 5,
         "unit": "kya",
-        "label": "~3000 BC"
+        "label": "~3000BC"
       },
-      "timelineResolutionYears": 1000,
+      "timelineResolutionYears": 100,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
       "anecdotesFile": "data/production-prompt-anecdotes.txt",
       "prompt": "Date the spread of bronze metallurgy, which raised the power of early states."
@@ -322,10 +322,10 @@
       "event": "Buddhism founded (Buddha's teaching career)",
       "date": {
         "amount": 500,
-        "unit": "BCE",
-        "label": "~500 BC"
+        "unit": "BC",
+        "label": "~500BC"
       },
-      "timelineResolutionYears": 100,
+      "timelineResolutionYears": 10,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
       "anecdotesFile": "data/production-prompt-anecdotes.txt",
       "prompt": "Date the Buddha's teaching career, which founded Buddhism and shaped Asia."
@@ -348,10 +348,10 @@
       "event": "Charlemagne crowned emperor",
       "date": {
         "amount": 800,
-        "unit": "CE",
-        "label": "800 CE"
+        "unit": "AD",
+        "label": "800AD"
       },
-      "timelineResolutionYears": 100,
+      "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
       "anecdotesFile": "data/production-prompt-anecdotes.txt",
       "prompt": "Date Charlemagne's coronation by the Pope, which revived a Western empire."
@@ -362,7 +362,7 @@
       "date": {
         "amount": 66,
         "unit": "mya",
-        "label": "66 mya"
+        "label": "66mya"
       },
       "timelineResolutionYears": 1000000,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -374,8 +374,8 @@
       "event": "Classical Athenian democracy",
       "date": {
         "amount": 508,
-        "unit": "BCE",
-        "label": "~508 BC"
+        "unit": "BC",
+        "label": "~508BC"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -387,8 +387,8 @@
       "event": "Collapse of the Western Roman Empire",
       "date": {
         "amount": 476,
-        "unit": "CE",
-        "label": "476 CE"
+        "unit": "AD",
+        "label": "476AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -400,8 +400,8 @@
       "event": "Columbian voyages / Atlantic exchange begins",
       "date": {
         "amount": 1492,
-        "unit": "CE",
-        "label": "1492 CE"
+        "unit": "AD",
+        "label": "1492AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -413,8 +413,8 @@
       "event": "Columbus reaches the Caribbean",
       "date": {
         "amount": 1492,
-        "unit": "CE",
-        "label": "1492 CE"
+        "unit": "AD",
+        "label": "1492AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -426,10 +426,10 @@
       "event": "Confucian tradition takes shape",
       "date": {
         "amount": 500,
-        "unit": "BCE",
-        "label": "~500 BC"
+        "unit": "BC",
+        "label": "~500BC"
       },
-      "timelineResolutionYears": 100,
+      "timelineResolutionYears": 10,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
       "anecdotesFile": "data/production-prompt-anecdotes.txt",
       "prompt": "Date Confucius's teaching career, which founded the ethical system behind East Asian governance."
@@ -439,8 +439,8 @@
       "event": "Constantine and Christian Roman power",
       "date": {
         "amount": 313,
-        "unit": "CE",
-        "label": "313 CE"
+        "unit": "AD",
+        "label": "313AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -452,8 +452,8 @@
       "event": "Copernicus publishes heliocentrism",
       "date": {
         "amount": 1543,
-        "unit": "CE",
-        "label": "1543 CE"
+        "unit": "AD",
+        "label": "1543AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -465,10 +465,10 @@
       "event": "Crucifixion of Jesus",
       "date": {
         "amount": 30,
-        "unit": "CE",
-        "label": "30 CE"
+        "unit": "AD",
+        "label": "30AD"
       },
-      "timelineResolutionYears": 10,
+      "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
       "anecdotesFile": "data/production-prompt-anecdotes.txt",
       "prompt": "Date the crucifixion of Jesus, the central event of Christian faith."
@@ -478,8 +478,8 @@
       "event": "Cuban Missile Crisis",
       "date": {
         "amount": 1962,
-        "unit": "CE",
-        "label": "1962 CE"
+        "unit": "AD",
+        "label": "1962AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -491,8 +491,8 @@
       "event": "D-Day Normandy landings",
       "date": {
         "amount": 1944,
-        "unit": "CE",
-        "label": "1944 CE"
+        "unit": "AD",
+        "label": "1944AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -504,8 +504,8 @@
       "event": "Darwin publishes evolution by natural selection",
       "date": {
         "amount": 1859,
-        "unit": "CE",
-        "label": "1859 CE"
+        "unit": "AD",
+        "label": "1859AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -517,8 +517,8 @@
       "event": "Darwin publishes On the Origin of Species",
       "date": {
         "amount": 1859,
-        "unit": "CE",
-        "label": "1859 CE"
+        "unit": "AD",
+        "label": "1859AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -530,8 +530,8 @@
       "event": "DNA's double helix is revealed",
       "date": {
         "amount": 1953,
-        "unit": "CE",
-        "label": "1953 CE"
+        "unit": "AD",
+        "label": "1953AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -569,8 +569,8 @@
       "event": "Egypt unifies as one kingdom",
       "date": {
         "amount": 3100,
-        "unit": "BCE",
-        "label": "~3100 BC"
+        "unit": "BC",
+        "label": "~3100BC"
       },
       "timelineResolutionYears": 100,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -582,8 +582,8 @@
       "event": "Einstein publishes special relativity",
       "date": {
         "amount": 1905,
-        "unit": "CE",
-        "label": "1905 CE"
+        "unit": "AD",
+        "label": "1905AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -595,8 +595,8 @@
       "event": "Electric power enters daily life",
       "date": {
         "amount": 1880,
-        "unit": "CE",
-        "label": "~1880 CE"
+        "unit": "AD",
+        "label": "~1880AD"
       },
       "timelineResolutionYears": 10,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -608,8 +608,8 @@
       "event": "Emancipation Proclamation",
       "date": {
         "amount": 1863,
-        "unit": "CE",
-        "label": "1863 CE"
+        "unit": "AD",
+        "label": "1863AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -621,8 +621,8 @@
       "event": "End of World War II / UN order",
       "date": {
         "amount": 1945,
-        "unit": "CE",
-        "label": "1945 CE"
+        "unit": "AD",
+        "label": "1945AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -673,8 +673,8 @@
       "event": "Enlightenment ideas challenge old authority",
       "date": {
         "amount": 1750,
-        "unit": "CE",
-        "label": "~1750 CE"
+        "unit": "AD",
+        "label": "~1750AD"
       },
       "timelineResolutionYears": 10,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -686,8 +686,8 @@
       "event": "Fall of the Berlin Wall",
       "date": {
         "amount": 1989,
-        "unit": "CE",
-        "label": "1989 CE"
+        "unit": "AD",
+        "label": "1989AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -699,8 +699,8 @@
       "event": "First circumnavigation of Earth",
       "date": {
         "amount": 1522,
-        "unit": "CE",
-        "label": "1522 CE"
+        "unit": "AD",
+        "label": "1522AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -712,8 +712,8 @@
       "event": "First Crusade captures Jerusalem",
       "date": {
         "amount": 1099,
-        "unit": "CE",
-        "label": "1099 CE"
+        "unit": "AD",
+        "label": "1099AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -738,8 +738,8 @@
       "event": "Fleming notices penicillin",
       "date": {
         "amount": 1928,
-        "unit": "CE",
-        "label": "1928 CE"
+        "unit": "AD",
+        "label": "1928AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -751,8 +751,8 @@
       "event": "French Revolution",
       "date": {
         "amount": 1789,
-        "unit": "CE",
-        "label": "1789 CE"
+        "unit": "AD",
+        "label": "1789AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -764,8 +764,8 @@
       "event": "Galileo turns a telescope on the sky",
       "date": {
         "amount": 1609,
-        "unit": "CE",
-        "label": "1609 CE"
+        "unit": "AD",
+        "label": "1609AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -777,8 +777,8 @@
       "event": "Genghis Khan proclaimed",
       "date": {
         "amount": 1206,
-        "unit": "CE",
-        "label": "1206 CE"
+        "unit": "AD",
+        "label": "1206AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -790,8 +790,8 @@
       "event": "Germ theory remakes medicine",
       "date": {
         "amount": 1860,
-        "unit": "CE",
-        "label": "~1860"
+        "unit": "AD",
+        "label": "~1860AD"
       },
       "timelineResolutionYears": 10,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -803,8 +803,8 @@
       "event": "German Empire is proclaimed",
       "date": {
         "amount": 1871,
-        "unit": "CE",
-        "label": "1871 CE"
+        "unit": "AD",
+        "label": "1871AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -817,7 +817,7 @@
       "date": {
         "amount": 11.5,
         "unit": "kya",
-        "label": "11.5 kya"
+        "label": "11.5kya"
       },
       "timelineResolutionYears": 100,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -829,8 +829,8 @@
       "event": "Great Depression begins",
       "date": {
         "amount": 1929,
-        "unit": "CE",
-        "label": "1929 CE"
+        "unit": "AD",
+        "label": "1929AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -855,10 +855,10 @@
       "event": "Gunpowder weapons remake warfare",
       "date": {
         "amount": 1300,
-        "unit": "CE",
-        "label": "~1300 CE"
+        "unit": "AD",
+        "label": "~1300AD"
       },
-      "timelineResolutionYears": 100,
+      "timelineResolutionYears": 10,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
       "anecdotesFile": "data/production-prompt-anecdotes.txt",
       "prompt": "Date the spread of gunpowder weapons, which ended the dominance of castles and knights."
@@ -868,8 +868,8 @@
       "event": "Gutenberg Bible printed",
       "date": {
         "amount": 1455,
-        "unit": "CE",
-        "label": "1455 CE"
+        "unit": "AD",
+        "label": "1455AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -881,8 +881,8 @@
       "event": "Haber–Bosch process industrializes",
       "date": {
         "amount": 1913,
-        "unit": "CE",
-        "label": "~1913 CE"
+        "unit": "AD",
+        "label": "~1913AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -894,8 +894,8 @@
       "event": "Haitian Revolution",
       "date": {
         "amount": 1804,
-        "unit": "CE",
-        "label": "1804 CE"
+        "unit": "AD",
+        "label": "1804AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -908,7 +908,7 @@
       "date": {
         "amount": 5.5,
         "unit": "kya",
-        "label": "~3500 BC"
+        "label": "~3500BC"
       },
       "timelineResolutionYears": 100,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -934,7 +934,7 @@
       "date": {
         "amount": 16,
         "unit": "kya",
-        "label": "16 kya"
+        "label": "16kya"
       },
       "timelineResolutionYears": 1000,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -946,8 +946,8 @@
       "event": "Inca Empire unifies the Andes",
       "date": {
         "amount": 1438,
-        "unit": "CE",
-        "label": "~1438 CE"
+        "unit": "AD",
+        "label": "~1438AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -959,8 +959,8 @@
       "event": "India wins independence (and Partition)",
       "date": {
         "amount": 1947,
-        "unit": "CE",
-        "label": "1947 CE"
+        "unit": "AD",
+        "label": "1947AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -972,8 +972,8 @@
       "event": "Industrial Revolution begins",
       "date": {
         "amount": 1760,
-        "unit": "CE",
-        "label": "~1760"
+        "unit": "AD",
+        "label": "~1760AD"
       },
       "timelineResolutionYears": 10,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -985,8 +985,8 @@
       "event": "Internet protocols connect computers worldwide",
       "date": {
         "amount": 1983,
-        "unit": "CE",
-        "label": "~1983 CE"
+        "unit": "AD",
+        "label": "~1983AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -998,10 +998,10 @@
       "event": "Iron smelting becomes widespread",
       "date": {
         "amount": 1200,
-        "unit": "BCE",
-        "label": "~1200 BC"
+        "unit": "BC",
+        "label": "~1200BC"
       },
-      "timelineResolutionYears": 100,
+      "timelineResolutionYears": 10,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
       "anecdotesFile": "data/production-prompt-anecdotes.txt",
       "prompt": "Date the widespread adoption of iron smelting, which made hard metal tools cheap."
@@ -1011,8 +1011,8 @@
       "event": "Jenner pioneers vaccination",
       "date": {
         "amount": 1796,
-        "unit": "CE",
-        "label": "1796 CE"
+        "unit": "AD",
+        "label": "1796AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1025,7 +1025,7 @@
       "date": {
         "amount": 10,
         "unit": "kya",
-        "label": "10 kya"
+        "label": "10kya"
       },
       "timelineResolutionYears": 1000,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1037,8 +1037,8 @@
       "event": "John F. Kennedy assassinated",
       "date": {
         "amount": 1963,
-        "unit": "CE",
-        "label": "1963 CE"
+        "unit": "AD",
+        "label": "1963AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1050,8 +1050,8 @@
       "event": "Julius Caesar is assassinated",
       "date": {
         "amount": 44,
-        "unit": "BCE",
-        "label": "44 BC"
+        "unit": "BC",
+        "label": "44BC"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1063,8 +1063,8 @@
       "event": "Justinian's law code compiled",
       "date": {
         "amount": 534,
-        "unit": "CE",
-        "label": "534 CE"
+        "unit": "AD",
+        "label": "534AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1076,10 +1076,10 @@
       "event": "Korean War begins",
       "date": {
         "amount": 1950,
-        "unit": "CE",
-        "label": "1950 CE"
+        "unit": "AD",
+        "label": "1950AD"
       },
-      "timelineResolutionYears": 10,
+      "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
       "anecdotesFile": "data/production-prompt-anecdotes.txt",
       "prompt": "Date the start of the Korean War, the first major hot war of the Cold War."
@@ -1102,16 +1102,16 @@
       "event": "Late Bronze Age collapse",
       "date": {
         "amount": 1175,
-        "unit": "BCE",
-        "label": "~1200–1150 BC",
+        "unit": "BC",
+        "label": "~1200–1150BC",
         "range": {
           "from": {
             "amount": 1150,
-            "unit": "BCE"
+            "unit": "BC"
           },
           "to": {
             "amount": 1200,
-            "unit": "BCE"
+            "unit": "BC"
           }
         },
         "minAmount": 1150,
@@ -1127,8 +1127,8 @@
       "event": "Louisiana Purchase",
       "date": {
         "amount": 1803,
-        "unit": "CE",
-        "label": "1803 CE"
+        "unit": "AD",
+        "label": "1803AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1140,8 +1140,8 @@
       "event": "Luther posts the Ninety-five Theses",
       "date": {
         "amount": 1517,
-        "unit": "CE",
-        "label": "1517 CE"
+        "unit": "AD",
+        "label": "1517AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1153,8 +1153,8 @@
       "event": "Magna Carta is sealed",
       "date": {
         "amount": 1215,
-        "unit": "CE",
-        "label": "1215 CE"
+        "unit": "AD",
+        "label": "1215AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1166,8 +1166,8 @@
       "event": "Magna Carta reissued under Henry III",
       "date": {
         "amount": 1225,
-        "unit": "CE",
-        "label": "1225 CE"
+        "unit": "AD",
+        "label": "1225AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1192,10 +1192,10 @@
       "event": "Mayflower Pilgrims land in New England",
       "date": {
         "amount": 1620,
-        "unit": "CE",
-        "label": "1620 CE"
+        "unit": "AD",
+        "label": "1620AD"
       },
-      "timelineResolutionYears": 10,
+      "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
       "anecdotesFile": "data/production-prompt-anecdotes.txt",
       "prompt": "Date the Mayflower Pilgrims' landing in New England, an early lasting English colony."
@@ -1205,8 +1205,8 @@
       "event": "Mexica/Aztec power peaks in central Mexico",
       "date": {
         "amount": 1428,
-        "unit": "CE",
-        "label": "~1428 CE"
+        "unit": "AD",
+        "label": "~1428AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1219,7 +1219,7 @@
       "date": {
         "amount": 70,
         "unit": "kya",
-        "label": "~50–70 thousand years ago"
+        "label": "~70kya"
       },
       "timelineResolutionYears": 1000,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1231,8 +1231,8 @@
       "event": "Mongol Empire expansions",
       "date": {
         "amount": 1206,
-        "unit": "CE",
-        "label": "~1206–1279"
+        "unit": "AD",
+        "label": "~1206–1279AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1257,8 +1257,8 @@
       "event": "Mount Tambora erupts",
       "date": {
         "amount": 1815,
-        "unit": "CE",
-        "label": "1815 CE"
+        "unit": "AD",
+        "label": "1815AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1270,8 +1270,8 @@
       "event": "Movable-type printing in Europe (Gutenberg)",
       "date": {
         "amount": 1455,
-        "unit": "CE",
-        "label": "~1450"
+        "unit": "AD",
+        "label": "~1450AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1283,8 +1283,8 @@
       "event": "Napoleon crowns himself emperor",
       "date": {
         "amount": 1804,
-        "unit": "CE",
-        "label": "1804 CE"
+        "unit": "AD",
+        "label": "1804AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1296,8 +1296,8 @@
       "event": "Nazis seize power in Germany",
       "date": {
         "amount": 1933,
-        "unit": "CE",
-        "label": "1933 CE"
+        "unit": "AD",
+        "label": "1933AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1309,8 +1309,8 @@
       "event": "Newton publishes the Principia",
       "date": {
         "amount": 1687,
-        "unit": "CE",
-        "label": "1687 CE"
+        "unit": "AD",
+        "label": "1687AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1322,8 +1322,8 @@
       "event": "Nixon resigns after Watergate",
       "date": {
         "amount": 1974,
-        "unit": "CE",
-        "label": "1974 CE"
+        "unit": "AD",
+        "label": "1974AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1335,8 +1335,8 @@
       "event": "Norman Conquest of England",
       "date": {
         "amount": 1066,
-        "unit": "CE",
-        "label": "1066 CE"
+        "unit": "AD",
+        "label": "1066AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1348,8 +1348,8 @@
       "event": "Nuclear weapons usher in the atomic age",
       "date": {
         "amount": 1945,
-        "unit": "CE",
-        "label": "1945 CE"
+        "unit": "AD",
+        "label": "1945AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1361,8 +1361,8 @@
       "event": "Nuremberg Trials begin",
       "date": {
         "amount": 1945,
-        "unit": "CE",
-        "label": "1945 CE"
+        "unit": "AD",
+        "label": "1945AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1375,7 +1375,7 @@
       "date": {
         "amount": 2.6,
         "unit": "mya",
-        "label": "2.6 mya"
+        "label": "2.6mya"
       },
       "timelineResolutionYears": 100000,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1387,10 +1387,10 @@
       "event": "Olmec civilization rises",
       "date": {
         "amount": 1200,
-        "unit": "BCE",
-        "label": "~1200 BC"
+        "unit": "BC",
+        "label": "~1200BC"
       },
-      "timelineResolutionYears": 100,
+      "timelineResolutionYears": 10,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
       "anecdotesFile": "data/production-prompt-anecdotes.txt",
       "prompt": "Date the rise of the Olmec, Mesoamerica's first complex society and a model for later cultures."
@@ -1413,8 +1413,8 @@
       "event": "Ottomans take Constantinople",
       "date": {
         "amount": 1453,
-        "unit": "CE",
-        "label": "1453 CE"
+        "unit": "AD",
+        "label": "1453AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1426,8 +1426,8 @@
       "event": "Panama Canal opens",
       "date": {
         "amount": 1914,
-        "unit": "CE",
-        "label": "1914 CE"
+        "unit": "AD",
+        "label": "1914AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1439,10 +1439,10 @@
       "event": "Paper is invented in China",
       "date": {
         "amount": 100,
-        "unit": "CE",
-        "label": "~100 CE"
+        "unit": "AD",
+        "label": "~100AD"
       },
-      "timelineResolutionYears": 100,
+      "timelineResolutionYears": 10,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
       "anecdotesFile": "data/production-prompt-anecdotes.txt",
       "prompt": "Date the invention of paper in China, which made records and later printing cheap."
@@ -1452,8 +1452,8 @@
       "event": "Parthenon is completed",
       "date": {
         "amount": 432,
-        "unit": "BCE",
-        "label": "432 BC"
+        "unit": "BC",
+        "label": "432BC"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1465,8 +1465,8 @@
       "event": "People's Republic of China is founded",
       "date": {
         "amount": 1949,
-        "unit": "CE",
-        "label": "1949 CE"
+        "unit": "AD",
+        "label": "1949AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1491,8 +1491,8 @@
       "event": "Postwar decolonization wave",
       "date": {
         "amount": 1960,
-        "unit": "CE",
-        "label": "~1947–1975"
+        "unit": "AD",
+        "label": "~1947–1975AD"
       },
       "timelineResolutionYears": 10,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1504,10 +1504,10 @@
       "event": "Potato is domesticated",
       "date": {
         "amount": 5000,
-        "unit": "BCE",
-        "label": "5000 BC"
+        "unit": "BC",
+        "label": "5000BC"
       },
-      "timelineResolutionYears": 1000,
+      "timelineResolutionYears": 100,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
       "anecdotesFile": "data/production-prompt-anecdotes.txt",
       "prompt": "Date the domestication of the potato in the Andes, later a global staple crop."
@@ -1517,8 +1517,8 @@
       "event": "Powered airplane flight begins",
       "date": {
         "amount": 1903,
-        "unit": "CE",
-        "label": "1903 CE"
+        "unit": "AD",
+        "label": "1903AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1530,8 +1530,8 @@
       "event": "Practical steam power takes off",
       "date": {
         "amount": 1775,
-        "unit": "CE",
-        "label": "~1775 CE"
+        "unit": "AD",
+        "label": "~1775AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1569,8 +1569,8 @@
       "event": "Protestant Reformation",
       "date": {
         "amount": 1517,
-        "unit": "CE",
-        "label": "1517 CE"
+        "unit": "AD",
+        "label": "1517AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1582,8 +1582,8 @@
       "event": "Qin unifies China",
       "date": {
         "amount": 221,
-        "unit": "BCE",
-        "label": "221 BC"
+        "unit": "BC",
+        "label": "221BC"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1595,8 +1595,8 @@
       "event": "Rise of Islam (Hijra / early community)",
       "date": {
         "amount": 622,
-        "unit": "CE",
-        "label": "622 CE"
+        "unit": "AD",
+        "label": "622AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1608,8 +1608,8 @@
       "event": "Roman Empire under Augustus",
       "date": {
         "amount": 27,
-        "unit": "BCE",
-        "label": "27 BC"
+        "unit": "BC",
+        "label": "27BC"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1621,8 +1621,8 @@
       "event": "Rome destroys Carthage",
       "date": {
         "amount": 146,
-        "unit": "BCE",
-        "label": "146 BC"
+        "unit": "BC",
+        "label": "146BC"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1634,8 +1634,8 @@
       "event": "Russian Revolution / Soviet power",
       "date": {
         "amount": 1917,
-        "unit": "CE",
-        "label": "1917 CE"
+        "unit": "AD",
+        "label": "1917AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1647,8 +1647,8 @@
       "event": "Salk polio vaccine succeeds",
       "date": {
         "amount": 1955,
-        "unit": "CE",
-        "label": "1955 CE"
+        "unit": "AD",
+        "label": "1955AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1660,8 +1660,8 @@
       "event": "Sasanian Empire collapses",
       "date": {
         "amount": 651,
-        "unit": "CE",
-        "label": "651 CE"
+        "unit": "AD",
+        "label": "651AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1673,8 +1673,8 @@
       "event": "Scientific Revolution (Copernicus-Newton arc)",
       "date": {
         "amount": 1687,
-        "unit": "CE",
-        "label": "~1543–1687 CE"
+        "unit": "AD",
+        "label": "~1543–1687AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1686,10 +1686,10 @@
       "event": "Silk Road networks link Eurasia",
       "date": {
         "amount": 100,
-        "unit": "BCE",
-        "label": "~100 BC"
+        "unit": "BC",
+        "label": "~100BC"
       },
-      "timelineResolutionYears": 100,
+      "timelineResolutionYears": 10,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
       "anecdotesFile": "data/production-prompt-anecdotes.txt",
       "prompt": "Date the opening of the Silk Road networks, which linked Eurasia through trade, ideas, and disease."
@@ -1699,10 +1699,10 @@
       "event": "Smallpox declared eradicated",
       "date": {
         "amount": 1980,
-        "unit": "CE",
-        "label": "1980 CE"
+        "unit": "AD",
+        "label": "1980AD"
       },
-      "timelineResolutionYears": 10,
+      "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
       "anecdotesFile": "data/production-prompt-anecdotes.txt",
       "prompt": "Date the WHO's declaration that smallpox was eradicated, the first disease wiped out by humans."
@@ -1712,8 +1712,8 @@
       "event": "Soviet Union dissolves",
       "date": {
         "amount": 1991,
-        "unit": "CE",
-        "label": "1991 CE"
+        "unit": "AD",
+        "label": "1991AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1725,8 +1725,8 @@
       "event": "Spanish Armada fails",
       "date": {
         "amount": 1588,
-        "unit": "CE",
-        "label": "1588 CE"
+        "unit": "AD",
+        "label": "1588AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1738,8 +1738,8 @@
       "event": "Sputnik opens the Space Age",
       "date": {
         "amount": 1957,
-        "unit": "CE",
-        "label": "1957 CE"
+        "unit": "AD",
+        "label": "1957AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1751,8 +1751,8 @@
       "event": "State of Israel declared",
       "date": {
         "amount": 1948,
-        "unit": "CE",
-        "label": "1948 CE"
+        "unit": "AD",
+        "label": "1948AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1764,8 +1764,8 @@
       "event": "Storming of the Bastille",
       "date": {
         "amount": 1789,
-        "unit": "CE",
-        "label": "1789 CE"
+        "unit": "AD",
+        "label": "1789AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1777,8 +1777,8 @@
       "event": "Suez Canal opens",
       "date": {
         "amount": 1869,
-        "unit": "CE",
-        "label": "1869 CE"
+        "unit": "AD",
+        "label": "1869AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1791,7 +1791,7 @@
       "date": {
         "amount": 5.5,
         "unit": "kya",
-        "label": "~3500 BC"
+        "label": "~3500BC"
       },
       "timelineResolutionYears": 100,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1803,8 +1803,8 @@
       "event": "Thirteenth Amendment abolishes slavery",
       "date": {
         "amount": 1865,
-        "unit": "CE",
-        "label": "1865 CE"
+        "unit": "AD",
+        "label": "1865AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1817,7 +1817,7 @@
       "date": {
         "amount": 375,
         "unit": "mya",
-        "label": "375 mya"
+        "label": "375mya"
       },
       "timelineResolutionYears": 1000000,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1829,8 +1829,8 @@
       "event": "Traditional founding of Rome",
       "date": {
         "amount": 753,
-        "unit": "BCE",
-        "label": "753 BC"
+        "unit": "BC",
+        "label": "753BC"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1842,8 +1842,8 @@
       "event": "Treaty of Versailles",
       "date": {
         "amount": 1919,
-        "unit": "CE",
-        "label": "1919 CE"
+        "unit": "AD",
+        "label": "1919AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1855,8 +1855,8 @@
       "event": "US Civil Rights Act passes",
       "date": {
         "amount": 1964,
-        "unit": "CE",
-        "label": "1964 CE"
+        "unit": "AD",
+        "label": "1964AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1868,8 +1868,8 @@
       "event": "Vasco da Gama reaches India",
       "date": {
         "amount": 1498,
-        "unit": "CE",
-        "label": "1498 CE"
+        "unit": "AD",
+        "label": "1498AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1894,8 +1894,8 @@
       "event": "Vesuvius buries Pompeii",
       "date": {
         "amount": 79,
-        "unit": "CE",
-        "label": "79 CE"
+        "unit": "AD",
+        "label": "79AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1907,8 +1907,8 @@
       "event": "Viking Age raids begin",
       "date": {
         "amount": 793,
-        "unit": "CE",
-        "label": "793 CE"
+        "unit": "AD",
+        "label": "793AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1920,8 +1920,8 @@
       "event": "World War I begins",
       "date": {
         "amount": 1914,
-        "unit": "CE",
-        "label": "1914 CE"
+        "unit": "AD",
+        "label": "1914AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1933,8 +1933,8 @@
       "event": "Wright brothers' first powered flight",
       "date": {
         "amount": 1903,
-        "unit": "CE",
-        "label": "1903 CE"
+        "unit": "AD",
+        "label": "1903AD"
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
@@ -1946,8 +1946,8 @@
       "event": "Writing is invented",
       "date": {
         "amount": 3200,
-        "unit": "BCE",
-        "label": "~3200 BC"
+        "unit": "BC",
+        "label": "~3200BC"
       },
       "timelineResolutionYears": 100,
       "promptsFile": "data/NewProductionPoolPrompts.txt",

@@ -108,7 +108,8 @@ function revealPointLabel(yearsAgo, presentYear) {
 }
 
 /**
- * Answer mark on reveal: keep calendar/ya/kya labels, but force mya/bya short forms.
+ * Answer mark on reveal: use the same compact value as the timeline point
+ * (e.g. ~70kya), never long prose like "~50–70 thousand years ago".
  * @param {object} answer
  * @param {number} yearsAgo
  * @param {number} presentYear
@@ -116,14 +117,33 @@ function revealPointLabel(yearsAgo, presentYear) {
 function compactRevealAnswerLabel(answer, yearsAgo, presentYear) {
   const ya = Math.max(0, Number(yearsAgo) || 0);
   const unit = String(answer?.unit || "").toLowerCase();
+  const rawLabel = String(answer?.label || "");
+  const approx = /^\s*~/.test(rawLabel);
+  const longProse =
+    /thousand\s+years|million\s+years|billion\s+years/i.test(rawLabel) ||
+    /\d\s*[–\-]\s*\d/.test(rawLabel);
+
+  // Deep-time / ranged / kya–bya: format from the yearsAgo used on the line.
   if (
+    unit === "kya" ||
     unit === "mya" ||
     unit === "bya" ||
-    ya >= MYA_AXIS_MIN ||
-    /million\s+years|billion\s+years/i.test(String(answer?.label || ""))
+    ya >= 20_000 ||
+    longProse
   ) {
-    return revealPointLabel(ya, presentYear);
+    const metric =
+      unit === "bya" || ya >= 1e9
+        ? "bya"
+        : unit === "mya" || ya >= MYA_AXIS_MIN
+          ? "mya"
+          : unit === "kya" || /kya|thousand/i.test(rawLabel) || ya > 20_000
+            ? "kya"
+            : revealMetricKind(answer, "", ya);
+    let label = formatRevealByMetric(ya, metric, presentYear);
+    if (approx && label && !/^\s*~/.test(label)) label = `~${label}`;
+    return label;
   }
+
   return (
     compactRevealUnitLabel(formatAnswerLabel(answer)) ||
     revealPointLabel(ya, presentYear)
