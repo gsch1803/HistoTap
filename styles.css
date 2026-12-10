@@ -371,8 +371,8 @@ body.is-start .site-header {
 }
 
 .start-brand__ch.is-waving {
-  animation: start-brand-wave-once 0.7s ease-in-out both;
-  animation-delay: calc(var(--i, 0) * 0.07s);
+  animation: start-brand-wave-once 1.35s cubic-bezier(0.33, 0.9, 0.28, 1) both;
+  animation-delay: calc(var(--i, 0) * 0.08s);
 }
 
 @keyframes start-brand-in {
@@ -386,20 +386,28 @@ body.is-start .site-header {
   }
 }
 
-/* One-shot wave; JS retriggers on a random 2–8s cadence */
+/* One-shot wave with a soft settle; JS retriggers on a random 2–8s cadence */
 @keyframes start-brand-wave-once {
-  0%,
-  100% {
+  0% {
     transform: translateY(0);
   }
-  30% {
-    transform: translateY(-0.14em);
+  22% {
+    transform: translateY(-0.15em);
   }
-  55% {
-    transform: translateY(0.05em);
+  42% {
+    transform: translateY(0.06em);
+  }
+  62% {
+    transform: translateY(-0.05em);
   }
   78% {
-    transform: translateY(-0.04em);
+    transform: translateY(0.02em);
+  }
+  90% {
+    transform: translateY(-0.01em);
+  }
+  100% {
+    transform: translateY(0);
   }
 }
 
@@ -1006,8 +1014,8 @@ body.is-start .site-header {
 }
 
 .slider-live {
-  /* Lift the year readout further above the ticks/track. */
-  margin: 0 0 1.35rem;
+  /* Year sits a bit closer to the ticks/track. */
+  margin: 0 0 0.9rem;
   font-family: var(--font-pixel);
   font-size: clamp(3rem, 9.5vh, 4.6rem);
   font-weight: 400;

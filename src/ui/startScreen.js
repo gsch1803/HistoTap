@@ -106,9 +106,10 @@ function attachRandomBrandWave(brand) {
     for (const ch of chars) {
       ch.classList.add("is-waving");
     }
+    // Match CSS duration + stagger so the settle isn't cut off early.
     clearTimer = window.setTimeout(() => {
       for (const ch of chars) ch.classList.remove("is-waving");
-    }, 750);
+    }, 1600);
   }
 
   function scheduleNext() {
