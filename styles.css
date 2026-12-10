@@ -1119,7 +1119,7 @@ body {
 
 .reveal-zoom__ticks.slider-ticks {
   /* Axis labels tight under the bar; room for Guess/Answer stems + copy. */
-  height: 4.4rem;
+  height: 3.5rem;
   margin-top: 0;
   margin-bottom: 0;
   font-size: 1.05rem;
@@ -1128,7 +1128,7 @@ body {
 
 .reveal-zoom__ticks.slider-ticks.is-stacked {
   /* Extra room when Guess drops further under Answer */
-  height: 6.4rem;
+  height: 5.25rem;
   margin-bottom: 0.1rem;
 }
 
@@ -1196,11 +1196,6 @@ body {
   text-align: center;
 }
 
-.reveal-zoom__focus-tick.stack-guess-below .reveal-zoom__tick-dash {
-  /* Dash stays under the Guess knob at the track bottom */
-  margin-bottom: 0;
-}
-
 .reveal-zoom__focus-tick.stack-guess-below .reveal-zoom__focus-tag,
 .reveal-zoom__focus-tick.stack-guess-below .reveal-zoom__focus-year {
   display: block;
@@ -1208,16 +1203,23 @@ body {
 }
 
 /*
- * Guess/Answer copy stays below the axis labels (do not pull text up).
- * Stems stretch from the knobs down to meet that copy.
+ * Copy sits a moderate distance under the axis labels.
+ * Stem is position:absolute so it does not add extra flow gap — it stretches
+ * from the knob (up into the bar) down to the top of the copy.
  */
-.reveal-zoom__focus-tick .reveal-zoom__focus-copy {
-  margin-top: 1.55rem;
+.reveal-zoom__focus-tick {
+  --focus-stem-into: 1.2rem;
+  --focus-copy-gap: 1rem;
 }
 
-.reveal-zoom__focus-tick.stack-guess-below .reveal-zoom__focus-copy {
-  /* Further under Answer when the two marks are close */
-  margin-top: 3.35rem;
+.reveal-zoom__focus-tick .reveal-zoom__focus-copy {
+  margin-top: var(--focus-copy-gap);
+  position: relative;
+  z-index: 1;
+}
+
+.reveal-zoom__focus-tick.stack-guess-below {
+  --focus-copy-gap: 2.7rem;
 }
 
 .reveal-zoom__focus-tick .reveal-zoom__focus-tag {
@@ -1229,22 +1231,28 @@ body {
 }
 
 .reveal-zoom__track.is-stacked-focus ~ .reveal-zoom__ticks {
-  /* Reserve vertical room for the dropped Guess label */
-  height: 6.4rem;
+  height: 5.25rem;
 }
 
 .reveal-zoom__focus-tick .reveal-zoom__tick-dash {
+  position: absolute;
+  left: 50%;
+  top: calc(-1 * var(--focus-stem-into));
+  transform: translateX(-50%);
+  box-sizing: border-box;
+  width: 0;
+  /* into bar + down exactly to the copy top (copy is in normal flow below). */
+  height: calc(var(--focus-stem-into) + var(--focus-copy-gap));
+  margin: 0;
   border-left-style: dashed;
-  /* Stem from marker (into the bar) down to the Guess/Answer copy. */
-  height: 2.7rem;
-  margin-top: -1.15rem;
-  margin-bottom: 0;
+  border-left-width: 2px;
   z-index: 0;
+  pointer-events: none;
 }
 
 .reveal-zoom__focus-tick.stack-guess-below .reveal-zoom__tick-dash {
-  height: 4.5rem;
-  margin-top: -1.15rem;
+  height: calc(var(--focus-stem-into) + var(--focus-copy-gap));
+  margin: 0;
 }
 
 .reveal-zoom__focus-tick--answer .reveal-zoom__tick-dash {
