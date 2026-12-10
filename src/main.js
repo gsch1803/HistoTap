@@ -589,12 +589,14 @@ async function showResults(items, state, puzzleNumber, presentYear) {
   } catch {
     distribution = null;
   }
+  const isRandomRun = puzzleNumber >= 900000;
   view = renderResults(app, {
     puzzleNumber,
     items,
     guesses: state.guesses,
-    distribution,
+    distribution: isRandomRun ? null : distribution,
     presentYear: presentYear ?? new Date().getFullYear(),
+    showShare: !isRandomRun,
     // Fresh random deal — same path as cover "Random game".
     onReplay() {
       const seed = freshSeed();

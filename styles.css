@@ -460,7 +460,7 @@ body.is-start .site-header {
 .start-pitch {
   margin: 0.15rem 0 0.35rem;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 3.4vh, 1.45rem);
+  font-size: clamp(0.95rem, 2.8vh, 1.15rem);
   font-weight: 400;
   line-height: 1.25;
   text-align: center;
@@ -483,17 +483,22 @@ body.is-start .site-header {
 }
 
 .start-cta {
-  width: 88%;
-  max-width: 20rem;
+  width: auto;
+  min-width: 0;
+  max-width: min(14.5rem, 78vw);
+  padding: 0.7rem 1rem;
+  font-size: clamp(1.35rem, 4.4vh, 1.85rem);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
   animation: start-cta-breathe 2.8s ease-in-out infinite;
   transform-origin: center;
 }
 
 .start-cta--resume {
-  font-size: clamp(1.25rem, 4.2vh, 1.75rem);
-  letter-spacing: 0.04em;
-  padding-left: 0.7rem;
-  padding-right: 0.7rem;
+  font-size: clamp(1.05rem, 3.4vh, 1.4rem);
+  letter-spacing: 0.03em;
+  padding: 0.65rem 0.85rem;
+  max-width: min(16rem, 82vw);
   white-space: nowrap;
 }
 
@@ -503,7 +508,7 @@ body.is-start .site-header {
     transform: scale(1);
   }
   50% {
-    transform: scale(1.04);
+    transform: scale(1.035);
   }
 }
 
@@ -518,9 +523,10 @@ body.is-start .site-header {
   min-width: 0;
   max-width: 100%;
   min-height: 0;
-  padding: 0.22rem 0.8rem;
-  font-size: 0.62em;
-  line-height: 1.1;
+  padding: 0.16rem 0.65rem;
+  font-size: 0.52em;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
   white-space: nowrap;
   background: color-mix(in srgb, var(--bg) 55%, var(--bg-accent) 45%);
 }

@@ -33,6 +33,7 @@ import { renderHistogram } from "./histogram.js";
  *   }[],
  *   distribution: { buckets: number[], count: number } | null,
  *   presentYear: number,
+ *   showShare?: boolean,
  *   onReplay?: () => void,
  * }} opts
  */
@@ -43,6 +44,7 @@ export function renderResults(root, opts) {
     guesses,
     distribution,
     presentYear = new Date().getFullYear(),
+    showShare = true,
     onReplay,
   } = opts;
   const total = guesses.reduce((s, g, i) => {
@@ -136,39 +138,43 @@ export function renderResults(root, opts) {
   const footer = document.createElement("div");
   footer.className = "results-footer";
 
-  const shareBtn = document.createElement("button");
-  shareBtn.type = "button";
-  shareBtn.className = "btn btn-primary";
-  shareBtn.textContent = "Share";
+  // Daily quests can share; random runs skip Share.
+  if (showShare) {
+    const shareBtn = document.createElement("button");
+    shareBtn.type = "button";
+    shareBtn.className = "btn btn-primary";
+    shareBtn.textContent = "Share";
 
-  const shareStatus = document.createElement("p");
-  shareStatus.className = "share-status";
-  shareStatus.setAttribute("aria-live", "polite");
+    const shareStatus = document.createElement("p");
+    shareStatus.className = "share-status";
+    shareStatus.setAttribute("aria-live", "polite");
 
-  const shareText = buildShareText(puzzleNumber, total, items, guesses);
+    const shareText = buildShareText(puzzleNumber, total, items, guesses);
 
-  shareBtn.addEventListener("click", async () => {
-    const ok = await shareResult(shareText);
-    shareStatus.textContent = ok
-      ? "Copied to clipboard"
-      : "Select and copy below";
-    if (!ok) showFallback(footer, shareText);
-  });
+    shareBtn.addEventListener("click", async () => {
+      const ok = await shareResult(shareText);
+      shareStatus.textContent = ok
+        ? "Copied to clipboard"
+        : "Select and copy below";
+      if (!ok) showFallback(footer, shareText);
+    });
 
-  footer.append(shareBtn);
+    footer.append(shareBtn, shareStatus);
+  }
 
   // Jump straight into a new random game.
   if (typeof onReplay === "function") {
     const replayBtn = document.createElement("button");
     replayBtn.type = "button";
-    replayBtn.className = "btn btn-secondary results-replay";
+    replayBtn.className = showShare
+      ? "btn btn-secondary results-replay"
+      : "btn btn-primary results-replay";
     replayBtn.textContent = "Random Game";
     replayBtn.title = "Play a random game";
     replayBtn.addEventListener("click", () => onReplay());
     footer.append(replayBtn);
   }
 
-  footer.append(shareStatus);
   screen.append(scroll, footer);
   root.append(screen);
 
