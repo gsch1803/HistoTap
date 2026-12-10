@@ -2,7 +2,7 @@
  * Timeline shuttle scrubber.
  * - Drag: handle chases the pointer (accelerate → max speed → decelerate to settle)
  * - Tap / hold left or right of handle: nudge, pause, then accelerate
- * - Live label: CE/BC (plain year if ≥1900) or "N years ago"; axis ticks use "N ya"
+ * - Live label: CE/BC, "N years ago", or million/billion from 1 mya; number stays pinned
  * - Value snaps to answer measurement precision while scrubbing
  */
 
@@ -260,54 +260,80 @@ export function createSlider(container, opts) {
   function refitDeepUnitOnResize() {
     deepUnitFitCache.clear();
     const unitEl = live.querySelector(".slider-live__unit");
-    if (unitEl && live.classList.contains("slider-live--deep")) {
-      applyDeepUnitFit(unitEl, unitEl.textContent || "");
+    if (
+      unitEl &&
+      !unitEl.hidden &&
+      unitEl.style.visibility !== "hidden" &&
+      (live.classList.contains("slider-live--stacked") ||
+        live.classList.contains("slider-live--deep"))
+    ) {
+      const text = (unitEl.textContent || "").replace(/\u00a0/g, "").trim();
+      if (text) applyDeepUnitFit(unitEl, text);
     }
   }
 
   /**
-   * Live label:
-   * - calendar / "N years ago": plain text (may wrap naturally)
-   * - mya/bya: number on its own line; unit on one line below (nowrap, fit width)
+   * Always keep number + unit slots so the year stays pinned at the deep-time
+   * number position; unit text appears underneath when present.
+   * @returns {{ num: HTMLElement, unit: HTMLElement }}
+   */
+  function ensureLiveParts() {
+    live.classList.add("slider-live--stacked");
+    let num = live.querySelector(".slider-live__num");
+    let unit = live.querySelector(".slider-live__unit");
+    if (num && unit) return { num, unit };
+    live.replaceChildren();
+    num = el("span", "slider-live__num");
+    unit = el("span", "slider-live__unit");
+    live.append(num, unit);
+    return { num, unit };
+  }
+
+  /**
+   * @param {HTMLElement} unit
+   * @param {string} unitText
+   */
+  function setLiveUnit(unit, unitText) {
+    if (unitText) {
+      unit.hidden = false;
+      unit.style.visibility = "";
+      if (unit.textContent !== unitText) unit.textContent = unitText;
+      applyDeepUnitFit(unit, unitText);
+    } else {
+      // Keep layout height so calendar / Today numbers stay aligned with deep time.
+      unit.hidden = false;
+      unit.style.visibility = "hidden";
+      unit.style.fontSize = "";
+      unit.textContent = "\u00a0";
+    }
+  }
+
+  /**
+   * Live label: number always on the top line; unit phrase (if any) below.
    */
   function renderLiveLabel(ya) {
+    const { num, unit } = ensureLiveParts();
     if (ya < 0.5) {
-      live.classList.remove("slider-live--deep");
-      live.textContent = "Today";
+      num.textContent = "Today";
+      setLiveUnit(unit, "");
       return "Today";
     }
     const snapped = snapValue(ya);
     const fmt = formatFor(snapped);
     const v = fmt === "calendar" ? Math.round(snapped) : snapped;
     const full = formatYearsAgoWithFormat(v, fmt, presentYear);
-    if (fmt === "mya" || fmt === "bya") {
+    if (fmt === "mya" || fmt === "bya" || fmt === "ya") {
       const m = full.match(
-        /^([\d.,]+)\s+(million years ago|billion years ago)$/i
+        /^([\d.,]+)\s+(years ago|million years ago|billion years ago)$/i
       );
       if (m) {
-        const unitText = m[2];
-        let num = live.querySelector(".slider-live__num");
-        let unit = live.querySelector(".slider-live__unit");
-        const reuse =
-          live.classList.contains("slider-live--deep") && num && unit;
-        if (!reuse) {
-          live.classList.add("slider-live--deep");
-          live.replaceChildren();
-          num = el("span", "slider-live__num");
-          unit = el("span", "slider-live__unit");
-          live.append(num, unit);
-        } else {
-          live.classList.add("slider-live--deep");
-        }
         num.textContent = m[1];
-        if (unit.textContent !== unitText) unit.textContent = unitText;
-        // Sync fit every update so drag/animation never shows the small default.
-        applyDeepUnitFit(unit, unitText);
+        setLiveUnit(unit, m[2]);
         return full;
       }
     }
-    live.classList.remove("slider-live--deep");
-    live.textContent = full;
+    num.textContent = full;
+    setLiveUnit(unit, "");
     return full;
   }
 

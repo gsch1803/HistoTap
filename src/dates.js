@@ -204,14 +204,14 @@ function decimalUnitPrecision(amount, yearsPerUnit) {
 }
 
 /** Live/results readout: spell out "million years ago" from this age. */
-export const MYA_DISPLAY_MIN = 10_000_000;
+export const MYA_DISPLAY_MIN = 1_000_000;
 /** Axis tick labels switch to compact "2mya" from 1 million years. */
 export const MYA_AXIS_MIN = 1_000_000;
 
 /**
  * Display format for a single yearsAgo value (live readout / results).
  * CE/BC until YA_DISPLAY_MIN (20kya); full "N years ago" afterward;
- * spelled-out million/billion years ago for deep time (axis keeps MYA/BYA).
+ * spelled-out million/billion years ago from 1 mya (axis keeps MYA/BYA).
  * @param {number} yearsAgo
  * @returns {"calendar"|"ya"|"mya"|"bya"}
  */
