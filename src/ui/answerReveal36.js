@@ -434,13 +434,8 @@ function formatLoose(years) {
  *   exact?: boolean,
  * }} p
  */
-function isAdEraRevealLabel(label) {
-  const s = String(label || "").trim();
-  if (!s || /^today$/i.test(s)) return false;
-  if (/\b(?:BC|BCE|ya|kya|mya|bya)\b/i.test(s)) return false;
-  if (/\b(?:AD|CE)\b/i.test(s)) return true;
-  // calendar_axis CE years are bare numerals
-  return /^~?[\d,]+$/.test(s);
+function isBcRevealLabel(label) {
+  return /\b(?:BC|BCE)\b/i.test(String(label || ""));
 }
 
 function stripAdSuffix(label) {
@@ -469,22 +464,18 @@ function buildZoomTimeline(p) {
     presentYear,
   });
   const { leftYa, rightYa } = revealAxis;
-  const leftEdgeLabel =
-    revealAxis.marks.find((m) => m.edge === "start")?.label || "";
 
-  // When guess, answer, and the left timeline edge are all AD/CE, drop the
-  // redundant AD suffix so marks read as bare years.
-  if (
-    isAdEraRevealLabel(guessLabel) &&
-    isAdEraRevealLabel(answerLabel) &&
-    isAdEraRevealLabel(leftEdgeLabel)
-  ) {
+  // No AD on reveal when nothing on screen is BC (guess, answer, or any
+  // timeline edge/mark). Today / bare CE years / AD labels all drop the suffix.
+  const timelineLabels = revealAxis.marks
+    .map((m) => m.label)
+    .filter((lab) => lab != null && String(lab).trim() !== "");
+  const anyBc = [guessLabel, answerLabel, ...timelineLabels].some(isBcRevealLabel);
+  if (!anyBc) {
     guessLabel = stripAdSuffix(guessLabel);
     answerLabel = stripAdSuffix(answerLabel);
     for (const m of revealAxis.marks) {
-      if (m.label && isAdEraRevealLabel(m.label)) {
-        m.label = stripAdSuffix(m.label);
-      }
+      if (m.label) m.label = stripAdSuffix(m.label);
     }
   }
 
