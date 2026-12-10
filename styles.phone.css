@@ -210,8 +210,12 @@
     overflow: visible;
   }
 
+  .screen-reveal .round-label {
+    margin-top: 0.55rem;
+  }
+
   .screen-reveal .reveal-event {
-    margin-top: 0.05rem;
+    margin-top: -0.12rem;
     margin-bottom: 0.35rem;
   }
 
