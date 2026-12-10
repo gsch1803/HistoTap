@@ -7275,7 +7275,7 @@
     "answer": {
       "year": 323,
       "era": "BCE",
-      "label": "323 BC",
+      "label": "323BC",
       "unit": "BCE",
       "amount": 323
     },
@@ -7302,7 +7302,8 @@
     "fromCandidate": "evt-cand3-alexander-dies",
     "fromAcceptedId": "prompt-cand3-alexander-dies",
     "fromEventsId": "alexander-dies-babylon",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-alexander-s-conquests-hellenistic-world",
@@ -7311,7 +7312,8 @@
     "answer": {
       "amount": 323,
       "unit": "BCE",
-      "label": "323 BC"
+      "label": "323BC",
+      "era": "BCE"
     },
     "era": "ancient_late",
     "difficulty": "easy",
@@ -7336,7 +7338,8 @@
     "fromCandidate": "cand-alexander",
     "fromAcceptedId": "prompt-cand-alexander",
     "fromEventsId": "evt-alexander",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-american-declaration-of-independence",
@@ -7345,7 +7348,8 @@
     "answer": {
       "amount": 1776,
       "unit": "CE",
-      "label": "1776 CE"
+      "label": "1776AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -7370,7 +7374,8 @@
     "fromCandidate": "cand-american-independence",
     "fromAcceptedId": "prompt-cand-american-independence",
     "fromEventsId": "evt-american-independence",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-antibiotics-enter-medicine",
@@ -7379,7 +7384,8 @@
     "answer": {
       "amount": 1941,
       "unit": "CE",
-      "label": "~1941 CE"
+      "label": "~1941AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -7404,7 +7410,8 @@
     "fromCandidate": "cand-penicillin",
     "fromAcceptedId": "prompt-cand-penicillin",
     "fromEventsId": "evt-penicillin",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-apollo-11-lands-on-the-moon",
@@ -7413,7 +7420,7 @@
     "answer": {
       "year": 1969,
       "era": "CE",
-      "label": "1969 CE",
+      "label": "1969AD",
       "unit": "CE",
       "amount": 1969
     },
@@ -7440,7 +7447,8 @@
     "fromCandidate": "evt-cand3-apollo-11",
     "fromAcceptedId": "prompt-cand3-apollo-11",
     "fromEventsId": "evt-moon-landing",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-apollo-11-moon-landing",
@@ -7449,7 +7457,8 @@
     "answer": {
       "amount": 1969,
       "unit": "CE",
-      "label": "1969 CE"
+      "label": "1969AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -7474,7 +7483,8 @@
     "fromCandidate": "cand-moon-landing",
     "fromAcceptedId": "prompt-cand-moon-landing",
     "fromEventsId": "apollo-11",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-attack-on-pearl-harbor",
@@ -7483,7 +7493,8 @@
     "answer": {
       "amount": 1941,
       "unit": "CE",
-      "label": "1941 CE"
+      "label": "1941AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -7508,7 +7519,8 @@
     "fromCandidate": "evt-pearl-harbor",
     "fromAcceptedId": "prompt-cand2-pearl-harbor",
     "fromEventsId": "evt-pearl-harbor",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-battle-of-waterloo",
@@ -7517,7 +7529,8 @@
     "answer": {
       "amount": 1815,
       "unit": "CE",
-      "label": "1815 CE"
+      "label": "1815AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -7542,7 +7555,8 @@
     "fromCandidate": "cand2-battle-of-waterloo",
     "fromAcceptedId": "event-cand2-battle-of-waterloo",
     "fromEventsId": "evt-battle-of-waterloo",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-chicxulub-impact",
@@ -7551,7 +7565,7 @@
     "answer": {
       "amount": 66,
       "unit": "mya",
-      "label": "66 mya"
+      "label": "66mya"
     },
     "era": "prehistory",
     "difficulty": "easy",
@@ -7576,7 +7590,8 @@
     "fromCandidate": "evt-cand3-asteroid-chicxulub",
     "fromAcceptedId": "prompt-cand3-asteroid-chicxulub",
     "fromEventsId": "chicxulub-impact",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000000
   },
   {
     "id": "prod-classical-athenian-democracy",
@@ -7585,7 +7600,8 @@
     "answer": {
       "amount": 508,
       "unit": "BCE",
-      "label": "~508 BC"
+      "label": "~508BC",
+      "era": "BCE"
     },
     "era": "ancient_late",
     "difficulty": "easy",
@@ -7610,7 +7626,8 @@
     "fromCandidate": "cand-classical-athens-democracy",
     "fromAcceptedId": "prompt-cand-classical-athens-democracy",
     "fromEventsId": "evt-classical-athens-democracy",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-columbian-voyages-atlantic-exchange-begins",
@@ -7619,7 +7636,8 @@
     "answer": {
       "amount": 1492,
       "unit": "CE",
-      "label": "1492 CE"
+      "label": "1492AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -7644,7 +7662,8 @@
     "fromCandidate": "cand-columbian-exchange",
     "fromAcceptedId": "prompt-cand-columbian-exchange",
     "fromEventsId": "evt-columbian-exchange",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-columbus-reaches-the-caribbean",
@@ -7653,7 +7672,7 @@
     "answer": {
       "year": 1492,
       "era": "CE",
-      "label": "1492 CE",
+      "label": "1492AD",
       "unit": "CE",
       "amount": 1492
     },
@@ -7680,7 +7699,8 @@
     "fromCandidate": "evt-cand3-columbus-1492",
     "fromAcceptedId": "prompt-cand3-columbus-1492",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-crucifixion-of-jesus",
@@ -7689,7 +7709,7 @@
     "answer": {
       "year": 30,
       "era": "CE",
-      "label": "30 CE",
+      "label": "30AD",
       "unit": "CE",
       "amount": 30
     },
@@ -7716,7 +7736,8 @@
     "fromCandidate": "evt-cand3-jesus-crucifixion",
     "fromAcceptedId": "prompt-cand3-jesus-crucifixion",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-cuban-missile-crisis",
@@ -7725,7 +7746,8 @@
     "answer": {
       "amount": 1962,
       "unit": "CE",
-      "label": "1962 CE"
+      "label": "1962AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -7750,7 +7772,8 @@
     "fromCandidate": "cand2-cuban-missile-crisis",
     "fromAcceptedId": "event-cand2-cuban-missile-crisis",
     "fromEventsId": "evt-cuban-missile-crisis",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-d-day-normandy-landings",
@@ -7759,7 +7782,8 @@
     "answer": {
       "amount": 1944,
       "unit": "CE",
-      "label": "1944 CE"
+      "label": "1944AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -7784,7 +7808,8 @@
     "fromCandidate": "cand2-d-day",
     "fromAcceptedId": "event-cand2-d-day",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-darwin-publishes-on-the-origin-of-species",
@@ -7793,7 +7818,7 @@
     "answer": {
       "year": 1859,
       "era": "CE",
-      "label": "1859 CE",
+      "label": "1859AD",
       "unit": "CE",
       "amount": 1859
     },
@@ -7820,7 +7845,8 @@
     "fromCandidate": "evt-cand3-darwin-origin",
     "fromAcceptedId": "prompt-cand3-darwin-origin",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-dna-s-double-helix-is-revealed",
@@ -7829,7 +7855,8 @@
     "answer": {
       "amount": 1953,
       "unit": "CE",
-      "label": "1953 CE"
+      "label": "1953AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -7854,7 +7881,8 @@
     "fromCandidate": "cand-dna-structure",
     "fromAcceptedId": "prompt-cand-dna-structure",
     "fromEventsId": "evt-dna-structure",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-earth-accretes-as-a-planet",
@@ -7888,7 +7916,8 @@
     "fromCandidate": "cand-earth-forms",
     "fromAcceptedId": "prompt-cand-earth-forms",
     "fromEventsId": "evt-earth-forms",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 10000000
   },
   {
     "id": "prod-einstein-publishes-special-relativity",
@@ -7897,7 +7926,7 @@
     "answer": {
       "year": 1905,
       "era": "CE",
-      "label": "1905 CE",
+      "label": "1905AD",
       "unit": "CE",
       "amount": 1905
     },
@@ -7924,7 +7953,8 @@
     "fromCandidate": "evt-cand3-einstein-relativity",
     "fromAcceptedId": "prompt-cand3-einstein-relativity",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-electric-power-enters-daily-life",
@@ -7933,7 +7963,8 @@
     "answer": {
       "amount": 1880,
       "unit": "CE",
-      "label": "~1880 CE"
+      "label": "~1880AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -7958,7 +7989,8 @@
     "fromCandidate": "cand-electric-power",
     "fromAcceptedId": "prompt-cand-electric-power",
     "fromEventsId": "evt-electric-power",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 10
   },
   {
     "id": "prod-emancipation-proclamation",
@@ -7967,7 +7999,8 @@
     "answer": {
       "amount": 1863,
       "unit": "CE",
-      "label": "1863 CE"
+      "label": "1863AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -7992,7 +8025,8 @@
     "fromCandidate": "cand2-emancipation-proclamation",
     "fromAcceptedId": "event-cand2-emancipation-proclamation",
     "fromEventsId": "evt-emancipation-proclamation",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-end-of-world-war-ii-un-order",
@@ -8001,7 +8035,8 @@
     "answer": {
       "amount": 1945,
       "unit": "CE",
-      "label": "1945 CE"
+      "label": "1945AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8026,7 +8061,8 @@
     "fromCandidate": "cand-ww2-end-un",
     "fromAcceptedId": "prompt-cand-ww2-end-un",
     "fromEventsId": "evt-ww2-end-un",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-end-cretaceous-extinction-non-avian-dinosaurs-die",
@@ -8060,7 +8096,8 @@
     "fromCandidate": "cand-kpg-extinction",
     "fromAcceptedId": "event-cand-kpg-extinction",
     "fromEventsId": "chicxulub-impact",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000000
   },
   {
     "id": "prod-enlightenment-ideas-challenge-old-authority",
@@ -8069,7 +8106,8 @@
     "answer": {
       "amount": 1750,
       "unit": "CE",
-      "label": "~1750 CE"
+      "label": "~1750AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8094,7 +8132,8 @@
     "fromCandidate": "cand-enlightenment",
     "fromAcceptedId": "prompt-cand-enlightenment",
     "fromEventsId": "evt-enlightenment",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 10
   },
   {
     "id": "prod-fall-of-the-berlin-wall",
@@ -8103,7 +8142,8 @@
     "answer": {
       "amount": 1989,
       "unit": "CE",
-      "label": "1989 CE"
+      "label": "1989AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8128,7 +8168,8 @@
     "fromCandidate": "cand-berlin-wall-fall",
     "fromAcceptedId": "prompt-cand-berlin-wall-fall",
     "fromEventsId": "berlin-wall-fall",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-first-circumnavigation-of-earth",
@@ -8137,7 +8178,8 @@
     "answer": {
       "amount": 1522,
       "unit": "CE",
-      "label": "1522 CE"
+      "label": "1522AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8162,7 +8204,8 @@
     "fromCandidate": "evt-magellan-circumnavigation",
     "fromAcceptedId": "prompt-cand2-magellan-circumnavigation",
     "fromEventsId": "evt-magellan-circumnavigation",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-fleming-notices-penicillin",
@@ -8171,7 +8214,7 @@
     "answer": {
       "year": 1928,
       "era": "CE",
-      "label": "1928 CE",
+      "label": "1928AD",
       "unit": "CE",
       "amount": 1928
     },
@@ -8198,7 +8241,8 @@
     "fromCandidate": "evt-cand3-penicillin-fleming",
     "fromAcceptedId": "prompt-cand3-penicillin-fleming",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-french-revolution",
@@ -8207,7 +8251,8 @@
     "answer": {
       "amount": 1789,
       "unit": "CE",
-      "label": "1789 CE"
+      "label": "1789AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8232,7 +8277,8 @@
     "fromCandidate": "cand-french-revolution",
     "fromAcceptedId": "prompt-cand-french-revolution",
     "fromEventsId": "evt-french-revolution",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-galileo-turns-a-telescope-on-the-sky",
@@ -8241,7 +8287,7 @@
     "answer": {
       "year": 1609,
       "era": "CE",
-      "label": "1609 CE",
+      "label": "1609AD",
       "unit": "CE",
       "amount": 1609
     },
@@ -8268,7 +8314,8 @@
     "fromCandidate": "evt-cand3-galileo-telescope",
     "fromAcceptedId": "prompt-cand3-galileo-telescope",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-germ-theory-remakes-medicine",
@@ -8277,7 +8324,8 @@
     "answer": {
       "amount": 1860,
       "unit": "CE",
-      "label": "~1860"
+      "label": "~1860AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8302,7 +8350,8 @@
     "fromCandidate": "cand-germ-theory",
     "fromAcceptedId": "prompt-cand-germ-theory",
     "fromEventsId": "evt-germ-theory",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 10
   },
   {
     "id": "prod-great-depression-begins",
@@ -8311,7 +8360,8 @@
     "answer": {
       "amount": 1929,
       "unit": "CE",
-      "label": "1929 CE"
+      "label": "1929AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8336,7 +8386,8 @@
     "fromCandidate": "cand2-great-depression",
     "fromAcceptedId": "event-cand2-great-depression",
     "fromEventsId": "evt-great-depression",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-inca-empire-unifies-the-andes",
@@ -8345,7 +8396,8 @@
     "answer": {
       "amount": 1438,
       "unit": "CE",
-      "label": "~1438 CE"
+      "label": "~1438AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8370,7 +8422,8 @@
     "fromCandidate": "cand-inca-empire",
     "fromAcceptedId": "prompt-cand-inca-empire",
     "fromEventsId": "evt-inca-empire",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-india-wins-independence-and-partition",
@@ -8379,7 +8432,8 @@
     "answer": {
       "amount": 1947,
       "unit": "CE",
-      "label": "1947 CE"
+      "label": "1947AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8404,7 +8458,8 @@
     "fromCandidate": "cand-india-independence",
     "fromAcceptedId": "prompt-cand-india-independence",
     "fromEventsId": "evt-india-independence",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-industrial-revolution-begins",
@@ -8413,7 +8468,8 @@
     "answer": {
       "amount": 1760,
       "unit": "CE",
-      "label": "~1760"
+      "label": "~1760AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8438,7 +8494,8 @@
     "fromCandidate": "cand-industrial-revolution",
     "fromAcceptedId": "prompt-cand-industrial-revolution",
     "fromEventsId": "evt-industrial-revolution",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 10
   },
   {
     "id": "prod-internet-protocols-connect-computers-worldwide",
@@ -8447,7 +8504,8 @@
     "answer": {
       "amount": 1983,
       "unit": "CE",
-      "label": "~1983 CE"
+      "label": "~1983AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8472,7 +8530,8 @@
     "fromCandidate": "cand-internet",
     "fromAcceptedId": "prompt-cand-internet",
     "fromEventsId": "evt-internet",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-iron-smelting-becomes-widespread",
@@ -8481,7 +8540,8 @@
     "answer": {
       "amount": 1200,
       "unit": "BCE",
-      "label": "~1200 BC"
+      "label": "~1200BC",
+      "era": "BCE"
     },
     "era": "ancient_late",
     "difficulty": "easy",
@@ -8506,7 +8566,8 @@
     "fromCandidate": "cand-iron-smelting",
     "fromAcceptedId": "prompt-cand-iron-smelting",
     "fromEventsId": "evt-iron-smelting",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 10
   },
   {
     "id": "prod-john-f-kennedy-assassinated",
@@ -8515,7 +8576,7 @@
     "answer": {
       "year": 1963,
       "era": "CE",
-      "label": "1963 CE",
+      "label": "1963AD",
       "unit": "CE",
       "amount": 1963
     },
@@ -8542,7 +8603,8 @@
     "fromCandidate": "evt-cand3-jfk-assassinated",
     "fromAcceptedId": "prompt-cand3-jfk-assassinated",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-julius-caesar-is-assassinated",
@@ -8551,7 +8613,7 @@
     "answer": {
       "year": 44,
       "era": "BCE",
-      "label": "44 BC",
+      "label": "44BC",
       "unit": "BCE",
       "amount": 44
     },
@@ -8578,7 +8640,8 @@
     "fromCandidate": "evt-cand3-julius-caesar-assassinated",
     "fromAcceptedId": "prompt-cand3-julius-caesar-assassinated",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-korean-war-begins",
@@ -8587,7 +8650,8 @@
     "answer": {
       "amount": 1950,
       "unit": "CE",
-      "label": "1950 CE"
+      "label": "1950AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8612,7 +8676,8 @@
     "fromCandidate": "cand2-korean-war",
     "fromAcceptedId": "event-cand2-korean-war",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-life-of-jesus-beginning-of-christianity",
@@ -8621,7 +8686,8 @@
     "answer": {
       "amount": 4,
       "unit": "BCE",
-      "label": "~4 BC"
+      "label": "~4BC",
+      "era": "BCE"
     },
     "era": "postclassical_early",
     "difficulty": "easy",
@@ -8646,7 +8712,8 @@
     "fromCandidate": "cand-jesus-christianity",
     "fromAcceptedId": "prompt-cand-jesus-christianity",
     "fromEventsId": "evt-jesus-christianity",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-louisiana-purchase",
@@ -8655,7 +8722,7 @@
     "answer": {
       "year": 1803,
       "era": "CE",
-      "label": "1803 CE",
+      "label": "1803AD",
       "unit": "CE",
       "amount": 1803
     },
@@ -8682,7 +8749,8 @@
     "fromCandidate": "evt-cand3-louisiana-purchase",
     "fromAcceptedId": "prompt-cand3-louisiana-purchase",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-movable-type-printing-in-europe-gutenberg",
@@ -8691,7 +8759,8 @@
     "answer": {
       "amount": 1455,
       "unit": "CE",
-      "label": "~1450"
+      "label": "~1450AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8716,7 +8785,8 @@
     "fromCandidate": "cand-printing-press",
     "fromAcceptedId": "prompt-cand-printing-press",
     "fromEventsId": "evt-printing-press",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-napoleon-crowns-himself-emperor",
@@ -8725,7 +8795,7 @@
     "answer": {
       "year": 1804,
       "era": "CE",
-      "label": "1804 CE",
+      "label": "1804AD",
       "unit": "CE",
       "amount": 1804
     },
@@ -8752,7 +8822,8 @@
     "fromCandidate": "evt-cand3-napoleon-emperor",
     "fromAcceptedId": "prompt-cand3-napoleon-emperor",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-nazis-seize-power-in-germany",
@@ -8761,7 +8832,8 @@
     "answer": {
       "amount": 1933,
       "unit": "CE",
-      "label": "1933 CE"
+      "label": "1933AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8786,7 +8858,8 @@
     "fromCandidate": "evt-nazis-seize-power",
     "fromAcceptedId": "prompt-cand2-nazis-seize-power",
     "fromEventsId": "evt-nazis-seize-power",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-newton-publishes-the-principia",
@@ -8795,7 +8868,8 @@
     "answer": {
       "amount": 1687,
       "unit": "CE",
-      "label": "1687 CE"
+      "label": "1687AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8820,7 +8894,8 @@
     "fromCandidate": "evt-newton-principia",
     "fromAcceptedId": "prompt-cand2-newton-principia",
     "fromEventsId": "evt-newton-principia",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-nixon-resigns-after-watergate",
@@ -8829,7 +8904,7 @@
     "answer": {
       "year": 1974,
       "era": "CE",
-      "label": "1974 CE",
+      "label": "1974AD",
       "unit": "CE",
       "amount": 1974
     },
@@ -8856,7 +8931,8 @@
     "fromCandidate": "evt-cand3-watergate",
     "fromAcceptedId": "prompt-cand3-watergate",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-nuclear-weapons-usher-in-the-atomic-age",
@@ -8865,7 +8941,8 @@
     "answer": {
       "amount": 1945,
       "unit": "CE",
-      "label": "1945 CE"
+      "label": "1945AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8890,7 +8967,8 @@
     "fromCandidate": "cand-nuclear-age",
     "fromAcceptedId": "event-cand-nuclear-age",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-nuremberg-trials-begin",
@@ -8899,7 +8977,8 @@
     "answer": {
       "amount": 1945,
       "unit": "CE",
-      "label": "1945 CE"
+      "label": "1945AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8924,7 +9003,8 @@
     "fromCandidate": "evt-nuremberg-trials",
     "fromAcceptedId": "prompt-cand2-nuremberg-trials",
     "fromEventsId": "evt-nuremberg-trials",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-panama-canal-opens",
@@ -8933,7 +9013,8 @@
     "answer": {
       "amount": 1914,
       "unit": "CE",
-      "label": "1914 CE"
+      "label": "1914AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8958,7 +9039,8 @@
     "fromCandidate": "evt-panama-canal",
     "fromAcceptedId": "prompt-cand2-panama-canal",
     "fromEventsId": "evt-panama-canal",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-people-s-republic-of-china-is-founded",
@@ -8967,7 +9049,8 @@
     "answer": {
       "amount": 1949,
       "unit": "CE",
-      "label": "1949 CE"
+      "label": "1949AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -8992,7 +9075,8 @@
     "fromCandidate": "cand-prc-1949",
     "fromAcceptedId": "prompt-cand-prc-1949",
     "fromEventsId": "evt-prc-1949",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-postwar-decolonization-wave",
@@ -9001,7 +9085,8 @@
     "answer": {
       "amount": 1960,
       "unit": "CE",
-      "label": "~1947–1975"
+      "label": "~1947–1975AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -9026,7 +9111,8 @@
     "fromCandidate": "cand-decolonization",
     "fromAcceptedId": "prompt-cand-decolonization",
     "fromEventsId": "evt-decolonization",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 10
   },
   {
     "id": "prod-powered-airplane-flight-begins",
@@ -9035,7 +9121,8 @@
     "answer": {
       "amount": 1903,
       "unit": "CE",
-      "label": "1903 CE"
+      "label": "1903AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -9060,7 +9147,8 @@
     "fromCandidate": "cand-powered-flight",
     "fromAcceptedId": "prompt-cand-powered-flight",
     "fromEventsId": "evt-powered-flight",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-practical-steam-power-takes-off",
@@ -9069,7 +9157,8 @@
     "answer": {
       "amount": 1775,
       "unit": "CE",
-      "label": "~1775 CE"
+      "label": "~1775AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -9094,7 +9183,8 @@
     "fromCandidate": "cand-steam-engine",
     "fromAcceptedId": "prompt-cand-steam-engine",
     "fromEventsId": "evt-steam-engine",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-protestant-reformation",
@@ -9103,7 +9193,8 @@
     "answer": {
       "amount": 1517,
       "unit": "CE",
-      "label": "1517 CE"
+      "label": "1517AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -9124,7 +9215,8 @@
     "fromCandidate": "cand-protestant-reformation",
     "fromAcceptedId": "prompt-cand-protestant-reformation",
     "fromEventsId": "evt-protestant-reformation",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-qin-unifies-china",
@@ -9133,7 +9225,8 @@
     "answer": {
       "amount": 221,
       "unit": "BCE",
-      "label": "221 BC"
+      "label": "221BC",
+      "era": "BCE"
     },
     "era": "ancient_late",
     "difficulty": "easy",
@@ -9158,7 +9251,8 @@
     "fromCandidate": "cand-qin-unify-china",
     "fromAcceptedId": "prompt-cand-qin-unify-china",
     "fromEventsId": "evt-qin-unify-china",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-rise-of-islam-hijra-early-community",
@@ -9167,7 +9261,8 @@
     "answer": {
       "amount": 622,
       "unit": "CE",
-      "label": "622 CE"
+      "label": "622AD",
+      "era": "CE"
     },
     "era": "postclassical_early",
     "difficulty": "easy",
@@ -9192,7 +9287,8 @@
     "fromCandidate": "cand-islam-begins",
     "fromAcceptedId": "prompt-cand-islam-begins",
     "fromEventsId": "evt-islam-begins",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-roman-empire-under-augustus",
@@ -9201,7 +9297,8 @@
     "answer": {
       "amount": 27,
       "unit": "BCE",
-      "label": "27 BC"
+      "label": "27BC",
+      "era": "BCE"
     },
     "era": "ancient_late",
     "difficulty": "easy",
@@ -9226,7 +9323,8 @@
     "fromCandidate": "cand-roman-empire-peak-or-augustus",
     "fromAcceptedId": "prompt-cand-roman-empire-peak-or-augustus",
     "fromEventsId": "evt-roman-empire-peak-or-augustus",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-rome-destroys-carthage",
@@ -9235,7 +9333,8 @@
     "answer": {
       "amount": 146,
       "unit": "BCE",
-      "label": "146 BC"
+      "label": "146BC",
+      "era": "BCE"
     },
     "era": "ancient_late",
     "difficulty": "easy",
@@ -9260,7 +9359,8 @@
     "fromCandidate": "evt-punic-wars-end",
     "fromAcceptedId": "prompt-cand2-punic-wars-end",
     "fromEventsId": "evt-punic-wars-end",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-russian-revolution-soviet-power",
@@ -9269,7 +9369,8 @@
     "answer": {
       "amount": 1917,
       "unit": "CE",
-      "label": "1917 CE"
+      "label": "1917AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -9294,7 +9395,8 @@
     "fromCandidate": "cand-russian-revolution",
     "fromAcceptedId": "prompt-cand-russian-revolution",
     "fromEventsId": "evt-russian-revolution",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-salk-polio-vaccine-succeeds",
@@ -9303,7 +9405,8 @@
     "answer": {
       "amount": 1955,
       "unit": "CE",
-      "label": "1955 CE"
+      "label": "1955AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -9328,7 +9431,8 @@
     "fromCandidate": "evt-polio-vaccine",
     "fromAcceptedId": "prompt-cand2-polio-vaccine",
     "fromEventsId": "evt-polio-vaccine",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-scientific-revolution-copernicus-newton-arc",
@@ -9337,7 +9441,8 @@
     "answer": {
       "amount": 1687,
       "unit": "CE",
-      "label": "~1543–1687 CE"
+      "label": "~1543–1687AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -9362,7 +9467,8 @@
     "fromCandidate": "cand-scientific-revolution",
     "fromAcceptedId": "prompt-cand-scientific-revolution",
     "fromEventsId": "evt-scientific-revolution",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-smallpox-declared-eradicated",
@@ -9371,7 +9477,7 @@
     "answer": {
       "year": 1980,
       "era": "CE",
-      "label": "1980 CE",
+      "label": "1980AD",
       "unit": "CE",
       "amount": 1980
     },
@@ -9398,7 +9504,8 @@
     "fromCandidate": "evt-cand3-smallpox-eradicated",
     "fromAcceptedId": "prompt-cand3-smallpox-eradicated",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-soviet-union-dissolves",
@@ -9407,7 +9514,8 @@
     "answer": {
       "amount": 1991,
       "unit": "CE",
-      "label": "1991 CE"
+      "label": "1991AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -9432,7 +9540,8 @@
     "fromCandidate": "cand2-fall-of-ussr",
     "fromAcceptedId": "event-cand2-fall-of-ussr",
     "fromEventsId": "evt-fall-of-ussr",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-sputnik-opens-the-space-age",
@@ -9441,7 +9550,8 @@
     "answer": {
       "amount": 1957,
       "unit": "CE",
-      "label": "1957 CE"
+      "label": "1957AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -9466,7 +9576,8 @@
     "fromCandidate": "cand-sputnik",
     "fromAcceptedId": "prompt-cand-sputnik",
     "fromEventsId": "evt-sputnik",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-state-of-israel-declared",
@@ -9475,7 +9586,8 @@
     "answer": {
       "amount": 1948,
       "unit": "CE",
-      "label": "1948 CE"
+      "label": "1948AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -9496,7 +9608,8 @@
     "fromCandidate": "cand2-israel-independence",
     "fromAcceptedId": "event-cand2-israel-independence",
     "fromEventsId": "evt-israel-independence",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-storming-of-the-bastille",
@@ -9505,7 +9618,7 @@
     "answer": {
       "year": 1789,
       "era": "CE",
-      "label": "1789 CE",
+      "label": "1789AD",
       "unit": "CE",
       "amount": 1789
     },
@@ -9532,7 +9645,8 @@
     "fromCandidate": "evt-cand3-french-revolution-bastille",
     "fromAcceptedId": "prompt-cand3-french-revolution-bastille",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-suez-canal-opens",
@@ -9541,7 +9655,8 @@
     "answer": {
       "amount": 1869,
       "unit": "CE",
-      "label": "1869 CE"
+      "label": "1869AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -9566,7 +9681,8 @@
     "fromCandidate": "evt-suez-canal-opens",
     "fromAcceptedId": "prompt-cand2-suez-canal-opens",
     "fromEventsId": "evt-suez-canal-opens",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-the-wheel-is-invented-for-transport",
@@ -9575,7 +9691,7 @@
     "answer": {
       "amount": 5.5,
       "unit": "kya",
-      "label": "~3500 BC"
+      "label": "~3500BC"
     },
     "era": "ancient_early",
     "difficulty": "easy",
@@ -9600,7 +9716,8 @@
     "fromCandidate": "cand-wheel",
     "fromAcceptedId": "prompt-cand-wheel",
     "fromEventsId": "evt-wheel",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 100
   },
   {
     "id": "prod-thirteenth-amendment-abolishes-slavery",
@@ -9609,7 +9726,8 @@
     "answer": {
       "amount": 1865,
       "unit": "CE",
-      "label": "1865 CE"
+      "label": "1865AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -9630,7 +9748,8 @@
     "fromCandidate": "cand2-abolition-slavery-us",
     "fromAcceptedId": "event-cand2-abolition-slavery-us",
     "fromEventsId": "evt-abolition-slavery-us",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-us-civil-rights-act-passes",
@@ -9639,7 +9758,8 @@
     "answer": {
       "amount": 1964,
       "unit": "CE",
-      "label": "1964 CE"
+      "label": "1964AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -9664,7 +9784,8 @@
     "fromCandidate": "cand2-civil-rights-act",
     "fromAcceptedId": "event-cand2-civil-rights-act",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-vasco-da-gama-reaches-india",
@@ -9673,7 +9794,8 @@
     "answer": {
       "amount": 1498,
       "unit": "CE",
-      "label": "1498 CE"
+      "label": "1498AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -9694,7 +9816,8 @@
     "fromCandidate": "evt-vasco-da-gama",
     "fromAcceptedId": "prompt-cand2-vasco-da-gama",
     "fromEventsId": "evt-vasco-da-gama",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-world-war-i-begins",
@@ -9703,7 +9826,8 @@
     "answer": {
       "amount": 1914,
       "unit": "CE",
-      "label": "1914 CE"
+      "label": "1914AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "easy",
@@ -9728,7 +9852,8 @@
     "fromCandidate": "cand-ww1",
     "fromAcceptedId": "prompt-cand-ww1",
     "fromEventsId": "evt-ww1",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-wright-brothers-first-powered-flight",
@@ -9737,7 +9862,7 @@
     "answer": {
       "year": 1903,
       "era": "CE",
-      "label": "1903 CE",
+      "label": "1903AD",
       "unit": "CE",
       "amount": 1903
     },
@@ -9764,7 +9889,8 @@
     "fromCandidate": "evt-cand3-wright-flight",
     "fromAcceptedId": "prompt-cand3-wright-flight",
     "fromEventsId": "wright-first-flight",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-writing-is-invented",
@@ -9773,7 +9899,8 @@
     "answer": {
       "amount": 3200,
       "unit": "BCE",
-      "label": "~3200 BC"
+      "label": "~3200BC",
+      "era": "BCE"
     },
     "era": "ancient_early",
     "difficulty": "easy",
@@ -9798,7 +9925,8 @@
     "fromCandidate": "cand-writing",
     "fromAcceptedId": "prompt-cand-writing",
     "fromEventsId": "evt-writing",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 100
   },
   {
     "id": "prod-achaemenid-persian-empire",
@@ -9807,7 +9935,8 @@
     "answer": {
       "amount": 550,
       "unit": "BCE",
-      "label": "~550 BC"
+      "label": "~550BC",
+      "era": "BCE"
     },
     "era": "ancient_late",
     "difficulty": "medium",
@@ -9832,7 +9961,8 @@
     "fromCandidate": "cand-persian-empire",
     "fromAcceptedId": "prompt-cand-persian-empire",
     "fromEventsId": "evt-persian-empire",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 10
   },
   {
     "id": "prod-apartheid-ends-in-south-africa",
@@ -9841,7 +9971,8 @@
     "answer": {
       "amount": 1994,
       "unit": "CE",
-      "label": "1994 CE"
+      "label": "1994AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "medium",
@@ -9862,7 +9993,8 @@
     "fromCandidate": "cand-apartheid-ends",
     "fromAcceptedId": "event-cand-apartheid-ends",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-bell-demonstrates-the-telephone",
@@ -9871,7 +10003,7 @@
     "answer": {
       "year": 1876,
       "era": "CE",
-      "label": "1876 CE",
+      "label": "1876AD",
       "unit": "CE",
       "amount": 1876
     },
@@ -9898,7 +10030,8 @@
     "fromCandidate": "evt-cand3-telephone-bell",
     "fromAcceptedId": "prompt-cand3-telephone-bell",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-black-death-pandemic",
@@ -9907,7 +10040,8 @@
     "answer": {
       "amount": 1347,
       "unit": "CE",
-      "label": "1347–1351 CE"
+      "label": "1347–1351AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "medium",
@@ -9932,7 +10066,8 @@
     "fromCandidate": "cand-black-death",
     "fromAcceptedId": "prompt-cand-black-death",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-bolsheviks-seize-power-in-russia",
@@ -9941,7 +10076,7 @@
     "answer": {
       "year": 1917,
       "era": "CE",
-      "label": "1917 CE",
+      "label": "1917AD",
       "unit": "CE",
       "amount": 1917
     },
@@ -9968,16 +10103,18 @@
     "fromCandidate": "evt-cand3-russian-revolution-1917",
     "fromAcceptedId": "prompt-cand3-russian-revolution-1917",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-bronze-age-metallurgy-spreads",
     "event": "Date the spread of bronze metallurgy, which raised the power of early states.",
     "hint": "",
     "answer": {
-      "amount": 5,
-      "unit": "kya",
-      "label": "~3000 BC"
+      "amount": 3000,
+      "unit": "BCE",
+      "label": "~3000BC",
+      "era": "BCE"
     },
     "era": "ancient_early",
     "difficulty": "medium",
@@ -10002,7 +10139,8 @@
     "fromCandidate": "cand-bronze-metallurgy",
     "fromAcceptedId": "prompt-cand-bronze-metallurgy",
     "fromEventsId": "evt-bronze-metallurgy",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 100
   },
   {
     "id": "prod-charlemagne-crowned-emperor",
@@ -10011,7 +10149,8 @@
     "answer": {
       "amount": 800,
       "unit": "CE",
-      "label": "800 CE"
+      "label": "800AD",
+      "era": "CE"
     },
     "era": "postclassical_early",
     "difficulty": "medium",
@@ -10036,7 +10175,8 @@
     "fromCandidate": "cand-charlemagne",
     "fromAcceptedId": "prompt-cand-charlemagne",
     "fromEventsId": "charlemagne-crowned",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-collapse-of-the-western-roman-empire",
@@ -10045,7 +10185,8 @@
     "answer": {
       "amount": 476,
       "unit": "CE",
-      "label": "476 CE"
+      "label": "476AD",
+      "era": "CE"
     },
     "era": "postclassical_early",
     "difficulty": "medium",
@@ -10070,7 +10211,8 @@
     "fromCandidate": "cand-fall-western-rome",
     "fromAcceptedId": "prompt-cand-fall-western-rome",
     "fromEventsId": "fall-western-rome",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-confucian-tradition-takes-shape",
@@ -10079,7 +10221,8 @@
     "answer": {
       "amount": 500,
       "unit": "BCE",
-      "label": "~500 BC"
+      "label": "~500BC",
+      "era": "BCE"
     },
     "era": "ancient_late",
     "difficulty": "medium",
@@ -10104,7 +10247,8 @@
     "fromCandidate": "cand-axial-confucius",
     "fromAcceptedId": "prompt-cand-axial-confucius",
     "fromEventsId": "evt-axial-confucius",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 10
   },
   {
     "id": "prod-constantine-and-christian-roman-power",
@@ -10113,7 +10257,8 @@
     "answer": {
       "amount": 313,
       "unit": "CE",
-      "label": "313 CE"
+      "label": "313AD",
+      "era": "CE"
     },
     "era": "postclassical_early",
     "difficulty": "medium",
@@ -10138,7 +10283,8 @@
     "fromCandidate": "cand-constantine-christian-empire",
     "fromAcceptedId": "prompt-cand-constantine-christian-empire",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-copernicus-publishes-heliocentrism",
@@ -10147,7 +10293,8 @@
     "answer": {
       "amount": 1543,
       "unit": "CE",
-      "label": "1543 CE"
+      "label": "1543AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "medium",
@@ -10172,7 +10319,8 @@
     "fromCandidate": "cand2-copernicus-heliocentrism",
     "fromAcceptedId": "event-cand2-copernicus-heliocentrism",
     "fromEventsId": "evt-copernicus-heliocentrism",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-darwin-publishes-evolution-by-natural-selection",
@@ -10181,7 +10329,8 @@
     "answer": {
       "amount": 1859,
       "unit": "CE",
-      "label": "1859 CE"
+      "label": "1859AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "medium",
@@ -10206,7 +10355,8 @@
     "fromCandidate": "cand-darwin-evolution",
     "fromAcceptedId": "prompt-cand-darwin-evolution",
     "fromEventsId": "evt-darwin-evolution",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-dogs-are-domesticated",
@@ -10240,7 +10390,8 @@
     "fromCandidate": "cand-dog-domestication",
     "fromAcceptedId": "prompt-cand-dog-domestication",
     "fromEventsId": "evt-dog-domestication",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000
   },
   {
     "id": "prod-egypt-unifies-as-one-kingdom",
@@ -10249,7 +10400,8 @@
     "answer": {
       "amount": 3100,
       "unit": "BCE",
-      "label": "~3100 BC"
+      "label": "~3100BC",
+      "era": "BCE"
     },
     "era": "ancient_early",
     "difficulty": "medium",
@@ -10274,7 +10426,8 @@
     "fromCandidate": "cand2-egyptian-unification",
     "fromAcceptedId": "event-cand2-egyptian-unification",
     "fromEventsId": "evt-egyptian-unification",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 100
   },
   {
     "id": "prod-first-crusade-captures-jerusalem",
@@ -10283,7 +10436,8 @@
     "answer": {
       "amount": 1099,
       "unit": "CE",
-      "label": "1099 CE"
+      "label": "1099AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "medium",
@@ -10308,7 +10462,8 @@
     "fromCandidate": "cand2-first-crusade",
     "fromAcceptedId": "event-cand2-first-crusade",
     "fromEventsId": "evt-first-crusade",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-genghis-khan-proclaimed",
@@ -10317,7 +10472,7 @@
     "answer": {
       "year": 1206,
       "era": "CE",
-      "label": "1206 CE",
+      "label": "1206AD",
       "unit": "CE",
       "amount": 1206
     },
@@ -10344,7 +10499,8 @@
     "fromCandidate": "evt-cand3-genghis-khan",
     "fromAcceptedId": "prompt-cand3-genghis-khan",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-german-empire-is-proclaimed",
@@ -10353,7 +10509,8 @@
     "answer": {
       "amount": 1871,
       "unit": "CE",
-      "label": "1871 CE"
+      "label": "1871AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "medium",
@@ -10374,7 +10531,8 @@
     "fromCandidate": "cand2-german-unification",
     "fromAcceptedId": "event-cand2-german-unification",
     "fromEventsId": "evt-german-unification",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-gunpowder-weapons-remake-warfare",
@@ -10383,7 +10541,8 @@
     "answer": {
       "amount": 1300,
       "unit": "CE",
-      "label": "~1300 CE"
+      "label": "~1300AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "medium",
@@ -10408,7 +10567,8 @@
     "fromCandidate": "cand-gunpowder-warfare",
     "fromAcceptedId": "prompt-cand-gunpowder-warfare",
     "fromEventsId": "evt-gunpowder-warfare",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 10
   },
   {
     "id": "prod-gutenberg-bible-printed",
@@ -10417,7 +10577,7 @@
     "answer": {
       "year": 1455,
       "era": "CE",
-      "label": "1455 CE",
+      "label": "1455AD",
       "unit": "CE",
       "amount": 1455
     },
@@ -10444,7 +10604,8 @@
     "fromCandidate": "evt-cand3-gutenberg-bible",
     "fromAcceptedId": "prompt-cand3-gutenberg-bible",
     "fromEventsId": "gutenberg-bible",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-haitian-revolution",
@@ -10453,7 +10614,8 @@
     "answer": {
       "amount": 1804,
       "unit": "CE",
-      "label": "1804 CE"
+      "label": "1804AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "medium",
@@ -10474,7 +10636,8 @@
     "fromCandidate": "cand-haitian-revolution",
     "fromAcceptedId": "event-cand-haitian-revolution",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-horses-are-domesticated",
@@ -10483,7 +10646,7 @@
     "answer": {
       "amount": 5.5,
       "unit": "kya",
-      "label": "~3500 BC"
+      "label": "~3500BC"
     },
     "era": "ancient_early",
     "difficulty": "medium",
@@ -10504,7 +10667,8 @@
     "fromCandidate": "cand-horse-domestication",
     "fromAcceptedId": "prompt-cand-horse-domestication",
     "fromEventsId": "evt-horse-domestication",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 100
   },
   {
     "id": "prod-jenner-pioneers-vaccination",
@@ -10513,7 +10677,8 @@
     "answer": {
       "amount": 1796,
       "unit": "CE",
-      "label": "1796 CE"
+      "label": "1796AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "medium",
@@ -10538,7 +10703,8 @@
     "fromCandidate": "cand2-jenner-vaccination",
     "fromAcceptedId": "event-cand2-jenner-vaccination",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-justinian-s-law-code-compiled",
@@ -10547,7 +10713,7 @@
     "answer": {
       "year": 534,
       "era": "CE",
-      "label": "534 CE",
+      "label": "534AD",
       "unit": "CE",
       "amount": 534
     },
@@ -10574,7 +10740,8 @@
     "fromCandidate": "evt-cand3-justinian-code",
     "fromAcceptedId": "prompt-cand3-justinian-code",
     "fromEventsId": "evt-justinian-code",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-luther-posts-the-ninety-five-theses",
@@ -10583,7 +10750,7 @@
     "answer": {
       "year": 1517,
       "era": "CE",
-      "label": "1517 CE",
+      "label": "1517AD",
       "unit": "CE",
       "amount": 1517
     },
@@ -10610,7 +10777,8 @@
     "fromCandidate": "evt-cand3-luther-95-theses",
     "fromAcceptedId": "prompt-cand3-luther-95-theses",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-magna-carta-reissued-under-henry-iii",
@@ -10619,7 +10787,7 @@
     "answer": {
       "year": 1225,
       "era": "CE",
-      "label": "1225 CE",
+      "label": "1225AD",
       "unit": "CE",
       "amount": 1225
     },
@@ -10646,7 +10814,8 @@
     "fromCandidate": "evt-cand3-magna-carta-reissue",
     "fromAcceptedId": "prompt-cand3-magna-carta-reissue",
     "fromEventsId": "magna-carta",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-mayflower-pilgrims-land-in-new-england",
@@ -10655,7 +10824,7 @@
     "answer": {
       "year": 1620,
       "era": "CE",
-      "label": "1620 CE",
+      "label": "1620AD",
       "unit": "CE",
       "amount": 1620
     },
@@ -10678,7 +10847,8 @@
     "fromCandidate": "evt-cand3-mayflower",
     "fromAcceptedId": "prompt-cand3-mayflower",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-mexica-aztec-power-peaks-in-central-mexico",
@@ -10687,7 +10857,8 @@
     "answer": {
       "amount": 1428,
       "unit": "CE",
-      "label": "~1428 CE"
+      "label": "~1428AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "medium",
@@ -10712,7 +10883,8 @@
     "fromCandidate": "cand-aztec-mexica",
     "fromAcceptedId": "prompt-cand-aztec-mexica",
     "fromEventsId": "evt-aztec-mexica",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-modern-humans-expand-out-of-africa",
@@ -10721,7 +10893,7 @@
     "answer": {
       "amount": 70,
       "unit": "kya",
-      "label": "~70kya"
+      "label": "~50–70 thousand years ago"
     },
     "era": "prehistory",
     "difficulty": "medium",
@@ -10746,7 +10918,8 @@
     "fromCandidate": "cand-out-of-africa",
     "fromAcceptedId": "prompt-cand-out-of-africa",
     "fromEventsId": "out-of-africa-migration",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000
   },
   {
     "id": "prod-mongol-empire-expansions",
@@ -10755,7 +10928,8 @@
     "answer": {
       "amount": 1206,
       "unit": "CE",
-      "label": "~1206–1279"
+      "label": "~1206–1279AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "medium",
@@ -10780,7 +10954,8 @@
     "fromCandidate": "cand-mongol-empire",
     "fromAcceptedId": "prompt-cand-mongol-empire",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-moon-forms-after-a-giant-impact",
@@ -10814,7 +10989,8 @@
     "fromCandidate": "cand-moon-forms",
     "fromAcceptedId": "prompt-cand-moon-forms",
     "fromEventsId": "evt-moon-forms",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 100000000
   },
   {
     "id": "prod-mount-tambora-erupts",
@@ -10823,7 +10999,8 @@
     "answer": {
       "amount": 1815,
       "unit": "CE",
-      "label": "1815 CE"
+      "label": "1815AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "medium",
@@ -10848,7 +11025,8 @@
     "fromCandidate": "cand2-tambora-eruption",
     "fromAcceptedId": "event-cand2-tambora-eruption",
     "fromEventsId": "evt-tambora-eruption",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-norman-conquest-of-england",
@@ -10857,7 +11035,8 @@
     "answer": {
       "amount": 1066,
       "unit": "CE",
-      "label": "1066 CE"
+      "label": "1066AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "medium",
@@ -10882,7 +11061,8 @@
     "fromCandidate": "cand-norman-conquest",
     "fromAcceptedId": "prompt-cand-norman-conquest",
     "fromEventsId": "evt-norman-conquest",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-ottomans-take-constantinople",
@@ -10891,7 +11071,8 @@
     "answer": {
       "amount": 1453,
       "unit": "CE",
-      "label": "1453 CE"
+      "label": "1453AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "medium",
@@ -10916,7 +11097,8 @@
     "fromCandidate": "cand-fall-constantinople",
     "fromAcceptedId": "prompt-cand-fall-constantinople",
     "fromEventsId": "fall-constantinople",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-paper-is-invented-in-china",
@@ -10925,7 +11107,8 @@
     "answer": {
       "amount": 100,
       "unit": "CE",
-      "label": "~100 CE"
+      "label": "~100AD",
+      "era": "CE"
     },
     "era": "postclassical_early",
     "difficulty": "medium",
@@ -10950,7 +11133,8 @@
     "fromCandidate": "cand-paper-china",
     "fromAcceptedId": "prompt-cand-paper-china",
     "fromEventsId": "evt-paper-china",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 10
   },
   {
     "id": "prod-vesuvius-buries-pompeii",
@@ -10959,7 +11143,7 @@
     "answer": {
       "year": 79,
       "era": "CE",
-      "label": "79 CE",
+      "label": "79AD",
       "unit": "CE",
       "amount": 79
     },
@@ -10986,7 +11170,8 @@
     "fromCandidate": "evt-cand3-pompeii",
     "fromAcceptedId": "prompt-cand3-pompeii",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-viking-age-raids-begin",
@@ -10995,7 +11180,8 @@
     "answer": {
       "amount": 793,
       "unit": "CE",
-      "label": "793 CE"
+      "label": "793AD",
+      "era": "CE"
     },
     "era": "postclassical_early",
     "difficulty": "medium",
@@ -11016,7 +11202,8 @@
     "fromCandidate": "evt-viking-age-begins",
     "fromAcceptedId": "prompt-cand2-viking-age-begins",
     "fromEventsId": "evt-viking-age-begins",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-younger-dryas-cold-snap",
@@ -11050,7 +11237,8 @@
     "fromCandidate": "cand2-younger-dryas",
     "fromAcceptedId": "event-cand2-younger-dryas",
     "fromEventsId": "evt-younger-dryas",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 100
   },
   {
     "id": "prod-agricultural-revolution-begins",
@@ -11059,7 +11247,8 @@
     "answer": {
       "amount": 10000,
       "unit": "BCE",
-      "label": "~10,000 BC"
+      "label": "~10,000BC",
+      "era": "BCE"
     },
     "era": "ancient_early",
     "difficulty": "hard",
@@ -11084,7 +11273,8 @@
     "fromCandidate": "cand-agriculture",
     "fromAcceptedId": "prompt-cand-agriculture",
     "fromEventsId": "evt-agriculture",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000
   },
   {
     "id": "prod-amniotic-egg-evolves",
@@ -11118,7 +11308,8 @@
     "fromCandidate": "cand-amniotic-egg",
     "fromAcceptedId": "event-cand-amniotic-egg",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000000
   },
   {
     "id": "prod-anatomically-modern-homo-sapiens-appear",
@@ -11152,7 +11343,8 @@
     "fromCandidate": "cand-homo-sapiens",
     "fromAcceptedId": "prompt-cand-homo-sapiens",
     "fromEventsId": "homo-sapiens-appear",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000
   },
   {
     "id": "prod-antarctic-ice-sheet-forms-1st-entry",
@@ -11161,7 +11353,7 @@
     "answer": {
       "amount": 34,
       "unit": "mya",
-      "label": "34 mya"
+      "label": "34mya"
     },
     "era": "prehistory",
     "difficulty": "hard",
@@ -11182,7 +11374,8 @@
     "fromCandidate": "evt-antarctic-ice-sheet",
     "fromAcceptedId": "prompt-cand2-antarctic-ice-sheet",
     "fromEventsId": "evt-antarctic-ice-sheet",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000000
   },
   {
     "id": "prod-antarctic-ice-sheet-forms-2nd-entry",
@@ -11191,7 +11384,7 @@
     "answer": {
       "amount": 34,
       "unit": "mya",
-      "label": "34 mya"
+      "label": "34mya"
     },
     "era": "prehistory",
     "difficulty": "hard",
@@ -11212,7 +11405,8 @@
     "fromCandidate": "evt-antarctic-ice-sheet",
     "fromAcceptedId": "prompt-cand2-antarctic-ice-sheet",
     "fromEventsId": "evt-antarctic-ice-sheet",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000000
   },
   {
     "id": "prod-battle-of-marathon",
@@ -11221,7 +11415,7 @@
     "answer": {
       "year": 490,
       "era": "BCE",
-      "label": "490 BC",
+      "label": "490BC",
       "unit": "BCE",
       "amount": 490
     },
@@ -11248,7 +11442,8 @@
     "fromCandidate": "evt-cand3-marathon",
     "fromAcceptedId": "prompt-cand3-marathon",
     "fromEventsId": "battle-of-marathon",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-battle-of-salamis",
@@ -11257,7 +11452,8 @@
     "answer": {
       "amount": 480,
       "unit": "BCE",
-      "label": "480 BC"
+      "label": "480BC",
+      "era": "BCE"
     },
     "era": "ancient_late",
     "difficulty": "hard",
@@ -11282,7 +11478,8 @@
     "fromCandidate": "cand2-battle-of-salamis",
     "fromAcceptedId": "event-cand2-battle-of-salamis",
     "fromEventsId": "evt-battle-of-salamis",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-battle-of-the-teutoburg-forest",
@@ -11291,7 +11488,8 @@
     "answer": {
       "amount": 9,
       "unit": "CE",
-      "label": "9 CE"
+      "label": "9AD",
+      "era": "CE"
     },
     "era": "postclassical_early",
     "difficulty": "hard",
@@ -11316,7 +11514,8 @@
     "fromCandidate": "cand2-teutoburg-forest",
     "fromAcceptedId": "event-cand2-teutoburg-forest",
     "fromEventsId": "evt-teutoburg-forest",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-black-death-reaches-europe",
@@ -11325,7 +11524,7 @@
     "answer": {
       "year": 1347,
       "era": "CE",
-      "label": "1347 CE",
+      "label": "1347AD",
       "unit": "CE",
       "amount": 1347
     },
@@ -11352,7 +11551,8 @@
     "fromCandidate": "evt-cand3-black-death",
     "fromAcceptedId": "prompt-cand3-black-death",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-buddhism-founded-buddha-s-teaching-career",
@@ -11361,7 +11561,8 @@
     "answer": {
       "amount": 500,
       "unit": "BCE",
-      "label": "~500 BC"
+      "label": "~500BC",
+      "era": "BCE"
     },
     "era": "ancient_late",
     "difficulty": "hard",
@@ -11386,7 +11587,8 @@
     "fromCandidate": "cand-axial-buddha",
     "fromAcceptedId": "prompt-cand-axial-buddha",
     "fromEventsId": "evt-axial-buddha",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 10
   },
   {
     "id": "prod-cambrian-explosion-of-animal-body-plans",
@@ -11420,7 +11622,8 @@
     "fromCandidate": "cand-cambrian-explosion",
     "fromAcceptedId": "prompt-cand-cambrian-explosion",
     "fromEventsId": "cambrian-explosion",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000000
   },
   {
     "id": "prod-end-permian-mass-extinction",
@@ -11454,7 +11657,8 @@
     "fromCandidate": "cand-end-permian",
     "fromAcceptedId": "prompt-cand-end-permian",
     "fromEventsId": "end-permian-extinction",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000000
   },
   {
     "id": "prod-end-triassic-mass-extinction",
@@ -11488,7 +11692,8 @@
     "fromCandidate": "cand2-end-triassic-extinction",
     "fromAcceptedId": "event-cand2-end-triassic-extinction",
     "fromEventsId": "evt-end-triassic-extinction",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000000
   },
   {
     "id": "prod-first-vertebrates-appear",
@@ -11522,7 +11727,8 @@
     "fromCandidate": "cand-vertebrates",
     "fromAcceptedId": "prompt-cand-vertebrates",
     "fromEventsId": "evt-vertebrates",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000000
   },
   {
     "id": "prod-great-oxidation-event",
@@ -11556,7 +11762,8 @@
     "fromCandidate": "cand-great-oxidation",
     "fromAcceptedId": "event-cand-great-oxidation",
     "fromEventsId": "great-oxidation-event",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 100000000
   },
   {
     "id": "prod-g-bekli-tepe-s-stone-circles-rise",
@@ -11565,7 +11772,7 @@
     "answer": {
       "amount": 11.5,
       "unit": "kya",
-      "label": "11.5 kya"
+      "label": "11.5kya"
     },
     "era": "prehistory",
     "difficulty": "hard",
@@ -11590,7 +11797,8 @@
     "fromCandidate": "evt-cand3-gobekli-tepe",
     "fromAcceptedId": "prompt-cand3-gobekli-tepe",
     "fromEventsId": "gobekli-tepe",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 100
   },
   {
     "id": "prod-haber-bosch-process-industrializes",
@@ -11599,7 +11807,8 @@
     "answer": {
       "amount": 1913,
       "unit": "CE",
-      "label": "~1913 CE"
+      "label": "~1913AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "hard",
@@ -11624,7 +11833,8 @@
     "fromCandidate": "cand2-haber-bosch",
     "fromAcceptedId": "event-cand2-haber-bosch",
     "fromEventsId": "evt-haber-bosch",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-humans-control-fire",
@@ -11658,7 +11868,8 @@
     "fromCandidate": "cand-control-of-fire",
     "fromAcceptedId": "prompt-cand-control-of-fire",
     "fromEventsId": "evt-control-of-fire",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000
   },
   {
     "id": "prod-humans-enter-the-americas",
@@ -11667,7 +11878,7 @@
     "answer": {
       "amount": 16,
       "unit": "kya",
-      "label": "16 kya"
+      "label": "16kya"
     },
     "era": "prehistory",
     "difficulty": "hard",
@@ -11692,7 +11903,8 @@
     "fromCandidate": "evt-peopling-americas",
     "fromAcceptedId": "prompt-cand2-peopling-americas",
     "fromEventsId": "evt-peopling-americas",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000
   },
   {
     "id": "prod-jericho-s-early-fortifications",
@@ -11701,7 +11913,7 @@
     "answer": {
       "amount": 10,
       "unit": "kya",
-      "label": "10 kya"
+      "label": "10kya"
     },
     "era": "prehistory",
     "difficulty": "hard",
@@ -11726,7 +11938,8 @@
     "fromCandidate": "evt-cand3-jericho-walls",
     "fromAcceptedId": "prompt-cand3-jericho-walls",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000
   },
   {
     "id": "prod-large-multicellular-life-ediacaran-biota",
@@ -11760,7 +11973,8 @@
     "fromCandidate": "cand-ediacaran-multicellular",
     "fromAcceptedId": "prompt-cand-ediacaran-multicellular",
     "fromEventsId": "ediacaran-biota",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000000
   },
   {
     "id": "prod-late-bronze-age-collapse",
@@ -11771,7 +11985,7 @@
       "unit": "BCE",
       "minAmount": 1150,
       "maxAmount": 1200,
-      "label": "~1200–1150 BC",
+      "label": "~1200–1150BC",
       "range": {
         "from": {
           "amount": 1150,
@@ -11781,7 +11995,8 @@
           "amount": 1200,
           "unit": "BCE"
         }
-      }
+      },
+      "era": "BCE"
     },
     "era": "ancient_late",
     "difficulty": "hard",
@@ -11802,7 +12017,8 @@
     "fromCandidate": "cand2-bronze-age-collapse",
     "fromAcceptedId": "event-cand2-bronze-age-collapse",
     "fromEventsId": "evt-bronze-age-collapse",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-magna-carta-is-sealed",
@@ -11811,7 +12027,7 @@
     "answer": {
       "year": 1215,
       "era": "CE",
-      "label": "1215 CE",
+      "label": "1215AD",
       "unit": "CE",
       "amount": 1215
     },
@@ -11838,7 +12054,8 @@
     "fromCandidate": "evt-cand3-magna-carta",
     "fromAcceptedId": "prompt-cand3-magna-carta",
     "fromEventsId": "magna-carta",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-mammals-originate",
@@ -11872,7 +12089,8 @@
     "fromCandidate": "cand-mammal-origins",
     "fromAcceptedId": "prompt-cand-mammal-origins",
     "fromEventsId": "evt-mammal-origins",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000000
   },
   {
     "id": "prod-oldowan-stone-tools-appear",
@@ -11881,7 +12099,7 @@
     "answer": {
       "amount": 2.6,
       "unit": "mya",
-      "label": "2.6 mya"
+      "label": "2.6mya"
     },
     "era": "prehistory",
     "difficulty": "hard",
@@ -11906,7 +12124,8 @@
     "fromCandidate": "evt-cand3-stone-tools-oldowan",
     "fromAcceptedId": "prompt-cand3-stone-tools-oldowan",
     "fromEventsId": "evt-stone-tools-oldowan",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 100000
   },
   {
     "id": "prod-olmec-civilization-rises",
@@ -11915,7 +12134,8 @@
     "answer": {
       "amount": 1200,
       "unit": "BCE",
-      "label": "~1200 BC"
+      "label": "~1200BC",
+      "era": "BCE"
     },
     "era": "ancient_late",
     "difficulty": "hard",
@@ -11940,7 +12160,8 @@
     "fromCandidate": "cand2-olmeca-rise",
     "fromAcceptedId": "event-cand2-olmeca-rise",
     "fromEventsId": "evt-olmeca-rise",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 10
   },
   {
     "id": "prod-origin-of-life-on-earth",
@@ -11974,7 +12195,8 @@
     "fromCandidate": "cand-origin-of-life",
     "fromAcceptedId": "prompt-cand-origin-of-life",
     "fromEventsId": "evt-origin-of-life",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 100000000
   },
   {
     "id": "prod-parthenon-is-completed",
@@ -11983,7 +12205,7 @@
     "answer": {
       "year": 432,
       "era": "BCE",
-      "label": "432 BC",
+      "label": "432BC",
       "unit": "BCE",
       "amount": 432
     },
@@ -12010,7 +12232,8 @@
     "fromCandidate": "evt-cand3-parthenon",
     "fromAcceptedId": "prompt-cand3-parthenon",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-photosynthesis-evolves",
@@ -12044,7 +12267,8 @@
     "fromCandidate": "cand-photosynthesis",
     "fromAcceptedId": "prompt-cand-photosynthesis",
     "fromEventsId": "evt-photosynthesis",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 100000000
   },
   {
     "id": "prod-potato-is-domesticated",
@@ -12053,7 +12277,8 @@
     "answer": {
       "amount": 5000,
       "unit": "BCE",
-      "label": "5000 BC"
+      "label": "5000BC",
+      "era": "BCE"
     },
     "era": "ancient_early",
     "difficulty": "hard",
@@ -12078,7 +12303,8 @@
     "fromCandidate": "evt-potato-andes",
     "fromAcceptedId": "prompt-cand2-potato-andes",
     "fromEventsId": "evt-potato-andes",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 100
   },
   {
     "id": "prod-primates-appear",
@@ -12112,7 +12338,8 @@
     "fromCandidate": "cand-primates",
     "fromAcceptedId": "prompt-cand-primates",
     "fromEventsId": "evt-primates",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000000
   },
   {
     "id": "prod-protective-ozone-layer-forms",
@@ -12142,7 +12369,8 @@
     "fromCandidate": "cand2-ozone-layer",
     "fromAcceptedId": "event-cand2-ozone-layer",
     "fromEventsId": "evt-ozone-layer",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000000
   },
   {
     "id": "prod-sasanian-empire-collapses",
@@ -12151,7 +12379,8 @@
     "answer": {
       "amount": 651,
       "unit": "CE",
-      "label": "651 CE"
+      "label": "651AD",
+      "era": "CE"
     },
     "era": "postclassical_early",
     "difficulty": "hard",
@@ -12172,7 +12401,8 @@
     "fromCandidate": "cand2-sassanian-fall",
     "fromAcceptedId": "event-cand2-sassanian-fall",
     "fromEventsId": "evt-sassanian-fall",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-silk-road-networks-link-eurasia",
@@ -12181,7 +12411,8 @@
     "answer": {
       "amount": 100,
       "unit": "BCE",
-      "label": "~100 BC"
+      "label": "~100BC",
+      "era": "BCE"
     },
     "era": "ancient_late",
     "difficulty": "hard",
@@ -12206,7 +12437,8 @@
     "fromCandidate": "cand-silk-roads",
     "fromAcceptedId": "prompt-cand-silk-roads",
     "fromEventsId": "evt-silk-roads",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 10
   },
   {
     "id": "prod-spanish-armada-fails",
@@ -12215,7 +12447,8 @@
     "answer": {
       "amount": 1588,
       "unit": "CE",
-      "label": "1588 CE"
+      "label": "1588AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "hard",
@@ -12240,7 +12473,8 @@
     "fromCandidate": "evt-spanish-armada",
     "fromAcceptedId": "prompt-cand2-spanish-armada",
     "fromEventsId": "evt-spanish-armada",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-tiktaalik-bridges-fish-and-tetrapods",
@@ -12249,7 +12483,7 @@
     "answer": {
       "amount": 375,
       "unit": "mya",
-      "label": "375 mya"
+      "label": "375mya"
     },
     "era": "prehistory",
     "difficulty": "hard",
@@ -12274,7 +12508,8 @@
     "fromCandidate": "evt-cand3-tiktaalik",
     "fromAcceptedId": "prompt-cand3-tiktaalik",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000000
   },
   {
     "id": "prod-traditional-founding-of-rome",
@@ -12283,7 +12518,7 @@
     "answer": {
       "year": 753,
       "era": "BCE",
-      "label": "753 BC",
+      "label": "753BC",
       "unit": "BCE",
       "amount": 753
     },
@@ -12310,7 +12545,8 @@
     "fromCandidate": "evt-cand3-rome-founding",
     "fromAcceptedId": "prompt-cand3-rome-founding",
     "fromEventsId": null,
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-treaty-of-versailles",
@@ -12319,7 +12555,8 @@
     "answer": {
       "amount": 1919,
       "unit": "CE",
-      "label": "1919 CE"
+      "label": "1919AD",
+      "era": "CE"
     },
     "era": "recent",
     "difficulty": "hard",
@@ -12344,7 +12581,8 @@
     "fromCandidate": "evt-treaty-of-versailles",
     "fromAcceptedId": "prompt-cand2-treaty-of-versailles",
     "fromEventsId": "evt-treaty-of-versailles",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1
   },
   {
     "id": "prod-vertebrates-move-onto-land-tetrapods",
@@ -12378,6 +12616,7 @@
     "fromCandidate": "cand-tetrapods",
     "fromAcceptedId": "prompt-cand-tetrapods",
     "fromEventsId": "evt-tetrapods",
-    "pool": "production"
+    "pool": "production",
+    "timelineResolutionYears": 1000000
   }
 ]

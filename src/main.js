@@ -52,6 +52,7 @@ import { applyEraTheme } from "./theme.js";
 import { renderReveal } from "./ui/answerReveal36.js";
 import { renderResults } from "./ui/results8.js";
 import { renderRound } from "./ui/playRound24.js";
+import { renderStartScreen } from "./ui/startScreen.js";
 
 const params = new URLSearchParams(location.search);
 
@@ -209,13 +210,67 @@ async function bootInner() {
     useAuthorDrafts ? readAuthorSchedule() : {}
   );
 
+  const skipStart =
+    forceRandom || (puzzleOverride != null && Number.isFinite(puzzleOverride));
+
+  if (!skipStart) {
+    showStart(eventsById, schedule);
+    return;
+  }
+
+  await beginPuzzle(eventsById, schedule, { random: forceRandom });
+}
+
+/**
+ * City landing: Today's Quest or Random game.
+ * @param {Map<string, object>} eventsById
+ * @param {Record<string, string[]>} schedule
+ */
+function showStart(eventsById, schedule) {
+  teardown();
+  document.body.classList.add("is-start");
+  document.documentElement.removeAttribute("data-era");
+  const presentYear = new Date().getFullYear();
+  setBackgroundForYearsAgo(0, presentYear);
+
+  view = renderStartScreen(app, {
+    onToday() {
+      document.body.classList.remove("is-start");
+      beginPuzzle(eventsById, schedule, { random: false }).catch((err) => {
+        console.error(err);
+        showMessage(
+          "Something went wrong loading today's puzzle.",
+          String(err.message || err)
+        );
+      });
+    },
+    onRandom() {
+      const seed = freshSeed();
+      const url = new URL(location.href);
+      url.searchParams.set("random", "1");
+      url.searchParams.set("seed", String(seed));
+      url.searchParams.delete("puzzle");
+      location.assign(url.pathname + url.search + url.hash);
+    },
+  });
+}
+
+/**
+ * Deal and enter today's or a random puzzle.
+ * @param {Map<string, object>} eventsById
+ * @param {Record<string, string[]>} schedule
+ * @param {{ random?: boolean }} [opts]
+ */
+async function beginPuzzle(eventsById, schedule, opts = {}) {
+  document.body.classList.remove("is-start");
+  const useRandom = Boolean(opts.random) || forceRandom;
+
   let puzzleNumber;
   let presentYear;
   /** @type {object[]} */
   let items;
 
-  // ?random=1 (including after ?reset=1) always deals; never fall through to ?puzzle=.
-  if (forceRandom) {
+  if (useRandom) {
     const seed = Number.isFinite(randomSeed) ? randomSeed >>> 0 : Date.now() >>> 0;
     const taste = readTaste();
     const tasteSummary = summarizeTaste([...eventsById.values()], taste);
@@ -249,8 +304,6 @@ async function bootInner() {
     if (!loaded.error) {
       items = loaded.items;
     } else {
-      // Hand-authored schedule ran out or a day is incomplete: deal a
-      // deterministic verified lineup so production still has a daily puzzle.
       const picked = pickRandomPuzzleItems(eventsById, {
         allowDraft: allowDraft || useAuthorDrafts,
         seed: hashString(`daily:${puzzleNumber}`),
@@ -272,7 +325,7 @@ async function bootInner() {
       currentRound: 0,
       guesses: [null, null, null, null, null],
       completed: false,
-      phase: "round", // round | reveal | results
+      phase: "round",
       itemIds: items.map((it) => it.id),
     };
     saveState(puzzleNumber, state);
@@ -283,7 +336,6 @@ async function bootInner() {
     if (resumed.length === 5) items = resumed;
   }
 
-  // Resume
   if (state.completed || state.currentRound >= 5) {
     await showResults(items, state, puzzleNumber, presentYear);
     return;

@@ -287,6 +287,121 @@ body {
   gap: 0.75rem;
 }
 
+/* Landing: brand lives in the start hero — hide the compact header. */
+body.is-start .site-header {
+  display: none;
+}
+
+#app:has(.screen-start) {
+  padding: 0.75rem 1.15rem calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  overflow: auto;
+}
+
+.screen-start {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 0 1.25rem;
+}
+
+.start-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.85rem;
+  max-width: 22rem;
+  width: 100%;
+  margin: 0 auto;
+  animation: start-rise 0.7s ease-out both;
+}
+
+@keyframes start-rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.start-brand {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(4.2rem, 14vh, 5.8rem);
+  letter-spacing: 0.06em;
+  line-height: 0.92;
+  margin: 0;
+  text-align: center;
+  -webkit-text-stroke: 0.7px currentColor;
+  text-shadow:
+    2px 0 0 currentColor,
+    -2px 0 0 currentColor,
+    0 1.5px 0 currentColor,
+    0 -1.5px 0 currentColor,
+    0 0 24px color-mix(in srgb, var(--bg) 55%, transparent);
+  animation: start-brand-in 0.85s ease-out both;
+}
+
+@keyframes start-brand-in {
+  from {
+    opacity: 0;
+    letter-spacing: 0.18em;
+  }
+  to {
+    opacity: 1;
+    letter-spacing: 0.06em;
+  }
+}
+
+.start-tag {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 4.2vh, 1.75rem);
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  text-shadow: 0 0 18px color-mix(in srgb, var(--bg) 70%, transparent);
+}
+
+.start-tag__line {
+  display: inline;
+}
+
+.start-pitch {
+  margin: 0.35rem 0 0.55rem;
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 3.2vh, 1.25rem);
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--ink);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--bg) 65%, transparent);
+}
+
+.start-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.35rem;
+  animation: start-rise 0.75s ease-out 0.12s both;
+}
+
+.start-cta,
+.start-random {
+  width: 100%;
+}
+
+.start-random {
+  background: color-mix(in srgb, var(--bg) 55%, var(--bg-accent) 45%);
+}
+
 .brand {
   font-family: var(--font-display);
   /* VT323 is single-weight — faux-bold via stroke + shadow */

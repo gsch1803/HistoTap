@@ -308,8 +308,8 @@
       "id": "prod-bronze-age-metallurgy-spreads",
       "event": "Bronze Age metallurgy spreads",
       "date": {
-        "amount": 5,
-        "unit": "kya",
+        "amount": 3000,
+        "unit": "BC",
         "label": "~3000BC"
       },
       "timelineResolutionYears": 100,
@@ -1219,7 +1219,7 @@
       "date": {
         "amount": 70,
         "unit": "kya",
-        "label": "~70kya"
+        "label": "~50–70 thousand years ago"
       },
       "timelineResolutionYears": 1000,
       "promptsFile": "data/NewProductionPoolPrompts.txt",
