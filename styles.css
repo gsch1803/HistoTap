@@ -1150,11 +1150,11 @@ body.is-start .site-header {
 .btn.start-cta {
   width: max-content;
   min-width: 0;
-  max-width: min(22rem, 92vw);
+  max-width: min(24rem, 94vw);
   min-height: 0;
   height: auto;
-  padding: 0.62rem 1.15rem;
-  font-size: clamp(1.15rem, 3.5vh, 1.55rem);
+  padding: 0.85rem 1.45rem;
+  font-size: clamp(1.45rem, 4.6vh, 1.95rem);
   letter-spacing: 0.04em;
   line-height: 1.15;
   white-space: nowrap;
@@ -1162,10 +1162,10 @@ body.is-start .site-header {
 }
 
 .btn.start-cta.start-cta--resume {
-  font-size: clamp(0.95rem, 2.9vh, 1.25rem);
+  font-size: clamp(1.1rem, 3.4vh, 1.45rem);
   letter-spacing: 0.03em;
-  padding: 0.58rem 0.95rem;
-  max-width: min(22rem, 92vw);
+  padding: 0.75rem 1.15rem;
+  max-width: min(24rem, 94vw);
 }
 
 /* Cover Random — standalone control (not .btn) so Lock/Next sizes never apply. */
@@ -1178,14 +1178,14 @@ body.is-start .site-header {
   min-height: 0;
   height: auto;
   margin: 0;
-  padding: 0.18rem 0.55rem;
+  padding: 0.45rem 0.95rem;
   border: var(--pixel-border);
   border-radius: var(--radius);
   font-family: var(--font-pixel);
   font-weight: 400;
-  font-size: 0.72rem;
+  font-size: clamp(1.05rem, 3.2vh, 1.3rem);
   letter-spacing: 0.04em;
-  line-height: 1.05;
+  line-height: 1.1;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--ink);

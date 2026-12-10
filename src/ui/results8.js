@@ -34,6 +34,7 @@ import { renderHistogram } from "./histogram.js";
  *   distribution: { buckets: number[], count: number } | null,
  *   presentYear: number,
  *   showShare?: boolean,
+ *   showPuzzleNumber?: boolean,
  *   onReplay?: () => void,
  * }} opts
  */
@@ -45,6 +46,7 @@ export function renderResults(root, opts) {
     distribution,
     presentYear = new Date().getFullYear(),
     showShare = true,
+    showPuzzleNumber = true,
     onReplay,
   } = opts;
   const total = guesses.reduce((s, g, i) => {
@@ -62,8 +64,11 @@ export function renderResults(root, opts) {
 
   const scorecard = document.createElement("div");
   scorecard.className = "results-scorecard";
+  const puzzleLabel = showPuzzleNumber
+    ? `<p class="round-label">${escapeHtml(GAME_NAME)} #${puzzleNumber}</p>`
+    : "";
   scorecard.innerHTML = `
-    <p class="round-label">${escapeHtml(GAME_NAME)} #${puzzleNumber}</p>
+    ${puzzleLabel}
     <h1 class="results-total"><span class="results-total-num">${total}</span><span class="results-total-max">/${SCORE_MAX_TOTAL}</span></h1>
   `;
 

@@ -597,6 +597,7 @@ async function showResults(items, state, puzzleNumber, presentYear) {
     distribution: isRandomRun ? null : distribution,
     presentYear: presentYear ?? new Date().getFullYear(),
     showShare: !isRandomRun,
+    showPuzzleNumber: !isRandomRun,
     // Fresh random deal — same path as cover "Random game".
     onReplay() {
       const seed = freshSeed();
