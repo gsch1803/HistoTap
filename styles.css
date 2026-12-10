@@ -2183,33 +2183,37 @@ body.is-start .site-header {
   position: relative;
 }
 
-.tutorial-prompt-target {
-  outline: 3px solid #e11d2e;
-  outline-offset: 2px;
-  border-radius: 4px;
+.tutorial-prompt-outline {
+  position: absolute;
+  z-index: 40;
+  box-sizing: border-box;
+  border: 2px solid #e11d2e;
+  border-radius: 6px;
+  pointer-events: none;
 }
 
 .tutorial-callout {
   position: absolute;
   z-index: 41;
   box-sizing: border-box;
-  padding: 0.5rem 0.75rem;
-  background: var(--bg);
+  padding: 0.28rem 0.55rem;
+  background: color-mix(in srgb, var(--bg) 52%, transparent);
   color: var(--ink);
-  border: var(--pixel-border);
-  border-radius: 10px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
   font-family: var(--font-pixel);
-  font-size: clamp(1.05rem, 3.1vh, 1.28rem);
+  font-size: clamp(0.92rem, 2.6vh, 1.08rem);
   font-weight: 400;
   letter-spacing: 0.02em;
-  line-height: 1.2;
+  line-height: 1.15;
   text-align: center;
   text-wrap: balance;
-  box-shadow: var(--shadow);
+  box-shadow: none;
+  backdrop-filter: blur(2px);
 }
 
 .tutorial-callout--lock {
-  max-width: min(22rem, 94vw);
+  max-width: min(16.5rem, 88vw);
 }
 
 .tutorial-ripple-host {
@@ -2224,7 +2228,7 @@ body.is-start .site-header {
 .tutorial-ripple {
   position: absolute;
   inset: 0;
-  border: 3px solid #e11d2e;
+  border: 2px solid #e11d2e;
   border-radius: 4px;
   opacity: 0.95;
   animation: tutorial-ripple-out 1s ease-out forwards;
@@ -2239,7 +2243,26 @@ body.is-start .site-header {
     opacity: 0.55;
   }
   100% {
-    transform: scale(2.35);
+    transform: scale(2.1);
+    opacity: 0;
+  }
+}
+
+/* Lock-in ripples stay close to the button */
+.tutorial-ripple--lock {
+  animation-name: tutorial-ripple-lock;
+}
+
+@keyframes tutorial-ripple-lock {
+  0% {
+    transform: scale(1);
+    opacity: 0.95;
+  }
+  55% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: scale(1.28);
     opacity: 0;
   }
 }
@@ -2248,13 +2271,14 @@ body.is-start .site-header {
   position: relative;
   z-index: 8;
   margin: 0.85rem 0 0.45rem;
-  padding: 0.85rem 0.9rem 0.7rem;
-  border: var(--pixel-border);
-  border-radius: 10px;
-  background: var(--bg);
-  box-shadow: var(--shadow);
+  padding: 0.5rem 0.65rem 0.45rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 52%, transparent);
+  box-shadow: none;
   text-align: center;
   transition: opacity 0.35s ease, transform 0.35s ease;
+  backdrop-filter: blur(2px);
 }
 
 .tutorial-reveal-coach.is-faded {
