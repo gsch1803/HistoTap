@@ -1,37 +1,135 @@
 {
-  "1": [
-    "lascaux-cave",
-    "great-pyramid-giza",
-    "caesar-assassination",
-    "edict-of-milan",
-    "fall-constantinople"
-  ],
-  "2": [
-    "rome-founding",
-    "columbus-1492",
-    "catalhoyuk",
-    "chicxulub-impact",
-    "justinian-plague"
-  ],
-  "3": [
-    "pompeii-eruption",
-    "berlin-wall-fall",
-    "hammurabi-code",
-    "gobekli-tepe",
-    "laetoli-footprints"
-  ],
   "4": [
-    "apollo-11",
-    "great-pyramid-giza",
-    "fall-western-rome",
-    "buddha-parinirvana",
-    "toba-eruption"
+    "prod-apollo-11-lands-on-the-moon",
+    "prod-julius-caesar-is-assassinated",
+    "prod-dogs-are-domesticated",
+    "prod-potato-is-domesticated",
+    "prod-magna-carta-is-sealed"
   ],
   "5": [
-    "columbus-1492",
-    "lascaux-cave",
-    "catalhoyuk",
-    "trojan-war-traditional",
-    "edict-of-milan"
+    "prod-end-of-world-war-ii-un-order",
+    "prod-alexander-the-great-dies",
+    "prod-horses-are-domesticated",
+    "prod-jericho-s-early-fortifications",
+    "prod-sasanian-empire-collapses"
+  ],
+  "6": [
+    "prod-chicxulub-impact",
+    "prod-alexander-s-conquests-hellenistic-world",
+    "prod-justinian-s-law-code-compiled",
+    "prod-spanish-armada-fails",
+    "prod-agricultural-revolution-begins"
+  ],
+  "7": [
+    "prod-rise-of-islam-hijra-early-community",
+    "prod-writing-is-invented",
+    "prod-moon-forms-after-a-giant-impact",
+    "prod-late-bronze-age-collapse",
+    "prod-haber-bosch-process-industrializes"
+  ],
+  "8": [
+    "prod-life-of-jesus-beginning-of-christianity",
+    "prod-fleming-notices-penicillin",
+    "prod-younger-dryas-cold-snap",
+    "prod-vertebrates-move-onto-land-tetrapods",
+    "prod-parthenon-is-completed"
+  ],
+  "9": [
+    "prod-the-wheel-is-invented-for-transport",
+    "prod-earth-accretes-as-a-planet",
+    "prod-black-death-pandemic",
+    "prod-battle-of-salamis",
+    "prod-black-death-reaches-europe"
+  ],
+  "10": [
+    "prod-us-civil-rights-act-passes",
+    "prod-classical-athenian-democracy",
+    "prod-egypt-unifies-as-one-kingdom",
+    "prod-battle-of-the-teutoburg-forest",
+    "prod-large-multicellular-life-ediacaran-biota"
+  ],
+  "11": [
+    "prod-iron-smelting-becomes-widespread",
+    "prod-electric-power-enters-daily-life",
+    "prod-bronze-age-metallurgy-spreads",
+    "prod-cambrian-explosion-of-animal-body-plans",
+    "prod-olmec-civilization-rises"
+  ],
+  "12": [
+    "prod-practical-steam-power-takes-off",
+    "prod-roman-empire-under-augustus",
+    "prod-paper-is-invented-in-china",
+    "prod-primates-appear",
+    "prod-traditional-founding-of-rome"
+  ],
+  "13": [
+    "prod-end-cretaceous-extinction-non-avian-dinosaurs-die",
+    "prod-qin-unifies-china",
+    "prod-magna-carta-reissued-under-henry-iii",
+    "prod-silk-road-networks-link-eurasia",
+    "prod-treaty-of-versailles"
+  ],
+  "14": [
+    "prod-rome-destroys-carthage",
+    "prod-american-declaration-of-independence",
+    "prod-viking-age-raids-begin",
+    "prod-anatomically-modern-homo-sapiens-appear",
+    "prod-battle-of-marathon"
+  ],
+  "15": [
+    "prod-crucifixion-of-jesus",
+    "prod-john-f-kennedy-assassinated",
+    "prod-genghis-khan-proclaimed",
+    "prod-humans-enter-the-americas",
+    "prod-buddhism-founded-buddha-s-teaching-career"
+  ],
+  "16": [
+    "prod-state-of-israel-declared",
+    "prod-suez-canal-opens",
+    "prod-confucian-tradition-takes-shape",
+    "prod-end-permian-mass-extinction",
+    "prod-oldowan-stone-tools-appear"
+  ],
+  "17": [
+    "prod-india-wins-independence-and-partition",
+    "prod-columbian-voyages-atlantic-exchange-begins",
+    "prod-vesuvius-buries-pompeii",
+    "prod-great-oxidation-event",
+    "prod-end-triassic-mass-extinction"
+  ],
+  "18": [
+    "prod-powered-airplane-flight-begins",
+    "prod-korean-war-begins",
+    "prod-achaemenid-persian-empire",
+    "prod-amniotic-egg-evolves",
+    "prod-g-bekli-tepe-s-stone-circles-rise"
+  ],
+  "19": [
+    "prod-first-circumnavigation-of-earth",
+    "prod-sputnik-opens-the-space-age",
+    "prod-constantine-and-christian-roman-power",
+    "prod-antarctic-ice-sheet-forms-1st-entry",
+    "prod-origin-of-life-on-earth"
+  ],
+  "20": [
+    "prod-postwar-decolonization-wave",
+    "prod-wright-brothers-first-powered-flight",
+    "prod-charlemagne-crowned-emperor",
+    "prod-antarctic-ice-sheet-forms-2nd-entry",
+    "prod-tiktaalik-bridges-fish-and-tetrapods"
+  ],
+  "21": [
+    "prod-world-war-i-begins",
+    "prod-smallpox-declared-eradicated",
+    "prod-gutenberg-bible-printed",
+    "prod-humans-control-fire",
+    "prod-protective-ozone-layer-forms"
+  ],
+  "22": [
+    "prod-louisiana-purchase",
+    "prod-einstein-publishes-special-relativity",
+    "prod-collapse-of-the-western-roman-empire",
+    "prod-photosynthesis-evolves",
+    "prod-mammals-originate"
   ]
 }

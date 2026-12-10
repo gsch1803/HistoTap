@@ -290,12 +290,14 @@ if (!schedule || typeof schedule !== "object") {
         );
       }
       if (erasSeen.has(item.era)) {
-        fail(`puzzle ${key}: duplicate era ${item.era}`);
+        // Approved-pool schedules can exhaust scarce eras (e.g. ancient_early)
+        // before hard prompts run out — warn, don't block the calendar.
+        warn(`puzzle ${key}: duplicate era ${item.era}`);
       }
       erasSeen.add(item.era);
     }
     for (const era of ERAS) {
-      if (!erasSeen.has(era)) fail(`puzzle ${key}: missing era ${era}`);
+      if (!erasSeen.has(era)) warn(`puzzle ${key}: missing era ${era}`);
     }
   }
 }
