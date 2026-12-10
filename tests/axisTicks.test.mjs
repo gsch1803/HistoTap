@@ -12,7 +12,7 @@ import {
   niceStepNear,
   nextNiceStep,
   planAxisFromSampledLeft,
-} from "../src/axisTicks8.js";
+} from "../src/axisTicks9.js";
 
 const PRESENT = 2026;
 
@@ -70,6 +70,24 @@ describe("planAxisFromSampledLeft (user algorithm)", () => {
     const labels = marks.filter((m) => !m.minor).map((m) => m.label);
     assert.ok(labels.includes("1BC"), `missing 1BC in ${labels.join(",")}`);
     assert.ok(marks.some((m) => m.minor), "expected intermediate minor hashes");
+  });
+
+  it("never accepts a 2-label modern axis like 1000|Today", () => {
+    for (const left of [PRESENT - 1000, PRESENT - 1500, PRESENT - 1800, 500]) {
+      const plan = planAxisFromSampledLeft({
+        sampledLeftYa: left,
+        rightYa: 0,
+        presentYear: PRESENT,
+        trackWidthPx: 360,
+      });
+      assert.ok(
+        plan.labels.length >= MIN_LABEL_COUNT || plan.needsResample,
+        `too few labels for left=${left}: ${plan.labels.map((t) => t.label).join("|")}`
+      );
+      if (!plan.needsResample) {
+        assert.ok(plan.labels.length >= MIN_LABEL_COUNT);
+      }
+    }
   });
 
   it("narrow width steps up and may expand left", () => {

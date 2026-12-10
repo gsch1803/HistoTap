@@ -2,7 +2,10 @@
 <html lang="en" class="is-booting">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
     <meta name="description" content="HistoTap — a daily history date-guessing game." />
     <title>HistoTap</title>
     <!-- Non-blocking: a hung fonts.googleapis.com request must not freeze first paint. -->
@@ -20,8 +23,8 @@
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./styles.css?v=20261212a" />
-    <link rel="stylesheet" href="./styles.phone.css?v=20261212a" />
+    <link rel="stylesheet" href="./styles.css?v=20261212b" />
+    <link rel="stylesheet" href="./styles.phone.css?v=20261212b" />
   </head>
   <body>
     <header class="site-header">
@@ -55,6 +58,6 @@
     </script>
     <!-- Bust only the entry URL. Do NOT put ?v= on internal imports — that duplicates modules
          (e.g. two backgroundArt.js copies) and breaks shared state like scrubbed backgrounds. -->
-    <script type="module" src="./src/main.js?v=20261212a"></script>
+    <script type="module" src="./src/main.js?v=20261212b"></script>
   </body>
 </html>

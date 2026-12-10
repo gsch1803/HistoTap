@@ -12,7 +12,7 @@ import {
   RANGE_F_MIN,
   TIMELINE_LEFT_MIN_YEAR,
 } from "./config.js";
-import { planAxisFromSampledLeft } from "./axisTicks8.js";
+import { planAxisFromSampledLeft } from "./axisTicks9.js";
 import {
   answerToYearsAgo,
   answerYearsAgoBounds,

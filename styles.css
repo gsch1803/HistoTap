@@ -194,6 +194,8 @@ body {
   font-size: clamp(15px, 2.35vh, 18px);
   line-height: 1.35;
   -webkit-tap-highlight-color: transparent;
+  /* Lock intended scale — block pinch-zoom / double-tap zoom. */
+  touch-action: manipulation;
 }
 
 body {
@@ -608,8 +610,8 @@ body {
 }
 
 .slider-track {
+  /* No z-index here — lets .slider-handle stack above tick hashes. */
   position: relative;
-  z-index: 1;
   height: clamp(3.1rem, 7.8vh, 4rem);
   border-radius: var(--radius);
   background: var(--track);
@@ -647,7 +649,8 @@ body {
   cursor: grab;
   touch-action: none;
   image-rendering: pixelated;
-  z-index: 4;
+  /* Above tick labels/hashes when the handle scrolls past them. */
+  z-index: 10;
 }
 
 .slider-main-wrap.is-scrubbing .slider-handle {
@@ -670,9 +673,9 @@ body {
   height: 1.7rem;
   margin-top: 0;
   margin-bottom: 0;
-  /* Paint tick hashes above the track so they stay visible hanging into it. */
+  /* Below the handle so the scrubber overlaps ticks while dragging. */
   position: relative;
-  z-index: 3;
+  z-index: 2;
 }
 
 .slider-tick {
