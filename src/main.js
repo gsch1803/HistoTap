@@ -73,6 +73,24 @@ const app = document.getElementById("app");
 const titleEl = document.querySelector("[data-game-name]");
 if (titleEl) titleEl.textContent = GAME_NAME;
 
+/** Lock intended scale — block pinch / Safari gesture zoom even when viewport meta is ignored. */
+function lockIntendedScale() {
+  const block = (e) => {
+    e.preventDefault();
+  };
+  document.addEventListener("gesturestart", block, { passive: false });
+  document.addEventListener("gesturechange", block, { passive: false });
+  document.addEventListener("gestureend", block, { passive: false });
+  document.addEventListener(
+    "touchmove",
+    (e) => {
+      if (e.touches && e.touches.length > 1) e.preventDefault();
+    },
+    { passive: false }
+  );
+}
+lockIntendedScale();
+
 /** @type {object | null} */
 let view = null;
 

@@ -29,14 +29,14 @@ const TAP_MOVE_PX = 8;
  */
 const CHASE_FULL_CROSS_SEC = 0.8;
 /** Slow initial accel phase length, in current tick units (same as one tap nudge). */
-const CHASE_SLOW_RAMP_TICKS = 3;
+const CHASE_SLOW_RAMP_TICKS = 2;
 /**
  * Wall-clock seconds to cover the slow ramp (N tick steps) from rest.
  * Shorter + higher accel in-window (see slowVmax) keeps the ease-in snappy.
  * Cruise vmax still scales with span (~CHASE_FULL_CROSS_SEC full cross).
  */
-const CHASE_SLOW_RAMP_SEC = 0.28;
-const CHASE_ACCEL_TIME_SEC = 0.32;
+const CHASE_SLOW_RAMP_SEC = 0.16;
+const CHASE_ACCEL_TIME_SEC = 0.22;
 const CHASE_ACCEL_EASE_POWER = 4;
 const CHASE_ACCEL_FLOOR = 0.03;
 const CHASE_BRAKE_MULT = 1.25;

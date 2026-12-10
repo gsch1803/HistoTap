@@ -610,8 +610,9 @@ body {
 }
 
 .slider-track {
-  /* No z-index here — lets .slider-handle stack above tick hashes. */
+  /* Above .slider-ticks so the handle overlaps hashes/labels while scrubbing. */
   position: relative;
+  z-index: 3;
   height: clamp(3.1rem, 7.8vh, 4rem);
   border-radius: var(--radius);
   background: var(--track);
@@ -673,9 +674,9 @@ body {
   height: 1.7rem;
   margin-top: 0;
   margin-bottom: 0;
-  /* Below the handle so the scrubber overlaps ticks while dragging. */
+  /* Below the track/handle stacking context so the scrubber overlaps ticks. */
   position: relative;
-  z-index: 2;
+  z-index: 1;
 }
 
 .slider-tick {

@@ -183,22 +183,11 @@ export function planAxisFromSampledLeft(opts) {
         needsResample: false,
       };
     }
-    // Same step, slightly tighter pad before stepping up (phone density).
-    if (
-      fitted.length >= MIN_LABEL_COUNT &&
-      !labelsCollide(fitted, { ...collideOpts, padPx: padPx * 0.55 })
-    ) {
-      return {
-        leftYa,
-        rightYa,
-        labels: fitted,
-        labelStep: step,
-        needsResample: false,
-      };
-    }
   }
 
   // --- Pass 2+: larger steps, snap span UP, require ≥3 labels. ---
+  // Only accept plans that clear the *full* pad — loose pad shortcuts were
+  // letting dense axes like 1000|1200|…|Today ship as "ok" then collide in UI.
   let guard = 0;
   let last = null;
   while (guard++ < 16) {
@@ -211,21 +200,6 @@ export function planAxisFromSampledLeft(opts) {
     const draft = tryPlan(leftYa, step, "left");
     last = draft;
     if (!draft.collided && draft.labels.length >= MIN_LABEL_COUNT) {
-      return {
-        leftYa,
-        rightYa,
-        labels: draft.labels,
-        labelStep: step,
-        needsResample: false,
-      };
-    }
-    if (
-      draft.labels.length >= MIN_LABEL_COUNT &&
-      !labelsCollide(draft.labels, {
-        ...draft.collideOpts,
-        padPx: padPx * 0.55,
-      })
-    ) {
       return {
         leftYa,
         rightYa,
