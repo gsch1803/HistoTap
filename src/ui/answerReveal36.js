@@ -234,8 +234,8 @@ export function renderReveal(root, opts) {
     ? "Not even a calendar page between you and the truth."
     : errorComparisonQuip(errorYears);
 
-  // Exact hits: whole page uses the green "exact" theme (not the era palette).
-  applyEraTheme(exactHit ? "exact" : item.era);
+  // Keep era ink/outlines; exact only adds a green backdrop tint.
+  applyEraTheme(item.era, { exact: exactHit });
 
   root.innerHTML = "";
   const screen = document.createElement("section");

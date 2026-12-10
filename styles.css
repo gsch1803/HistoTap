@@ -107,18 +107,15 @@ html[data-era="recent"] {
   --handle: #1a2430;
 }
 
-/* Exact hit — whole reveal page goes green */
-html[data-era="exact"] {
+/* Exact hit — green backdrop/chrome only; keep era --ink/--muted for text */
+html[data-exact="1"] {
   --bg: #e7f2e4;
   --bg-accent: #d0e4c8;
-  --ink: #1a2a18;
-  --muted: #4d6550;
   --line: #a8c09c;
   --accent: #2f8a45;
   --accent-ink: #f3faf4;
   --track: #b9d0b0;
   --fill: #2f8a45;
-  --handle: #1a2a18;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -187,17 +184,14 @@ html[data-era="exact"] {
     --handle: #e6eef4;
   }
 
-  html[data-era="exact"] {
+  html[data-exact="1"] {
     --bg: #121a14;
     --bg-accent: #1c2a1e;
-    --ink: #e4f0e4;
-    --muted: #92a894;
     --line: #314636;
     --accent: #6fcf8a;
     --accent-ink: #0c1a10;
     --track: #243328;
     --fill: #6fcf8a;
-    --handle: #e4f0e4;
   }
 }
 
