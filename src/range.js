@@ -1,5 +1,9 @@
 /**
  * Seeded timeline range generation. Pure / deterministic / DOM-free.
+ *
+ * 1. Sample left = age + age * f (log-uniform f) — unchanged.
+ * 2. Plan axis labels: span/5 → nice step from Today; on collision step up
+ *    and snap left outward; if still colliding at 3 labels, resample f.
  */
 
 import {
@@ -8,7 +12,7 @@ import {
   RANGE_F_MIN,
   TIMELINE_LEFT_MIN_YEAR,
 } from "./config.js";
-import { niceStepNear } from "./axisTicks6.js";
+import { planAxisFromSampledLeft } from "./axisTicks7.js";
 import {
   answerToYearsAgo,
   answerYearsAgoBounds,
@@ -16,64 +20,57 @@ import {
 } from "./dates.js";
 import { stepForSpan } from "./scoring.js";
 
+/** Conservative width for collision checks before the DOM exists. */
+const AXIS_PLAN_WIDTH_PX = 360;
+const MAX_RANGE_RESAMPLES = 10;
+
 /**
  * Deterministic range for an item on a puzzle.
  * Right edge ALWAYS yearsAgo = 0 (present).
- * leftEdge = age + age * f, f log-uniform in [RANGE_F_MIN, RANGE_F_MAX].
- * Then clamp: left edge may not open more recent than TIMELINE_LEFT_MIN_YEAR
- * (e.g. 1800) — if the sample is newer, snap to that year.
- * Expand left out to a nice 1–2–5 year / yearsAgo so the axis never opens on
- * an awkward edge like 10,542 BC or 19,534 BC.
  *
  * @param {{ id: string, answer: { amount: number, unit: string } }} item
  * @param {number} puzzleNumber
  * @param {number} presentYear
- * @returns {{ leftYearsAgo: number, rightYearsAgo: 0, span: number, step: number, age: number, f: number, modern: boolean }}
+ * @returns {{ leftYearsAgo: number, rightYearsAgo: 0, span: number, step: number, age: number, f: number, modern: boolean, labelStep: number }}
  */
 export function getRange(item, puzzleNumber, presentYear) {
-  // Use the older end of a ranged answer so the whole window stays on-track.
   const bounds = answerYearsAgoBounds(item.answer, presentYear);
   const age = Math.max(bounds.hi, answerToYearsAgo(item.answer, presentYear));
   const seedStr = `${puzzleNumber}:${item.id}`;
   const rng = mulberry32(hashString(seedStr));
-  const f = logUniform(rng, RANGE_F_MIN, RANGE_F_MAX);
-  const buffer = age * f;
-  let leftYearsAgo = age + buffer;
 
-  // Floor: left end cannot be more recent than TIMELINE_LEFT_MIN_YEAR (1800).
-  // Re-apply after every later adjustment so CE left year never exceeds 1800.
   const minLeftYearsAgo = presentYear - TIMELINE_LEFT_MIN_YEAR;
-  const clampLeftToMinYear = () => {
-    if (leftYearsAgo < minLeftYearsAgo) leftYearsAgo = minLeftYearsAgo;
-    const edge = yearsAgoToCalendar(leftYearsAgo, presentYear);
+  const clampLeftToMinYear = (leftYearsAgo) => {
+    let ya = leftYearsAgo;
+    if (ya < minLeftYearsAgo) ya = minLeftYearsAgo;
+    const edge = yearsAgoToCalendar(ya, presentYear);
     if (edge.era === "CE" && edge.year > TIMELINE_LEFT_MIN_YEAR) {
-      leftYearsAgo = minLeftYearsAgo;
+      ya = minLeftYearsAgo;
     }
+    return ya;
   };
-  clampLeftToMinYear();
 
-  // Snap left edge outward onto a nice 1–2–5 grid (all eras / depths).
-  {
-    const axisStep = niceStepNear(Math.max(1, leftYearsAgo) / 3.5);
-    if (leftYearsAgo >= 1_000_000) {
-      const niceYa = Math.ceil(leftYearsAgo / axisStep) * axisStep;
-      if (niceYa > leftYearsAgo) leftYearsAgo = niceYa;
-    } else {
-      const leftCal = yearsAgoToCalendar(leftYearsAgo, presentYear);
-      if (leftCal.era === "BCE") {
-        const niceBce = Math.ceil(leftCal.year / axisStep) * axisStep;
-        const niceYa = presentYear + niceBce - 1;
-        if (niceYa > leftYearsAgo) leftYearsAgo = niceYa;
-      } else {
-        // CE: expand older (smaller calendar year) onto the grid.
-        let niceCe = Math.floor(leftCal.year / axisStep) * axisStep;
-        if (niceCe < 1) niceCe = 1;
-        const niceYa = presentYear - niceCe;
-        if (niceYa > leftYearsAgo) leftYearsAgo = niceYa;
-      }
-    }
+  let leftYearsAgo = age;
+  let f = RANGE_F_MIN;
+  let labelStep = 1;
+  let plan = null;
+
+  for (let attempt = 0; attempt < MAX_RANGE_RESAMPLES; attempt++) {
+    f = logUniform(rng, RANGE_F_MIN, RANGE_F_MAX);
+    const sampled = clampLeftToMinYear(age + age * f);
+    plan = planAxisFromSampledLeft({
+      sampledLeftYa: sampled,
+      rightYa: 0,
+      presentYear,
+      trackWidthPx: AXIS_PLAN_WIDTH_PX,
+    });
+    leftYearsAgo = clampLeftToMinYear(plan.leftYa);
+    labelStep = plan.labelStep;
+    if (!plan.needsResample) break;
   }
-  clampLeftToMinYear();
+
+  // If the last plan expanded left, keep that; re-clamp CE floor.
+  leftYearsAgo = clampLeftToMinYear(leftYearsAgo);
 
   const cal = yearsAgoToCalendar(age, presentYear);
   const modern =
@@ -89,6 +86,7 @@ export function getRange(item, puzzleNumber, presentYear) {
     age,
     f,
     modern,
+    labelStep,
   };
 }
 
