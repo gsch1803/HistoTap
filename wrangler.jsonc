@@ -9,12 +9,13 @@
     "binding": "ASSETS",
     // Only /api/* hits the Worker first; everything else is static assets.
     "run_worker_first": ["/api/*"]
-  }
-  // After creating D1 "histotap-results", add:
-  // "d1_databases": [{
-  //   "binding": "DB",
-  //   "database_name": "histotap-results",
-  //   "database_id": "<paste-uuid>",
-  //   "migrations_dir": "migrations"
-  // }]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "histotap-results",
+      "database_id": "868d156e-fdd5-446d-be19-04e7f50cf996",
+      "migrations_dir": "migrations"
+    }
+  ]
 }
