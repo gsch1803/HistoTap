@@ -65,7 +65,8 @@ export function renderStartScreen(root, opts) {
 
   const randomBtn = document.createElement("button");
   randomBtn.type = "button";
-  randomBtn.className = "btn start-random";
+  /* No .btn — that class forces large Lock/Next sizing and kept winning visually. */
+  randomBtn.className = "start-random";
   randomBtn.textContent = "Random game";
 
   actions.append(todayBtn, randomBtn);

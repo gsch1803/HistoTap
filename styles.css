@@ -497,7 +497,7 @@ body.is-start .site-header {
   }
 }
 
-/* Sizing lives with .btn.start-* below — .btn comes later in this file. */
+/* Cover CTA sizing lives after .btn below (Today) / as .start-random (Random). */
 
 .brand {
   font-family: var(--font-display);
@@ -1146,41 +1146,62 @@ body.is-start .site-header {
   color: var(--ink);
 }
 
-/* Cover CTAs must beat .btn (same specificity otherwise loses to later .btn). */
+/* Cover Today CTA — size to label so text stays inside the box. */
 .btn.start-cta {
-  width: auto;
+  width: max-content;
   min-width: 0;
-  max-width: min(14.5rem, 78vw);
+  max-width: min(22rem, 92vw);
   min-height: 0;
-  padding: 0.7rem 1rem;
-  font-size: clamp(1.35rem, 4.4vh, 1.85rem);
+  height: auto;
+  padding: 0.62rem 1.15rem;
+  font-size: clamp(1.15rem, 3.5vh, 1.55rem);
   letter-spacing: 0.04em;
+  line-height: 1.15;
   white-space: nowrap;
+  box-sizing: border-box;
 }
 
 .btn.start-cta.start-cta--resume {
-  font-size: clamp(1.05rem, 3.4vh, 1.4rem);
+  font-size: clamp(0.95rem, 2.9vh, 1.25rem);
   letter-spacing: 0.03em;
-  padding: 0.65rem 0.85rem;
-  max-width: min(16rem, 82vw);
+  padding: 0.58rem 0.95rem;
+  max-width: min(22rem, 92vw);
 }
 
-.btn.start-random {
-  width: auto;
-  min-width: 0;
+/* Cover Random — standalone control (not .btn) so Lock/Next sizes never apply. */
+.start-random {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: max-content;
   max-width: 100%;
   min-height: 0;
   height: auto;
-  padding: 0.28rem 0.7rem;
-  font-size: 0.85rem;
+  margin: 0;
+  padding: 0.18rem 0.55rem;
+  border: var(--pixel-border);
+  border-radius: var(--radius);
+  font-family: var(--font-pixel);
+  font-weight: 400;
+  font-size: 0.72rem;
   letter-spacing: 0.04em;
-  line-height: 1.1;
+  line-height: 1.05;
+  text-transform: uppercase;
   white-space: nowrap;
+  color: var(--ink);
+  cursor: pointer;
+  image-rendering: pixelated;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
   box-shadow: 2px 2px 0 color-mix(in srgb, var(--ink) 22%, transparent);
   background: color-mix(in srgb, var(--bg) 55%, var(--bg-accent) 45%);
+  transition: transform 80ms steps(2), box-shadow 80ms steps(2), background 80ms steps(2);
 }
 
-.btn.start-random:active {
+.start-random:active {
   transform: translate(2px, 2px);
   box-shadow: 1px 1px 0 color-mix(in srgb, var(--ink) 22%, transparent);
 }
