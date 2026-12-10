@@ -223,13 +223,17 @@ export function displayFormatForYearsAgo(yearsAgo) {
 
 /**
  * Compact format for timeline axis tick labels.
+ * Calendar until YA_DISPLAY_MIN; "20,000ya" at exactly 20k; kya above that
+ * (21,000 → 21kya); mya/bya from 1M / 1B.
  * @param {number} yearsAgo
- * @returns {"calendar"|"ya_short"|"mya_short"|"bya_short"}
+ * @returns {"calendar_axis"|"ya_short"|"kya_short"|"mya_short"|"bya_short"}
  */
 export function axisTickFormatForYearsAgo(yearsAgo) {
   if (yearsAgo >= 1e9) return "bya_short";
   if (yearsAgo >= MYA_AXIS_MIN) return "mya_short";
-  return yearsAgo >= YA_DISPLAY_MIN ? "ya_short" : "calendar_axis";
+  if (yearsAgo > YA_DISPLAY_MIN) return "kya_short";
+  if (yearsAgo >= YA_DISPLAY_MIN) return "ya_short";
+  return "calendar_axis";
 }
 
 /**
