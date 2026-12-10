@@ -159,6 +159,7 @@ function tileCssColor(baseScore) {
 }
 
 import { ERROR_ANECDOTES } from "../errorAnecdotes.js";
+import { attachRevealTutorialCoach } from "./tutorialCoach.js";
 
 /**
  * @param {HTMLElement} root
@@ -173,6 +174,8 @@ import { ERROR_ANECDOTES } from "../errorAnecdotes.js";
  *   span: number,
  *   presentYear: number,
  *   isLast: boolean,
+ *   tutorial?: boolean,
+ *   nextLabel?: string,
  *   onNext: () => void
  * }} opts
  */
@@ -188,6 +191,8 @@ export function renderReveal(root, opts) {
     span,
     presentYear,
     isLast,
+    tutorial = false,
+    nextLabel = null,
     onNext,
   } = opts;
 
@@ -231,6 +236,7 @@ export function renderReveal(root, opts) {
   root.innerHTML = "";
   const screen = document.createElement("section");
   screen.className = "screen screen-reveal";
+  if (tutorial) screen.classList.add("is-tutorial");
 
   const header = document.createElement("header");
   header.className = "round-header";
@@ -243,9 +249,11 @@ export function renderReveal(root, opts) {
           diff.multLabel
         )}</span>`
       : escapeHtml(diff.name);
-    header.innerHTML = `<p class="round-label"><span class="round-label__part"><span class="round-label__k">Round</span><span class="round-label__v">${
-      roundIndex + 1
-    }/5</span></span><span class="round-label__sep" aria-hidden="true">\u00b7</span><span class="round-label__part">Result</span><span class="round-label__sep" aria-hidden="true">\u00b7</span><span class="round-label__part">${diffHtml}</span></p>`;
+    header.innerHTML = tutorial
+      ? `<p class="round-label"><span class="round-label__part"><span class="round-label__k">Tutorial</span></span><span class="round-label__sep" aria-hidden="true">\u00b7</span><span class="round-label__part">Result</span></p>`
+      : `<p class="round-label"><span class="round-label__part"><span class="round-label__k">Round</span><span class="round-label__v">${
+          roundIndex + 1
+        }/5</span></span><span class="round-label__sep" aria-hidden="true">\u00b7</span><span class="round-label__part">Result</span><span class="round-label__sep" aria-hidden="true">\u00b7</span><span class="round-label__part">${diffHtml}</span></p>`;
   }
   screen.append(header);
 
@@ -263,20 +271,24 @@ export function renderReveal(root, opts) {
     screen.append(hintEl);
   }
 
-  screen.append(
-    buildZoomTimeline({
-      guessYearsAgo,
-      answerYearsAgo,
-      guessLabel,
-      answerLabel,
-      errorLabel,
-      comparisonQuip,
-      scoreHtml,
-      tileColor,
-      presentYear,
-      exact: exactHit,
-    })
-  );
+  const zoomEl = buildZoomTimeline({
+    guessYearsAgo,
+    answerYearsAgo,
+    guessLabel,
+    answerLabel,
+    errorLabel,
+    comparisonQuip,
+    scoreHtml,
+    tileColor,
+    presentYear,
+    exact: exactHit,
+  });
+  screen.append(zoomEl);
+
+  let revealCoach = null;
+  if (tutorial) {
+    revealCoach = attachRevealTutorialCoach(screen, zoomEl);
+  }
 
   const sourceUrl = item.source?.url || "";
   const sourceTitle = item.source?.title || "Wikipedia";
@@ -328,7 +340,9 @@ export function renderReveal(root, opts) {
   const nextBtn = document.createElement("button");
   nextBtn.type = "button";
   nextBtn.className = "btn btn-primary";
-  nextBtn.textContent = isLast ? "See results" : "Next";
+  nextBtn.textContent =
+    nextLabel ||
+    (tutorial ? "Begin today's quest" : isLast ? "See results" : "Next");
   nextBtn.addEventListener("click", onNext);
   screen.append(nextBtn);
 
@@ -340,6 +354,7 @@ export function renderReveal(root, opts) {
 
   return {
     destroy() {
+      revealCoach?.destroy();
       root.innerHTML = "";
     },
   };

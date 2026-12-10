@@ -38,6 +38,8 @@ import {
   clearAll,
   getPlayerId,
   getState,
+  hasPlayedBefore,
+  markHasPlayed,
   saveResult,
   saveState,
 } from "./storage.js";
@@ -234,21 +236,110 @@ function showStart(eventsById, schedule) {
   view = renderStartScreen(app, {
     onToday() {
       document.body.classList.remove("is-start");
-      beginPuzzle(eventsById, schedule, { random: false }).catch((err) => {
-        console.error(err);
-        showMessage(
-          "Something went wrong loading today's puzzle.",
-          String(err.message || err)
-        );
-      });
+      const startDaily = () =>
+        beginPuzzle(eventsById, schedule, { random: false }).catch((err) => {
+          console.error(err);
+          showMessage(
+            "Something went wrong loading today's puzzle.",
+            String(err.message || err)
+          );
+        });
+      if (!hasPlayedBefore()) {
+        startTutorial(eventsById, schedule).catch((err) => {
+          console.error(err);
+          showMessage(
+            "Something went wrong loading the tutorial.",
+            String(err.message || err)
+          );
+        });
+        return;
+      }
+      startDaily();
     },
     onRandom() {
+      // Random skips tutorial but still counts as having played.
+      markHasPlayed();
       const seed = freshSeed();
       const url = new URL(location.href);
       url.searchParams.set("random", "1");
       url.searchParams.set("seed", String(seed));
       url.searchParams.delete("puzzle");
       location.assign(url.pathname + url.search + url.hash);
+    },
+  });
+}
+
+/**
+ * One-round WWII tutorial for first-time players, then today's quest.
+ * @param {Map<string, object>} eventsById
+ * @param {Record<string, string[]>} schedule
+ */
+async function startTutorial(eventsById, schedule) {
+  document.body.classList.remove("is-start");
+  const presentYear = new Date().getFullYear();
+  const item = eventsById.get("tutorial-WWII");
+  if (!item) {
+    markHasPlayed();
+    await beginPuzzle(eventsById, schedule, { random: false });
+    return;
+  }
+
+  const puzzleNumber = 0; // tutorial run id (not a daily puzzle)
+  const range = getRange(item, puzzleNumber || 1, presentYear);
+  applyEraTheme(item.era);
+
+  teardown();
+  view = renderRound(app, {
+    roundIndex: 0,
+    item,
+    range,
+    presentYear,
+    initialGuess: null,
+    tutorial: true,
+    onLock(guessYearsAgo) {
+      const answerYearsAgo = canonicalAnswerYearsAgo(item, presentYear);
+      const bounds = answerYearsAgoBounds(item.answer, presentYear);
+      const baseScore = scoreGuessBounds(guessYearsAgo, bounds, {
+        era: item.era,
+        unit: item.answer.unit,
+      });
+      const multiplier = multiplierForDifficulty(item.difficulty);
+      const score = weightedScore(baseScore, item.difficulty);
+      const g = {
+        itemId: item.id,
+        guessYearsAgo,
+        baseScore,
+        multiplier,
+        difficulty: item.difficulty,
+        score,
+      };
+
+      teardown();
+      applyEraTheme(item.era);
+      view = renderReveal(app, {
+        roundIndex: 0,
+        item,
+        guessYearsAgo: g.guessYearsAgo,
+        answerYearsAgo,
+        score: g.score,
+        baseScore: g.baseScore,
+        multiplier: g.multiplier,
+        span: range.span,
+        presentYear,
+        isLast: true,
+        tutorial: true,
+        nextLabel: "Begin today's quest",
+        onNext() {
+          markHasPlayed();
+          beginPuzzle(eventsById, schedule, { random: false }).catch((err) => {
+            console.error(err);
+            showMessage(
+              "Something went wrong loading today's puzzle.",
+              String(err.message || err)
+            );
+          });
+        },
+      });
     },
   });
 }

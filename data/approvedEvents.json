@@ -1,10 +1,23 @@
 {
   "version": 1,
   "description": "Approved production events. event = short title; date = answer; timelineResolutionYears = scrub/snap precision from the stated date; promptsFile/anecdotesFile hold shared prose (join anecdotes by prompt text).",
-  "count": 150,
+  "count": 151,
   "promptsFile": "data/NewProductionPoolPrompts.txt",
   "anecdotesFile": "data/production-prompt-anecdotes.txt",
   "events": [
+    {
+      "id": "tutorial-WWII",
+      "event": "WWII Ending",
+      "date": {
+        "amount": 1945,
+        "unit": "AD",
+        "label": "1945AD"
+      },
+      "timelineResolutionYears": 1,
+      "promptsFile": "data/NewProductionPoolPrompts.txt",
+      "anecdotesFile": "data/production-prompt-anecdotes.txt",
+      "prompt": "Date the end of WWII, marked by the japanese signing of the Instrument of Surrender "
+    },
     {
       "id": "prod-achaemenid-persian-empire",
       "event": "Achaemenid Persian Empire",

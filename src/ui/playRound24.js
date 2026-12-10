@@ -9,6 +9,7 @@ import {
 import { answerToYearsAgo, precisionForItem } from "../dates.js";
 import { difficultyParts } from "../scoring.js";
 import { createSlider } from "./scrubber27.js";
+import { attachRoundTutorialCoach } from "./tutorialCoach.js";
 
 const TYPE_LABELS = {
   war: "War",
@@ -30,15 +31,25 @@ const TYPE_LABELS = {
  *   range: object,
  *   presentYear: number,
  *   initialGuess?: number | null,
+ *   tutorial?: boolean,
  *   onLock: (guessYearsAgo: number) => void
  * }} opts
  */
 export function renderRound(root, opts) {
-  const { roundIndex, item, range, presentYear, initialGuess = null, onLock } = opts;
+  const {
+    roundIndex,
+    item,
+    range,
+    presentYear,
+    initialGuess = null,
+    tutorial = false,
+    onLock,
+  } = opts;
 
   root.innerHTML = "";
   const screen = document.createElement("section");
   screen.className = "screen screen-round";
+  if (tutorial) screen.classList.add("is-tutorial");
 
   const header = document.createElement("header");
   header.className = "round-header";
@@ -52,13 +63,21 @@ export function renderRound(root, opts) {
         diff.multLabel
       )}</span>`
     : escapeHtml(diff.name);
-  const parts = [
-    `<span class="round-label__k">Round</span><span class="round-label__v">${
-      roundIndex + 1
-    }/5</span>`,
-  ];
-  if (type) parts.push(escapeHtml(type));
-  parts.push(diffHtml);
+  const parts = tutorial
+    ? [
+        `<span class="round-label__k">Tutorial</span>`,
+        escapeHtml(type || "War"),
+        escapeHtml(diff.name),
+      ]
+    : [
+        `<span class="round-label__k">Round</span><span class="round-label__v">${
+          roundIndex + 1
+        }/5</span>`,
+      ];
+  if (!tutorial) {
+    if (type) parts.push(escapeHtml(type));
+    parts.push(diffHtml);
+  }
   header.innerHTML = `<p class="round-label">${parts
     .map(
       (b, i) =>
@@ -132,8 +151,20 @@ export function renderRound(root, opts) {
     onLock(slider.getGuess());
   });
 
+  let tutorialCoach = null;
+  if (tutorial) {
+    tutorialCoach = attachRoundTutorialCoach(screen, {
+      promptEl: eventText,
+      lockBtn,
+      getHandleEl: () =>
+        sliderHost.querySelector(".slider-handle") ||
+        screen.querySelector(".slider-handle"),
+    });
+  }
+
   return {
     destroy() {
+      tutorialCoach?.destroy();
       slider.destroy();
       root.innerHTML = "";
     },

@@ -9,6 +9,7 @@ const KEYS = {
   playerId: `${STORAGE_PREFIX}playerId`,
   state: (n) => `${STORAGE_PREFIX}state:${n}`,
   results: (n) => `${STORAGE_PREFIX}results:${n}`,
+  hasPlayed: `${STORAGE_PREFIX}hasPlayed`,
 };
 
 /**
@@ -85,6 +86,16 @@ export function getResults(puzzleNumber) {
   } catch {
     return [];
   }
+}
+
+/** True once the player has finished the first-play tutorial (or played before). */
+export function hasPlayedBefore() {
+  return readRaw(KEYS.hasPlayed) === "1";
+}
+
+/** Mark that the player has completed onboarding / played a quest. */
+export function markHasPlayed() {
+  writeRaw(KEYS.hasPlayed, "1");
 }
 
 /** Clear all histotap:v1: keys (used by ?reset=1). */

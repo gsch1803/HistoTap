@@ -12618,5 +12618,38 @@
     "fromEventsId": "evt-tetrapods",
     "pool": "production",
     "timelineResolutionYears": 1000000
+  },
+  {
+    "id": "tutorial-WWII",
+    "event": "Date the end of WWII, marked by the japanese signing of the Instrument of Surrender.",
+    "hint": "",
+    "answer": {
+      "amount": 1945,
+      "unit": "CE",
+      "label": "1945AD",
+      "era": "CE"
+    },
+    "timelineResolutionYears": 1,
+    "era": "recent",
+    "difficulty": "easy",
+    "type": "war",
+    "region": "Global",
+    "emoji": "🕊️",
+    "story": "On 2 September 1945, Japanese representatives signed the Instrument of Surrender aboard the USS Missouri in Tokyo Bay, formally ending the Second World War. The ceremony closed six years of global conflict and opened the postwar order under Allied occupation and the United Nations.",
+    "source": {
+      "title": "Japanese Instrument of Surrender — Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Japanese_Instrument_of_Surrender"
+    },
+    "status": "verified",
+    "image": {
+      "src": "media/events/evt-wwii-end.jpg",
+      "alt": "Date the end of WWII, marked by the japanese signing of the Instrument of Surrender.",
+      "credit": "Wikipedia — Japanese Instrument of Surrender"
+    },
+    "importance": 5,
+    "popularity": 5,
+    "phrasing": "tutorial",
+    "productionTitle": "WWII Ending",
+    "pool": "tutorial"
   }
 ]
