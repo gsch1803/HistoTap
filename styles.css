@@ -734,7 +734,7 @@ body {
 .slider-live {
   margin: 0 0 0.2rem;
   font-family: var(--font-pixel);
-  font-size: clamp(2.6rem, 8.5vh, 4rem);
+  font-size: clamp(3rem, 9.5vh, 4.6rem);
   font-weight: 400;
   letter-spacing: 0.04em;
   text-align: center;

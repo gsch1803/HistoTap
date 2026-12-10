@@ -22,6 +22,11 @@ RATINGS = DATA / "production-pool-ratings.json"
 EVENTS = DATA / "events.json"
 OUT_EVENTS = DATA / "production-events.json"
 REPORT = DATA / "production-events-compile-report.json"
+ANECDOTES = DATA / "anecdotes.txt"
+
+# Local helper for reveal stories (data/anecdotes.txt).
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from apply_anecdotes import apply_stories, parse_anecdotes  # noqa: E402
 
 WIKI_FALLBACK = {
     "title": "Wikipedia",
@@ -476,6 +481,23 @@ def main() -> int:
                     ratings["ratings"][rid]["prompt"] = item["event"]
                     ratings["ratings"][rid]["hint"] = item.get("hint") or ""
                 break
+
+    # Overlay reveal anecdotes from data/anecdotes.txt (matched by prompt text).
+    if ANECDOTES.is_file():
+        anecdote_entries = parse_anecdotes(ANECDOTES)
+        matched_a, unmatched_a, _ids = apply_stories(compiled, anecdote_entries)
+        report["anecdotesMatched"] = matched_a
+        report["anecdotesUnmatched"] = unmatched_a
+        print(
+            f"Anecdotes: applied {matched_a}/{len(anecdote_entries)} "
+            f"(unmatched {len(unmatched_a)}) from {ANECDOTES.name}"
+        )
+        for p in unmatched_a:
+            print(f"  UNMATCHED anecdote: {p}")
+    else:
+        report["anecdotesMatched"] = 0
+        report["anecdotesUnmatched"] = []
+        print(f"No {ANECDOTES.name} — keeping stories from events.json / significance")
 
     OUT_EVENTS.write_text(
         json.dumps(compiled, indent=2, ensure_ascii=False) + "\n", encoding="utf-8"
