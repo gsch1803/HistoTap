@@ -1,5 +1,5 @@
 {
-  "cacheTag": "20261211w",
+  "cacheTag": "20261211y",
   "fadeYearsRecent": 18,
   "fadeYearsAntiquity": 45,
   "fadeFracPaleo": 0.012,
@@ -13,14 +13,14 @@
       "id": "city",
       "file": "city.jpeg",
       "olderEdge": {
-        "calendarYear": 1960
+        "calendarYear": 1980
       }
     },
     {
       "id": "artDeco",
       "file": "artdeco2.jpeg",
       "olderEdge": {
-        "calendarYear": 1920
+        "calendarYear": 1910
       }
     },
     {

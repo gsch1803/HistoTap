@@ -7,9 +7,8 @@ import {
   RANGE_F_MAX,
   RANGE_F_MIN,
   TIMELINE_LEFT_MIN_YEAR,
-  YA_DISPLAY_MIN,
 } from "./config.js";
-import { nearestAxisScaleStep } from "./axisScale3.js";
+import { niceStepNear } from "./axisTicks6.js";
 import {
   answerToYearsAgo,
   answerYearsAgoBounds,
@@ -23,8 +22,8 @@ import { stepForSpan } from "./scoring.js";
  * leftEdge = age + age * f, f log-uniform in [RANGE_F_MIN, RANGE_F_MAX].
  * Then clamp: left edge may not open more recent than TIMELINE_LEFT_MIN_YEAR
  * (e.g. 1800) — if the sample is newer, snap to that year.
- * Deep calendar tracks (>20k ya): expand left out to a nice BC year
- * (span/5 step) so the axis never opens on an awkward year like 19,534 BC.
+ * Expand left out to a nice 1–2–5 year / yearsAgo so the axis never opens on
+ * an awkward edge like 10,542 BC or 19,534 BC.
  *
  * @param {{ id: string, answer: { amount: number, unit: string } }} item
  * @param {number} puzzleNumber
@@ -53,14 +52,25 @@ export function getRange(item, puzzleNumber, presentYear) {
   };
   clampLeftToMinYear();
 
-  // Snap awkward deep-calendar left edges out to a nice BC year.
-  if (leftYearsAgo > YA_DISPLAY_MIN) {
-    const leftCal = yearsAgoToCalendar(leftYearsAgo, presentYear);
-    if (leftCal.era === "BCE") {
-      const axisStep = nearestAxisScaleStep(leftYearsAgo / 5);
-      const niceBce = Math.ceil(leftCal.year / axisStep) * axisStep;
-      const niceYa = presentYear + niceBce - 1;
+  // Snap left edge outward onto a nice 1–2–5 grid (all eras / depths).
+  {
+    const axisStep = niceStepNear(Math.max(1, leftYearsAgo) / 3.5);
+    if (leftYearsAgo >= 1_000_000) {
+      const niceYa = Math.ceil(leftYearsAgo / axisStep) * axisStep;
       if (niceYa > leftYearsAgo) leftYearsAgo = niceYa;
+    } else {
+      const leftCal = yearsAgoToCalendar(leftYearsAgo, presentYear);
+      if (leftCal.era === "BCE") {
+        const niceBce = Math.ceil(leftCal.year / axisStep) * axisStep;
+        const niceYa = presentYear + niceBce - 1;
+        if (niceYa > leftYearsAgo) leftYearsAgo = niceYa;
+      } else {
+        // CE: expand older (smaller calendar year) onto the grid.
+        let niceCe = Math.floor(leftCal.year / axisStep) * axisStep;
+        if (niceCe < 1) niceCe = 1;
+        const niceYa = presentYear - niceCe;
+        if (niceYa > leftYearsAgo) leftYearsAgo = niceYa;
+      }
     }
   }
   clampLeftToMinYear();

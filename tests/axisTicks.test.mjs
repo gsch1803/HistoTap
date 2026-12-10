@@ -13,7 +13,7 @@ import {
   niceStepCandidates,
   niceStepNear,
   notabilityScore,
-} from "../src/axisTicks5.js";
+} from "../src/axisTicks6.js";
 
 const PRESENT = 2026;
 
@@ -129,14 +129,29 @@ describe("buildTimelineAxisMarks across spans", () => {
         const labeled = labeledOf(marks);
         assert.ok(labeled.length >= 2, "need at least left + Today");
 
-        const left = labeled.find((t) => t.yearsAgo >= span - 1e-6 || t.anchor);
         const today = labeled.find((t) => t.yearsAgo < 0.5);
         assert.ok(today, "Today always present");
         assert.equal(today.label, "Today");
-        assert.ok(
-          labeled.some((t) => Math.abs(t.yearsAgo - span) < 1e-3 || (t.anchor && t.yearsAgo >= span * 0.99)),
-          "leftmost present"
+        const leftMost = labeled.reduce((a, b) =>
+          a.yearsAgo >= b.yearsAgo ? a : b
         );
+        assert.ok(leftMost?.label, "leftmost present");
+        // Leftmost must sit on the label step grid (not an awkward edge like 10542 BC).
+        if (/BC$/i.test(leftMost.label)) {
+          const n = Number(leftMost.label.replace(/,/g, "").replace(/BC/i, ""));
+          assert.ok(
+            n % labelStep === 0 || isNiceValue(n),
+            `left BC year ${n} not on step ${labelStep}`
+          );
+          assert.ok(n % 10 === 0, `left BC year ${n} looks off-grid`);
+        }
+        if (/ya$/i.test(leftMost.label) || /mya|bya/i.test(leftMost.label)) {
+          assert.ok(
+            leftMost.yearsAgo % labelStep === 0 ||
+              Math.abs(leftMost.yearsAgo - span) < labelStep * 0.05,
+            `left ya ${leftMost.yearsAgo} not on step ${labelStep}`
+          );
+        }
 
         // Soft band: prefer 4–5; allow 2–6 on extreme narrow/short or huge labels.
         assert.ok(
