@@ -51,7 +51,7 @@ import {
 import { applyEraTheme } from "./theme.js";
 import { renderReveal } from "./ui/answerReveal36.js";
 import { renderResults } from "./ui/results8.js";
-import { renderRound } from "./ui/playRound23.js";
+import { renderRound } from "./ui/playRound24.js";
 
 const params = new URLSearchParams(location.search);
 
@@ -73,7 +73,7 @@ const app = document.getElementById("app");
 const titleEl = document.querySelector("[data-game-name]");
 if (titleEl) titleEl.textContent = GAME_NAME;
 
-/** Lock intended scale — block pinch / Safari gesture zoom even when viewport meta is ignored. */
+/** Lock intended scale — block pinch / Safari gesture / double-tap zoom. */
 function lockIntendedScale() {
   const block = (e) => {
     e.preventDefault();
@@ -85,6 +85,34 @@ function lockIntendedScale() {
     "touchmove",
     (e) => {
       if (e.touches && e.touches.length > 1) e.preventDefault();
+    },
+    { passive: false }
+  );
+  // iOS can still double-tap-zoom the prompt/mid-screen even with
+  // touch-action: manipulation — swallow the second tap outside controls.
+  let lastTouchEnd = 0;
+  document.addEventListener(
+    "touchend",
+    (e) => {
+      const now = Date.now();
+      const elapsed = now - lastTouchEnd;
+      lastTouchEnd = now;
+      if (elapsed > 320 || elapsed <= 0) return;
+      const t = e.target;
+      if (
+        t instanceof Element &&
+        (t.closest(".slider-track") ||
+          t.closest(".slider-main-wrap") ||
+          t.closest(".slider-handle") ||
+          t.closest(".btn") ||
+          t.closest("button") ||
+          t.closest("a") ||
+          t.closest("input") ||
+          t.closest("textarea"))
+      ) {
+        return;
+      }
+      e.preventDefault();
     },
     { passive: false }
   );
