@@ -23,8 +23,8 @@ import { finerAxisStep } from "./axisScale4.js";
 
 export const TARGET_DIVISOR = 5;
 export const MIN_LABEL_COUNT = 3;
-/** Keep leftmost labels a few px inside the track frame when centered. */
-export const EDGE_LABEL_BUFFER_PX = 4;
+/** Keep edge labels a couple px inside the track frame when centered. */
+export const EDGE_LABEL_BUFFER_PX = 1;
 
 export const AXIS_LABEL_FONT =
   '600 16.8px "VT323", "Courier New", monospace';
@@ -852,6 +852,227 @@ function ensureMinorOneBC(marks, labels, leftYa, rightYa, presentYear) {
   }
   if (marks.some((t) => Math.abs(t.yearsAgo - ya1) < 0.5)) return;
   marks.push({ yearsAgo: ya1, minor: true });
+}
+
+/**
+ * Calendar axis grid: CE years positive, 1 BC = 0, older BCE = negative year labels
+ * (500 BC → -500). Avoids the no-year-0 off-by-one when stepping across the seam.
+ * @param {number} yearsAgo
+ * @param {number} presentYear
+ */
+export function revealGridYear(yearsAgo, presentYear) {
+  const cal = yearsAgoToCalendar(Math.max(0, yearsAgo), presentYear);
+  if (cal.era === "CE") return cal.year;
+  if (cal.year <= 1) return 0;
+  return -cal.year;
+}
+
+/** @param {number} gridYear @param {number} presentYear */
+export function revealGridYearToYa(gridYear, presentYear) {
+  const g = Math.round(Number(gridYear) || 0);
+  if (g > 0) return Math.max(0, presentYear - g);
+  if (g === 0) return presentYear; // 1 BC
+  return presentYear + Math.abs(g) - 1; // BCE label |g|
+}
+
+/**
+ * Snap answer years-ago onto the reveal center grid for `step`.
+ * Calendar: round onto the CE/BC grid (0 → 1 BC). Deep time: round yearsAgo.
+ * @param {number} answerYa
+ * @param {number} step
+ * @param {number} presentYear
+ */
+export function snapRevealCenterYa(answerYa, step, presentYear) {
+  const s = Math.max(1, Number(step) || 1);
+  const ya = Math.max(0, Number(answerYa) || 0);
+  if (ya >= YA_DISPLAY_MIN || axisModeForWindow(ya + s, 0) === "deep_ya") {
+    return Math.max(0, Math.round(ya / s) * s);
+  }
+  const grid = revealGridYear(ya, presentYear);
+  const snapped = Math.round(grid / s) * s;
+  return revealGridYearToYa(snapped, presentYear);
+}
+
+/**
+ * Reveal result timeline (user spec, first stab):
+ * 1. step = smallest 1–2–5 nice step ≥ |guess − answer|
+ * 2. center = answer snapped to that grid (e.g. 79 AD → 1 BC at step 500)
+ * 3. extremes = center ± step (widen by more steps until guess+answer fit;
+ *    clamp the young edge at Today)
+ * 4. Label only the two extremes; intermediate marks are unlabeled hashes
+ *
+ * @param {{
+ *   answerYa: number,
+ *   guessYa: number,
+ *   presentYear: number,
+ * }} opts
+ * @returns {{
+ *   leftYa: number,
+ *   rightYa: number,
+ *   centerYa: number,
+ *   labelStep: number,
+ *   minorStep: number,
+ *   marks: AxisMark[],
+ * }}
+ */
+export function planRevealZoomAxis(opts) {
+  const presentYear = Number(opts.presentYear) || 2026;
+  const answerYa = Math.max(0, Number(opts.answerYa) || 0);
+  const guessYa = Math.max(0, Number(opts.guessYa) || 0);
+  const err = Math.abs(guessYa - answerYa);
+
+  let step;
+  if (err < 1e-6) {
+    // Exact hit — still show a readable nice window around the answer.
+    step = Math.max(1, niceStepNear(Math.max(5, answerYa * 0.05)));
+  } else {
+    step = Math.max(1, niceStepNear(err));
+    let guard = 0;
+    while (step + 1e-9 < err && guard++ < 16) {
+      const bigger = nextNiceStep(step);
+      if (!(bigger > step)) break;
+      step = bigger;
+    }
+  }
+
+  const deep =
+    answerYa >= YA_DISPLAY_MIN ||
+    guessYa >= YA_DISPLAY_MIN ||
+    axisModeForWindow(answerYa + step, 0) === "deep_ya";
+  const centerYa = snapRevealCenterYa(answerYa, step, presentYear);
+  const contains = (ya, left, right) =>
+    ya <= left + 1e-6 && ya >= right - 1e-6;
+
+  let halfSteps = 1;
+  let leftYa = centerYa + step;
+  let rightYa = Math.max(0, centerYa - step);
+
+  const boundsFor = (hs) => {
+    if (deep) {
+      let left = centerYa + hs * step;
+      let right = centerYa - hs * step;
+      if (right < 0) {
+        right = 0;
+        left = Math.max(
+          left,
+          Math.ceil(Math.max(answerYa, guessYa, step) / step) * step
+        );
+      }
+      return { leftYa: left, rightYa: right };
+    }
+    const centerGrid = revealGridYear(centerYa, presentYear);
+    let leftGrid = centerGrid - hs * step;
+    let rightGrid = centerGrid + hs * step;
+    let left = revealGridYearToYa(leftGrid, presentYear);
+    let right = revealGridYearToYa(rightGrid, presentYear);
+    if (right < 0) {
+      right = 0;
+      // Keep nice left grid that still covers both points.
+      const needOld = Math.max(answerYa, guessYa);
+      leftGrid = Math.min(
+        leftGrid,
+        revealGridYear(needOld, presentYear) - step
+      );
+      // Snap leftGrid down onto the step lattice relative to center.
+      const delta = centerGrid - leftGrid;
+      const stepsNeeded = Math.max(hs, Math.ceil(delta / step));
+      leftGrid = centerGrid - stepsNeeded * step;
+      left = revealGridYearToYa(leftGrid, presentYear);
+    }
+    return { leftYa: left, rightYa: Math.max(0, right) };
+  };
+
+  while (halfSteps < 64) {
+    ({ leftYa, rightYa } = boundsFor(halfSteps));
+    if (
+      contains(answerYa, leftYa, rightYa) &&
+      contains(guessYa, leftYa, rightYa)
+    ) {
+      break;
+    }
+    halfSteps += 1;
+  }
+
+  const fmtFor = (ya) => {
+    if (ya < 0.5) return "Today";
+    const mode = axisModeForWindow(leftYa, rightYa);
+    if (mode === "deep_ya") {
+      const fmt =
+        ya >= YA_DISPLAY_MIN
+          ? axisTickFormatForYearsAgo(ya)
+          : "ya_short";
+      return formatYearsAgoWithFormat(ya, fmt, presentYear);
+    }
+    return formatYearsAgoWithFormat(ya, "calendar_axis", presentYear);
+  };
+
+  /** @type {AxisMark[]} */
+  const marks = [
+    {
+      yearsAgo: leftYa,
+      label: fmtFor(leftYa),
+      edge: "start",
+      anchor: true,
+      minor: false,
+    },
+    {
+      yearsAgo: rightYa,
+      label: fmtFor(rightYa),
+      edge: "end",
+      anchor: true,
+      minor: false,
+    },
+  ];
+
+  const minorStep = finerAxisStep(step);
+  const pushHash = (ya) => {
+    if (!(ya < leftYa - 1e-6 && ya > rightYa + 1e-6)) return;
+    if (
+      marks.some(
+        (t) => Math.abs(t.yearsAgo - ya) < Math.max(1, minorStep * 0.2)
+      )
+    ) {
+      return;
+    }
+    marks.push({ yearsAgo: ya, minor: true });
+  };
+
+  // Intermediate hashes on the label step (e.g. 1 BC between 500 BC and 500 AD).
+  if (deep || axisModeForWindow(leftYa, rightYa) === "deep_ya") {
+    let ya = Math.floor(leftYa / step) * step;
+    if (ya >= leftYa - 1e-9) ya -= step;
+    for (; ya > rightYa + 1e-9; ya -= step) {
+      pushHash(Math.round(ya / step) * step);
+    }
+  } else {
+    const leftGrid = revealGridYear(leftYa, presentYear);
+    const rightGrid = revealGridYear(rightYa, presentYear);
+    for (let g = leftGrid + step; g <= rightGrid - step + 1e-9; g += step) {
+      pushHash(revealGridYearToYa(g, presentYear));
+    }
+  }
+
+  // Finer unlabeled hashes between the step marks.
+  if (minorStep > 0 && minorStep < step - 1e-9) {
+    const fine = buildMinors({
+      leftYa,
+      rightYa,
+      presentYear,
+      step,
+      minorStep,
+    });
+    for (const ya of fine) pushHash(ya);
+  }
+
+  marks.sort((a, b) => b.yearsAgo - a.yearsAgo);
+  return {
+    leftYa,
+    rightYa,
+    centerYa,
+    labelStep: step,
+    minorStep,
+    marks,
+  };
 }
 
 export { finerAxisStep, NICE_MANTISSAS };

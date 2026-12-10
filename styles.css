@@ -782,18 +782,25 @@ body {
   left: var(--label-nudge, 0px);
 }
 
+/* Rightmost (Today): keep dash centered; label may nudge via --label-nudge. */
 .slider-tick.is-end {
-  transform: translateX(-100%);
-  text-align: right;
+  transform: translateX(-50%);
+  text-align: center;
 }
 
 .slider-ticks--above .slider-tick.is-end {
-  align-items: flex-end;
+  align-items: center;
 }
 
 .slider-tick.is-end .slider-tick-dash {
   margin-left: auto;
-  margin-right: 0;
+  margin-right: auto;
+}
+
+.slider-tick.is-end .slider-tick-label,
+.slider-tick.is-end .reveal-zoom__tick-label {
+  position: relative;
+  left: var(--label-nudge, 0px);
 }
 
 .slider-live {
@@ -832,8 +839,9 @@ body {
   font-size: 1.6rem;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  margin: 0;
-  line-height: 1.05;
+  /* Pull up under the year number — deep-time readout should feel tight. */
+  margin: -0.28em 0 0;
+  line-height: 0.92;
   max-width: 100%;
   width: 100%;
   text-align: center;

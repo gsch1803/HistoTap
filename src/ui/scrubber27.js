@@ -133,19 +133,30 @@ export function createSlider(container, opts) {
   const tickRow = el("div", "slider-ticks");
   tickRow.classList.add("slider-ticks--above");
 
-  /** Center leftmost label on its tick; nudge right if it would clip the frame. */
+  /** Center edge labels on their ticks; nudge inward if they would clip the frame. */
   function layoutEdgeLabels() {
-    const bufferPx = 4;
+    const bufferPx = 1;
     const rowRect = tickRow.getBoundingClientRect();
     if (!(rowRect.width > 0)) return;
-    for (const t of tickRow.querySelectorAll(".slider-tick.is-start")) {
+    for (const t of tickRow.querySelectorAll(
+      ".slider-tick.is-start, .slider-tick.is-end"
+    )) {
       const lab = t.querySelector(".slider-tick-label");
       if (!(lab instanceof HTMLElement)) continue;
       lab.style.removeProperty("--label-nudge");
       const labRect = lab.getBoundingClientRect();
-      if (labRect.left < rowRect.left + bufferPx) {
-        const shift = rowRect.left + bufferPx - labRect.left;
-        lab.style.setProperty("--label-nudge", `${shift}px`);
+      if (t.classList.contains("is-start")) {
+        if (labRect.left < rowRect.left + bufferPx) {
+          lab.style.setProperty(
+            "--label-nudge",
+            `${rowRect.left + bufferPx - labRect.left}px`
+          );
+        }
+      } else if (labRect.right > rowRect.right - bufferPx) {
+        lab.style.setProperty(
+          "--label-nudge",
+          `${rowRect.right - bufferPx - labRect.right}px`
+        );
       }
     }
   }

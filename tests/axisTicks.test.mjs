@@ -12,6 +12,8 @@ import {
   niceStepNear,
   nextNiceStep,
   planAxisFromSampledLeft,
+  planRevealZoomAxis,
+  snapRevealCenterYa,
 } from "../src/axisTicks9.js";
 
 const PRESENT = 2026;
@@ -150,6 +152,33 @@ describe("planAxisFromSampledLeft (user algorithm)", () => {
     assert.ok(plan.labelStep >= 2000);
     assert.ok(plan.leftYa + 1e-9 >= sampledLeftYa);
     assert.ok(plan.labels.length >= 2);
+  });
+});
+
+describe("planRevealZoomAxis", () => {
+  it("79 AD answer vs 133 BC guess → 500-year extremes at 500BC and 500", () => {
+    const answerYa = PRESENT - 79;
+    const guessYa = PRESENT + 133 - 1;
+    const plan = planRevealZoomAxis({
+      answerYa,
+      guessYa,
+      presentYear: PRESENT,
+    });
+    assert.equal(plan.labelStep, 500);
+    assert.equal(plan.centerYa, PRESENT); // 1 BC
+    assert.equal(Math.round(plan.leftYa), PRESENT + 500 - 1); // 500 BC
+    assert.equal(Math.round(plan.rightYa), PRESENT - 500); // 500 AD
+    const labeled = plan.marks.filter((m) => m.label);
+    assert.equal(labeled.length, 2);
+    assert.equal(labeled[0].label, "500BC");
+    assert.equal(labeled[1].label, "500");
+    assert.ok(
+      plan.marks.some(
+        (m) => m.minor && Math.abs(m.yearsAgo - PRESENT) < 0.5
+      ),
+      "expected unlabeled hash at 1 BC"
+    );
+    assert.equal(snapRevealCenterYa(answerYa, 500, PRESENT), PRESENT);
   });
 });
 
