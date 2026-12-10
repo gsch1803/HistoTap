@@ -2420,9 +2420,10 @@
     "event": "Date the earliest wheeled vehicles, which transformed trade and warfare.",
     "hint": "",
     "answer": {
-      "amount": 5.5,
-      "unit": "kya",
-      "label": "~3500BC"
+      "amount": 3500,
+      "unit": "BCE",
+      "label": "~3500BC",
+      "era": "BCE"
     },
     "era": "ancient_early",
     "difficulty": "easy",
@@ -3375,9 +3376,10 @@
     "event": "Date the domestication of horses, which changed travel, war, and steppe societies.",
     "hint": "",
     "answer": {
-      "amount": 5.5,
-      "unit": "kya",
-      "label": "~3500BC"
+      "amount": 3500,
+      "unit": "BCE",
+      "label": "~3500BC",
+      "era": "BCE"
     },
     "era": "ancient_early",
     "difficulty": "medium",

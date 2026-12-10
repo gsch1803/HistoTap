@@ -9,10 +9,11 @@ import { GAME_NAME } from "../config.js";
  * @param {{
  *   onToday: () => void,
  *   onRandom: () => void,
+ *   resumeToday?: boolean,
  * }} opts
  */
 export function renderStartScreen(root, opts) {
-  const { onToday, onRandom } = opts;
+  const { onToday, onRandom, resumeToday = false } = opts;
   root.innerHTML = "";
 
   const screen = document.createElement("section");
@@ -55,7 +56,12 @@ export function renderStartScreen(root, opts) {
   const todayBtn = document.createElement("button");
   todayBtn.type = "button";
   todayBtn.className = "btn btn-primary start-cta";
-  todayBtn.textContent = "Today's Quest";
+  if (resumeToday) {
+    todayBtn.classList.add("start-cta--resume");
+    todayBtn.textContent = "Resume today's quest";
+  } else {
+    todayBtn.textContent = "Today's Quest";
+  }
 
   const randomBtn = document.createElement("button");
   randomBtn.type = "button";

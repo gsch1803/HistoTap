@@ -919,8 +919,8 @@
       "id": "prod-horses-are-domesticated",
       "event": "Horses are domesticated",
       "date": {
-        "amount": 5.5,
-        "unit": "kya",
+        "amount": 3500,
+        "unit": "BC",
         "label": "~3500BC"
       },
       "timelineResolutionYears": 100,
@@ -1802,8 +1802,8 @@
       "id": "prod-the-wheel-is-invented-for-transport",
       "event": "The wheel is invented for transport",
       "date": {
-        "amount": 5.5,
-        "unit": "kya",
+        "amount": 3500,
+        "unit": "BC",
         "label": "~3500BC"
       },
       "timelineResolutionYears": 100,

@@ -475,6 +475,14 @@ body.is-start .site-header {
   width: 100%;
 }
 
+.start-cta--resume {
+  font-size: clamp(1.25rem, 4.2vh, 1.75rem);
+  letter-spacing: 0.04em;
+  padding-left: 0.7rem;
+  padding-right: 0.7rem;
+  white-space: nowrap;
+}
+
 .start-random {
   width: auto;
   min-width: 0;
@@ -500,6 +508,15 @@ body.is-start .site-header {
     -1.5px 0 0 currentColor,
     0 1px 0 currentColor,
     0 -1px 0 currentColor;
+  cursor: pointer;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.brand:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 .brand-tag {
@@ -511,6 +528,10 @@ body.is-start .site-header {
   line-height: 1.18;
   max-width: 15.5rem;
   text-align: right;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: none;
 }
 
 .brand-tag__line {
@@ -1180,16 +1201,17 @@ body.is-start .site-header {
 }
 
 .reveal-zoom.is-exact .reveal-zoom__panel {
-  background: color-mix(in srgb, #22c55e 32%, transparent);
+  /* Cream-sage exact panel — same transparency feel, less neon green */
+  background: color-mix(in srgb, #c9d6b0 32%, transparent);
 }
 
 .reveal-zoom.is-exact .slider-fill {
-  background: color-mix(in srgb, #22c55e 58%, transparent);
+  background: color-mix(in srgb, #b7c49a 48%, transparent);
 }
 
 .reveal-zoom.is-exact .reveal-zoom__connector {
-  background: #22c55e;
-  border-color: color-mix(in srgb, #22c55e 70%, #111 30%);
+  background: #b7c49a;
+  border-color: color-mix(in srgb, #b7c49a 70%, #111 30%);
 }
 
 .reveal-zoom__slider {
@@ -2225,31 +2247,25 @@ body.is-start .site-header {
   z-index: 41;
   box-sizing: border-box;
   width: max-content;
-  max-width: min(18rem, calc(100vw - 1.5rem));
-  padding: 0.28rem 0.48rem;
+  max-width: min(14.5rem, calc(100vw - 2rem));
+  padding: 0.22rem 0.4rem;
   background: color-mix(in srgb, var(--bg) 52%, transparent);
   color: var(--ink);
   border: 2px solid var(--ink);
   border-radius: 8px;
   font-family: var(--font-pixel);
   font-size: clamp(1.05rem, 3vh, 1.22rem);
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0.02em;
-  line-height: 1.15;
+  line-height: 1.12;
   text-align: center;
   text-wrap: balance;
   box-shadow: none;
   backdrop-filter: blur(2px);
-  -webkit-text-stroke: 0.45px currentColor;
-  text-shadow:
-    0.6px 0 0 currentColor,
-    -0.6px 0 0 currentColor,
-    0 0.6px 0 currentColor,
-    0 -0.6px 0 currentColor;
 }
 
 .tutorial-callout--lock {
-  max-width: min(17rem, calc(100vw - 1.5rem));
+  max-width: min(13.5rem, calc(100vw - 2rem));
 }
 
 .tutorial-ripple-host {

@@ -105,7 +105,7 @@ export function attachRoundTutorialCoach(screen, opts) {
     const center = left + width / 2;
     promptCallout.style.left = `${center}px`;
     promptCallout.style.width = "max-content";
-    promptCallout.style.maxWidth = `${Math.min(width + 24, sr.width - 16)}px`;
+    promptCallout.style.maxWidth = `${Math.min(width + 8, sr.width - 24)}px`;
     promptCallout.style.top = `${bottom + 6}px`;
     promptCallout.style.transform = "translateX(-50%)";
   }

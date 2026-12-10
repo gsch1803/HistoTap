@@ -76,6 +76,9 @@ const app = document.getElementById("app");
 const titleEl = document.querySelector("[data-game-name]");
 if (titleEl) titleEl.textContent = GAME_NAME;
 
+/** @type {{ eventsById: Map<string, object>, schedule: Record<string, string[]> } | null} */
+let gameCatalog = null;
+
 /** Lock intended scale — block pinch / Safari gesture / double-tap zoom. */
 function lockIntendedScale() {
   const block = (e) => {
@@ -209,6 +212,8 @@ async function bootInner() {
     scheduleRaw,
     useAuthorDrafts ? readAuthorSchedule() : {}
   );
+  gameCatalog = { eventsById, schedule };
+  wireHomeBrand();
 
   const skipStart =
     forceRandom || (puzzleOverride != null && Number.isFinite(puzzleOverride));
@@ -219,6 +224,46 @@ async function bootInner() {
   }
 
   await beginPuzzle(eventsById, schedule, { random: forceRandom });
+}
+
+/** Header HistoTap logo → cover screen (keeps saved progress). */
+function wireHomeBrand() {
+  const brand = document.querySelector(".site-header .brand");
+  if (!(brand instanceof HTMLElement) || brand.dataset.homeWired === "1") return;
+  brand.dataset.homeWired = "1";
+  brand.setAttribute("role", "link");
+  brand.setAttribute("tabindex", "0");
+  brand.title = "Home";
+  const goHome = () => {
+    if (!gameCatalog) return;
+    if (document.body.classList.contains("is-start")) return;
+    const url = new URL(location.href);
+    url.searchParams.delete("random");
+    url.searchParams.delete("seed");
+    url.searchParams.delete("puzzle");
+    url.searchParams.delete("reset");
+    history.replaceState(null, "", url.pathname + url.search + url.hash);
+    forceRandom = false;
+    randomSeed = NaN;
+    puzzleOverride = null;
+    showStart(gameCatalog.eventsById, gameCatalog.schedule);
+  };
+  brand.addEventListener("click", goHome);
+  brand.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter" || ev.key === " ") {
+      ev.preventDefault();
+      goHome();
+    }
+  });
+}
+
+/** True when today's daily run exists and is not finished yet. */
+function dailyQuestResumable() {
+  const { puzzleNumber } = resolvePuzzleContext(
+    Number.isFinite(puzzleOverride) ? puzzleOverride : null
+  );
+  const state = getState(puzzleNumber);
+  return Boolean(state && !state.completed && state.currentRound < 5);
 }
 
 /**
@@ -233,7 +278,9 @@ function showStart(eventsById, schedule) {
   const presentYear = new Date().getFullYear();
   setBackgroundForYearsAgo(0, presentYear);
 
+  const resumeToday = dailyQuestResumable();
   view = renderStartScreen(app, {
+    resumeToday,
     onToday() {
       document.body.classList.remove("is-start");
       const startDaily = () =>
@@ -244,7 +291,8 @@ function showStart(eventsById, schedule) {
             String(err.message || err)
           );
         });
-      if (!hasPlayedBefore()) {
+      // Already mid-quest (or finished tutorial before): skip tutorial.
+      if (!hasPlayedBefore() && !resumeToday) {
         startTutorial(eventsById, schedule).catch((err) => {
           console.error(err);
           showMessage(
