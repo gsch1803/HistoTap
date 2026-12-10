@@ -1,0 +1,280 @@
+/**
+ * Final results screen: total /1000, per-round list, Share, histogram.
+ */
+
+import { GAME_NAME, GAME_URL, SCORE_MAX_TOTAL } from "../config.js";
+import {
+  answerToYearsAgo,
+  displayFormatForYearsAgo,
+  formatAnswerLabel,
+  formatYearsAgoWithFormat,
+  precisionFromAnswer,
+  snapYearsAgo,
+} from "../dates.js";
+import { displayEmoji } from "../emoji.js";
+import {
+  difficultyLabel,
+  multiplierForDifficulty,
+  snapStepForGuess,
+  tileForScore,
+} from "../scoring.js";
+import { renderHistogram } from "./histogram.js";
+
+/**
+ * @param {HTMLElement} root
+ * @param {{
+ *   puzzleNumber: number,
+ *   items: object[],
+ *   guesses: {
+ *     itemId: string,
+ *     guessYearsAgo: number,
+ *     score: number,
+ *     baseScore?: number,
+ *     multiplier?: number
+ *   }[],
+ *   distribution: { buckets: number[], count: number } | null,
+ *   presentYear: number,
+ *   onReplay?: () => void,
+ * }} opts
+ */
+export function renderResults(root, opts) {
+  const {
+    puzzleNumber,
+    items,
+    guesses,
+    distribution,
+    presentYear = new Date().getFullYear(),
+    onReplay,
+  } = opts;
+  const total = guesses.reduce((s, g, i) => {
+    const mult = g?.multiplier ?? multiplierForDifficulty(items[i]?.difficulty);
+    const base = resolveBaseScore(g, mult);
+    return s + Math.round(base * mult);
+  }, 0);
+
+  root.innerHTML = "";
+  const screen = document.createElement("section");
+  screen.className = "screen screen-results";
+
+  const scroll = document.createElement("div");
+  scroll.className = "results-scroll";
+
+  const scorecard = document.createElement("div");
+  scorecard.className = "results-scorecard";
+  scorecard.innerHTML = `
+    <p class="round-label">${escapeHtml(GAME_NAME)} #${puzzleNumber}</p>
+    <h1 class="results-total"><span class="results-total-num">${total}</span><span class="results-total-max">/${SCORE_MAX_TOTAL}</span></h1>
+  `;
+
+  const list = document.createElement("ul");
+  list.className = "results-list";
+  items.forEach((item, i) => {
+    const g = guesses[i];
+    const li = document.createElement("li");
+    li.className = "results-row";
+    const mult = g?.multiplier ?? multiplierForDifficulty(item.difficulty);
+    const base = resolveBaseScore(g, mult);
+    const tile = tileForScore(base);
+    const scoreLabel =
+      mult > 1 ? `${tile} ${base} (×${mult})` : `${tile} ${base}`;
+    const answerLabel = formatItemAnswer(item, presentYear);
+    const guessLabel = formatYearsLabel(g?.guessYearsAgo, presentYear);
+    const sourceUrl = item.source?.url || "";
+    const sourceTitle = item.source?.title || "Wikipedia";
+    const story = String(item.story || "").trim();
+    let anecdoteHtml = "";
+    if (story || sourceUrl) {
+      const body = story
+        ? `<p class="results-anecdote-body">${escapeHtml(story)}</p>`
+        : "";
+      const link = sourceUrl
+        ? `<p class="results-detail-link"><span class="reveal-image-credit__lead">Wikipedia \u2014 Read more: </span><a class="reveal-image-credit__more" href="${escapeAttr(
+            sourceUrl
+          )}" target="_blank" rel="noopener noreferrer">${escapeHtml(
+            sourceTitle
+          )}</a></p>`
+        : "";
+      anecdoteHtml = `
+        <details class="results-anecdote">
+          <summary class="results-anecdote-summary">Anecdote</summary>
+          <div class="results-anecdote-panel">${body}${link}</div>
+        </details>`;
+    }
+    li.innerHTML = `
+      <div class="results-row-top">
+        <div class="results-row-lead">
+          <span class="results-emoji" aria-hidden="true">${escapeHtml(
+            displayEmoji(item)
+          )}</span>
+          <span class="results-diff muted">${escapeHtml(
+            difficultyLabel(item.difficulty)
+          )}</span>
+        </div>
+        <span class="results-score">${scoreLabel}</span>
+      </div>
+      <div class="results-event">
+        ${escapeHtml(item.event)}
+        <span class="results-years">
+          <span class="results-years-answer">Answer ${escapeHtml(
+            answerLabel
+          )}</span>
+          <span class="results-years-guess">Guess ${escapeHtml(
+            guessLabel
+          )}</span>
+        </span>
+      </div>
+      ${anecdoteHtml}
+    `;
+    list.append(li);
+  });
+  scorecard.append(list);
+
+  const histHost = document.createElement("div");
+  histHost.className = "histogram-host";
+
+  scroll.append(scorecard, histHost);
+
+  const footer = document.createElement("div");
+  footer.className = "results-footer";
+
+  const shareBtn = document.createElement("button");
+  shareBtn.type = "button";
+  shareBtn.className = "btn btn-primary";
+  shareBtn.textContent = "Share";
+
+  const shareStatus = document.createElement("p");
+  shareStatus.className = "share-status";
+  shareStatus.setAttribute("aria-live", "polite");
+
+  const shareText = buildShareText(puzzleNumber, total, items, guesses);
+
+  shareBtn.addEventListener("click", async () => {
+    const ok = await shareResult(shareText);
+    shareStatus.textContent = ok
+      ? "Copied to clipboard"
+      : "Select and copy below";
+    if (!ok) showFallback(footer, shareText);
+  });
+
+  footer.append(shareBtn);
+
+  // TEMP testing: deal a fresh random 5-round game (wired from main via onReplay).
+  if (typeof onReplay === "function") {
+    const replayBtn = document.createElement("button");
+    replayBtn.type = "button";
+    replayBtn.className = "btn btn-secondary results-replay";
+    replayBtn.textContent = "Replay (new random)";
+    replayBtn.title = "Temporary test control — new random 5-question game";
+    replayBtn.addEventListener("click", () => onReplay());
+    footer.append(replayBtn);
+  }
+
+  footer.append(shareStatus);
+  screen.append(scroll, footer);
+  root.append(screen);
+
+  renderHistogram(histHost, { distribution, yourTotal: total });
+
+  return {
+    destroy() {
+      root.innerHTML = "";
+    },
+  };
+}
+
+export function buildShareText(puzzleNumber, total, items, guesses) {
+  const lines = [`${GAME_NAME} #${puzzleNumber} \u00b7 ${total}/${SCORE_MAX_TOTAL}`];
+  items.forEach((item, i) => {
+    const g = guesses[i];
+    const mult = g?.multiplier ?? multiplierForDifficulty(item.difficulty);
+    const base = resolveBaseScore(g, mult);
+    const label = mult > 1 ? `${base} (×${mult})` : String(base);
+    lines.push(`${displayEmoji(item)}${tileForScore(base)} ${label}`);
+  });
+  lines.push(GAME_URL);
+  return lines.join("\n");
+}
+
+/**
+ * @param {object} item
+ * @param {number} presentYear
+ */
+function formatItemAnswer(item, presentYear) {
+  const cleaned = formatAnswerLabel(item.answer);
+  if (cleaned) return cleaned;
+  const raw = answerToYearsAgo(item.answer, presentYear);
+  const precision = precisionFromAnswer(item.answer);
+  const step = snapStepForGuess(raw, presentYear, precision, raw);
+  const snapFmt = displayFormatForYearsAgo(raw);
+  const ya = snapYearsAgo(raw, step, presentYear, snapFmt);
+  return formatYearsLabel(ya, presentYear);
+}
+
+/**
+ * @param {number | null | undefined} yearsAgo
+ * @param {number} presentYear
+ */
+function formatYearsLabel(yearsAgo, presentYear) {
+  if (yearsAgo == null || !Number.isFinite(Number(yearsAgo))) return "—";
+  const ya = Math.max(0, Number(yearsAgo));
+  if (ya < 0.5) return "Today";
+  const fmt = displayFormatForYearsAgo(ya);
+  return formatYearsAgoWithFormat(ya, fmt, presentYear);
+}
+
+async function shareResult(text) {
+  if (typeof navigator !== "undefined" && navigator.share) {
+    try {
+      await navigator.share({ text });
+      return true;
+    } catch {
+      // fall through to clipboard
+    }
+  }
+  if (typeof navigator !== "undefined" && navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  return false;
+}
+
+function showFallback(host, text) {
+  let ta = host.querySelector(".share-fallback");
+  if (!ta) {
+    ta = document.createElement("textarea");
+    ta.className = "share-fallback";
+    ta.readOnly = true;
+    host.append(ta);
+  }
+  ta.value = text;
+  ta.focus();
+  ta.select();
+}
+
+/**
+ * Prefer stored baseScore; if an older save only has weighted score, unscale it.
+ * @param {{ baseScore?: number, score?: number } | null | undefined} g
+ * @param {number} mult
+ */
+function resolveBaseScore(g, mult) {
+  if (g?.baseScore != null) return g.baseScore;
+  const score = g?.score ?? 0;
+  if (mult > 1 && score > 100) return Math.round(score / mult);
+  return score;
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function escapeAttr(s) {
+  return escapeHtml(s).replace(/'/g, "&#39;");
+}

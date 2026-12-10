@@ -1,0 +1,131 @@
+/**
+ * Round screen: Round n/5, era + type, event text, slider, Lock in.
+ */
+
+import {
+  ensureBackgroundArt,
+  setBackgroundForYearsAgo,
+} from "../climatePlates.js";
+import { answerToYearsAgo, precisionFromAnswer } from "../dates.js";
+import { difficultyLabel } from "../scoring.js";
+import { createSlider } from "./scrubber17.js";
+
+const TYPE_LABELS = {
+  war: "War",
+  religion: "Religion",
+  politics: "Politics",
+  science_tech: "Science & tech",
+  natural_history: "Natural history",
+  culture: "Culture",
+  exploration: "Exploration",
+  disaster: "Disaster",
+  economy: "Economy",
+};
+
+/**
+ * @param {HTMLElement} root
+ * @param {{
+ *   roundIndex: number,  // 0–4
+ *   item: object,
+ *   range: object,
+ *   presentYear: number,
+ *   initialGuess?: number | null,
+ *   onLock: (guessYearsAgo: number) => void
+ * }} opts
+ */
+export function renderRound(root, opts) {
+  const { roundIndex, item, range, presentYear, initialGuess = null, onLock } = opts;
+
+  root.innerHTML = "";
+  const screen = document.createElement("section");
+  screen.className = "screen screen-round";
+
+  const header = document.createElement("header");
+  header.className = "round-header";
+  // Single line: Round · category · difficulty
+  const type = TYPE_LABELS[item.type] || item.type || "";
+  const bits = [`Round ${roundIndex + 1}/5`];
+  if (type) bits.push(type);
+  bits.push(difficultyLabel(item.difficulty));
+  header.innerHTML = `<p class="round-label">${bits
+    .map(
+      (b, i) =>
+        `${
+          i
+            ? `<span class="round-label__sep" aria-hidden="true">\u00b7</span>`
+            : ""
+        }<span class="round-label__part">${escapeHtml(b)}</span>`
+    )
+    .join("")}</p>`;
+
+  const eventText = document.createElement("h1");
+  eventText.className = "round-event";
+  eventText.textContent = item.event;
+
+  const hintText = String(item.hint || item.subprompt || "").trim();
+  let hintEl = null;
+  if (hintText) {
+    hintEl = document.createElement("p");
+    hintEl.className = "round-hint";
+    hintEl.textContent = hintText;
+  }
+
+  const sliderHost = document.createElement("div");
+  sliderHost.className = "slider-host";
+
+  const lockBtn = document.createElement("button");
+  lockBtn.type = "button";
+  lockBtn.className = "btn btn-primary btn-lock";
+  lockBtn.textContent = "Lock in";
+  lockBtn.disabled = false;
+
+  screen.append(header, eventText);
+  if (hintEl) screen.append(hintEl);
+  screen.append(sliderHost, lockBtn);
+  root.append(screen);
+
+  ensureBackgroundArt();
+
+  let slider;
+  slider = createSlider(sliderHost, {
+    leftYearsAgo: range.leftYearsAgo,
+    rightYearsAgo: range.rightYearsAgo,
+    span: range.span,
+    step: range.step,
+    presentYear,
+    answerPrecision: precisionFromAnswer(item.answer),
+    answerYearsAgo: answerToYearsAgo(item.answer, presentYear),
+    initialGuess,
+    onChange(yearsAgo) {
+      lockBtn.disabled = slider == null || !slider.hasGuess();
+      const ya =
+        yearsAgo == null || !Number.isFinite(yearsAgo) ? 0 : yearsAgo;
+      setBackgroundForYearsAgo(ya, presentYear);
+    },
+  });
+  lockBtn.disabled = !slider.hasGuess();
+  if (!slider.hasGuess()) {
+    setBackgroundForYearsAgo(0, presentYear);
+  }
+
+  lockBtn.addEventListener("click", () => {
+    if (!slider.hasGuess()) return;
+    lockBtn.disabled = true;
+    onLock(slider.getGuess());
+  });
+
+  return {
+    destroy() {
+      slider.destroy();
+      root.innerHTML = "";
+    },
+  };
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}

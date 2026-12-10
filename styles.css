@@ -408,7 +408,7 @@ body {
   font-weight: 600;
 }
 
-/* Play + reveal: round/difficulty down a bit, prompt nudged up. */
+/* Play + reveal: header line lower; prompt kept put via compensating event margin. */
 .screen-reveal .round-header,
 .screen-round .round-header {
   margin-bottom: 0.05rem;
@@ -416,9 +416,21 @@ body {
 
 .screen-reveal .round-label,
 .screen-round .round-label {
-  margin-top: 0.55rem;
+  margin-top: 1.05rem;
   font-weight: 700;
+  letter-spacing: 0.03em;
   color: color-mix(in srgb, var(--ink) 72%, var(--muted));
+}
+
+.round-label__part {
+  white-space: nowrap;
+}
+
+.round-label__sep {
+  display: inline-block;
+  margin: 0 0.18em;
+  opacity: 0.7;
+  font-weight: 700;
 }
 
 .round-meta {
@@ -507,7 +519,8 @@ body {
 
 .screen-reveal .reveal-event,
 .screen-round .round-event {
-  margin: -0.1rem 0 0.1rem;
+  /* Negative top offsets the lowered round-label so the prompt stays put. */
+  margin: -0.6rem 0 0.1rem;
   max-height: none;
   overflow: visible;
   display: block;
@@ -740,6 +753,19 @@ body {
   text-align: center;
   line-height: 1.05;
   flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.slider-live__num {
+  white-space: nowrap;
+}
+
+.slider-live__unit {
+  font-size: 0.4em;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  margin-left: 0.18em;
+  vertical-align: 0.12em;
 }
 
 .slider-track.is-scrubbing {
@@ -747,16 +773,17 @@ body {
 }
 
 .btn {
-  font-family: var(--font-display);
+  font-family: var(--font-pixel);
   font-weight: 400;
   border-radius: var(--radius);
   border: var(--pixel-border);
   background: var(--bg-accent);
   color: var(--ink);
-  padding: 1.1rem 1.3rem;
-  min-height: 3.75rem;
-  font-size: clamp(1.45rem, 4.5vh, 1.85rem);
-  letter-spacing: 0.04em;
+  padding: 0.85rem 1.2rem;
+  min-height: clamp(3.15rem, 8vh, 3.9rem);
+  /* One size for Lock in / Next / Share / Replay / Start, etc. */
+  font-size: clamp(1.7rem, 5.6vh, 2.35rem);
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   cursor: pointer;
   box-shadow: var(--shadow);
@@ -800,11 +827,7 @@ body {
   bottom: calc(0.55rem + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
   z-index: 5;
-  font-family: var(--font-pixel);
-  font-size: clamp(1.55rem, 5.2vh, 2.15rem);
-  letter-spacing: 0.06em;
-  min-height: clamp(3rem, 7.5vh, 3.75rem);
-  padding: 0.8rem 1.15rem;
+  /* Inherit the shared .btn type size (do not override smaller). */
 }
 
 .btn-lock:active {
