@@ -1237,13 +1237,19 @@ body.is-start .site-header {
   -webkit-touch-callout: none;
 }
 
-/* Block ghost taps during the post-prompt lock-in delay (Next → Lock in). */
-.btn-lock:disabled,
-.btn-lock.is-lock-pending {
+/*
+ * Cooldown: still looks fully painted (no ghost opacity) — just ignore taps.
+ * (disabled alone would inherit .btn:disabled { opacity: 0.45 }.)
+ */
+.btn-lock.is-lock-pending,
+.btn-lock.is-lock-pending:disabled {
   pointer-events: none;
+  opacity: 1;
+  cursor: default;
+  box-shadow: var(--shadow);
 }
 
-.btn-lock:active {
+.btn-lock:active:not(.is-lock-pending):not(:disabled) {
   transform: translateX(-50%) translate(3px, 3px);
 }
 

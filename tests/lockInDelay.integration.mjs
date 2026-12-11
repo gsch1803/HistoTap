@@ -116,10 +116,31 @@ async function runTests() {
     console.log(`Loaded ${url}\n`);
 
     // Test 1
-    console.log("Test 1: Lock button disabled initially");
+    console.log("Test 1: Lock button pending (full opacity) initially");
     try {
       const lockBtn = await page.$(".btn-lock");
-      assert.equal(await lockBtn.isDisabled(), true);
+      assert.equal(
+        await lockBtn.evaluate((el) =>
+          el.classList.contains("is-lock-pending")
+        ),
+        true
+      );
+      const opacity = await lockBtn.evaluate(
+        (el) => getComputedStyle(el).opacity
+      );
+      assert.equal(opacity, "1", "Pending lock button should not look ghosted");
+      passed++;
+      console.log("  PASS\n");
+    } catch (err) {
+      failed++;
+      console.log(`  FAIL: ${err.message}\n`);
+    }
+
+    // Test 2
+    console.log("Test 2: Lock button remains pending shortly after load");
+    try {
+      const lockBtn = await loadRound(page);
+      await page.waitForTimeout(200);
       assert.equal(
         await lockBtn.evaluate((el) =>
           el.classList.contains("is-lock-pending")
@@ -133,21 +154,8 @@ async function runTests() {
       console.log(`  FAIL: ${err.message}\n`);
     }
 
-    // Test 2
-    console.log("Test 2: Lock button remains disabled shortly after load");
-    try {
-      const lockBtn = await loadRound(page);
-      await page.waitForTimeout(200);
-      assert.equal(await lockBtn.isDisabled(), true);
-      passed++;
-      console.log("  PASS\n");
-    } catch (err) {
-      failed++;
-      console.log(`  FAIL: ${err.message}\n`);
-    }
-
     // Test 3
-    console.log("Test 3: Lock button enabled after 1 second");
+    console.log("Test 3: Lock button ready after 2 seconds");
     try {
       const lockBtn = await loadRound(page);
       const slider = await page.$(".slider-track");
@@ -156,13 +164,13 @@ async function runTests() {
         await page.waitForTimeout(50);
       }
       await page.waitForTimeout(2100);
-      assert.equal(await lockBtn.isEnabled(), true);
       assert.equal(
         await lockBtn.evaluate((el) =>
           el.classList.contains("is-lock-pending")
         ),
         false
       );
+      assert.equal(await lockBtn.isEnabled(), true);
       passed++;
       console.log("  PASS\n");
     } catch (err) {
@@ -228,14 +236,16 @@ async function runTests() {
         { timeout: 3000 }
       );
       await nextBtn.click();
-      await page.waitForSelector(".screen-round .btn-lock", { timeout: 3000 });
-      lockBtn = await page.$(".btn-lock");
+      await page.waitForSelector(".screen-round", { timeout: 3000 });
+      lockBtn = await page.waitForSelector(".btn-lock", { timeout: 3000 });
 
       // Immediately force-click Lock in (same position / rapid tap)
       assert.equal(
-        await lockBtn.isDisabled(),
+        await lockBtn.evaluate((el) =>
+          el.classList.contains("is-lock-pending")
+        ),
         true,
-        "Should be disabled right after Next"
+        "Should be pending right after Next"
       );
       await lockBtn.click({ force: true });
       await page.waitForTimeout(150);
@@ -252,7 +262,12 @@ async function runTests() {
 
       // After the delay, lock-in should work again
       await page.waitForTimeout(2100);
-      assert.equal(await lockBtn.isEnabled(), true);
+      assert.equal(
+        await lockBtn.evaluate((el) =>
+          el.classList.contains("is-lock-pending")
+        ),
+        false
+      );
       passed++;
       console.log("  PASS\n");
     } catch (err) {

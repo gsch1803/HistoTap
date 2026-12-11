@@ -116,8 +116,10 @@ export function renderRound(root, opts) {
 
   screen.append(header, eventText);
   if (hintEl) screen.append(hintEl);
-  screen.append(sliderHost, lockBtn);
-  root.append(screen);
+  screen.append(sliderHost);
+  // Keep Lock in outside .screen — the rise animation's transform would
+  // otherwise retarget position:fixed and make the button jump after ~0.3s.
+  root.append(screen, lockBtn);
 
   ensureBackgroundArt();
 
@@ -151,16 +153,19 @@ export function renderRound(root, opts) {
     },
   });
 
-  /** Update the lock button disabled state based on guess and delay. */
+  /**
+   * Cooldown uses is-lock-pending (full visual, not clickable).
+   * disabled is only for missing guess / post-submit — not the delay ghost.
+   */
   function updateLockBtnState() {
     const hasGuess = slider != null && slider.hasGuess();
     const ready = isLockInReady();
-    lockBtn.disabled = !hasGuess || !ready;
+    lockBtn.disabled = !hasGuess;
     lockBtn.classList.toggle("is-lock-pending", !ready);
     lockBtn.setAttribute("aria-disabled", ready && hasGuess ? "false" : "true");
   }
 
-  // Initial state: disabled until delay elapses and a guess exists.
+  // Initial state: pending until delay elapses.
   updateLockBtnState();
   if (!slider.hasGuess()) {
     setBackgroundForYearsAgo(0, presentYear);
@@ -173,8 +178,8 @@ export function renderRound(root, opts) {
   lockBtn.addEventListener("contextmenu", blockSelect);
 
   /**
-   * Guard every lock-in path: disabled attr, pointer-events CSS, and a
-   * timestamp check so ghost clicks (Next → Lock in) cannot submit early.
+   * Guard every lock-in path: pending class (pointer-events), timestamp check,
+   * and hasGuess — so Next → Lock in ghost taps cannot submit early.
    */
   function tryLockIn() {
     if (!isLockInReady()) return;

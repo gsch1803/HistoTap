@@ -72,25 +72,33 @@ describe("lock-in delay implementation", () => {
     );
   });
 
-  it("reflects pending state on the lock button", () => {
+  it("reflects pending state without using disabled for the cooldown", () => {
     const sourceCode = readFileSync(PLAY_ROUND_SRC, "utf-8");
     assert.ok(
       sourceCode.includes("is-lock-pending"),
       "Should toggle is-lock-pending class while waiting"
     );
     assert.ok(
-      sourceCode.includes("!hasGuess || !ready") ||
-        sourceCode.includes("!ready || !hasGuess"),
-      "Button disabled state should depend on guess + ready"
+      sourceCode.includes("lockBtn.disabled = !hasGuess"),
+      "disabled should only track missing guess, not the cooldown"
+    );
+    assert.ok(
+      sourceCode.includes('root.append(screen, lockBtn)'),
+      "Lock button must sit outside .screen so fixed position is stable"
     );
   });
 
-  it("CSS disables pointer events while lock-in is pending", () => {
+  it("CSS keeps pending lock button fully opaque and non-clickable", () => {
     const css = readFileSync(STYLES_SRC, "utf-8");
     assert.ok(
       css.includes(".btn-lock.is-lock-pending") &&
         css.includes("pointer-events: none"),
       "Pending lock button should not receive pointer events"
+    );
+    assert.match(
+      css,
+      /\.btn-lock\.is-lock-pending[\s\S]*?opacity:\s*1/,
+      "Pending lock button should not look ghosted"
     );
   });
 });
