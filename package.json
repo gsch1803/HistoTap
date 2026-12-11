@@ -1,28 +1,16 @@
 {
-  "name": "workspace",
+  "name": "histotap",
   "version": "1.0.0",
-  "description": "A MapTap-style **daily history date-guessing game**. Each day every player gets the same five historical events, places each guess on a timeline, scores 0–100 accuracy per round (weighted by difficulty: Easy 1× / Medium 2× / Hard 3×), reads a short sourced story, and finishes with a total out of **1000** plus a shareable result.",
-  "main": "index.js",
-  "directories": {
-    "test": "tests"
-  },
+  "description": "A MapTap-style daily history date-guessing game.",
+  "type": "module",
   "scripts": {
     "test": "node --test tests/*.test.mjs",
     "test:unit": "node --test tests/*.test.mjs",
-    "test:integration": "node tests/lockInDelay.integration.mjs"
+    "test:integration": "npm install playwright && npx playwright install chromium && node tests/lockInDelay.integration.mjs"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/gsch1803/HistoTap.git"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/gsch1803/HistoTap/issues"
-  },
-  "homepage": "https://github.com/gsch1803/HistoTap#readme",
-  "devDependencies": {
-    "playwright": "^1.66.0"
-  }
+  "license": "ISC"
 }
