@@ -1237,6 +1237,12 @@ body.is-start .site-header {
   -webkit-touch-callout: none;
 }
 
+/* Block ghost taps during the post-prompt lock-in delay (Next → Lock in). */
+.btn-lock:disabled,
+.btn-lock.is-lock-pending {
+  pointer-events: none;
+}
+
 .btn-lock:active {
   transform: translateX(-50%) translate(3px, 3px);
 }

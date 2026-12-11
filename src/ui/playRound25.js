@@ -1,6 +1,7 @@
 /**
  * Round screen: Round n/5, era + type, event text, slider, Lock in.
- * Adds 1-second lock-in delay to prevent accidental submissions.
+ * Adds 1-second lock-in delay to prevent accidental submissions
+ * (e.g. rapid Next → Lock in ghost clicks).
  */
 
 import {
@@ -120,10 +121,14 @@ export function renderRound(root, opts) {
 
   ensureBackgroundArt();
 
-  // Lock-in delay state: prevent submissions until 1 second after prompt loads.
-  let lockInReady = false;
+  // Timestamp-based delay: immune to stale timer races. Reset on every render.
+  const lockReadyAt = performance.now() + LOCK_IN_DELAY_MS;
+  /** @returns {boolean} */
+  function isLockInReady() {
+    return performance.now() >= lockReadyAt;
+  }
+
   let lockInDelayTimer = window.setTimeout(() => {
-    lockInReady = true;
     lockInDelayTimer = 0;
     updateLockBtnState();
   }, LOCK_IN_DELAY_MS);
@@ -149,7 +154,10 @@ export function renderRound(root, opts) {
   /** Update the lock button disabled state based on guess and delay. */
   function updateLockBtnState() {
     const hasGuess = slider != null && slider.hasGuess();
-    lockBtn.disabled = !hasGuess || !lockInReady;
+    const ready = isLockInReady();
+    lockBtn.disabled = !hasGuess || !ready;
+    lockBtn.classList.toggle("is-lock-pending", !ready);
+    lockBtn.setAttribute("aria-disabled", ready && hasGuess ? "false" : "true");
   }
 
   // Initial state: disabled until delay elapses and a guess exists.
@@ -164,13 +172,30 @@ export function renderRound(root, opts) {
   lockBtn.addEventListener("selectstart", blockSelect);
   lockBtn.addEventListener("contextmenu", blockSelect);
 
-  lockBtn.addEventListener("click", () => {
-    // Guard: ignore clicks before the lock-in delay has elapsed.
-    if (!lockInReady) return;
+  /**
+   * Guard every lock-in path: disabled attr, pointer-events CSS, and a
+   * timestamp check so ghost clicks (Next → Lock in) cannot submit early.
+   */
+  function tryLockIn() {
+    if (!isLockInReady()) return;
     if (!slider.hasGuess()) return;
     lockBtn.disabled = true;
+    lockBtn.classList.remove("is-lock-pending");
     onLock(slider.getGuess());
-  });
+  }
+
+  lockBtn.addEventListener("click", tryLockIn);
+  // Capture-phase pointerup blocks mobile ghost taps that can fire before click.
+  lockBtn.addEventListener(
+    "pointerup",
+    (ev) => {
+      if (!isLockInReady()) {
+        ev.preventDefault();
+        ev.stopPropagation();
+      }
+    },
+    true
+  );
 
   let tutorialCoach = null;
   if (tutorial) {

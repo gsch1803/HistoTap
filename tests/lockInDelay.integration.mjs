@@ -1,22 +1,19 @@
 /**
  * Playwright integration tests for the 1-second lock-in delay.
  *
- * Run with: npx --yes playwright test tests/lockInDelay.integration.mjs
- * Or manually: node tests/lockInDelay.integration.mjs
+ * Requires: npm install playwright && npx playwright install chromium
+ * Run: node tests/lockInDelay.integration.mjs
  */
 
 import { chromium } from "playwright";
 import { createServer } from "http";
-import { readFileSync, existsSync } from "fs";
-import { join, extname } from "path";
+import { readFileSync, existsSync, statSync } from "fs";
+import { join, extname, dirname } from "path";
 import { fileURLToPath } from "url";
-import { dirname } from "path";
 import assert from "assert/strict";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = join(__dirname, "..");
-
-import { statSync } from "fs";
 
 const MIME_TYPES = {
   ".html": "text/html",
@@ -43,7 +40,6 @@ function createStaticServer(port) {
         return;
       }
 
-      // Handle directories
       try {
         const stats = statSync(filePath);
         if (stats.isDirectory()) {
@@ -66,15 +62,13 @@ function createStaticServer(port) {
         const mime = MIME_TYPES[ext] || "application/octet-stream";
         res.writeHead(200, { "Content-Type": mime });
         res.end(content);
-      } catch (err) {
+      } catch {
         res.writeHead(500);
         res.end("Server error");
       }
     });
 
-    server.listen(port, "127.0.0.1", () => {
-      resolve(server);
-    });
+    server.listen(port, "127.0.0.1", () => resolve(server));
     server.on("error", reject);
   });
 }
@@ -88,155 +82,189 @@ async function runTests() {
   let passed = 0;
   let failed = 0;
 
+  const url = `http://127.0.0.1:${PORT}/?random=1&seed=12345`;
+
+  async function loadRound(page, seed = 12345) {
+    // Clear persisted run state so each test starts on a fresh round screen.
+    await page.goto(`http://127.0.0.1:${PORT}/`, {
+      waitUntil: "domcontentloaded",
+      timeout: 15000,
+    });
+    await page.evaluate(() => {
+      try {
+        localStorage.clear();
+        sessionStorage.clear();
+      } catch {
+        /* ignore */
+      }
+    });
+    const freshUrl = `http://127.0.0.1:${PORT}/?random=1&seed=${seed}`;
+    await page.goto(freshUrl, { waitUntil: "networkidle", timeout: 15000 });
+    await page.waitForSelector(".screen-round", { timeout: 10000 });
+    return page.waitForSelector(".btn-lock", { timeout: 5000 });
+  }
+
   try {
-    // Start static server
     server = await createStaticServer(PORT);
     console.log(`Static server running on http://127.0.0.1:${PORT}`);
 
-    // Launch browser
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext();
     const page = await context.newPage();
 
-    // Navigate to the app with random mode (bypasses schedule dependency)
-    const url = `http://127.0.0.1:${PORT}/?random=1&seed=12345`;
-    await page.goto(url, { waitUntil: "networkidle", timeout: 15000 });
-    // Wait for the round screen to appear
-    await page.waitForSelector(".screen-round", { timeout: 10000 });
+    await loadRound(page);
     console.log(`Loaded ${url}\n`);
 
-    // Test 1: Lock button should be disabled initially
+    // Test 1
     console.log("Test 1: Lock button disabled initially");
     try {
-      // Wait for the lock button to appear
-      const lockBtn = await page.waitForSelector(".btn-lock", { timeout: 5000 });
-      const isDisabled = await lockBtn.isDisabled();
-      assert.equal(isDisabled, true, "Lock button should be disabled initially");
+      const lockBtn = await page.$(".btn-lock");
+      assert.equal(await lockBtn.isDisabled(), true);
+      assert.equal(
+        await lockBtn.evaluate((el) =>
+          el.classList.contains("is-lock-pending")
+        ),
+        true
+      );
       passed++;
-      console.log("  PASS: Lock button is disabled on page load\n");
+      console.log("  PASS\n");
     } catch (err) {
       failed++;
       console.log(`  FAIL: ${err.message}\n`);
     }
 
-    // Test 2: Lock button should remain disabled before 1 second
+    // Test 2
     console.log("Test 2: Lock button remains disabled shortly after load");
     try {
-      // Navigate again to reset timing
-      await page.goto(url, { waitUntil: "networkidle", timeout: 15000 });
-      await page.waitForSelector(".screen-round", { timeout: 10000 });
-      const lockBtn = await page.waitForSelector(".btn-lock", { timeout: 5000 });
-
-      // Check immediately (within ~200ms of screen appearing)
-      // The lock button should still be disabled since we're well under 1 second
+      const lockBtn = await loadRound(page);
       await page.waitForTimeout(200);
-
-      const isDisabled = await lockBtn.isDisabled();
-      assert.equal(isDisabled, true, "Lock button should still be disabled shortly after load");
+      assert.equal(await lockBtn.isDisabled(), true);
       passed++;
-      console.log("  PASS: Lock button is still disabled shortly after load\n");
+      console.log("  PASS\n");
     } catch (err) {
       failed++;
       console.log(`  FAIL: ${err.message}\n`);
     }
 
-    // Test 3: Lock button becomes enabled after 1 second
+    // Test 3
     console.log("Test 3: Lock button enabled after 1 second");
     try {
-      // Navigate again to reset timing
-      await page.goto(url, { waitUntil: "networkidle", timeout: 15000 });
-      await page.waitForSelector(".screen-round", { timeout: 10000 });
-      const lockBtn = await page.waitForSelector(".btn-lock", { timeout: 5000 });
-
-      // First, make a guess by clicking on the slider to ensure there's a guess
-      const slider = await page.$(".slider-track");
-      if (slider) {
-        await slider.click();
-        await page.waitForTimeout(100);
-      }
-
-      // Wait for the full delay plus a bit more
-      await page.waitForTimeout(1100);
-
-      const isEnabled = await lockBtn.isEnabled();
-      assert.equal(isEnabled, true, "Lock button should be enabled after 1 second");
-      passed++;
-      console.log("  PASS: Lock button is enabled after 1 second\n");
-    } catch (err) {
-      failed++;
-      console.log(`  FAIL: ${err.message}\n`);
-    }
-
-    // Test 4: Clicking lock button during delay does nothing
-    console.log("Test 4: Clicking during delay does not trigger lock-in");
-    try {
-      // Navigate again to reset timing
-      await page.goto(url, { waitUntil: "networkidle", timeout: 15000 });
-      await page.waitForSelector(".screen-round", { timeout: 10000 });
-      const lockBtn = await page.waitForSelector(".btn-lock", { timeout: 5000 });
-
-      // Make a guess first
+      const lockBtn = await loadRound(page);
       const slider = await page.$(".slider-track");
       if (slider) {
         await slider.click();
         await page.waitForTimeout(50);
       }
+      await page.waitForTimeout(1100);
+      assert.equal(await lockBtn.isEnabled(), true);
+      assert.equal(
+        await lockBtn.evaluate((el) =>
+          el.classList.contains("is-lock-pending")
+        ),
+        false
+      );
+      passed++;
+      console.log("  PASS\n");
+    } catch (err) {
+      failed++;
+      console.log(`  FAIL: ${err.message}\n`);
+    }
 
-      // Try clicking immediately (should be blocked due to both disabled state and guard)
+    // Test 4: forced early click
+    console.log("Test 4: Forced early click does not lock in");
+    try {
+      const lockBtn = await loadRound(page);
+      const slider = await page.$(".slider-track");
+      if (slider) {
+        await slider.click();
+        await page.waitForTimeout(50);
+      }
       await lockBtn.click({ force: true });
       await page.waitForTimeout(100);
-
-      // Should still be on the same screen (not transitioned to reveal)
-      const stillOnRound = await page.$(".screen-round");
-      assert.ok(stillOnRound, "Should still be on round screen after early click");
+      assert.ok(await page.$(".screen-round"), "Should stay on round screen");
       passed++;
-      console.log("  PASS: Early click did not trigger lock-in\n");
+      console.log("  PASS\n");
     } catch (err) {
       failed++;
       console.log(`  FAIL: ${err.message}\n`);
     }
 
-    // Test 5: Lock button works after delay
-    console.log("Test 5: Lock button works correctly after delay");
+    // Test 5: works after delay
+    console.log("Test 5: Lock button works after delay");
     try {
-      // Navigate again to reset timing
-      await page.goto(url, { waitUntil: "networkidle", timeout: 15000 });
-      await page.waitForSelector(".screen-round", { timeout: 10000 });
-      const lockBtn = await page.waitForSelector(".btn-lock", { timeout: 5000 });
-
-      // Make a guess
+      const lockBtn = await loadRound(page);
       const slider = await page.$(".slider-track");
       if (slider) {
         await slider.click();
         await page.waitForTimeout(50);
       }
-
-      // Wait for the delay
       await page.waitForTimeout(1100);
-
-      // Now click the lock button
       await lockBtn.click();
-
-      // Wait for the reveal screen to appear
-      const revealScreen = await page.waitForSelector(".screen-reveal", {
-        timeout: 3000,
-      });
-      assert.ok(revealScreen, "Should transition to reveal screen after clicking");
+      await page.waitForSelector(".screen-reveal", { timeout: 3000 });
       passed++;
-      console.log("  PASS: Lock button works after delay\n");
+      console.log("  PASS\n");
     } catch (err) {
       failed++;
       console.log(`  FAIL: ${err.message}\n`);
     }
 
-    // Summary
+    // Test 6: rapid Next → Lock in (the accidental double-tap case)
+    console.log("Test 6: Rapid Next → Lock in is blocked");
+    try {
+      // Fresh seed so we don't resume a prior run from localStorage.
+      let lockBtn = await loadRound(page, 99999);
+      let slider = await page.$(".slider-track");
+      if (slider) {
+        await slider.click();
+        await page.waitForTimeout(50);
+      }
+      await page.waitForTimeout(1100);
+      await lockBtn.click();
+      await page.waitForSelector(".screen-reveal", { timeout: 3000 });
+
+      // Click Next, then immediately try to Lock in (ghost click)
+      const nextBtn = await page.waitForSelector(
+        ".screen-reveal .btn-primary",
+        { timeout: 3000 }
+      );
+      await nextBtn.click();
+      await page.waitForSelector(".screen-round .btn-lock", { timeout: 3000 });
+      lockBtn = await page.$(".btn-lock");
+
+      // Immediately force-click Lock in (same position / rapid tap)
+      assert.equal(
+        await lockBtn.isDisabled(),
+        true,
+        "Should be disabled right after Next"
+      );
+      await lockBtn.click({ force: true });
+      await page.waitForTimeout(150);
+
+      assert.ok(
+        await page.$(".screen-round"),
+        "Rapid Next→Lock must not leave the new round"
+      );
+      assert.equal(
+        await page.$(".screen-reveal"),
+        null,
+        "Must not have locked in to reveal yet"
+      );
+
+      // After the delay, lock-in should work again
+      await page.waitForTimeout(1100);
+      assert.equal(await lockBtn.isEnabled(), true);
+      passed++;
+      console.log("  PASS\n");
+    } catch (err) {
+      failed++;
+      console.log(`  FAIL: ${err.message}\n`);
+    }
+
     console.log("=".repeat(50));
     console.log(`Integration Tests: ${passed} passed, ${failed} failed`);
     console.log("=".repeat(50));
 
-    if (failed > 0) {
-      process.exitCode = 1;
-    }
+    if (failed > 0) process.exitCode = 1;
   } catch (err) {
     console.error("Test setup error:", err);
     process.exitCode = 1;
