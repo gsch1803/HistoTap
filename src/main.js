@@ -96,9 +96,9 @@ function lockIntendedScale() {
   );
 
   /**
-   * Controls that must keep rapid successive taps (scrubber / buttons).
-   * Everything else — empty chrome, copy, story — blocks Safari's
-   * double-tap-to-zoom (viewport meta + touch-action are not enough on iOS).
+   * Only true UI controls are exempt. Scrubber / reveal timeline stay covered —
+   * exempting `.slider-main-wrap` re-enabled Safari zoom on the reveal track
+   * and the tick area above Today.
    * @param {EventTarget | null} target
    */
   function isZoomExemptControl(target) {
@@ -110,32 +110,52 @@ function lockIntendedScale() {
     if (!(el instanceof Element)) return false;
     return Boolean(
       el.closest(
-        ".slider-track, .slider-main-wrap, .slider-handle, .btn, button, a, input, textarea, select, label, [role='button'], [role='slider'], [role='link']"
+        ".btn, button, a, input, textarea, select, label, [role='button'], [role='link']"
       )
     );
   }
 
-  // Safari's double-tap window is ~300ms; use a slightly wider band and
-  // cancel on both the 2nd touchstart and touchend (touchend alone is flaky).
-  const DOUBLE_TAP_MS = 450;
+  // Keep this tight: a long window + preventDefault on touchstart was freezing
+  // scroll (each retry re-armed the double-tap timer).
+  const DOUBLE_TAP_MS = 280;
   let lastTouchEndAt = 0;
+  /** True after we cancel a 2nd-tap touchstart; cleared on its touchend. */
+  let zoomBlockArmed = false;
 
-  const blockDoubleTapZoom = (e) => {
-    if (e.touches && e.touches.length > 1) return;
+  /** @param {EventTarget | null} target */
+  function shouldBlockDoubleTap(target) {
     const elapsed = Date.now() - lastTouchEndAt;
-    if (elapsed <= 0 || elapsed > DOUBLE_TAP_MS) return;
-    if (isZoomExemptControl(e.target)) return;
-    e.preventDefault();
-  };
+    if (elapsed <= 0 || elapsed > DOUBLE_TAP_MS) return false;
+    if (isZoomExemptControl(target)) return false;
+    return true;
+  }
 
-  document.addEventListener("touchstart", blockDoubleTapZoom, {
-    passive: false,
-    capture: true,
-  });
+  document.addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches && e.touches.length > 1) return;
+      if (!shouldBlockDoubleTap(e.target)) return;
+      e.preventDefault();
+      // Stop the cascade: otherwise the next scroll touchstart is also blocked.
+      zoomBlockArmed = true;
+      lastTouchEndAt = 0;
+    },
+    { passive: false, capture: true }
+  );
   document.addEventListener(
     "touchend",
     (e) => {
-      blockDoubleTapZoom(e);
+      if (zoomBlockArmed) {
+        e.preventDefault();
+        zoomBlockArmed = false;
+        lastTouchEndAt = 0;
+        return;
+      }
+      if (shouldBlockDoubleTap(e.target)) {
+        e.preventDefault();
+        lastTouchEndAt = 0;
+        return;
+      }
       lastTouchEndAt = Date.now();
     },
     { passive: false, capture: true }

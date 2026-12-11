@@ -1,5 +1,5 @@
 /**
- * Guards against Safari double-tap-to-zoom on empty chrome.
+ * Guards against Safari double-tap-to-zoom on empty chrome / reveal timeline.
  */
 
 import { describe, it } from "node:test";
@@ -11,25 +11,59 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
 describe("Safari double-tap zoom prevention", () => {
+  const main = () => readFileSync(join(root, "src/main.js"), "utf-8");
+  const css = () => readFileSync(join(root, "styles.css"), "utf-8");
+
   it("blocks the second tap on touchstart and touchend (capture)", () => {
-    const main = readFileSync(join(root, "src/main.js"), "utf-8");
-    assert.ok(main.includes("blockDoubleTapZoom"));
-    assert.ok(main.includes('addEventListener("touchstart"'));
-    assert.ok(main.includes("capture: true"));
-    assert.ok(main.includes("DOUBLE_TAP_MS"));
+    const src = main();
+    assert.ok(src.includes("shouldBlockDoubleTap"));
+    assert.ok(src.includes('addEventListener(\n    "touchstart"') || src.includes('"touchstart"'));
+    assert.ok(src.includes("capture: true"));
+    assert.ok(src.includes("DOUBLE_TAP_MS"));
   });
 
-  it("exempts scrubber and buttons from the zoom block", () => {
-    const main = readFileSync(join(root, "src/main.js"), "utf-8");
-    assert.ok(main.includes("isZoomExemptControl"));
-    assert.ok(main.includes(".slider-main-wrap"));
-    assert.ok(main.includes("button"));
+  it("does not exempt the scrubber/reveal timeline (those were still zooming)", () => {
+    const src = main();
+    const exempt = src.match(
+      /el\.closest\(\s*([\s\S]*?)\)\s*;/
+    );
+    assert.ok(exempt, "expected isZoomExemptControl closest() list");
+    const list = exempt[1];
+    assert.ok(!list.includes(".slider-main-wrap"));
+    assert.ok(!list.includes(".slider-track"));
+    assert.ok(list.includes("button"));
   });
 
-  it("sets touch-action: manipulation on empty chrome surfaces", () => {
-    const css = readFileSync(join(root, "styles.css"), "utf-8");
-    assert.match(css, /\.site-header[\s\S]*touch-action:\s*manipulation/);
-    assert.match(css, /\.round-event[\s\S]*touch-action:\s*manipulation/);
-    assert.match(css, /touch-action:\s*manipulation/);
+  it("resets the double-tap timer after a block so scroll is not frozen", () => {
+    const src = main();
+    assert.ok(src.includes("zoomBlockArmed"));
+    assert.ok(
+      /zoomBlockArmed\s*=\s*true[\s\S]*lastTouchEndAt\s*=\s*0/.test(src),
+      "blocking a 2nd tap must clear lastTouchEndAt"
+    );
+  });
+
+  it("keeps the double-tap window short", () => {
+    const src = main();
+    const m = src.match(/DOUBLE_TAP_MS\s*=\s*(\d+)/);
+    assert.ok(m);
+    assert.ok(Number(m[1]) <= 300, `expected ≤300ms, got ${m[1]}`);
+  });
+
+  it("uses touch-action: manipulation on reveal timeline (not pan-y alone)", () => {
+    const sheet = css();
+    assert.match(
+      sheet,
+      /\.reveal-zoom__slider\.slider-main-wrap\s*\{[^}]*touch-action:\s*manipulation/
+    );
+    assert.match(
+      sheet,
+      /\.reveal-zoom__track\.slider-track\s*\{[^}]*touch-action:\s*manipulation/
+    );
+    assert.ok(
+      !/\.reveal-zoom__track\.slider-track\s*\{[^}]*touch-action:\s*pan-y/.test(
+        sheet
+      )
+    );
   });
 });

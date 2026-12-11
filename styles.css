@@ -247,6 +247,12 @@ body {
 .round-hint,
 .reveal-story,
 .reveal-image-credit,
+.reveal-figure,
+.reveal-image,
+.reveal-zoom,
+.reveal-zoom__panel,
+.reveal-zoom__ticks,
+.reveal-zoom__flavor,
 .orient-lock {
   touch-action: manipulation;
 }
@@ -714,6 +720,9 @@ body.is-start .site-header {
 .reveal-figure {
   margin: 0;
   width: 100%;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 .reveal-image {
@@ -728,6 +737,11 @@ body.is-start .site-header {
   background: var(--bg-accent);
   box-shadow: var(--shadow);
   image-rendering: pixelated;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  pointer-events: auto;
 }
 
 .reveal-image-credit {
@@ -860,8 +874,8 @@ body.is-start .site-header {
 .reveal-zoom__slider.slider-main-wrap {
   /* Same overhang room for guess/answer squares on the result timeline. */
   padding: 0 1.05rem;
-  /* Reveal timeline is not a scrubber — allow vertical page scroll. */
-  touch-action: pan-y;
+  /* manipulation = pan OK, Safari double-tap-zoom OFF (pan-y alone still zooms). */
+  touch-action: manipulation;
   cursor: default;
 }
 
@@ -1308,6 +1322,7 @@ body.is-start .site-header {
   background: color-mix(in srgb, var(--bg) 70%, transparent);
   box-shadow: var(--shadow);
   overflow: visible;
+  touch-action: manipulation;
 }
 
 .reveal-zoom.is-exact .reveal-zoom__panel {
@@ -1336,7 +1351,7 @@ body.is-start .site-header {
 .reveal-zoom__track.slider-track {
   height: clamp(3.4rem, 9vh, 4.5rem);
   cursor: default;
-  touch-action: pan-y;
+  touch-action: manipulation;
   /* Focus Guess/Answer labels hang below the bar; must not clip. */
   overflow: visible;
 }
@@ -1373,7 +1388,7 @@ body.is-start .site-header {
 .reveal-zoom__handle {
   pointer-events: none;
   cursor: default;
-  touch-action: pan-y;
+  touch-action: manipulation;
   /* Above focus stems so lines run under the markers, not over them. */
   z-index: 5;
 }
