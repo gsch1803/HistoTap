@@ -20,6 +20,7 @@ import {
   niceNum,
   scoreAbsoluteError,
   scoreGuess,
+  scoreGuessBounds,
   snapStepForGuess,
   stepForDepth,
   stepForSpan,
@@ -47,6 +48,23 @@ describe("BCE / CE conversions", () => {
     assert.equal(answerToYearsAgo({ amount: 66, unit: "mya" }, 2026), 66e6);
     assert.equal(answerToYearsAgo({ amount: 36, unit: "kya" }, 2026), 36000);
     assert.equal(answerToYearsAgo({ amount: 4.5, unit: "bya" }, 2026), 4.5e9);
+  });
+});
+
+describe("Today guess scores 0", () => {
+  const ctx = { presentYear: 2026, unit: "BCE" };
+  const answer = answerToYearsAgo({ amount: 753, unit: "BCE" }, 2026);
+
+  it("scoreGuess(Today) is always 0", () => {
+    assert.equal(scoreGuess(0, answer, ctx), 0);
+    assert.equal(scoreGuess(0.4, answer, { ...ctx, span: 5000, leftYearsAgo: 5000 }), 0);
+  });
+
+  it("scoreGuessBounds(Today) is always 0 even inside a window", () => {
+    assert.equal(
+      scoreGuessBounds(0, { lo: 0, hi: 10 }, { ...ctx, answerYearsAgo: 5 }),
+      0
+    );
   });
 });
 

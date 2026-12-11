@@ -90,6 +90,9 @@ export function scaleForContext(ctx = {}) {
  * @returns {number} integer 0–100
  */
 export function scoreGuess(guessYearsAgo, answerYearsAgo, ctxOrSpan = {}) {
+  // "Today" is never history — automatic zero.
+  if (!(Number(guessYearsAgo) > 0.5)) return 0;
+
   const error = Math.abs(guessYearsAgo - answerYearsAgo);
   if (error === 0) return 100;
 
@@ -117,6 +120,9 @@ export function scoreGuess(guessYearsAgo, answerYearsAgo, ctxOrSpan = {}) {
  * @returns {number}
  */
 export function scoreGuessBounds(guessYearsAgo, bounds, ctx = {}) {
+  // "Today" is never history — automatic zero.
+  if (!(Number(guessYearsAgo) > 0.5)) return 0;
+
   const lo = Math.min(bounds.lo, bounds.hi);
   const hi = Math.max(bounds.lo, bounds.hi);
   if (guessYearsAgo >= lo && guessYearsAgo <= hi) return 100;

@@ -944,11 +944,18 @@ export function planRevealZoomAxis(opts) {
   const answerYa = Math.max(0, Number(opts.answerYa) || 0);
   const guessYa = Math.max(0, Number(opts.guessYa) || 0);
   const err = Math.abs(guessYa - answerYa);
+  const exactHit = err < 1e-6;
 
   let step;
-  if (err < 1e-6) {
-    // Exact hit — still show a readable nice window around the answer.
-    step = Math.max(1, niceStepNear(Math.max(5, answerYa * 0.05)));
+  if (exactHit) {
+    // Near-present exact: tight ±10y (e.g. Jesus → 10BC…1BC). Deep-time exact
+    // still needs an age-proportional nice window so the axis is readable.
+    const deepExact =
+      answerYa >= YA_DISPLAY_MIN ||
+      axisModeForWindow(answerYa + 10, 0) === "deep_ya";
+    step = deepExact
+      ? Math.max(1, niceStepNear(Math.max(5, answerYa * 0.05)))
+      : 10;
   } else {
     step = Math.max(1, niceStepNear(err));
     let guard = 0;
@@ -967,7 +974,12 @@ export function planRevealZoomAxis(opts) {
   const fitsInterior = (ya, left, right) => {
     if (!(ya <= left + 1e-6 && ya >= right - 1e-6)) return false;
     if (Math.abs(ya - left) <= 1e-6) return false;
-    if (right > 0.5 && Math.abs(ya - right) <= 1e-6) return false;
+    // Allow the mark on the young extreme when that edge is 1 BC (exact
+    // near-present windows clamp there instead of Today).
+    if (right > 0.5 && Math.abs(ya - right) <= 1e-6) {
+      if (exactHit && Math.abs(right - presentYear) < 0.5) return true;
+      return false;
+    }
     return true;
   };
 
@@ -1000,6 +1012,33 @@ export function planRevealZoomAxis(opts) {
     return null;
   };
 
+  /**
+   * Exact near-present: ±10y calendar window, clamp the young edge at 1 BC
+   * (never Today / CE). e.g. ~4 BC exact → 10BC … 1BC.
+   */
+  const exactNearPresentBounds = () => {
+    if (deep || !exactHit) return null;
+    const g = revealGridYear(answerYa, presentYear);
+    let leftGrid = g - step;
+    let rightGrid = g + step;
+    if (rightGrid > 0) {
+      // Year 0 does not exist — young clamp is 1 BC (grid 0), not Today.
+      rightGrid = 0;
+      const preferLeft = -step;
+      leftGrid = preferLeft < g ? preferLeft : g - step;
+    }
+    if (leftGrid >= g) leftGrid = g - step;
+    const leftYa = revealGridYearToYa(leftGrid, presentYear);
+    const rightYa = revealGridYearToYa(rightGrid, presentYear);
+    if (
+      fitsInterior(answerYa, leftYa, rightYa) &&
+      fitsInterior(guessYa, leftYa, rightYa)
+    ) {
+      return { leftYa, rightYa, centerYa: answerYa };
+    }
+    return null;
+  };
+
   const snappedCenter = snapRevealCenterYa(answerYa, step, presentYear);
   const symmetricBounds = () => {
     let halfSteps = 1;
@@ -1024,19 +1063,32 @@ export function planRevealZoomAxis(opts) {
         let rightGrid = centerGrid + halfSteps * step;
         leftYa = revealGridYearToYa(leftGrid, presentYear);
         rightYa = revealGridYearToYa(rightGrid, presentYear);
-        if (rightYa < 0) {
-          rightYa = 0;
-          const needOld = Math.max(answerYa, guessYa);
-          leftGrid = Math.min(
-            leftGrid,
-            revealGridYear(needOld, presentYear) - step
-          );
-          const delta = centerGrid - leftGrid;
-          const stepsNeeded = Math.max(halfSteps, Math.ceil(delta / step));
-          leftGrid = centerGrid - stepsNeeded * step;
-          leftYa = revealGridYearToYa(leftGrid, presentYear);
+        if (rightYa < 0 || (exactHit && rightGrid > 0)) {
+          // Exact hits clamp to 1 BC; misses may open to Today.
+          if (exactHit) {
+            rightGrid = 0;
+            rightYa = presentYear;
+            leftGrid = Math.min(leftGrid, centerGrid - halfSteps * step);
+            if (leftGrid >= revealGridYear(answerYa, presentYear)) {
+              leftGrid = revealGridYear(answerYa, presentYear) - step;
+            }
+            leftYa = revealGridYearToYa(leftGrid, presentYear);
+          } else {
+            rightYa = 0;
+            const needOld = Math.max(answerYa, guessYa);
+            leftGrid = Math.min(
+              leftGrid,
+              revealGridYear(needOld, presentYear) - step
+            );
+            const delta = centerGrid - leftGrid;
+            const stepsNeeded = Math.max(halfSteps, Math.ceil(delta / step));
+            leftGrid = centerGrid - stepsNeeded * step;
+            leftYa = revealGridYearToYa(leftGrid, presentYear);
+            rightYa = Math.max(0, rightYa);
+          }
+        } else {
+          rightYa = Math.max(0, rightYa);
         }
-        rightYa = Math.max(0, rightYa);
       }
       if (
         fitsInterior(answerYa, leftYa, rightYa) &&
@@ -1052,12 +1104,12 @@ export function planRevealZoomAxis(opts) {
     };
   };
 
-  // Default: center ± n·step (e.g. 146BC miss 12 → step 20 → 160BC…120BC).
-  // Only when both marks are BCE and the young extreme would land in CE (or
-  // Today) do we switch to answer−n·step … Today — that covers wide BCE misses
-  // like 5000BC vs 10300BC (15000BC…Today) without hijacking close BCE windows.
-  let chosen = symmetricBounds();
-  if (!deep && bothBce) {
+  // Exact near-present first (10BC…1BC), then center ± n·step. Only when both
+  // marks are BCE *and* this is a miss whose young extreme would land in CE
+  // (or Today) do we switch to answer−n·step … Today — that covers wide BCE
+  // misses like 5000BC vs 10300BC without hijacking exact / close BCE windows.
+  let chosen = exactNearPresentBounds() || symmetricBounds();
+  if (!deep && !exactHit && bothBce) {
     const rightIsToday = chosen.rightYa < 0.5;
     const rightIsCe =
       chosen.rightYa > 0.5 &&
