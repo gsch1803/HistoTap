@@ -1,6 +1,6 @@
 /**
  * Round screen: Round n/5, era + type, event text, slider, Lock in.
- * Adds 1-second lock-in delay to prevent accidental submissions
+ * Adds 2-second lock-in delay to prevent accidental submissions
  * (e.g. rapid Next → Lock in ghost clicks).
  */
 
@@ -14,7 +14,7 @@ import { createSlider } from "./scrubber27.js";
 import { attachRoundTutorialCoach } from "./tutorialCoach.js";
 
 /** Delay in ms before lock-in is allowed after a prompt loads. */
-export const LOCK_IN_DELAY_MS = 1000;
+export const LOCK_IN_DELAY_MS = 2000;
 
 const TYPE_LABELS = {
   war: "War",

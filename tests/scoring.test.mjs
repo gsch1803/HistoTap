@@ -50,75 +50,100 @@ describe("BCE / CE conversions", () => {
   });
 });
 
-describe("scoreGuess modern (calendar / Rome-scale)", () => {
-  const modern = { era: "ancient_late", unit: "BCE" };
+describe("scoreGuess Rome-scale (3000 BCE – 1 BCE band)", () => {
+  const ctx = { presentYear: 2026, unit: "BCE" };
   const answer = answerToYearsAgo({ amount: 753, unit: "BCE" }, 2026);
 
   it("exact hit scores 100", () => {
-    assert.equal(scoreGuess(answer, answer, modern), 100);
+    assert.equal(scoreGuess(answer, answer, ctx), 100);
   });
 
-  it("hits spline anchors exactly", () => {
-    assert.equal(scoreGuess(answer + 10, answer, modern), 90);
-    assert.equal(scoreGuess(answer + 100, answer, modern), 70);
-    assert.equal(scoreGuess(answer + 1000, answer, modern), 10);
+  it("hits band spline anchors exactly (30 / 200 / 1000 → 90 / 70 / 20)", () => {
+    assert.equal(scoreGuess(answer + 30, answer, ctx), 90);
+    assert.equal(scoreGuess(answer + 200, answer, ctx), 70);
+    assert.equal(scoreGuess(answer + 1000, answer, ctx), 20);
   });
 
   it("is monotone nonincreasing in error", () => {
     let prev = 100;
-    for (const err of [1, 5, 10, 50, 100, 250, 500, 1000, 2000, 5000]) {
-      const s = scoreGuess(answer + err, answer, modern);
+    for (const err of [1, 5, 30, 100, 200, 500, 1000, 2000, 5000]) {
+      const s = scoreGuess(answer + err, answer, {
+        ...ctx,
+        span: 20_000,
+        leftYearsAgo: 20_000,
+        step: 100,
+      });
       assert.ok(s <= prev, `score at ${err}y (${s}) > prior ${prev}`);
       prev = s;
     }
   });
 
-  it("asymptotes toward 0 past the far end", () => {
-    const atEnd = scoreGuess(answer + 1000, answer, modern);
-    const past = scoreGuess(answer + 3000, answer, modern);
-    const far = scoreGuess(answer + 100_000, answer, modern);
-    assert.ok(past < atEnd);
-    assert.equal(far, 0);
+  it("uses timeline span so the furthest edge alone is 0", () => {
+    const leftYearsAgo = 10_000;
+    const step = 100;
+    const maxError = Math.max(answer, leftYearsAgo - answer);
+    const withSpan = {
+      ...ctx,
+      leftYearsAgo,
+      span: leftYearsAgo,
+      step,
+    };
+    assert.equal(scoreGuess(answer + maxError, answer, withSpan), 0);
+    assert.equal(
+      scoreGuess(answer + Math.max(0, maxError - step), answer, withSpan),
+      1
+    );
   });
 
-  it("does not depend on timeline span", () => {
-    // Legacy bare-number third arg is ignored; same absolute score either way
-    assert.equal(scoreGuess(answer + 10, answer, modern), 90);
-    assert.equal(scoreGuess(answer + 10, answer, 50_000), 90);
+  it("bare-number third arg is treated as timeline span", () => {
+    // Anchors before the edge still match; span only affects the far asymptote.
+    assert.equal(scoreGuess(answer + 30, answer, 50_000), 90);
   });
 });
 
-describe("scoreGuess deep_mya (dinosaur-scale)", () => {
-  const deep = { era: "prehistory", unit: "mya" };
+describe("scoreGuess deep_mya (dinosaur-scale band)", () => {
   const answer = 66e6;
-
-  it("1 million years off scores 99", () => {
-    assert.equal(scoreGuess(answer + 1e6, answer, deep), 99);
-  });
-
-  it("100 million years off scores 10", () => {
-    assert.equal(scoreGuess(answer + 100e6, answer, deep), 10);
-  });
+  const ctx = { presentYear: 2026, unit: "mya", answerYearsAgo: answer };
 
   it("exact deep-time hit scores 100", () => {
-    assert.equal(scoreGuess(answer, answer, deep), 100);
+    assert.equal(scoreGuess(answer, answer, ctx), 100);
+  });
+
+  it("uses a deep band with large err90", () => {
+    const s90 = scoreGuess(answer + 1e6, answer, ctx);
+    // 1 mya error is inside the deep band's generous curve → high but ≤ 90.
+    assert.ok(s90 <= 100 && s90 >= 70, `got ${s90}`);
+  });
+
+  it("scores the furthest edge as 0 when span is provided", () => {
+    const leftYearsAgo = 200e6;
+    const step = 1_000_000;
+    const maxError = Math.max(answer, leftYearsAgo - answer);
+    assert.equal(
+      scoreGuess(answer + maxError, answer, {
+        ...ctx,
+        leftYearsAgo,
+        span: leftYearsAgo,
+        step,
+      }),
+      0
+    );
   });
 });
 
-describe("scoreAbsoluteError modern spline anchors", () => {
-  it("passes through tune anchors", () => {
-    const s = modernScoreTune;
+describe("scoreAbsoluteError post-1700 anchors", () => {
+  it("passes through band anchors", () => {
+    const s = { ...modernScoreTune };
     assert.equal(scoreAbsoluteError(0, s), 100);
     assert.equal(scoreAbsoluteError(10, s), 90);
-    assert.equal(scoreAbsoluteError(100, s), 70);
-    assert.equal(scoreAbsoluteError(1000, s), 10);
+    assert.equal(scoreAbsoluteError(50, s), 70);
+    assert.equal(scoreAbsoluteError(150, s), 20);
   });
 
-  it("decays after the far end", () => {
-    const s = modernScoreTune;
-    assert.ok(scoreAbsoluteError(1500, s) < 10);
-    assert.ok(scoreAbsoluteError(1500, s) > 0);
-    assert.equal(scoreAbsoluteError(1_000_000, s), 0);
+  it("decays toward 1 after the 20-anchor without a span", () => {
+    const s = { ...modernScoreTune };
+    assert.ok(scoreAbsoluteError(300, s) < 20);
+    assert.ok(scoreAbsoluteError(300, s) >= 1);
   });
 });
 

@@ -351,6 +351,10 @@ async function startTutorial(eventsById, schedule) {
       const baseScore = scoreGuessBounds(guessYearsAgo, bounds, {
         era: item.era,
         unit: item.answer.unit,
+        presentYear,
+        span: range.span,
+        leftYearsAgo: range.leftYearsAgo,
+        step: range.step,
       });
       const multiplier = multiplierForDifficulty(item.difficulty);
       const score = weightedScore(baseScore, item.difficulty);
@@ -520,6 +524,10 @@ function showRound(items, state, puzzleNumber, presentYear, playerId) {
       const baseScore = scoreGuessBounds(guessYearsAgo, bounds, {
         era: item.era,
         unit: item.answer.unit,
+        presentYear,
+        span: range.span,
+        leftYearsAgo: range.leftYearsAgo,
+        step: range.step,
       });
       const multiplier = multiplierForDifficulty(item.difficulty);
       const score = weightedScore(baseScore, item.difficulty);

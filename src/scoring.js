@@ -1,58 +1,92 @@
 /**
  * Pure scoring + step selection. No DOM access.
  * SCORE_VERSION lives in config.js.
+ *
+ * Scoring uses answer-age bands from scoreBands.js:
+ *   (0,100) → (err90,90) → (err70,70) → (err20,20)  [PCHIP]
+ *   then asymptote → 1 at one step from the timeline's furthest edge;
+ *   the furthest edge alone scores 0.
  */
 
 import {
   DIFFICULTY_MULTIPLIER,
   MODERN_RANGE_START_YEAR,
-  modernScoreTune,
-  SCORE_SCALES,
   STEP_EXPONENT_OFFSET,
   STEP_YEAR_CUTOFF,
   TILE_GREEN,
   TILE_ORANGE,
   TILE_YELLOW,
 } from "./config.js";
+import { scoreBandForAnswerYearsAgo } from "./scoreBands.js";
 
 /**
- * Pick a scoring scale from the answer's unit / era / age.
- * Modern (≤ ~4000 BCE calendar history) uses the user-confirmed 10y/1000y curve.
- * Deeper eras are provisional placeholders for later tuning.
- *
- * @param {{ unit?: string, era?: string, answerYearsAgo?: number }} ctx
- * @returns {{ linearEnd: number, linearScore: number, logEnd: number, logScore: number, key: string }}
+ * Build a scale object for the answer's age band (and optional timeline span).
+ * @param {{
+ *   unit?: string,
+ *   era?: string,
+ *   answerYearsAgo?: number,
+ *   presentYear?: number,
+ *   span?: number,
+ *   leftYearsAgo?: number,
+ *   step?: number,
+ * }} ctx
+ * @returns {{
+ *   key: string,
+ *   label: string,
+ *   err90: number,
+ *   err70: number,
+ *   err20: number,
+ *   maxError: number | null,
+ *   edgeStep: number,
+ * }}
  */
 export function scaleForContext(ctx = {}) {
-  const unit = ctx.unit;
-  const era = ctx.era;
+  const presentYear = ctx.presentYear ?? 2026;
   const ya = ctx.answerYearsAgo ?? 0;
+  const band = scoreBandForAnswerYearsAgo(ya, presentYear);
+  const left =
+    ctx.leftYearsAgo != null && Number.isFinite(ctx.leftYearsAgo)
+      ? ctx.leftYearsAgo
+      : ctx.span != null && Number.isFinite(ctx.span)
+        ? ctx.span
+        : null;
+  const edgeStep =
+    ctx.step != null && Number.isFinite(ctx.step) && ctx.step > 0
+      ? ctx.step
+      : 1;
 
-  if (unit === "mya" || unit === "bya" || ya >= 1_000_000) {
-    return { ...SCORE_SCALES.deep_mya, key: "deep_mya" };
+  let maxError = null;
+  if (left != null && left >= 0) {
+    // Furthest timeline point from the answer (right edge is always today = 0).
+    maxError = Math.max(ya, left - ya);
   }
-  if (unit === "kya" || era === "prehistory" || ya >= 10_000) {
-    return { ...SCORE_SCALES.deep_kya, key: "deep_kya" };
-  }
-  if (era === "ancient_early") {
-    return { ...SCORE_SCALES.mid, key: "mid" };
-  }
-  // recent, postclassical_early, ancient_late — live-tunable modern curve
-  return { ...modernScoreTune, key: "modern" };
+
+  return {
+    key: band.id,
+    label: band.label,
+    err90: band.err90,
+    err70: band.err70,
+    err20: band.err20,
+    maxError,
+    edgeStep,
+  };
 }
 
 /**
- * Score from absolute error in years (not span-relative).
- *
- * Monotone cubic Hermite (PCHIP) through anchors
- * (0,100) → (linearEnd,linearScore) → optional mid → (logEnd,logScore),
- * then exponential asymptotic decay toward 0 past the rightmost point.
+ * Score from absolute error in years.
  *
  * @param {number} guessYearsAgo
  * @param {number} answerYearsAgo
- * @param {{ unit?: string, era?: string } | number} [ctxOrSpan]
- *   Pass `{ era, unit }` (preferred). A bare number is accepted as legacy
- *   unused span for older call sites and ignored.
+ * @param {{
+ *   unit?: string,
+ *   era?: string,
+ *   presentYear?: number,
+ *   span?: number,
+ *   leftYearsAgo?: number,
+ *   step?: number,
+ * } | number} [ctxOrSpan]
+ *   Prefer `{ era, unit, span/leftYearsAgo, step }`. A bare number is treated
+ *   as timeline span (leftYearsAgo).
  * @returns {number} integer 0–100
  */
 export function scoreGuess(guessYearsAgo, answerYearsAgo, ctxOrSpan = {}) {
@@ -61,7 +95,7 @@ export function scoreGuess(guessYearsAgo, answerYearsAgo, ctxOrSpan = {}) {
 
   const ctx =
     typeof ctxOrSpan === "number"
-      ? { answerYearsAgo }
+      ? { answerYearsAgo, span: ctxOrSpan, leftYearsAgo: ctxOrSpan }
       : { ...ctxOrSpan, answerYearsAgo };
   const scale = scaleForContext(ctx);
   return scoreAbsoluteError(error, scale);
@@ -72,7 +106,14 @@ export function scoreGuess(guessYearsAgo, answerYearsAgo, ctxOrSpan = {}) {
  * Any guess inside [lo, hi] is exact (100).
  * @param {number} guessYearsAgo
  * @param {{ lo: number, hi: number }} bounds
- * @param {{ unit?: string, era?: string }} [ctx]
+ * @param {{
+ *   unit?: string,
+ *   era?: string,
+ *   presentYear?: number,
+ *   span?: number,
+ *   leftYearsAgo?: number,
+ *   step?: number,
+ * }} [ctx]
  * @returns {number}
  */
 export function scoreGuessBounds(guessYearsAgo, bounds, ctx = {}) {
@@ -86,15 +127,8 @@ export function scoreGuessBounds(guessYearsAgo, bounds, ctx = {}) {
 }
 
 /**
- * Build sorted unique (errorYears, score) anchors from a scale object.
- * @param {{
- *   linearEnd: number,
- *   linearScore: number,
- *   midEnd?: number,
- *   midScore?: number,
- *   logEnd: number,
- *   logScore: number
- * }} scale
+ * Build sorted unique (errorYears, score) anchors from a band scale.
+ * @param {{ err90: number, err70: number, err20: number }} scale
  * @returns {number[][]}
  */
 export function scoreAnchors(scale) {
@@ -103,11 +137,18 @@ export function scoreAnchors(scale) {
     if (!(x > pts[pts.length - 1][0])) return;
     pts.push([x, y]);
   };
-  push(scale.linearEnd, scale.linearScore);
-  if (scale.midEnd != null && scale.midScore != null) {
-    push(scale.midEnd, scale.midScore);
+  // Prefer new band fields; keep legacy linearEnd/midEnd/logEnd readable.
+  if (scale.err90 != null) {
+    push(scale.err90, 90);
+    push(scale.err70, 70);
+    push(scale.err20, 20);
+  } else {
+    push(scale.linearEnd, scale.linearScore ?? 90);
+    if (scale.midEnd != null && scale.midScore != null) {
+      push(scale.midEnd, scale.midScore);
+    }
+    push(scale.logEnd, scale.logScore ?? 20);
   }
-  push(scale.logEnd, scale.logScore);
   return pts;
 }
 
@@ -156,55 +197,72 @@ function evalHermite(x, x0, x1, y0, y1, d0, d1) {
 }
 
 /**
- * Continuous score before rounding (for charts / asymptote).
+ * Continuous score before rounding.
  * @param {number} errorYears
  * @param {object} scale
  * @returns {number}
  */
 export function scoreAbsoluteErrorRaw(errorYears, scale) {
   if (!(errorYears > 0)) return 100;
+
   const anchors = scoreAnchors(scale);
   const xs = anchors.map((a) => a[0]);
   const ys = anchors.map((a) => a[1]);
   const last = xs.length - 1;
   const slopes = pchipSlopes(xs, ys);
 
-  if (errorYears >= xs[last]) {
-    const xE = xs[last];
-    const yE = ys[last];
-    const dE = slopes[last];
-    if (!(yE > 0)) return 0;
-    // Exponential → 0. Cap the rate so a steep final spline segment
-    // doesn't nuke the score immediately past the rightmost anchor
-    // (characteristic length ≥ xE ⇒ about 1/e by 2·xE).
-    const kRaw = dE < 0 ? dE / yE : -1 / xE;
-    const k = Math.max(kRaw, -1 / xE);
-    return yE * Math.exp(k * (errorYears - xE));
+  const maxError =
+    scale.maxError != null && Number.isFinite(scale.maxError)
+      ? Math.max(0, scale.maxError)
+      : null;
+  const edgeStep =
+    scale.edgeStep != null && scale.edgeStep > 0 ? scale.edgeStep : 1;
+
+  // Furthest timeline point is the only exact 0.
+  if (maxError != null && errorYears >= maxError) return 0;
+
+  const farOne =
+    maxError != null ? Math.max(xs[last], maxError - edgeStep) : null;
+
+  // One step inside the furthest edge → floor of 1.
+  if (farOne != null && errorYears >= farOne) return 1;
+
+  if (errorYears <= xs[last]) {
+    let i = 0;
+    while (i < last - 1 && errorYears > xs[i + 1]) i++;
+    return evalHermite(
+      errorYears,
+      xs[i],
+      xs[i + 1],
+      ys[i],
+      ys[i + 1],
+      slopes[i],
+      slopes[i + 1]
+    );
   }
 
-  let i = 0;
-  while (i < last - 1 && errorYears > xs[i + 1]) i++;
-  return evalHermite(
-    errorYears,
-    xs[i],
-    xs[i + 1],
-    ys[i],
-    ys[i + 1],
-    slopes[i],
-    slopes[i + 1]
-  );
+  // Past err20: asymptote from 20 → 1 as error → farOne (or soft exp if no span).
+  const xE = xs[last];
+  const yE = ys[last];
+  if (!(yE > 0)) return 0;
+
+  if (farOne != null && farOne > xE) {
+    const t = (errorYears - xE) / (farOne - xE);
+    // Ease toward 1 (not 0): quadratic decay of the surplus above 1.
+    const eased = t * t;
+    return 1 + (yE - 1) * (1 - eased);
+  }
+
+  // No timeline span: exponential decay toward 1 (never reaches 0).
+  const dE = slopes[last];
+  const kRaw = dE < 0 ? dE / (yE - 1) : -1 / xE;
+  const k = Math.max(kRaw, -1 / xE);
+  return 1 + (yE - 1) * Math.exp(k * (errorYears - xE));
 }
 
 /**
  * @param {number} errorYears
- * @param {{
- *   linearEnd: number,
- *   linearScore: number,
- *   midEnd?: number,
- *   midScore?: number,
- *   logEnd: number,
- *   logScore: number
- * }} scale
+ * @param {object} scale
  * @returns {number}
  */
 export function scoreAbsoluteError(errorYears, scale) {

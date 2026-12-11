@@ -13,59 +13,33 @@ export const EPOCH_DATE = Object.freeze({ year: 2026, month: 12, day: 10 });
 /** Reserved play-state id for the first-play tutorial (not a daily puzzle). */
 export const TUTORIAL_PUZZLE_ID = -1;
 
-export const SCORE_VERSION = 4;
+export const SCORE_VERSION = 5;
 
 /**
- * Absolute-error scoring scales (years).
- * Monotone cubic Hermite (PCHIP) through:
- *   (0, 100) → (linearEnd, linearScore) → optional (midEnd, midScore)
- *   → (logEnd, logScore), then exponential asymptotic → 0 afterward.
+ * Answer-age scoring bands (err90 / err70 / err20) live in ./scoreBands.js.
+ * Edit SCORE_BAND_SEED there — deep doublings are generated automatically.
  *
- * modern defaults — 10y→90, 100y→70, 1000y→10
- * Deeper scales are provisional for later tuning.
+ * Legacy aliases kept for older tests / tune UIs: they mirror the post-1700 band.
  */
-/** Defaults for modern calendar scoring (also seed for live tune UI). */
 export const MODERN_SCORE_DEFAULTS = Object.freeze({
+  err90: 10,
+  err70: 50,
+  err20: 150,
+  // Legacy field names (scoreAnchors still understands these):
   linearEnd: 10,
   linearScore: 90,
-  midEnd: 100,
+  midEnd: 50,
   midScore: 70,
-  logEnd: 1_000,
-  logScore: 10,
+  logEnd: 150,
+  logScore: 20,
 });
 
-/**
- * Live-tunable modern score curve (mutated by the temporary tune UI).
- * scoreGuess reads this for modern-era prompts.
- */
+/** @deprecated Prefer scoreBands.js — kept as a mutable mirror of post-1700. */
 export const modernScoreTune = { ...MODERN_SCORE_DEFAULTS };
 
+/** @deprecated Prefer scoreBandForAnswerYearsAgo() from scoreBands.js */
 export const SCORE_SCALES = Object.freeze({
   modern: MODERN_SCORE_DEFAULTS,
-  mid: Object.freeze({
-    linearEnd: 100,
-    linearScore: 90,
-    midEnd: 1_000,
-    midScore: 70,
-    logEnd: 10_000,
-    logScore: 10,
-  }),
-  deep_kya: Object.freeze({
-    linearEnd: 1_000,
-    linearScore: 90,
-    midEnd: 10_000,
-    midScore: 70,
-    logEnd: 50_000,
-    logScore: 10,
-  }),
-  deep_mya: Object.freeze({
-    linearEnd: 1_000_000,
-    linearScore: 99,
-    midEnd: 10_000_000,
-    midScore: 70,
-    logEnd: 100_000_000,
-    logScore: 10,
-  }),
 });
 
 /** Switch timeline labels from CE/BC to "N years ago" at this age. */
