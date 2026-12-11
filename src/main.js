@@ -94,33 +94,51 @@ function lockIntendedScale() {
     },
     { passive: false }
   );
-  // iOS can still double-tap-zoom the prompt/mid-screen even with
-  // touch-action: manipulation — swallow the second tap outside controls.
-  let lastTouchEnd = 0;
+
+  /**
+   * Controls that must keep rapid successive taps (scrubber / buttons).
+   * Everything else — empty chrome, copy, story — blocks Safari's
+   * double-tap-to-zoom (viewport meta + touch-action are not enough on iOS).
+   * @param {EventTarget | null} target
+   */
+  function isZoomExemptControl(target) {
+    const el =
+      target instanceof Element
+        ? target
+        : target && /** @type {{ parentElement?: Element | null }} */ (target)
+            .parentElement;
+    if (!(el instanceof Element)) return false;
+    return Boolean(
+      el.closest(
+        ".slider-track, .slider-main-wrap, .slider-handle, .btn, button, a, input, textarea, select, label, [role='button'], [role='slider'], [role='link']"
+      )
+    );
+  }
+
+  // Safari's double-tap window is ~300ms; use a slightly wider band and
+  // cancel on both the 2nd touchstart and touchend (touchend alone is flaky).
+  const DOUBLE_TAP_MS = 450;
+  let lastTouchEndAt = 0;
+
+  const blockDoubleTapZoom = (e) => {
+    if (e.touches && e.touches.length > 1) return;
+    const elapsed = Date.now() - lastTouchEndAt;
+    if (elapsed <= 0 || elapsed > DOUBLE_TAP_MS) return;
+    if (isZoomExemptControl(e.target)) return;
+    e.preventDefault();
+  };
+
+  document.addEventListener("touchstart", blockDoubleTapZoom, {
+    passive: false,
+    capture: true,
+  });
   document.addEventListener(
     "touchend",
     (e) => {
-      const now = Date.now();
-      const elapsed = now - lastTouchEnd;
-      lastTouchEnd = now;
-      if (elapsed > 320 || elapsed <= 0) return;
-      const t = e.target;
-      if (
-        t instanceof Element &&
-        (t.closest(".slider-track") ||
-          t.closest(".slider-main-wrap") ||
-          t.closest(".slider-handle") ||
-          t.closest(".btn") ||
-          t.closest("button") ||
-          t.closest("a") ||
-          t.closest("input") ||
-          t.closest("textarea"))
-      ) {
-        return;
-      }
-      e.preventDefault();
+      blockDoubleTapZoom(e);
+      lastTouchEndAt = Date.now();
     },
-    { passive: false }
+    { passive: false, capture: true }
   );
 }
 lockIntendedScale();
