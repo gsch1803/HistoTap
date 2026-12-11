@@ -14,13 +14,13 @@ const MAIN_SRC = join(__dirname, "../src/main.js");
 const STYLES_SRC = join(__dirname, "../styles.css");
 
 describe("lock-in delay constant", () => {
-  it("LOCK_IN_DELAY_MS is exported and equals 1000", () => {
+  it("LOCK_IN_DELAY_MS is exported and equals 2000", () => {
     const sourceCode = readFileSync(PLAY_ROUND_SRC, "utf-8");
     const match = sourceCode.match(
       /export\s+const\s+LOCK_IN_DELAY_MS\s*=\s*(\d+)/
     );
     assert.ok(match, "LOCK_IN_DELAY_MS should be exported");
-    assert.equal(parseInt(match[1], 10), 1000);
+    assert.equal(parseInt(match[1], 10), 2000);
   });
 
   it("main.js wires playRound25 (not an older round without the delay)", () => {
@@ -126,12 +126,12 @@ describe("lock-in delay timer logic", () => {
     currentTime = 0;
   });
 
-  it("blocks lock-in until 1000ms after prompt load", () => {
-    const lockReadyAt = currentTime + 1000;
+  it("blocks lock-in until 2000ms after prompt load", () => {
+    const lockReadyAt = currentTime + 2000;
     const isLockInReady = () => currentTime >= lockReadyAt;
     let submitted = false;
 
-    mockSetTimeout(() => {}, 1000);
+    mockSetTimeout(() => {}, 2000);
 
     function tryLockIn() {
       if (!isLockInReady()) return;
@@ -141,11 +141,11 @@ describe("lock-in delay timer logic", () => {
     tryLockIn();
     assert.equal(submitted, false);
 
-    advanceTimers(500);
+    advanceTimers(1000);
     tryLockIn();
     assert.equal(submitted, false);
 
-    advanceTimers(500);
+    advanceTimers(1000);
     tryLockIn();
     assert.equal(submitted, true);
   });
@@ -154,29 +154,29 @@ describe("lock-in delay timer logic", () => {
     let unlockedUi = false;
     const id = mockSetTimeout(() => {
       unlockedUi = true;
-    }, 1000);
+    }, 2000);
 
     mockClearTimeout(id);
-    advanceTimers(1500);
+    advanceTimers(2500);
 
     assert.equal(unlockedUi, false);
   });
 
   it("each new prompt resets its own ready timestamp", () => {
-    let lockReadyAt = currentTime + 1000;
+    let lockReadyAt = currentTime + 2000;
     const isLockInReady = () => currentTime >= lockReadyAt;
 
-    advanceTimers(1000);
+    advanceTimers(2000);
     assert.equal(isLockInReady(), true);
 
     // Next prompt
-    lockReadyAt = currentTime + 1000;
+    lockReadyAt = currentTime + 2000;
     assert.equal(isLockInReady(), false);
 
-    advanceTimers(500);
+    advanceTimers(1000);
     assert.equal(isLockInReady(), false);
 
-    advanceTimers(500);
+    advanceTimers(1000);
     assert.equal(isLockInReady(), true);
   });
 });

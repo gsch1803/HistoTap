@@ -1,5 +1,5 @@
 /**
- * Playwright integration tests for the 1-second lock-in delay.
+ * Playwright integration tests for the 2-second lock-in delay.
  *
  * Requires: npm install playwright && npx playwright install chromium
  * Run: node tests/lockInDelay.integration.mjs
@@ -155,7 +155,7 @@ async function runTests() {
         await slider.click();
         await page.waitForTimeout(50);
       }
-      await page.waitForTimeout(1100);
+      await page.waitForTimeout(2100);
       assert.equal(await lockBtn.isEnabled(), true);
       assert.equal(
         await lockBtn.evaluate((el) =>
@@ -198,7 +198,7 @@ async function runTests() {
         await slider.click();
         await page.waitForTimeout(50);
       }
-      await page.waitForTimeout(1100);
+      await page.waitForTimeout(2100);
       await lockBtn.click();
       await page.waitForSelector(".screen-reveal", { timeout: 3000 });
       passed++;
@@ -218,7 +218,7 @@ async function runTests() {
         await slider.click();
         await page.waitForTimeout(50);
       }
-      await page.waitForTimeout(1100);
+      await page.waitForTimeout(2100);
       await lockBtn.click();
       await page.waitForSelector(".screen-reveal", { timeout: 3000 });
 
@@ -251,7 +251,7 @@ async function runTests() {
       );
 
       // After the delay, lock-in should work again
-      await page.waitForTimeout(1100);
+      await page.waitForTimeout(2100);
       assert.equal(await lockBtn.isEnabled(), true);
       passed++;
       console.log("  PASS\n");
