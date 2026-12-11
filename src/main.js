@@ -53,7 +53,7 @@ import {
 import { applyEraTheme } from "./theme.js";
 import { renderReveal } from "./ui/answerReveal36.js";
 import { renderResults } from "./ui/results8.js";
-import { renderRound } from "./ui/playRound24.js";
+import { renderRound } from "./ui/playRound25.js";
 import { renderStartScreen } from "./ui/startScreen.js";
 
 const params = new URLSearchParams(location.search);
