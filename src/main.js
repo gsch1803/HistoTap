@@ -118,14 +118,34 @@ function lockIntendedScale() {
   // Keep this tight: a long window + preventDefault on touchstart was freezing
   // scroll (each retry re-armed the double-tap timer).
   const DOUBLE_TAP_MS = 280;
+  /** Safari's double-tap zoom window on large text is longer than 280ms. */
+  const LIVE_DIGIT_DOUBLE_TAP_MS = 450;
   let lastTouchEndAt = 0;
   /** True after we cancel a 2nd-tap touchstart; cleared on its touchend. */
   let zoomBlockArmed = false;
 
   /** @param {EventTarget | null} target */
+  function eventElement(target) {
+    if (target instanceof Element) return target;
+    return target &&
+      /** @type {{ parentElement?: Element | null }} */ (target).parentElement
+      ? /** @type {{ parentElement: Element }} */ (target).parentElement
+      : null;
+  }
+
+  /** @param {EventTarget | null} target */
+  function isLiveDigitReadout(target) {
+    const el = eventElement(target);
+    return Boolean(el instanceof Element && el.closest(".slider-live"));
+  }
+
+  /** @param {EventTarget | null} target */
   function shouldBlockDoubleTap(target) {
     const elapsed = Date.now() - lastTouchEndAt;
-    if (elapsed <= 0 || elapsed > DOUBLE_TAP_MS) return false;
+    const windowMs = isLiveDigitReadout(target)
+      ? LIVE_DIGIT_DOUBLE_TAP_MS
+      : DOUBLE_TAP_MS;
+    if (elapsed <= 0 || elapsed > windowMs) return false;
     if (isZoomExemptControl(target)) return false;
     return true;
   }
