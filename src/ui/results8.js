@@ -12,6 +12,10 @@ import {
 } from "../dates.js";
 import { displayEmoji } from "../emoji.js";
 import {
+  formatHoursMinutesUntil,
+  msUntilNextLocalMidnight,
+} from "../puzzle2.js";
+import {
   difficultyLabel,
   multiplierForDifficulty,
   snapStepForGuess,
@@ -67,10 +71,27 @@ export function renderResults(root, opts) {
   const puzzleLabel = showPuzzleNumber
     ? `<p class="round-label">${escapeHtml(GAME_NAME)} #${puzzleNumber}</p>`
     : "";
+  // Daily only: countdown to next local-midnight quest under HistoTap #N.
+  const nextQuestHtml = showPuzzleNumber
+    ? `<p class="results-next-quest" aria-live="polite"></p>`
+    : "";
   scorecard.innerHTML = `
     ${puzzleLabel}
+    ${nextQuestHtml}
     <h1 class="results-total"><span class="results-total-num">${total}</span><span class="results-total-max">/${SCORE_MAX_TOTAL}</span></h1>
   `;
+
+  /** @type {ReturnType<typeof setInterval> | null} */
+  let nextQuestTimer = null;
+  const nextQuestEl = scorecard.querySelector(".results-next-quest");
+  if (nextQuestEl instanceof HTMLElement) {
+    const paintCountdown = () => {
+      const left = formatHoursMinutesUntil(msUntilNextLocalMidnight());
+      nextQuestEl.textContent = `Next quest in ${left}`;
+    };
+    paintCountdown();
+    nextQuestTimer = setInterval(paintCountdown, 30_000);
+  }
 
   const list = document.createElement("ul");
   list.className = "results-list";
@@ -187,6 +208,10 @@ export function renderResults(root, opts) {
 
   return {
     destroy() {
+      if (nextQuestTimer != null) {
+        clearInterval(nextQuestTimer);
+        nextQuestTimer = null;
+      }
       root.innerHTML = "";
     },
   };
