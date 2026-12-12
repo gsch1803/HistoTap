@@ -96,11 +96,11 @@ describe("chrome tutorial lock + prompt frame", () => {
     );
     assert.match(
       phone,
-      /html\[data-browser="chromium"\] \.slider-host\s*\{[^}]*margin-bottom:\s*2\.15rem/s
+      /html\[data-browser="chromium"\] \.slider-host\s*\{[^}]*margin-bottom:\s*3\.6rem/s
     );
     assert.match(
       phone,
-      /html\[data-browser="chromium"\] \.slider-live\s*\{[^}]*margin-bottom:\s*1\.15rem/s
+      /html\[data-browser="chromium"\] \.slider-live\s*\{[^}]*margin-bottom:\s*1\.35rem/s
     );
   });
 });

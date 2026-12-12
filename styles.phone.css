@@ -320,13 +320,13 @@
   }
 
   html[data-browser="chromium"] .slider-host {
-    /* Matches the raised Lock in so year + track stay just above it. */
-    margin-bottom: 2.15rem;
+    /* Extra lift so the track + year sit clearly above Lock in / browser UI. */
+    margin-bottom: 3.6rem;
   }
 
   html[data-browser="chromium"] .slider-live {
-    /* Nudge the big year a touch higher above the track. */
-    margin-bottom: 1.15rem;
+    /* Keep the big year a bit above the raised track. */
+    margin-bottom: 1.35rem;
   }
 
   html[data-browser="chromium"] .lock-move-nudge {
