@@ -16,6 +16,7 @@ import {
   formatYearsAgoWithFormat,
   MYA_AXIS_MIN,
   formatAnswerLabel,
+  yearsAgoToCalendar,
 } from "../dates.js";
 import { difficultyParts, tileForScore } from "../scoring.js";
 
@@ -41,14 +42,30 @@ function compactRevealUnitLabel(label) {
 }
 
 /**
- * Metric used for Guess/Answer focus labels. Prefer the answer's unit so
- * "16kya" pairs with "20kya", not "20,000ya".
+ * Reveal calendar vs ya/kya switch: answers through 17,999 BC stay BC/CE;
+ * 18,000 BC (~20kya) and older use ya/kya — matching the guessing timeline.
+ * @param {number} yearsAgo
+ * @param {number} presentYear
+ */
+export function revealUsesCalendar(yearsAgo, presentYear) {
+  const ya = Math.max(0, Number(yearsAgo) || 0);
+  if (ya < 0.5) return true;
+  const { year, era } = yearsAgoToCalendar(ya, presentYear);
+  if (era === "CE") return true;
+  return year < 18_000;
+}
+
+/**
+ * Metric used for Guess/Answer focus labels.
+ * Age rules beat the answer's stored unit so 15kya dog domestication shows
+ * ~13,000BC when that age is still on the calendar side of 18,000 BC.
  * @param {object} answer
  * @param {string} answerLabel
  * @param {number} answerYearsAgo
+ * @param {number} [presentYear]
  * @returns {"bya"|"mya"|"kya"|"ya"|"calendar"}
  */
-function revealMetricKind(answer, answerLabel, answerYearsAgo) {
+export function revealMetricKind(answer, answerLabel, answerYearsAgo, presentYear = 2026) {
   const unit = String(answer?.unit || "").toLowerCase();
   const lab = String(answerLabel || "").toLowerCase();
   if (unit === "bya" || /bya$/.test(lab) || answerYearsAgo >= 1e9) return "bya";
@@ -60,15 +77,39 @@ function revealMetricKind(answer, answerLabel, answerYearsAgo) {
   ) {
     return "mya";
   }
+  // Younger than 18,000 BC → calendar even if the event is stored as kya.
+  if (revealUsesCalendar(answerYearsAgo, presentYear)) return "calendar";
   if (unit === "kya" || /kya$/.test(lab)) return "kya";
   if (
     unit === "ya" ||
     (/\dya$/.test(lab) && !/(?:k|m|b)ya$/.test(lab)) ||
-    answerYearsAgo >= 20_000
+    !revealUsesCalendar(answerYearsAgo, presentYear)
   ) {
     return "ya";
   }
   return "calendar";
+}
+
+/**
+ * Calendar focus labels: large BC years round to the nearest thousand so a
+ * 15kya answer reads ~13,000BC (matching the guessing-timeline unit), not 12,975BC.
+ * @param {number} yearsAgo
+ * @param {number} presentYear
+ */
+function formatRevealCalendarFocus(yearsAgo, presentYear) {
+  const ya = Math.max(0, Number(yearsAgo) || 0);
+  if (ya < 0.5) return "Today";
+  const { year, era } = yearsAgoToCalendar(ya, presentYear);
+  if (era === "CE") {
+    return compactRevealUnitLabel(
+      formatYearsAgoWithFormat(ya, "calendar_axis", presentYear)
+    );
+  }
+  let y = Math.round(Math.abs(year));
+  if (y >= 10_000) y = Math.round(y / 1000) * 1000;
+  const yearStr =
+    y >= 10_000 ? y.toLocaleString("en-US") : String(y);
+  return compactRevealUnitLabel(`${yearStr}BC`);
 }
 
 /**
@@ -78,6 +119,7 @@ function revealMetricKind(answer, answerLabel, answerYearsAgo) {
  */
 function formatRevealByMetric(yearsAgo, kind, presentYear) {
   const ya = Math.max(0, Number(yearsAgo) || 0);
+  if (ya < 0.5) return "Today";
   let raw;
   switch (kind) {
     case "bya":
@@ -93,7 +135,7 @@ function formatRevealByMetric(yearsAgo, kind, presentYear) {
       raw = formatYearsAgoWithFormat(ya, "ya_short", presentYear);
       break;
     default:
-      raw = formatYearsAgoWithFormat(ya, "calendar_axis", presentYear);
+      return formatRevealCalendarFocus(ya, presentYear);
   }
   return compactRevealUnitLabel(raw);
 }
@@ -101,9 +143,14 @@ function formatRevealByMetric(yearsAgo, kind, presentYear) {
 /** Compact guess/answer labels on the reveal timeline (prefer mya over long ya). */
 function revealPointLabel(yearsAgo, presentYear) {
   const ya = Math.max(0, Number(yearsAgo) || 0);
+  if (ya < 0.5) return "Today";
   if (ya >= 1e9) return formatRevealByMetric(ya, "bya", presentYear);
   if (ya >= MYA_AXIS_MIN) return formatRevealByMetric(ya, "mya", presentYear);
-  if (ya >= 20_000) return formatRevealByMetric(ya, "ya", presentYear);
+  if (!revealUsesCalendar(ya, presentYear)) {
+    // ≥18,000 BC: compact ya/kya (20kya → ya_short at exact 20k threshold).
+    const fmt = ya > 20_000 ? "kya" : "ya";
+    return formatRevealByMetric(ya, fmt, presentYear);
+  }
   return formatRevealByMetric(ya, "calendar", presentYear);
 }
 
@@ -114,7 +161,7 @@ function revealPointLabel(yearsAgo, presentYear) {
  * @param {number} yearsAgo
  * @param {number} presentYear
  */
-function compactRevealAnswerLabel(answer, yearsAgo, presentYear) {
+export function compactRevealAnswerLabel(answer, yearsAgo, presentYear) {
   const ya = Math.max(0, Number(yearsAgo) || 0);
   const unit = String(answer?.unit || "").toLowerCase();
   const rawLabel = String(answer?.label || "");
@@ -122,14 +169,17 @@ function compactRevealAnswerLabel(answer, yearsAgo, presentYear) {
   const longProse =
     /thousand\s+years|million\s+years|billion\s+years/i.test(rawLabel) ||
     /\d\s*[–\-]\s*\d/.test(rawLabel);
+  const useCalendar = revealUsesCalendar(ya, presentYear);
 
   // Deep-time / ranged / kya–bya: format from the yearsAgo used on the line.
+  // Ages still on the calendar side of 18,000 BC stay BC even if unit is kya.
   if (
-    unit === "kya" ||
-    unit === "mya" ||
-    unit === "bya" ||
-    ya >= 20_000 ||
-    longProse
+    !useCalendar &&
+    (unit === "kya" ||
+      unit === "mya" ||
+      unit === "bya" ||
+      ya >= 20_000 ||
+      longProse)
   ) {
     const metric =
       unit === "bya" || ya >= 1e9
@@ -138,8 +188,14 @@ function compactRevealAnswerLabel(answer, yearsAgo, presentYear) {
           ? "mya"
           : unit === "kya" || /kya|thousand/i.test(rawLabel) || ya > 20_000
             ? "kya"
-            : revealMetricKind(answer, "", ya);
+            : revealMetricKind(answer, "", ya, presentYear);
     let label = formatRevealByMetric(ya, metric, presentYear);
+    if (approx && label && !/^\s*~/.test(label)) label = `~${label}`;
+    return label;
+  }
+
+  if (useCalendar && (unit === "kya" || /kya|thousand/i.test(rawLabel) || longProse)) {
+    let label = formatRevealByMetric(ya, "calendar", presentYear);
     if (approx && label && !/^\s*~/.test(label)) label = `~${label}`;
     return label;
   }
@@ -149,6 +205,10 @@ function compactRevealAnswerLabel(answer, yearsAgo, presentYear) {
     revealPointLabel(ya, presentYear)
   );
 }
+
+/** Snark when the player locks in at Today. */
+export const TODAY_GUESS_SNARK =
+  "if it happened today it wouldn't be history yet…";
 
 /** CSS colors matching the Wordle-style score squares (=ƒƒ¿ Gëê bright gold). */
 function tileCssColor(baseScore) {
@@ -207,7 +267,7 @@ export function renderReveal(root, opts) {
   // Guess uses the same metric as the answer (16kya → 20kya, not 20,000ya).
   const guessLabel = formatRevealByMetric(
     guessYearsAgo,
-    revealMetricKind(item.answer, answerLabel, answerYearsAgo),
+    revealMetricKind(item.answer, answerLabel, answerYearsAgo, presentYear),
     presentYear
   );
   const errorYears = Math.abs(guessYearsAgo - answerYearsAgo);
@@ -217,12 +277,20 @@ export function renderReveal(root, opts) {
     span,
     presentYear
   );
+  const todayGuess = !(Number(guessYearsAgo) > 0.5);
   // Perfect score (incl. in-range / coarse mya snap) counts as exact for UI.
+  // Today is never exact — it always scores 0 with the snark callout.
   const exactHit =
-    Number(baseScore) >= 100 ||
-    errorDistance === "exact" ||
-    Math.abs(guessYearsAgo - answerYearsAgo) < 0.5;
-  const errorLabel = exactHit ? "Exact!" : `${errorDistance} off`;
+    !todayGuess &&
+    (Number(baseScore) >= 100 ||
+      errorDistance === "exact" ||
+      Math.abs(guessYearsAgo - answerYearsAgo) < 0.5);
+  // Callout stays short (score bubble); full Today snark lives in the flavor line.
+  const errorLabel = exactHit
+    ? "Exact!"
+    : todayGuess
+      ? ""
+      : `${errorDistance} off`;
   const tile = tileForScore(baseScore);
   const tileColor = exactHit ? "#22c55e" : tileCssColor(baseScore);
   const multHtml =
@@ -230,9 +298,11 @@ export function renderReveal(root, opts) {
       ? ` <span class="reveal-zoom__callout-mult">(x${multiplier})</span>`
       : "";
   const scoreHtml = `<span class="reveal-zoom__callout-score"><span class="reveal-zoom__callout-tile" aria-hidden="true">${tile}</span><span class="reveal-zoom__callout-points">${baseScore}${multHtml}</span></span>`;
-  const comparisonQuip = exactHit
-    ? "Not even a calendar page between you and the truth."
-    : errorComparisonQuip(errorYears);
+  const comparisonQuip = todayGuess
+    ? TODAY_GUESS_SNARK
+    : exactHit
+      ? "Not even a calendar page between you and the truth."
+      : errorComparisonQuip(errorYears);
 
   // Keep era ink/outlines; exact only adds a green backdrop tint.
   applyEraTheme(item.era, { exact: exactHit });
@@ -491,7 +561,13 @@ function buildZoomTimeline(p) {
     "aria-label",
     p.exact
       ? `Exact answer ${answerLabel}`
-      : `Answer ${answerLabel}, your guess ${guessLabel}, ${errorLabel}`
+      : `Answer ${answerLabel}, your guess ${guessLabel}${
+          errorLabel ? `, ${errorLabel}` : ""
+        }${
+          comparisonQuip && comparisonQuip !== errorLabel
+            ? `, ${comparisonQuip}`
+            : ""
+        }`
   );
   const windowSpan = Math.max(1e-9, leftYa - rightYa);
   const yaToPct = (ya) => {
@@ -726,9 +802,11 @@ function buildZoomTimeline(p) {
   flavorEl.className = "reveal-zoom__flavor";
   // Lead with the miss distance, then the comparison quip.
   // e.g. "4 years off - longer than World War I"
-  flavorEl.textContent = exact
-    ? comparisonQuip
-    : `${errorLabel} \u2014 ${comparisonQuip}`;
+  // Today snark / exact quip stand alone; misses lead with "X years off — …".
+  flavorEl.textContent =
+    exact || !errorLabel
+      ? comparisonQuip
+      : `${errorLabel} \u2014 ${comparisonQuip}`;
 
   // Quip below the timeline, still inside the timeline panel.
   panel.append(mainWrap, flavorEl);

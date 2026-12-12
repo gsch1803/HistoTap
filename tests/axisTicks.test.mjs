@@ -259,6 +259,36 @@ describe("planRevealZoomAxis", () => {
     assert.ok(plan.leftYa > guessYa + 1e-6);
     assert.ok(plan.rightYa < answerYa - 1e-6 || plan.rightYa < 0.5);
   });
+
+  it("exact ~4 BC (Jesus) zooms to 10BC…1BC — never Today", () => {
+    const answerYa = PRESENT + 4 - 1;
+    const plan = planRevealZoomAxis({
+      answerYa,
+      guessYa: answerYa,
+      presentYear: PRESENT,
+    });
+    assert.equal(plan.labelStep, 10);
+    assert.equal(Math.round(plan.leftYa), PRESENT + 10 - 1); // 10 BC
+    assert.equal(Math.round(plan.rightYa), PRESENT); // 1 BC
+    const labeled = plan.marks.filter((m) => m.label);
+    assert.equal(labeled[0].label, "10BC");
+    assert.equal(labeled[1].label, "1BC");
+    assert.ok(plan.rightYa > 0.5, "must not include Today");
+  });
+
+  it("exact 1 BC also stays 10BC…1BC without Today", () => {
+    const answerYa = PRESENT; // 1 BC
+    const plan = planRevealZoomAxis({
+      answerYa,
+      guessYa: answerYa,
+      presentYear: PRESENT,
+    });
+    assert.equal(plan.labelStep, 10);
+    assert.equal(Math.round(plan.rightYa), PRESENT);
+    const labeled = plan.marks.filter((m) => m.label);
+    assert.equal(labeled[0].label, "10BC");
+    assert.equal(labeled[1].label, "1BC");
+  });
 });
 
 describe("buildTimelineAxisMarks across spans", () => {
