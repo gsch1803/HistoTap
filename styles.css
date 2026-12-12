@@ -1298,11 +1298,14 @@ body.is-start .site-header {
   left: 50%;
   bottom: calc(0.55rem + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%);
-  z-index: 5;
+  /* Above tutorial lock ripples so the control stays tappable (esp. Chrome). */
+  z-index: 25;
   /* Inherit the shared .btn type size (do not override smaller). */
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
 }
 
 /*
@@ -1327,7 +1330,7 @@ body.is-start .site-header {
   left: 50%;
   bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px));
   transform: translateX(-50%) translateY(0.35rem);
-  z-index: 6;
+  z-index: 26;
   width: min(22rem, calc(100% - 2rem));
   margin: 0;
   padding: 0.45rem 0.7rem 0.5rem;
@@ -2473,6 +2476,7 @@ body.is-start .site-header {
   animation: tutorial-prompt-pulse 2.6s ease-in-out infinite;
 }
 
+/* Safari: gentle scale pulse (WebKit text rects leave enough room). */
 @keyframes tutorial-prompt-pulse {
   0%,
   100% {
@@ -2482,6 +2486,27 @@ body.is-start .site-header {
   50% {
     transform: scale(1.03);
     box-shadow: 0 0 0 1.5px color-mix(in srgb, #e11d2e 28%, transparent);
+  }
+}
+
+/*
+ * Chromium: no scale — Blink text rects hug glyph ink, so scale(1.03) draws
+ * the red border through the prompt. Pulse with outer glow only.
+ */
+html[data-browser="chromium"] .tutorial-prompt-outline {
+  animation-name: tutorial-prompt-pulse-chromium;
+  border-radius: 8px;
+}
+
+@keyframes tutorial-prompt-pulse-chromium {
+  0%,
+  100% {
+    transform: none;
+    box-shadow: 0 0 0 0 color-mix(in srgb, #e11d2e 0%, transparent);
+  }
+  50% {
+    transform: none;
+    box-shadow: 0 0 0 3px color-mix(in srgb, #e11d2e 32%, transparent);
   }
 }
 
@@ -2528,8 +2553,10 @@ body.is-start .site-header {
 
 .tutorial-ripple-host--fixed {
   position: fixed;
-  z-index: 80;
-  pointer-events: none;
+  /* Sit behind .btn-lock (z-index 25). Covering the button at z-index 80 made
+     Lock in untappable on Chromium even with pointer-events: none. */
+  z-index: 4;
+  pointer-events: none !important;
 }
 
 .tutorial-ripple {

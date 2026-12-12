@@ -289,6 +289,36 @@ describe("planRevealZoomAxis", () => {
     assert.equal(labeled[0].label, "10BC");
     assert.equal(labeled[1].label, "1BC");
   });
+
+  it("~4 BC answer vs 74 BC guess keeps a tight window — not 104BC…Today", () => {
+    const answerYa = PRESENT + 4 - 1;
+    const guessYa = PRESENT + 74 - 1;
+    const plan = planRevealZoomAxis({
+      answerYa,
+      guessYa,
+      presentYear: PRESENT,
+    });
+    assert.equal(plan.labelStep, 100);
+    assert.equal(Math.round(plan.leftYa), PRESENT + 100 - 1); // 100 BC
+    assert.equal(Math.round(plan.rightYa), PRESENT - 100); // 100 AD
+    const labeled = plan.marks.filter((m) => m.label);
+    assert.equal(labeled[0].label, "100BC");
+    assert.equal(labeled[1].label, "100");
+    assert.ok(plan.rightYa > 0.5, "must not stretch to Today");
+  });
+
+  it("near-present BCE miss (4BC vs 20BC) does not open to Today", () => {
+    const answerYa = PRESENT + 4 - 1;
+    const guessYa = PRESENT + 20 - 1;
+    const plan = planRevealZoomAxis({
+      answerYa,
+      guessYa,
+      presentYear: PRESENT,
+    });
+    assert.ok(plan.rightYa > 0.5, `right must not be Today; got ${plan.rightYa}`);
+    const labeled = plan.marks.filter((m) => m.label);
+    assert.notEqual(labeled[1]?.label, "Today");
+  });
 });
 
 describe("buildTimelineAxisMarks across spans", () => {

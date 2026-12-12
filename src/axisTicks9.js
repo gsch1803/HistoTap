@@ -1104,17 +1104,15 @@ export function planRevealZoomAxis(opts) {
     };
   };
 
-  // Exact near-present first (10BC…1BC), then center ± n·step. Only when both
-  // marks are BCE *and* this is a miss whose young extreme would land in CE
-  // (or Today) do we switch to answer−n·step … Today — that covers wide BCE
-  // misses like 5000BC vs 10300BC without hijacking exact / close BCE windows.
+  // Exact near-present first (10BC…1BC), then center ± n·step.
+  // Today-anchored (answer−n·step … Today) is only for wide BCE misses whose
+  // symmetric window already clamps to Today (e.g. 5000BC vs 10300BC).
+  // Do NOT replace a finite CE right edge (100BC…100AD) with Today — that
+  // wrongly stretched near-present misses like ~4BC vs 74BC into 104BC…Today.
   let chosen = exactNearPresentBounds() || symmetricBounds();
   if (!deep && !exactHit && bothBce) {
     const rightIsToday = chosen.rightYa < 0.5;
-    const rightIsCe =
-      chosen.rightYa > 0.5 &&
-      yearsAgoToCalendar(chosen.rightYa, presentYear).era === "CE";
-    if (rightIsToday || rightIsCe) {
+    if (rightIsToday) {
       const todayWin = todayAnchoredFromAnswer();
       if (todayWin) chosen = todayWin;
     }

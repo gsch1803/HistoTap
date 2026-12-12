@@ -2,6 +2,7 @@
  * HistoTap app entry — wires puzzle load, screens, persistence.
  */
 
+import { applyBrowserDataset } from "./browser.js";
 import { GAME_NAME, SCORE_VERSION, TUTORIAL_PUZZLE_ID } from "./config.js";
 import {
   answerToYearsAgo,
@@ -10,6 +11,8 @@ import {
   precisionForItem,
   snapYearsAgo,
 } from "./dates.js";
+
+applyBrowserDataset();
 import {
   buildEventsById,
   loadCommittedOverrides,
