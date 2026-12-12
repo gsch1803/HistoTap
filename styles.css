@@ -253,11 +253,6 @@ body {
 .reveal-zoom__panel,
 .reveal-zoom__ticks,
 .reveal-zoom__flavor,
-.slider-live,
-.slider-live__num,
-.slider-live__digits,
-.slider-live__era,
-.slider-live__unit,
 .histogram,
 .histogram-host,
 .histogram-chart,
@@ -1111,11 +1106,22 @@ body.is-start .site-header {
   line-height: 1.05;
   flex: 0 0 auto;
   white-space: normal;
-  touch-action: manipulation;
+  /* Non-interactive: let taps fall through so Safari can't double-tap-zoom
+     this large digit text (manipulation alone was not enough on iOS). */
+  pointer-events: none;
+  touch-action: none;
   -webkit-user-select: none;
   user-select: none;
   -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
+}
+
+.slider-live__num,
+.slider-live__digits,
+.slider-live__era,
+.slider-live__unit {
+  pointer-events: none;
+  touch-action: none;
 }
 
 /* Number pinned on the top line; unit (or reserved blank) sits underneath. */
