@@ -1,0 +1,673 @@
+id,name,ybp,ybp_min,ybp_max,precision,category,sources,source_urls
+1,Planet Earth forms from the accretion disc revolving around the young Sun…,4540000000.0,4540000000.0,4540000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+2,the Moon originated when Earth and the hypothesized planet Theia collided…,4510000000.0,4510000000.0,4510000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+3,Evidence of the first liquid water on Earth which were found in the oldest…,4404000000.0,4404000000.0,4404000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+4,Earliest possible preservation of biogenic carbon.,4100000000.0,4100000000.0,4100000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+5,Archean begins,4031000000.0,4031000000.0,4031000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+6,Eoarchean begins,4031000000.0,4031000000.0,4031000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+7,Earliest possible appearance of life on Earth.,4025000000.0,3770000000.0,4280000000.0,range,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+8,Formation of a greenstone belt of the Acasta Gneiss of the Slave craton in…,4000000000.0,4000000000.0,4000000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+9,Late Heavy Bombardment (LHB): extended barrage by meteoroids impacting the…,3950000000.0,3800000000.0,4100000000.0,range,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+10,Life,3900000000.0,3900000000.0,3900000000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+11,"The earliest life appears, possibly as protocells",3900000000.0,3900000000.0,3900000000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+12,"Formation of a greenstone belt of the Isua complex in western Greenland, whose…",3800000000.0,3800000000.0,3800000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+13,Last Universal Common Ancestor,3800000000.0,3800000000.0,3800000000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+14,Last universal common ancestor (LUCA): split between bacteria and archaea,3650000000.0,3500000000.0,3800000000.0,range,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+15,Eoarchean ends,3600000000.0,3600000000.0,3600000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+16,Paleoarchean begins,3600000000.0,3600000000.0,3600000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+17,Asgard archaea appear,3550000000.0,3550000000.0,3550000000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+18,Cells resembling prokaryotes appear,3200000000.0,2500000000.0,3900000000.0,range,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+19,Mesoarchean begins,3200000000.0,3200000000.0,3200000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+20,Paleoarchean ends,3200000000.0,3200000000.0,3200000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+21,Photosynthesizing cyanobacteria using water as a reducing agent and producing…,3000000000.0,3000000000.0,3000000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+22,Mesoarchean ends,2800000000.0,2800000000.0,2800000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+23,Neoarchean begins,2800000000.0,2800000000.0,2800000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+24,Oldest evidence for microbial life on land in the form of organic matter-rich…,2800000000.0,2800000000.0,2800000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+25,Archean ends,2500000000.0,2500000000.0,2500000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+26,Great Oxidation Event led by cyanobacteria's oxygenic photosynthesis,2500000000.0,2500000000.0,2500000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+27,Neoarchean ends,2500000000.0,2500000000.0,2500000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+28,Paleoproterozoic begins,2500000000.0,2500000000.0,2500000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+29,Proterozoic begins,2500000000.0,2500000000.0,2500000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+30,Siderian begins,2500000000.0,2500000000.0,2500000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+31,Possible land fungi evidence from molecules.,2400000000.0,2400000000.0,2400000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+32,Rhyacian begins,2300000000.0,2300000000.0,2300000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+33,Siderian ends,2300000000.0,2300000000.0,2300000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+34,"Origin of the eukaryotes: organisms with nuclei, endomembrane systems…",2200000000.0,2200000000.0,2200000000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+35,Orosirian begins,2050000000.0,2050000000.0,2050000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+36,Rhyacian ends,2050000000.0,2050000000.0,2050000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+37,"Formation of the Vredefort impact structure, one of the largest and oldest…",2023000000.0,2023000000.0,2023000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+38,"Eukaryotic cells, containing membrane-bound organelles with diverse functions…",1850000000.0,1850000000.0,1850000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+39,Orosirian ends,1800000000.0,1800000000.0,1800000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+40,Statherian begins,1800000000.0,1800000000.0,1800000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+41,Calymmian begins,1600000000.0,1600000000.0,1600000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+42,Mesoproterozoic begins,1600000000.0,1600000000.0,1600000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+43,Paleoproterozoic ends,1600000000.0,1600000000.0,1600000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+44,"Sexual reproduction evolves (mitosis and meiosis) around this time, leading to…",1600000000.0,1600000000.0,1600000000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+45,Statherian ends,1600000000.0,1600000000.0,1600000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+46,"Volyn biota, a collection of exceptionally well-preserved microfossils with…",1500000000.0,1500000000.0,1500000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+47,Calymmian ends,1400000000.0,1400000000.0,1400000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+48,Ectasian begins,1400000000.0,1400000000.0,1400000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+49,Last common ancestor with Amoebozoa,1300000000.0,1300000000.0,1300000000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+50,Ectasian ends,1200000000.0,1200000000.0,1200000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+51,"Meiosis and sexual reproduction in single-celled eukaryotes, possibly even in…",1200000000.0,1200000000.0,1200000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+52,Stenian begins,1200000000.0,1200000000.0,1200000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+53,Last common ancestor with Holomycota,1000000000.0,1000000000.0,1000000000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+54,Mesoproterozoic ends,1000000000.0,1000000000.0,1000000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+55,Molecular clock type evidence suggests that land fungi appear,1000000000.0,1000000000.0,1000000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+56,Neoproterozoic begins,1000000000.0,1000000000.0,1000000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+57,Stenian ends,1000000000.0,1000000000.0,1000000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+58,Tonian begins,1000000000.0,1000000000.0,1000000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+59,The Choanozoa lineage of Filozoa evolves many features for making cell colonies,950000000.0,950000000.0,950000000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+60,Beginning of animal evolution.,750000000.0,750000000.0,750000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+61,Cryogenian begins,720000000.0,720000000.0,720000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+62,Tonian ends,720000000.0,720000000.0,720000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+63,Possible global glaciation which increased the atmospheric oxygen and decreased…,675000000.0,630000000.0,720000000.0,range,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+64,Urmetazoan: The first fossils that might represent animals appear in the 665…,665000000.0,665000000.0,665000000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+65,Separation from the sponge lineage,655000000.0,655000000.0,655000000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+66,Cryogenian ends,635000000.0,635000000.0,635000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+67,Ediacaran begins,635000000.0,635000000.0,635000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+68,Accumulation of atmospheric oxygen allows the formation of an ozone layer,600000000.0,600000000.0,600000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+69,A supernova explosion that caused a shock wave in a dense region of the Milky…,570000000.0,570000000.0,570000000.0,approximate,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+70,"Xenoturbella, one of the simplest and possibly most primitive living…",567000000.0,567000000.0,567000000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+71,the rapid collapse of a hydrogen molecular cloud formed a third-generation…,567000000.0,564000000.0,570000000.0,range,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+72,A protoplanetary disc (from which Earth eventually forms) emerges around the…,566000000.0,564000000.0,568000000.0,range,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+73,"Ediacaran biota, the first large, complex aquatic multicellular organisms.",561000000.0,542000000.0,580000000.0,range,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+74,Last common ancestor with Protostomes,558000000.0,558000000.0,558000000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+75,"Ctenophora (comb jellies), Porifera (sponges), Anthozoa (corals and sea…",545000000.0,540000000.0,550000000.0,range,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+76,Cambrian explosion: most modern animal phyla appear.,540000000.0,500000000.0,580000000.0,range,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+77,Cambrian begins,538800000.0,538800000.0,538800000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+78,Ediacaran ends,538800000.0,538800000.0,538800000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+79,Fortunian begins,538800000.0,538800000.0,538800000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+80,Most known animal phyla appeared in the fossil record as marine species during…,538800000.0,538800000.0,538800000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+81,Neoproterozoic ends,538800000.0,538800000.0,538800000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+82,Paleozoic begins,538800000.0,538800000.0,538800000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+83,Phanerozoic begins,538800000.0,538800000.0,538800000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+84,Proterozoic ends,538800000.0,538800000.0,538800000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+85,Terreneuvian begins,538800000.0,538800000.0,538800000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+86,Major diversification of living things in the oceans: arthropods (e.g,535000000.0,535000000.0,535000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+87,The Precambrian (to c,533000000.0,533000000.0,533000000.0,approximate,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+88,The first known footprints on land date to 530 Ma.,530000000.0,530000000.0,530000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+89,Fortunian ends,529000000.0,529000000.0,529000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+90,Stage 2 begins,529000000.0,529000000.0,529000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+91,Series 2 begins,521000000.0,521000000.0,521000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+92,Stage 2 ends,521000000.0,521000000.0,521000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+93,Stage 3 begins,521000000.0,521000000.0,521000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+94,Terreneuvian ends,521000000.0,521000000.0,521000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+95,Earliest graptolites.,520000000.0,520000000.0,520000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+96,"Haikouichthys a primitive jawless fish from the Cambrian, one of the most…",518000000.0,518000000.0,518000000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+97,Stage 3 ends,514500000.0,514500000.0,514500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+98,Stage 4 begins,514500000.0,514500000.0,514500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+99,Earliest crustaceans.,511000000.0,511000000.0,511000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+100,Miaolingian begins,506500000.0,506500000.0,506500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+101,Series 2 ends,506500000.0,506500000.0,506500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+102,Stage 4 ends,506500000.0,506500000.0,506500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+103,Wuliuan begins,506500000.0,506500000.0,506500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+104,"Fossilization of the Burgess Shale, |Jellyfish have existed since at least this…",505000000.0,505000000.0,505000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+105,Drumian begins,504500000.0,504500000.0,504500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+106,Wuliuan ends,504500000.0,504500000.0,504500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+107,Drumian ends,500500000.0,500500000.0,500500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+108,Guzhangian begins,500500000.0,500500000.0,500500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+109,Furongian begins,497000000.0,497000000.0,497000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+110,Guzhangian ends,497000000.0,497000000.0,497000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+111,Miaolingian ends,497000000.0,497000000.0,497000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+112,Paibian begins,497000000.0,497000000.0,497000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+113,Jiangshanian begins,494200000.0,494200000.0,494200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+114,Paibian ends,494200000.0,494200000.0,494200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+115,Jiangshanian ends,491000000.0,491000000.0,491000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+116,Stage 10 begins,491000000.0,491000000.0,491000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+117,Cambrian ends,486850000.0,486850000.0,486850000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+118,Early Ordovician begins,486850000.0,486850000.0,486850000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+119,Furongian ends,486850000.0,486850000.0,486850000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+120,Ordovician begins,486850000.0,486850000.0,486850000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+121,Stage 10 ends,486850000.0,486850000.0,486850000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+122,Tremadocian begins,486850000.0,486850000.0,486850000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+123,First vertebrates with true bones (jawless fishes).,485000000.0,485000000.0,485000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+124,Floian begins,477100000.0,477100000.0,477100000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+125,Tremadocian ends,477100000.0,477100000.0,477100000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+126,Dapingian begins,471300000.0,471300000.0,471300000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+127,Early Ordovician ends,471300000.0,471300000.0,471300000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+128,Floian ends,471300000.0,471300000.0,471300000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+129,Middle Ordovician begins,471300000.0,471300000.0,471300000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+130,Dapingian ends,469400000.0,469400000.0,469400000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+131,Darriwilian begins,469400000.0,469400000.0,469400000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+132,Darriwilian ends,458200000.0,458200000.0,458200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+133,Late Ordovician begins,458200000.0,458200000.0,458200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+134,Middle Ordovician ends,458200000.0,458200000.0,458200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+135,Sandbian begins,458200000.0,458200000.0,458200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+136,Katian begins,452800000.0,452800000.0,452800000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+137,Sandbian ends,452800000.0,452800000.0,452800000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+138,First complete conodonts and echinoids appear.,450000000.0,450000000.0,450000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+139,Hirnantian begins,445200000.0,445200000.0,445200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+140,Katian ends,445200000.0,445200000.0,445200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+141,Life restoration of Entelognathus an early placoderm from the Silurian epochThe…,445000000.0,430000000.0,460000000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+142,First cephalopods (nautiloids) and chitons.,444000000.0,400000000.0,488000000.0,range,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+143,Hirnantian ends,443100000.0,443100000.0,443100000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+144,Late Ordovician ends,443100000.0,443100000.0,443100000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+145,Llandovery begins,443100000.0,443100000.0,443100000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+146,Ordovician ends,443100000.0,443100000.0,443100000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+147,Rhuddanian begins,443100000.0,443100000.0,443100000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+148,Silurian begins,443100000.0,443100000.0,443100000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+149,Aeronian begins,440500000.0,440500000.0,440500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+150,Rhuddanian ends,440500000.0,440500000.0,440500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+151,"First agnathan fishes: Heterostraci, Galeaspida, and Pituriaspida.",440000000.0,440000000.0,440000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+152,Aeronian ends,438600000.0,438600000.0,438600000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+153,Telychian begins,438600000.0,438600000.0,438600000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+154,Llandovery ends,432900000.0,432900000.0,432900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+155,Sheinwoodian begins,432900000.0,432900000.0,432900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+156,Telychian ends,432900000.0,432900000.0,432900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+157,Wenlock begins,432900000.0,432900000.0,432900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+158,Homerian begins,430600000.0,430600000.0,430600000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+159,Sheinwoodian ends,430600000.0,430600000.0,430600000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+160,Gorstian begins,426700000.0,426700000.0,426700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+161,Homerian ends,426700000.0,426700000.0,426700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+162,Ludlow begins,426700000.0,426700000.0,426700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+163,Wenlock ends,426700000.0,426700000.0,426700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+164,Gorstian ends,425000000.0,425000000.0,425000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+165,Ludfordian begins,425000000.0,425000000.0,425000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+166,Ludfordian ends,422700000.0,422700000.0,422700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+167,Ludlow ends,422700000.0,422700000.0,422700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+168,Pridoli begins,422700000.0,422700000.0,422700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+169,"Earliest ray-finned fishes, trigonotarbid arachnids, and land scorpions.",420000000.0,420000000.0,420000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+170,"Guiyu , an early bony fish from the late SilurianBony fish split their jaws…",420000000.0,410000000.0,430000000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+171,Devonian begins,419620000.0,419620000.0,419620000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+172,Early Devonian begins,419620000.0,419620000.0,419620000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+173,Lochkovian begins,419620000.0,419620000.0,419620000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+174,Pridoli ends,419620000.0,419620000.0,419620000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+175,Silurian ends,419620000.0,419620000.0,419620000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+176,Lochkovian ends,413020000.0,413020000.0,413020000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+177,Pragian begins,413020000.0,413020000.0,413020000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+178,Emsian begins,410620000.0,410620000.0,410620000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+179,Pragian ends,410620000.0,410620000.0,410620000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+180,First signs of teeth in fish,410000000.0,410000000.0,410000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+181,"First lichens, stoneworts",395000000.0,395000000.0,395000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+182,Early Devonian ends,393470000.0,393470000.0,393470000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+183,Eifelian begins,393470000.0,393470000.0,393470000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+184,Emsian ends,393470000.0,393470000.0,393470000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+185,Middle Devonian begins,393470000.0,393470000.0,393470000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+186,Panderichthys Some freshwater lobe-finned fish (sarcopterygii) develop limbs…,390000000.0,390000000.0,390000000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+187,Eifelian ends,387950000.0,387950000.0,387950000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+188,Givetian begins,387950000.0,387950000.0,387950000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+189,Frasnian begins,382310000.0,382310000.0,382310000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+190,Givetian ends,382310000.0,382310000.0,382310000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+191,Late Devonian begins,382310000.0,382310000.0,382310000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+192,Middle Devonian ends,382310000.0,382310000.0,382310000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+193,"Tiktaalik, a lobe-finned fish with some anatomical features similar to early…",375000000.0,375000000.0,375000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+194,Famennian begins,372150000.0,372150000.0,372150000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+195,Frasnian ends,372150000.0,372150000.0,372150000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+196,Acanthostega is one of the earliest vertebrates capable of walking.,365000000.0,365000000.0,365000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+197,"By the start of the Carboniferous Period, the Earth begins to resemble its…",363000000.0,363000000.0,363000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+198,Tiktaalik Tiktaalik is a genus of sarcopterygian (lobe-finned) fishes from the…,362500000.0,350000000.0,375000000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+199,First crabs and ferns,360000000.0,360000000.0,360000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+200,Carboniferous begins,358860000.0,358860000.0,358860000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+201,Devonian ends,358860000.0,358860000.0,358860000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+202,Famennian ends,358860000.0,358860000.0,358860000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+203,Late Devonian ends,358860000.0,358860000.0,358860000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+204,Mississippian begins,358860000.0,358860000.0,358860000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+205,Tournaisian begins,358860000.0,358860000.0,358860000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+206,Diversification of amphibians.,350000000.0,350000000.0,350000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+207,"First large sharks, ratfishes, and hagfish",350000000.0,350000000.0,350000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+208,Tournaisian ends,346700000.0,346700000.0,346700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+209,Visean begins,346700000.0,346700000.0,346700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+210,Pederpes Pederpes from around 350 Ma indicates that the standard number of 5…,340000000.0,330000000.0,350000000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+211,Serpukhovian begins,330300000.0,330300000.0,330300000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+212,Visean ends,330300000.0,330300000.0,330300000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+213,First Reptiliomorpha.,330000000.0,325000000.0,335000000.0,range,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+214,First amniote vertebrates (Paleothyris).,325000000.0,320000000.0,330000000.0,range,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+215,Bashkirian begins,323400000.0,323400000.0,323400000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+216,Mississippian ends,323400000.0,323400000.0,323400000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+217,Pennsylvanian begins,323400000.0,323400000.0,323400000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+218,Serpukhovian ends,323400000.0,323400000.0,323400000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+219,Synapsids (precursors to mammals) separate from sauropsids (reptiles) in late…,320000000.0,320000000.0,320000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+220,Bashkirian ends,315200000.0,315200000.0,315200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+221,Moscovian begins,315200000.0,315200000.0,315200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+222,"Hylonomus, a primitive relative of amniotes or an early reptile known from the…",315000000.0,300000000.0,330000000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+223,Kasimovian begins,307000000.0,307000000.0,307000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+224,Moscovian ends,307000000.0,307000000.0,307000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+225,"The Carboniferous rainforest collapse occurs, causing a minor extinction event…",305000000.0,305000000.0,305000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+226,Gzhelian begins,303700000.0,303700000.0,303700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+227,Kasimovian ends,303700000.0,303700000.0,303700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+228,Asselian begins,298900000.0,298900000.0,298900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+229,Carboniferous ends,298900000.0,298900000.0,298900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+230,Cisuralian begins,298900000.0,298900000.0,298900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+231,Gzhelian ends,298900000.0,298900000.0,298900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+232,Pennsylvanian ends,298900000.0,298900000.0,298900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+233,Permian begins,298900000.0,298900000.0,298900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+234,Asselian ends,293520000.0,293520000.0,293520000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+235,Sakmarian begins,293520000.0,293520000.0,293520000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+236,Artinskian begins,290100000.0,290100000.0,290100000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+237,Sakmarian ends,290100000.0,290100000.0,290100000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+238,Artinskian ends,283300000.0,283300000.0,283300000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+239,Kungurian begins,283300000.0,283300000.0,283300000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+240,"Earliest beetles, seed plants and conifers diversify while lepidodendrids and…",280000000.0,280000000.0,280000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+241,"Palaeohatteria, an early sphenacodontian synapsidEarly synapsids are referred…",275000000.0,250000000.0,300000000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+242,Therapsid synapsids separate from pelycosaur synapsids.,275000000.0,275000000.0,275000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+243,Cisuralian ends,274400000.0,274400000.0,274400000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+244,Guadalupian begins,274400000.0,274400000.0,274400000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+245,Kungurian ends,274400000.0,274400000.0,274400000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+246,Roadian begins,274400000.0,274400000.0,274400000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+247,Roadian ends,266899999.99999997,266899999.99999997,266899999.99999997,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+248,Wordian begins,266899999.99999997,266899999.99999997,266899999.99999997,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+249,Gorgonopsians appear in the fossil record.,265000000.0,265000000.0,265000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+250,Capitanian begins,264279999.99999997,264279999.99999997,264279999.99999997,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+251,Wordian ends,264279999.99999997,264279999.99999997,264279999.99999997,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+252,Capitanian ends,259510000.0,259510000.0,259510000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+253,Guadalupian ends,259510000.0,259510000.0,259510000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+254,Lopingian begins,259510000.0,259510000.0,259510000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+255,Wuchiapingian begins,259510000.0,259510000.0,259510000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+256,Changhsingian begins,254140000.0,254140000.0,254140000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+257,Wuchiapingian ends,254140000.0,254140000.0,254140000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+258,Changhsingian ends,251902000.0,251902000.0,251902000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+259,Early Triassic begins,251902000.0,251902000.0,251902000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+260,Induan begins,251902000.0,251902000.0,251902000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+261,Lopingian ends,251902000.0,251902000.0,251902000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+262,Mesozoic begins,251902000.0,251902000.0,251902000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+263,Paleozoic ends,251902000.0,251902000.0,251902000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+264,Permian ends,251902000.0,251902000.0,251902000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+265,Triassic begins,251902000.0,251902000.0,251902000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+266,The Permian–Triassic extinction event eliminates over 90-95% of marine species,251650000.0,251400000.0,251900000.0,range,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+267,Mesozoic marine revolution begins: increasingly well adapted and diverse…,250000000.0,250000000.0,250000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+268,Triadobatrachus massinoti is the earliest known frog.,250000000.0,250000000.0,250000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+269,Induan ends,249900000.0,249900000.0,249900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+270,Olenekian begins,249900000.0,249900000.0,249900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+271,Sturgeon and paddlefish (Acipenseridae) first appear.,248000000.0,248000000.0,248000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+272,Anisian begins,246700000.0,246700000.0,246700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+273,Early Triassic ends,246700000.0,246700000.0,246700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+274,Middle Triassic begins,246700000.0,246700000.0,246700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+275,Olenekian ends,246700000.0,246700000.0,246700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+276,Earliest ichthyosaurs,245000000.0,245000000.0,245000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+277,Anisian ends,241464000.0,241464000.0,241464000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+278,Ladinian begins,241464000.0,241464000.0,241464000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+279,Increase in diversity of cynodonts and rhynchosaurs,240000000.0,240000000.0,240000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+280,Carnian begins,237000000.0,237000000.0,237000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+281,Ladinian ends,237000000.0,237000000.0,237000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+282,Late Triassic begins,237000000.0,237000000.0,237000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+283,Middle Triassic ends,237000000.0,237000000.0,237000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+284,Carnian ends,227300000.0,227300000.0,227300000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+285,Norian begins,227300000.0,227300000.0,227300000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+286,"Earliest dinosaurs (prosauropods), first cardiid bivalves, diversity in cycads…",225000000.0,225000000.0,225000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+287,Seed-producing Gymnosperm forests dominate the land,220000000.0,220000000.0,220000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+288,Cynodonts were diverse and successful animals for much of the Triassic period,210000000.0,170000000.0,250000000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+289,Norian ends,205700000.0,205700000.0,205700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+290,Rhaetian begins,205700000.0,205700000.0,205700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+291,Massive Triassic/Jurassic extinction,205000000.0,205000000.0,205000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+292,Early Jurassic begins,201400000.0,201400000.0,201400000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+293,Hettangian begins,201400000.0,201400000.0,201400000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+294,Jurassic begins,201400000.0,201400000.0,201400000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+295,Late Triassic ends,201400000.0,201400000.0,201400000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+296,Rhaetian ends,201400000.0,201400000.0,201400000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+297,Triassic ends,201400000.0,201400000.0,201400000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+298,First accepted evidence for viruses infecting eukaryotic cells (the group…,200000000.0,200000000.0,200000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+299,Hettangian ends,199500000.0,199500000.0,199500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+300,Sinemurian begins,199500000.0,199500000.0,199500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+301,First pterosaurs with specialized feeding (Dorygnathus). First sauropod…,195000000.0,195000000.0,195000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+302,Pliensbachian begins,192900000.0,192900000.0,192900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+303,Sinemurian ends,192900000.0,192900000.0,192900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+304,Pliosauroids appear in the fossil record,190000000.0,190000000.0,190000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+305,Pliensbachian ends,184200000.0,184200000.0,184200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+306,Toarcian begins,184200000.0,184200000.0,184200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+307,First Stegosaurian dinosaurs.,176000000.0,176000000.0,176000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+308,Aalenian begins,174700000.0,174700000.0,174700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+309,Early Jurassic ends,174700000.0,174700000.0,174700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+310,Middle Jurassic begins,174700000.0,174700000.0,174700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+311,Toarcian ends,174700000.0,174700000.0,174700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+312,Aalenian ends,170900000.0,170900000.0,170900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+313,Bajocian begins,170900000.0,170900000.0,170900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+314,"Earliest salamanders, newts, cryptoclidids, elasmosaurid plesiosaurs, and…",170000000.0,170000000.0,170000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+315,Bajocian ends,168200000.0,168200000.0,168200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+316,Bathonian begins,168200000.0,168200000.0,168200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+317,First lizards.,168000000.0,168000000.0,168000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+318,Bathonian ends,165300000.0,165300000.0,165300000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+319,Callovian begins,165300000.0,165300000.0,165300000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+320,First rays and glycymeridid bivalves,165000000.0,165000000.0,165000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+321,Pterodactyloid pterosaurs first appear.,163000000.0,163000000.0,163000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+322,Callovian ends,161500000.0,161500000.0,161500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+323,Late Jurassic begins,161500000.0,161500000.0,161500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+324,Middle Jurassic ends,161500000.0,161500000.0,161500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+325,Oxfordian begins,161500000.0,161500000.0,161500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+326,Ceratopsian dinosaurs appear in the fossil record (Yinlong) and the oldest…,161000000.0,161000000.0,161000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+327,Multituberculate mammals (genus Rugosodon) appear in eastern China.,160000000.0,160000000.0,160000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+328,"First blood-sucking insects (ceratopogonids), rudist bivalves, and cheilostome…",155000000.0,155000000.0,155000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+329,Kimmeridgian begins,154800000.0,154800000.0,154800000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+330,Oxfordian ends,154800000.0,154800000.0,154800000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+331,Kimmeridgian ends,149200000.0,149200000.0,149200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+332,Tithonian begins,149200000.0,149200000.0,149200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+333,"Juramaia sinensis, an early therian mammal known from the Jurassic Evolution of…",145000000.0,120000000.0,170000000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+334,Berriasian begins,143100000.0,143100000.0,143100000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+335,Cretaceous begins,143100000.0,143100000.0,143100000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+336,Early Cretaceous begins,143100000.0,143100000.0,143100000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+337,Jurassic ends,143100000.0,143100000.0,143100000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+338,Late Jurassic ends,143100000.0,143100000.0,143100000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+339,Tithonian ends,143100000.0,143100000.0,143100000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+340,Orb-weaver spiders appear.,140000000.0,140000000.0,140000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+341,Berriasian ends,137050000.0,137050000.0,137050000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+342,Valanginian begins,137050000.0,137050000.0,137050000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+343,Rise of the angiosperms,135000000.0,135000000.0,135000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+344,Hauterivian begins,132600000.0,132600000.0,132600000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+345,Valanginian ends,132600000.0,132600000.0,132600000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+346,First pine trees.,131000000.0,131000000.0,131000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+347,Barremian begins,125770000.0,125770000.0,125770000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+348,Hauterivian ends,125770000.0,125770000.0,125770000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+349,Aptian begins,121400000.0,121400000.0,121400000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+350,Barremian ends,121400000.0,121400000.0,121400000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+351,"Oldest fossils of heterokonts, including both marine diatoms and…",120000000.0,120000000.0,120000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+352,First monotreme mammals.,115000000.0,115000000.0,115000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+353,Earliest bees.,114000000.0,114000000.0,114000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+354,Albian begins,113200000.0,113200000.0,113200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+355,Aptian ends,113200000.0,113200000.0,113200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+356,"Xiphactinus, a large predatory fish, appears in the fossil record.",112000000.0,112000000.0,112000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+357,"First hesperornithes, toothed diving birds",110000000.0,110000000.0,110000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+358,Albian ends,100500000.0,100500000.0,100500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+359,Cenomanian begins,100500000.0,100500000.0,100500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+360,Early Cretaceous ends,100500000.0,100500000.0,100500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+361,Late Cretaceous begins,100500000.0,100500000.0,100500000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+362,First ants.,100000000.0,100000000.0,100000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+363,Spinosaurus appears in the fossil record.,97500000.0,95000000.0,100000000.0,range,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+364,First crocodilians evolve.,95000000.0,95000000.0,95000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+365,"Last common ancestor of rodents, rabbits, ungulates, carnivorans, bats, shrews…",95000000.0,90000000.0,100000000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+366,Cenomanian ends,93900000.0,93900000.0,93900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+367,Turonian begins,93900000.0,93900000.0,93900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+368,Extinction of ichthyosaurs,90000000.0,90000000.0,90000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+369,Coniacian begins,89800000.0,89800000.0,89800000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+370,Turonian ends,89800000.0,89800000.0,89800000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+371,Coniacian ends,85700000.0,85700000.0,85700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+372,Santonian begins,85700000.0,85700000.0,85700000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+373,Campanian begins,83600000.0,83600000.0,83600000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+374,Santonian ends,83600000.0,83600000.0,83600000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+375,Diversification of therian mammals.,81000000.0,76000000.0,86000000.0,range,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+376,"Plesiadapis Carpolestes simpsoni A group of small, nocturnal, arboreal…",78000000.0,66000000.0,90000000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+377,Campanian ends,72200000.0,72200000.0,72200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+378,Maastrichtian begins,72200000.0,72200000.0,72200000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+379,Multituberculate mammals increase in diversity,70000000.0,70000000.0,70000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+380,"Tyrannosaurus, the largest terrestrial predator of western North America…",67000000.0,66000000.0,68000000.0,range,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+381,Cenozoic begins,66000000.0,66000000.0,66000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+382,Cretaceous ends,66000000.0,66000000.0,66000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+383,Danian begins,66000000.0,66000000.0,66000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+384,Late Cretaceous ends,66000000.0,66000000.0,66000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+385,Maastrichtian ends,66000000.0,66000000.0,66000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+386,Mesozoic ends,66000000.0,66000000.0,66000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+387,Paleocene begins,66000000.0,66000000.0,66000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+388,Paleogene begins,66000000.0,66000000.0,66000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+389,"Rapid dominance of conifers and ginkgos in high latitudes, along with mammals…",66000000.0,66000000.0,66000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+390,The Cretaceous–Paleogene extinction event eradicates about half of all animal…,66000000.0,66000000.0,66000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+391,"Evolution of the creodonts, an important group of meat-eating (carnivorous)…",63000000.0,63000000.0,63000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+392,Evolution of the first penguins.,62000000.0,62000000.0,62000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+393,Danian ends,61660000.0,61660000.0,61660000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+394,Selandian begins,61660000.0,61660000.0,61660000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+395,Primates diverge into suborders Strepsirrhini (wet-nosed primates) and…,61000000.0,56000000.0,66000000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+396,"Diversification of large, flightless birds",60000000.0,60000000.0,60000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+397,Selandian ends,59240000.0,59240000.0,59240000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+398,Thanetian begins,59240000.0,59240000.0,59240000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+399,Earliest sailfish appear.,59000000.0,59000000.0,59000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+400,Eocene begins,56000000.0,56000000.0,56000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+401,"Gastornis, a large flightless bird, appears in the fossil record.",56000000.0,56000000.0,56000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+402,Paleocene ends,56000000.0,56000000.0,56000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+403,Thanetian ends,56000000.0,56000000.0,56000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+404,Ypresian begins,56000000.0,56000000.0,56000000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+405,"Modern bird groups diversify (first song birds, parrots, loons, swifts…",55000000.0,55000000.0,55000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+406,First bats appear (Onychonycteris).,52000000.0,52000000.0,52000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+407,"Peak diversity of dinoflagellates and nannofossils, increase in diversity of…",50000000.0,50000000.0,50000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+408,Lutetian begins,48070000.0,48070000.0,48070000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+409,Ypresian ends,48070000.0,48070000.0,48070000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+410,Aegyptopithecus Simians split into infraorders Platyrrhini and Catarrhini,42500000.0,35000000.0,50000000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+411,Bartonian begins,41030000.0,41030000.0,41030000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+412,Lutetian ends,41030000.0,41030000.0,41030000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+413,Modern-type butterflies and moths appear,40000000.0,40000000.0,40000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+414,Earliest bears.,38000000.0,38000000.0,38000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+415,Bartonian ends,37710000.0,37710000.0,37710000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+416,Priabonian begins,37710000.0,37710000.0,37710000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+417,"First nimravid (""false saber-toothed cats"") carnivores",37000000.0,37000000.0,37000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+418,Grasses diversify from among the monocot angiosperms,35000000.0,35000000.0,35000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+419,Eocene ends,33900000.0,33900000.0,33900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+420,Oligocene begins,33900000.0,33900000.0,33900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+421,Priabonian ends,33900000.0,33900000.0,33900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+422,Rupelian begins,33900000.0,33900000.0,33900000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+423,Evolution of the thylacinid marsupials (Badjcinus).,33000000.0,33000000.0,33000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+424,"First balanids and eucalypts, extinction of embrithopod and brontothere…",30000000.0,30000000.0,30000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+425,"Paraceratherium appears in the fossil record, the largest terrestrial mammal…",28000000.0,28000000.0,28000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+426,"Proconsul Catarrhini splits into 2 superfamilies, Old World monkeys…",27500000.0,20000000.0,35000000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+427,Chattian begins,27300000.0,27300000.0,27300000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+428,Rupelian ends,27300000.0,27300000.0,27300000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+429,First deer.,25000000.0,25000000.0,25000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+430,"Pelagornis sandersi appears in the fossil record, the largest flying bird that…",25000000.0,25000000.0,25000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+431,First pinnipeds.,24000000.0,24000000.0,24000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+432,Aquitanian begins,23040000.0,23040000.0,23040000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+433,Chattian ends,23040000.0,23040000.0,23040000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+434,Miocene begins,23040000.0,23040000.0,23040000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+435,Neogene begins,23040000.0,23040000.0,23040000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+436,Oligocene ends,23040000.0,23040000.0,23040000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+437,Paleogene ends,23040000.0,23040000.0,23040000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+438,"Earliest ostriches, trees representative of most major groups of oaks have…",23000000.0,23000000.0,23000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+439,Aquitanian ends,20450000.0,20450000.0,20450000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+440,Burdigalian begins,20450000.0,20450000.0,20450000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+441,"First giraffes, hyenas, and giant anteaters, increase in bird diversity.",20000000.0,20000000.0,20000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+442,Hominidae (great ape ancestors) speciate from the ancestors of the gibbon…,17500000.0,15000000.0,20000000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+443,First birds of the genus Corvus (crows).,17000000.0,17000000.0,17000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+444,Burdigalian ends,15980000.0,15980000.0,15980000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+445,Langhian begins,15980000.0,15980000.0,15980000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+446,"Genus Mammut appears in the fossil record, first bovids and kangaroos…",15000000.0,15000000.0,15000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+447,Homininae ancestors speciate from the ancestors of the orangutan between c,14000000.0,12000000.0,16000000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+448,Langhian ends,13820000.0,13820000.0,13820000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+449,Serravallian begins,13820000.0,13820000.0,13820000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+450,Danuvius guggenmosi is the first-discovered Late Miocene great ape with…,12000000.0,12000000.0,12000000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+451,Serravallian ends,11630000.0,11630000.0,11630000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+452,Tortonian begins,11630000.0,11630000.0,11630000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+453,"Grasslands and savannas are established, diversity in insects, especially ants…",10000000.0,10000000.0,10000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+454,The clade currently represented by humans and the genus Pan (chimpanzees and…,10000000.0,8000000.0,12000000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+455,"Great American Interchange, where various land and freshwater faunas migrated…",9500000.0,9500000.0,9500000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+456,First platypuses.,9000000.0,9000000.0,9000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+457,Messinian begins,7246000.0,7246000.0,7246000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+458,Tortonian ends,7246000.0,7246000.0,7246000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+459,Sahelanthropus tchadensis Hominini: The latest common ancestor of humans and…,7000000.0,6000000.0,8000000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+460,First hominins (Sahelanthropus).,6500000.0,6500000.0,6500000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+461,"Australopithecines diversify (Orrorin, Ardipithecus).",6000000.0,6000000.0,6000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+462,Messinian ends,5333000.0,5333000.0,5333000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+463,Miocene ends,5333000.0,5333000.0,5333000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+464,Pliocene begins,5333000.0,5333000.0,5333000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+465,Zanclean begins,5333000.0,5333000.0,5333000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+466,"First tree sloths and hippopotami, diversification of grazing herbivores like…",5000000.0,5000000.0,5000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+467,Mammoths appear in the fossil record.,4800000.0,4800000.0,4800000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+468,Marine iguanas diverge from land iguanas.,4500000.0,4500000.0,4500000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+469,Australopithecus evolves,4000000.0,4000000.0,4000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+470,"Reconstruction of ""Lucy"" A member of the Australopithecus afarensis left…",3750000.0,3500000.0,4000000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+471,Blue whales grow to modern size.,3600000.0,3600000.0,3600000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+472,Piacenzian begins,3600000.0,3600000.0,3600000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+473,Zanclean ends,3600000.0,3600000.0,3600000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+474,"Kenyanthropus platyops, a possible ancestor of Homo, emerges from the…",3250000.0,3000000.0,3500000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+475,Earliest swordfish.,3000000.0,3000000.0,3000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+476,The bipedal australopithecines (a genus of the subtribe Hominina) evolve in the…,3000000.0,3000000.0,3000000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+477,Paranthropus evolves.,2700000.0,2700000.0,2700000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+478,Gelasian begins,2580000.0,2580000.0,2580000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+479,Neogene ends,2580000.0,2580000.0,2580000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+480,Piacenzian ends,2580000.0,2580000.0,2580000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+481,Pleistocene begins,2580000.0,2580000.0,2580000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+482,Pliocene ends,2580000.0,2580000.0,2580000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+483,Quaternary begins,2580000.0,2580000.0,2580000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+484,Earliest species of Arctodus and Smilodon evolve.,2500000.0,2500000.0,2500000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+485,"Early Homo appears in East Africa, speciating from australopithecine ancestors",2400000.0,2000000.0,2800000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+486,"First members of genus Homo, Homo Habilis, appear in the fossil record",2000000.0,2000000.0,2000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+487,Calabrian begins,1800000.0,1800000.0,1800000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+488,Gelasian ends,1800000.0,1800000.0,1800000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+489,Australopithecines go extinct.,1700000.0,1700000.0,1700000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+490,Reconstruction of a female H,1350000.0,800000.0,1900000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+491,Evolution of Homo antecessor,1200000.0,1200000.0,1200000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+492,First coyotes.,1000000.0,1000000.0,1000000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+493,First wolves,810000.0,810000.0,810000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+494,Calabrian ends,774000.0,774000.0,774000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+495,Chibanian begins,774000.0,774000.0,774000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+496,Evolution of Homo heidelbergensis.,600000.0,600000.0,600000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+497,Reconstruction of Homo heidelbergensis Divergence of Neanderthal and Denisovan…,550000.0,300000.0,800000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+498,First polar bears.,400000.0,400000.0,400000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+499,Evolution of Neanderthals.,350000.0,350000.0,350000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+500,''' Approximate date of appearance of ''Homo sapiens'' (Jebel Irhoud…,315000.0,315000.0,315000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+501,"Gigantopithecus, a giant relative of the orangutan from Asia dies out.",300000.0,300000.0,300000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+502,"''' Age of Y-DNA haplogroup A00 (""Y-chromosomal Adam"").{{cite journal…",270000.0,270000.0,270000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+503,''' First appearance of ''Homo neanderthalensis'' (Saccopastore skulls).{{cite…,250000.0,250000.0,250000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+504,Anatomically modern humans appear in Africa,250000.0,250000.0,250000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+505,The Omo I fossils from the Kibish Formation in Ethiopia provide evidence of…,233000.0,233000.0,233000.0,approximate,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+506,"''' Latest proposed date for the Terra Amata site, home of the first confirmed…",230000.0,230000.0,230000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+507,"150 kya:''' Age of mt-DNA haplogroup L (""Mitochondrial Eve"").",230000.0,230000.0,230000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+508,"Reconstruction of early Homo sapiens from Jebel Irhoud, Morocco c",215000.0,130000.0,300000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+509,"''' Modern human presence in southeast Europe (Apidima, Greece).{{Cite journal…",210000.0,210000.0,210000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+510,"''' Oldest known grass bedding, including insect-repellent plants and ash…",200000.0,200000.0,200000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+511,177 kya:''' Modern human presence in West Asia (Misliya Cave in Israel).{{cite…,194000.0,194000.0,194000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+512,''' Humans are wearing clothing by this date.{{cite news |title=Lice DNA study…,170000.0,170000.0,170000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+513,''' Human diet expands to include marine resources.{{cite journal |last1=Marean…,164000.0,164000.0,164000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+514,''' ''Homo sapiens idaltu''.{{cite journal |last1=Clark |first1=J,160000.0,160000.0,160000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+515,"''' Peopling of Africa: Khoisanid separation, age of mtDNA haplogroup L0.",150000.0,150000.0,150000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+516,"''' Levallois core reductions, pointed tools and a variety of retouched…",139000.0,122000.0,156000.0,range,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+517,"''' Oldest evidence of ancient seafaring, from Crete (an island isolated from…",130000.0,130000.0,130000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+518,Chibanian ends,129000.0,129000.0,129000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+519,Late Pleistocene begins,129000.0,129000.0,129000.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+520,''' The peak of the Eemian interglacial period.,125000.0,125000.0,125000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+521,''' Possibly the earliest evidence of use of symbols etched onto bone.{{cite…,120000.0,120000.0,120000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+522,"''' Use of marine shells for personal decoration by humans, including…",120000.0,120000.0,120000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+523,75 kya:''' Khoisanid back-migration from Southern Africa to East Africa.{{Cite…,120000.0,120000.0,120000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+524,90 kya:''' Abbassia Pluvial in North Africa—the Sahara desert region is wet and…,120000.0,120000.0,120000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+525,Marine Isotope Stage 5 (Eemian). Modern human presence in Southern Africa and…,105000.0,80000.0,130000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+526,''' Earliest structures in the world (sandstone blocks set in a semi-circle…,100000.0,100000.0,100000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+527,40 kya:''' Evidence of Australian Aboriginal culture{{Cite…,80000.0,80000.0,80000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+528,70 kya:''' Recent African origin: separation of sub-Saharan Africans and…,80000.0,80000.0,80000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+529,''' Eruption of the Toba supervolcano,75000.0,75000.0,75000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+530,"''' Earliest example of abstract art or symbolic art from Blombos Cave, South…",70000.0,70000.0,70000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+531,Genetic bottleneck in humans (Toba catastrophe theory).,70000.0,70000.0,70000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+532,"A hand stencil at Liang Metanduno cave on Muna Island, Sulawesi, Indonesia…",67800.0,67800.0,67800.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+533,40 kya:''' Neanderthal admixture to Eurasians.,67000.0,67000.0,67000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+534,"50 kya:''' Oldest site of human habitation in Australia, at Madjedbebe.",65000.0,65000.0,65000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+535,"MIS 4, beginning of the Upper Paleolithic",65000.0,50000.0,80000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+536,"A cave painting at Leang Karampuang on Sulawesi, Indonesia, depicts three…",51200.0,51200.0,51200.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+537,"''' Denisova hominin lives in the Altai Mountains,{{cite journal |last1=Krause…",50000.0,50000.0,50000.0,approximate,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+538,"''' Earliest evidence of a sewing needle, made and used by Denisovans.{{cite…",50000.0,50000.0,50000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+539,30 kya:''' Mousterian Pluvial in North Africa,50000.0,50000.0,50000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+540,"A cave painting depicting a Celebes warty pig at Leang Tedongnge, Sulawesi…",45500.0,45500.0,45500.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+541,40 kya:''' Châtelperronian cultures in France.{{cite journal |title=The timing…,45000.0,45000.0,45000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+542,"43 kya:''' The first waves of ''Homo sapiens'' arrive in Europe, comprising the…",45000.0,45000.0,45000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+543,''' Earliest evidence of advanced deep-sea fishing technology at the Jerimalai…,42000.0,42000.0,42000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+544,''' Paleolithic flutes in Germany.{{Cite news |date=2012-05-24 |title=Earliest…,42000.0,42000.0,42000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+545,"''' Timeframe of the Laschamp event, the first geomagnetic excursion studied…",42000.0,42000.0,42000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+546,''' Aurignacian culture begins in Europe.{{cite journal |author=William E,40000.0,40000.0,40000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+547,''' Extinction of ''Homo neanderthalensis''.,40000.0,40000.0,40000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+548,''' Oldest known figurative art of a human figure as opposed to a zoomorphic…,40000.0,40000.0,40000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+549,''' Oldest known figurative art the zoomorphic Löwenmensch figurine.{{cite web…,40000.0,40000.0,40000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+550,"20 kya:''' Oldest known ritual cremation, the Mungo Lady, in Lake Mungo…",40000.0,40000.0,40000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+551,30 kya:''' First human settlements formed by Aboriginal Australians in several…,40000.0,40000.0,40000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+552,Last giant monitor lizards (Varanus priscus) die out.,40000.0,40000.0,40000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+553,Reconstruction of Oase 2 (c,37500.0,25000.0,50000.0,range,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+554,''' A population of Basal Eurasians migrate to Europe,37000.0,37000.0,37000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+555,''' Evidence of humans using fibers in a cave in present-day Georgia.{{cite…,36000.0,36000.0,36000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+556,''' Earliest evidence of humanoids in Ireland.{{Cite news |last=Roseingrave…,33000.0,33000.0,33000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+557,22 kya:''' Gravettian period in Europe.{{cite journal |last1=Jacobi |first1=R.M,33000.0,33000.0,33000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+558,''' Earth ovens in Central Europe.{{Cite web |date=2009-06-03 |title=Mammoths…,31000.0,31000.0,31000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+559,"16 kya:''' Last Glacial Maximum (peak at 26,500 years ago).{{cite journal…",31000.0,31000.0,31000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+560,"''' Rock paintings tradition begins in Bhimbetka rock shelters in India, which…",30000.0,30000.0,30000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+561,Extinction of Neanderthals,30000.0,25000.0,35000.0,range,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+562,''' New Guinea is populated by colonists from Asia or Australia.{{Cite book…,28500.0,28500.0,28500.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+563,''' Oldest known twisted rope.{{Cite journal |last=Small |first=Meredith F,28000.0,28000.0,28000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+564,24 kya:''' Oldest known pottery—used to make figurines rather than cooking or…,28000.0,28000.0,28000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+565,25 kya:''' The last volcanic supereruption occurs,27000.0,27000.0,27000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+566,''' A hamlet consisting of huts built of rocks and of mammoth bones is founded…,25000.0,25000.0,25000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+567,"''' Ancient North Eurasians migrate into eastern Siberia, intermixing with the…",25000.0,25000.0,25000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+568,"Reconstruction of a Neolithic farmer from Europe, Science Museum in Trento Last…",25000.0,25000.0,25000.0,exact_year,human_evolution,Wikipedia: Timeline of human evolution,https://en.wikipedia.org/wiki/Timeline_of_human_evolution
+569,''' Evidence suggests humans living in Alaska and Yukon North America.{{Cite…,24000.0,24000.0,24000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+570,''' The cave bear is thought to have become extinct.{{Cite…,24000.0,24000.0,24000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+571,15 kya:''' General timeframe for the Mal'ta–Buret' culture near Lake…,24000.0,24000.0,24000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+572,''' A population of wolves are hypothesized to have begun cohabiting with…,23000.0,23000.0,23000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+573,21 kya:''' The earliest known human footprints in North America are left at…,23000.0,23000.0,23000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+574,"''' Artifacts suggest early human activity occurred in Canberra, the capital…",21000.0,21000.0,21000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+575,''' Kebaran culture in the Levant: beginning of the Epipalaeolithic in the…,20000.0,20000.0,20000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+576,''' Theorized earliest date of development of traditional Arctic clothing like…,20000.0,20000.0,20000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+577,10 kya:''' Khoisanid expansion to Central Africa.,20000.0,20000.0,20000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+578,"18 kya:''' Minatogawa Man (Proto-Mongoloid phenotype) in Okinawa, Japan.{{cite…",20000.0,20000.0,20000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+579,"19 kya:''' Earliest pottery use, in Xianren Cave, China.{{Cite news…",20000.0,20000.0,20000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+580,''' The Magdalenian culture appears in Europe,18000.0,18000.0,18000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+581,"12 kya:''' Though estimations vary widely, it is believed by scholars that…",18000.0,18000.0,18000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+582,''' The earliest gene for blond hair is found among Ancient North Eurasians at…,17000.0,17000.0,17000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+583,''' Wisent (European bison) sculpted in clay deep inside the cave now known as…,16000.0,16000.0,16000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+584,11 kya:''' Caucasus hunter-gatherer expansion to Europe.{{Chronology citation…,16000.0,16000.0,16000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+585,''' The oldest agreed domestic dog remains belongs to the Bonn–Oberkassel dog…,14200.0,14200.0,14200.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+586,''' Western Hunter Gatherers of the Epigravettian culture expand into Europe…,14000.0,14000.0,14000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+587,"''' Y-chromosome haplogroup R1b, normally associated with the Near East at this…",14000.0,14000.0,14000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+588,"12 kya:''' Oldest evidence for prehistoric warfare (Jebel Sahaba, Natufian…",14000.0,14000.0,14000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+589,Last woolly rhinoceros (Coelodonta antiquitatis) are believed to have gone…,14000.0,14000.0,14000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+590,''' A major water outbreak occurs on Lake Agassiz in central North America…,13000.0,13000.0,13000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+591,"10 kya:''' Earliest dates suggested for the domestication of the sheep, in…",13000.0,13000.0,13000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+592,"10 kya:''' End of the Last Glacial Period, climate warms, glaciers recede.",13000.0,13000.0,13000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+593,"11.7 kya:''' The Younger Dryas, a period of sudden cooling and return to…",12900.0,12900.0,12900.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+594,''' Volcanic eruptions in the Virunga Mountains blocked Lake Kivu outflow into…,12000.0,12000.0,12000.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+595,Greenlandian begins,11700.0,11700.0,11700.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+596,Holocene begins,11700.0,11700.0,11700.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+597,Late Pleistocene ends,11700.0,11700.0,11700.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+598,Pleistocene ends,11700.0,11700.0,11700.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+599,''' An abrupt period of global warming begins,11699.0,11699.0,11699.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+600,"''' Jericho has evidence of settlement dating back to 9,600 BC",11599.0,11599.0,11599.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+601,''' Earliest supposed date for the domestication of the pig.{{Cite journal…,11399.0,11399.0,11399.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+602,"9000 BC:''' Meltwater pulse 1B, a sudden rise of sea level by {{cvt|7.5|m}}…",11199.0,11199.0,11199.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+603,"Short-faced bears vanish from North America, with the last giant ground sloths…",11000.0,11000.0,11000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+604,''' Earliest date recorded for construction of ''temenoi'' ceremonial…,10999.0,10999.0,10999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+605,''' Giant short-faced bears and giant ground sloths go extinct,10999.0,10999.0,10999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+606,8300 BC:''' The Indigenous peoples of the southwestern Amazon basin domesticate…,10899.0,10899.0,10899.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+607,7000 BC:''' Byblos appears to have been settled during the PPNB period,10799.0,10799.0,10799.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+608,''' Earliest supposed date for the domestication of cattle.{{cite journal…,10499.0,10499.0,10499.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+609,Holocene epoch starts after the Last Glacial Maximum,10000.0,10000.0,10000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+610,''' Earliest dates suggested for the domestication of the goat.{{cite journal…,9999.0,9999.0,9999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+611,"''' The Quaternary extinction event, which has been ongoing since the…",9999.0,9999.0,9999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+612,3000 BC:''' Identical ancestors point: sometime in this period lived the latest…,9999.0,9999.0,9999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+613,5000 BC:''' Large animals such as deer and elk are drawn on Rock Drawings in…,9999.0,9999.0,9999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+614,"6000 BC:''' The post-glacial sea level rise decelerates, slowing the submersion…",9999.0,9999.0,9999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+615,"7000 BC:''' In northern Mesopotamia, now northern Iraq, cultivation of barley…",9999.0,9999.0,9999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+616,''' Earliest supposed date for the domestication of the cat.{{Cite web…,9499.0,9499.0,9499.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+617,''' Çatalhöyük urban settlement founded in Anatolia.{{Cite journal…,9499.0,9499.0,9499.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+618,3500 BC:''' Neolithic Subpluvial in North Africa,9499.0,9499.0,9499.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+619,"''' First human settlement in Amman, Jordan",9199.0,9199.0,9199.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+620,"''' Earliest confirmed Miyake event, an extreme peak of solar activity which…",9175.0,9175.0,9175.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+621,''' First large-scale fish fermentation in southern Sweden.{{Cite…,8999.0,8999.0,8999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+622,"''' Human settlement of Mehrgarh, Pakistan is one of the earliest sites with…",8999.0,8999.0,8999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+623,''' Jiahu culture begins in China.,8999.0,8999.0,8999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+624,''' Maize is domesticated in southern Mexico from the wild (and significantly…,8999.0,8999.0,8999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+625,''' The Kuk Swamp in the highlands of Papua New Guinea becomes a cradle of…,8999.0,8999.0,8999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+626,6000 BC:''' Early European Farmers arrive in Europe through Anatolia,8999.0,8999.0,8999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+627,Greenlandian ends,8200.0,8200.0,8200.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+628,Northgrippian begins,8200.0,8200.0,8200.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+629,5600 BC:''' Sudden rise in sea level (Meltwater pulse 1C) by {{cvt|6.5|m}} in…,8199.0,8199.0,8199.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+630,"6000 BC:''' The 8.2-kiloyear event, a sudden decrease of global temperatures…",8199.0,8199.0,8199.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+631,''' Evidence of habitation at the current site of Aleppo dates to about c,7999.0,7999.0,7999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+632,"3000 BC:''' Development of proto-writing in China,{{cite book |last=Houston…",7999.0,7999.0,7999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+633,5000 BC:''' The earliest New World ceramics are created in the Amazon…,7999.0,7999.0,7999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+634,4500 BC:''' Vinča culture.,7699.0,7699.0,7699.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+635,''' Copper smelting in evidence in Pločnik and Belovode.{{Cite web |title=Stone…,7499.0,7499.0,7499.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+636,"''' Confirmed Miyake event, with high amount of cosmic radiation from the Sun…",7258.0,7258.0,7258.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+637,"''' The oldest known gold hoard deposited at Varna Necropolis, Bulgaria.",6499.0,6499.0,6499.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+638,''' Akahoya eruption creates the Kikai Caldera and ends the earliest…,6299.0,6299.0,6299.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+639,"''' Toggling harpoons are invented somewhere in eastern Siberia, spreading…",6129.0,6129.0,6129.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+640,4000 BC:''' Trypillian build in Nebelivka (Ukraine) settlement which reached…,6049.0,6049.0,6049.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+641,''' Civilizations develop in the Mesopotamia/Fertile Crescent region (around…,5999.0,5999.0,5999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+642,"''' Earliest supposed dates for the domestication of the horse, the…",5999.0,5999.0,5999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+643,2000 BC:''' The Dene-Yeniseian languages split into Na-Dene in North America…,5999.0,5999.0,5999.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+644,3800 BC:''' The Post Track and Sweet Track causeways are constructed in the…,5839.0,5839.0,5839.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+645,''' Trypillian build in Talianki (Ukraine) settlement which reached…,5799.0,5799.0,5799.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+646,''' Mass graves at Tell Brak in Syria.,5699.0,5699.0,5699.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+647,''' Trypillian build in Maidanets (Ukraine) settlement which reached…,5699.0,5699.0,5699.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+648,"''' The first monumental buildings are constructed in Sechin Bajo, an urban…",5599.0,5599.0,5599.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+649,''' Earliest conjectured date for the still-undeciphered Indus script.,5499.0,5499.0,5499.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+650,''' End of the African humid period possibly linked to the Piora Oscillation: a…,5499.0,5499.0,5499.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+651,''' First evidence of mummification in Egypt.{{Cite web |author1=Mindy…,5499.0,5499.0,5499.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+652,''' Uruk period in Sumer.,5499.0,5499.0,5499.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+653,"''' Oldest known depiction of a wheeled vehicle (Bronocice pot, Funnelbeaker…",5399.0,5399.0,5399.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+654,''' Waun Mawn is built in West Wales.{{cite news |date=12 February 2021…,5399.0,5399.0,5399.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+655,''' Bronze Age begins in the Near East.{{Harvnb|Kristiansen|Larsson|2005}}…,5299.0,5299.0,5299.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+656,''' Newgrange is built in Ireland.{{Cite journal |last=Lynch |first=Ann…,5299.0,5299.0,5299.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+657,"''' Sumerian cuneiform writing system is first used, triggering the beginning…",5199.0,5199.0,5199.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+658,''' The Yamnaya culture appears on the Pontic–Caspian steppe.{{Cite journal…,5199.0,5199.0,5199.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+659,2500 BC:''' The Norte Chico or Caral–Supe civilization begins on the coast of…,5199.0,5199.0,5199.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+660,Meghalayan begins,4200.0,4200.0,4200.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+661,Northgrippian ends,4200.0,4200.0,4200.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+662,The giant lemur dies out.,1000.0,1000.0,1000.0,exact_year,life,Wikipedia: Timeline of the evolutionary history of life,https://en.wikipedia.org/wiki/Timeline_of_the_evolutionary_history_of_life
+663,Currently undeciphered Minoan script (Linear A) and Cypro-Minoan script…,800.0,800.0,800.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+664,"Mycenaean Greece, first deciphered writing in Europe",450.0,450.0,450.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+665,"Maya script, the only known full writing system developed in the Americas…",300.0,300.0,300.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+666,Earliest deciphered written records in South Asia (Middle Indo-Aryan),260.0,260.0,260.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+667,"Oracle bone script, first written records in Old Chinese",200.0,200.0,200.0,exact_year,human_prehistory,Wikipedia: Timeline of human prehistory,https://en.wikipedia.org/wiki/Timeline_of_human_prehistory
+668,Cenozoic ends,0.0,0.0,0.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+669,Holocene ends,0.0,0.0,0.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+670,Meghalayan ends,0.0,0.0,0.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+671,Phanerozoic ends,0.0,0.0,0.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
+672,Quaternary ends,0.0,0.0,0.0,exact_year,geologic,Macrostrat ICS intervals,https://macrostrat.org/api/defs/intervals
