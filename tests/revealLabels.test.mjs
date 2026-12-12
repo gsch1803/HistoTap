@@ -28,8 +28,8 @@ describe("reveal calendar vs ya/kya threshold", () => {
     const label = compactRevealAnswerLabel(answer, ya, PRESENT);
     assert.match(label, /BC$/i);
     assert.ok(!/kya/i.test(label), `expected BC label, got ${label}`);
-    // ~12,975 BC for present 2026
-    assert.match(label, /12,?975BC/i);
+    // 15kya → nearest-thousand BC (~13,000BC), not 15kya / 12,975BC
+    assert.match(label, /13,?000BC/i);
   });
 
   it("ages at/after 18,000 BC use ya/kya", () => {

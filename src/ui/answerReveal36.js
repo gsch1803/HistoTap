@@ -91,6 +91,28 @@ export function revealMetricKind(answer, answerLabel, answerYearsAgo, presentYea
 }
 
 /**
+ * Calendar focus labels: large BC years round to the nearest thousand so a
+ * 15kya answer reads ~13,000BC (matching the guessing-timeline unit), not 12,975BC.
+ * @param {number} yearsAgo
+ * @param {number} presentYear
+ */
+function formatRevealCalendarFocus(yearsAgo, presentYear) {
+  const ya = Math.max(0, Number(yearsAgo) || 0);
+  if (ya < 0.5) return "Today";
+  const { year, era } = yearsAgoToCalendar(ya, presentYear);
+  if (era === "CE") {
+    return compactRevealUnitLabel(
+      formatYearsAgoWithFormat(ya, "calendar_axis", presentYear)
+    );
+  }
+  let y = Math.round(Math.abs(year));
+  if (y >= 10_000) y = Math.round(y / 1000) * 1000;
+  const yearStr =
+    y >= 10_000 ? y.toLocaleString("en-US") : String(y);
+  return compactRevealUnitLabel(`${yearStr}BC`);
+}
+
+/**
  * @param {number} yearsAgo
  * @param {"bya"|"mya"|"kya"|"ya"|"calendar"} kind
  * @param {number} presentYear
@@ -113,7 +135,7 @@ function formatRevealByMetric(yearsAgo, kind, presentYear) {
       raw = formatYearsAgoWithFormat(ya, "ya_short", presentYear);
       break;
     default:
-      raw = formatYearsAgoWithFormat(ya, "calendar_axis", presentYear);
+      return formatRevealCalendarFocus(ya, presentYear);
   }
   return compactRevealUnitLabel(raw);
 }
@@ -263,10 +285,11 @@ export function renderReveal(root, opts) {
     (Number(baseScore) >= 100 ||
       errorDistance === "exact" ||
       Math.abs(guessYearsAgo - answerYearsAgo) < 0.5);
+  // Callout stays short (score bubble); full Today snark lives in the flavor line.
   const errorLabel = exactHit
     ? "Exact!"
     : todayGuess
-      ? TODAY_GUESS_SNARK
+      ? ""
       : `${errorDistance} off`;
   const tile = tileForScore(baseScore);
   const tileColor = exactHit ? "#22c55e" : tileCssColor(baseScore);
@@ -538,7 +561,13 @@ function buildZoomTimeline(p) {
     "aria-label",
     p.exact
       ? `Exact answer ${answerLabel}`
-      : `Answer ${answerLabel}, your guess ${guessLabel}, ${errorLabel}`
+      : `Answer ${answerLabel}, your guess ${guessLabel}${
+          errorLabel ? `, ${errorLabel}` : ""
+        }${
+          comparisonQuip && comparisonQuip !== errorLabel
+            ? `, ${comparisonQuip}`
+            : ""
+        }`
   );
   const windowSpan = Math.max(1e-9, leftYa - rightYa);
   const yaToPct = (ya) => {
@@ -773,9 +802,9 @@ function buildZoomTimeline(p) {
   flavorEl.className = "reveal-zoom__flavor";
   // Lead with the miss distance, then the comparison quip.
   // e.g. "4 years off - longer than World War I"
-  // Today snark replaces "X years off — …"; exact uses the win quip alone.
+  // Today snark / exact quip stand alone; misses lead with "X years off — …".
   flavorEl.textContent =
-    exact || errorLabel === comparisonQuip
+    exact || !errorLabel
       ? comparisonQuip
       : `${errorLabel} \u2014 ${comparisonQuip}`;
 
