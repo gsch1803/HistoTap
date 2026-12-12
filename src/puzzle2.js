@@ -49,6 +49,37 @@ export function dateForPuzzleNumber(puzzleNumber) {
 }
 
 /**
+ * Milliseconds until the next local-calendar midnight (next daily quest).
+ * @param {Date} [now]
+ * @returns {number}
+ */
+export function msUntilNextLocalMidnight(now = new Date()) {
+  const next = new Date(
+    now.getFullYear(),
+    now.getMonth(),
+    now.getDate() + 1,
+    0,
+    0,
+    0,
+    0
+  );
+  return Math.max(0, next.getTime() - now.getTime());
+}
+
+/**
+ * Compact "14h 32m" (or "45m" under an hour) for the results countdown.
+ * @param {number} ms
+ * @returns {string}
+ */
+export function formatHoursMinutesUntil(ms) {
+  const totalMin = Math.max(0, Math.floor(Number(ms) / 60_000));
+  const h = Math.floor(totalMin / 60);
+  const m = totalMin % 60;
+  if (h <= 0) return `${m}m`;
+  return `${h}h ${m}m`;
+}
+
+/**
  * presentYear for a play session.
  * With ?puzzle=N, use the year of that puzzle's own date.
  * Otherwise use the player's local current year.
