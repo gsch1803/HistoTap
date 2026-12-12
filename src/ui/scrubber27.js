@@ -73,6 +73,8 @@ export function createSlider(container, opts) {
   } = opts;
 
   let guess = initialGuess == null ? 0 : initialGuess;
+  /** True after the player taps/scrubs/holds the timeline at least once. */
+  let userMoved = initialGuess != null;
   let continuous = guess;
   let pointerActive = false;
   let scrubbing = false;
@@ -437,6 +439,7 @@ export function createSlider(container, opts) {
   }
 
   function nudgeByDir(dir) {
+    userMoved = true;
     const step = stepAt(guess);
     commit(guess + dir * step, { snap: true });
   }
@@ -600,6 +603,7 @@ export function createSlider(container, opts) {
     if (!scrubbing && moveDist >= TAP_MOVE_PX) {
       stopHolding();
       scrubbing = true;
+      userMoved = true;
       chaseVel = 0;
       lastTs = 0;
       mainTrack.classList.add("is-scrubbing");
@@ -654,9 +658,12 @@ export function createSlider(container, opts) {
   return {
     getGuess: () => guess,
     setGuess(ya) {
+      userMoved = true;
       commit(ya, { snap: true });
     },
     hasGuess: () => guess != null,
+    /** False until the player interacts with the scrubber (still on Today). */
+    hasMoved: () => userMoved,
     destroy() {
       scrubbing = false;
       pointerActive = false;

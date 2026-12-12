@@ -147,22 +147,55 @@ export function renderRound(root, opts) {
     initialGuess,
     onChange(yearsAgo) {
       updateLockBtnState();
+      if (slider?.hasMoved?.()) hideMoveSliderNudge();
       const ya =
         yearsAgo == null || !Number.isFinite(yearsAgo) ? 0 : yearsAgo;
       setBackgroundForYearsAgo(ya, presentYear);
     },
   });
 
+  /** Coach-style nudge when Lock in is pressed before moving the scrubber. */
+  let moveNudgeEl = null;
+  let moveNudgeTimer = 0;
+  function showMoveSliderNudge() {
+    if (!moveNudgeEl) {
+      moveNudgeEl = document.createElement("div");
+      moveNudgeEl.className = "lock-move-nudge";
+      moveNudgeEl.setAttribute("role", "status");
+      moveNudgeEl.setAttribute("aria-live", "polite");
+      moveNudgeEl.innerHTML = `<p class="lock-move-nudge__title">Hold up</p><p class="lock-move-nudge__body">Drag the slider to your desired date before locking in.</p>`;
+      screen.append(moveNudgeEl);
+    }
+    moveNudgeEl.classList.add("is-visible");
+    if (moveNudgeTimer) window.clearTimeout(moveNudgeTimer);
+    moveNudgeTimer = window.setTimeout(() => {
+      moveNudgeTimer = 0;
+      moveNudgeEl?.classList.remove("is-visible");
+    }, 3200);
+  }
+
+  function hideMoveSliderNudge() {
+    if (moveNudgeTimer) {
+      window.clearTimeout(moveNudgeTimer);
+      moveNudgeTimer = 0;
+    }
+    moveNudgeEl?.classList.remove("is-visible");
+  }
+
   /**
    * Cooldown uses is-lock-pending (full visual, not clickable).
-   * disabled is only for missing guess / post-submit — not the delay ghost.
+   * After cooldown, Lock stays clickable even before the scrubber moves so we
+   * can show the “drag the slider” nudge instead of a dead control.
    */
   function updateLockBtnState() {
     const hasGuess = slider != null && slider.hasGuess();
     const ready = isLockInReady();
-    lockBtn.disabled = !hasGuess;
+    lockBtn.disabled = false;
     lockBtn.classList.toggle("is-lock-pending", !ready);
-    lockBtn.setAttribute("aria-disabled", ready && hasGuess ? "false" : "true");
+    lockBtn.setAttribute(
+      "aria-disabled",
+      ready && hasGuess ? "false" : "true"
+    );
   }
 
   // Initial state: pending until delay elapses.
@@ -180,10 +213,16 @@ export function renderRound(root, opts) {
   /**
    * Guard every lock-in path: pending class (pointer-events), timestamp check,
    * and hasGuess — so Next → Lock in ghost taps cannot submit early.
+   * Unmoved scrubber (still on Today) shows a styled nudge instead of locking.
    */
   function tryLockIn() {
     if (!isLockInReady()) return;
     if (!slider.hasGuess()) return;
+    if (!slider.hasMoved()) {
+      showMoveSliderNudge();
+      return;
+    }
+    hideMoveSliderNudge();
     lockBtn.disabled = true;
     lockBtn.classList.remove("is-lock-pending");
     onLock(slider.getGuess());
@@ -219,6 +258,10 @@ export function renderRound(root, opts) {
       if (lockInDelayTimer) {
         window.clearTimeout(lockInDelayTimer);
         lockInDelayTimer = 0;
+      }
+      if (moveNudgeTimer) {
+        window.clearTimeout(moveNudgeTimer);
+        moveNudgeTimer = 0;
       }
       tutorialCoach?.destroy();
       slider.destroy();
