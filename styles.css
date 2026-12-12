@@ -1277,17 +1277,16 @@ body.is-start .site-header {
   box-shadow: 1px 1px 0 color-mix(in srgb, var(--ink) 22%, transparent);
 }
 
+.results-footer .btn-primary,
 .results-footer .btn-secondary,
 .results-footer .results-replay {
   margin: 0;
   width: 100%;
-}
-
-.results-footer .results-replay {
-  font-size: clamp(1.25rem, 4vh, 1.7rem);
+  /* Shorter than Lock/Next so the scorecard + histogram get more room. */
+  min-height: clamp(2.15rem, 5.2vh, 2.55rem);
+  padding: 0.4rem 0.85rem;
+  font-size: clamp(1.15rem, 3.4vh, 1.45rem);
   letter-spacing: 0.04em;
-  min-height: clamp(2.75rem, 7vh, 3.4rem);
-  padding: 0.65rem 1rem;
   white-space: nowrap;
 }
 
@@ -2042,17 +2041,12 @@ body.is-start .site-header {
   flex: 0 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
-  padding-top: 0.45rem;
-  padding-bottom: calc(0.35rem + env(safe-area-inset-bottom, 0px));
+  gap: 0.28rem;
+  padding-top: 0.3rem;
+  padding-bottom: calc(0.25rem + env(safe-area-inset-bottom, 0px));
   background: transparent;
   border: none;
   box-shadow: none;
-}
-
-.results-footer .btn-primary {
-  margin: 0;
-  width: 100%;
 }
 
 .share-fallback {
