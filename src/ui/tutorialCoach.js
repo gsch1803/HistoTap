@@ -87,11 +87,17 @@ export function attachRoundTutorialCoach(screen, opts) {
   function placePromptChrome() {
     const r = textBounds(promptEl);
     const sr = screen.getBoundingClientRect();
-    const padX = 6;
-    const padY = 4;
-    const left = Math.max(6, r.left - sr.left - padX);
-    const top = Math.max(4, r.top - sr.top - padY);
-    const right = Math.min(sr.width - 6, r.right - sr.left + padX);
+    // Chromium text rects run tighter against glyph ink; give the red frame
+    // more air so the border/pulse never clips the prompt.
+    const isChromium =
+      document.documentElement.dataset.browser === "chromium";
+    const padX = isChromium ? 11 : 6;
+    const padY = isChromium ? 9 : 4;
+    const edgeX = isChromium ? 8 : 6;
+    const edgeY = isChromium ? 6 : 4;
+    const left = Math.max(edgeX, r.left - sr.left - padX);
+    const top = Math.max(edgeY, r.top - sr.top - padY);
+    const right = Math.min(sr.width - edgeX, r.right - sr.left + padX);
     const bottom = r.bottom - sr.top + padY;
     const width = Math.max(24, right - left);
     const height = Math.max(18, bottom - top);

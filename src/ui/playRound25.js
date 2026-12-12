@@ -215,7 +215,9 @@ export function renderRound(root, opts) {
    * and hasGuess — so Next → Lock in ghost taps cannot submit early.
    * Unmoved scrubber (still on Today) shows a styled nudge instead of locking.
    */
+  let lockSubmitted = false;
   function tryLockIn() {
+    if (lockSubmitted) return;
     if (!isLockInReady()) return;
     if (!slider.hasGuess()) return;
     if (!slider.hasMoved()) {
@@ -223,19 +225,26 @@ export function renderRound(root, opts) {
       return;
     }
     hideMoveSliderNudge();
+    lockSubmitted = true;
     lockBtn.disabled = true;
     lockBtn.classList.remove("is-lock-pending");
     onLock(slider.getGuess());
   }
 
   lockBtn.addEventListener("click", tryLockIn);
-  // Capture-phase pointerup blocks mobile ghost taps that can fire before click.
+  // Capture-phase pointerup: block ghost taps while pending; on touch, also
+  // fire lock directly — Chromium mobile often drops the synthetic click when
+  // tutorial lock ripples previously sat above the button.
   lockBtn.addEventListener(
     "pointerup",
     (ev) => {
       if (!isLockInReady()) {
         ev.preventDefault();
         ev.stopPropagation();
+        return;
+      }
+      if (ev.pointerType === "touch" || ev.pointerType === "pen") {
+        tryLockIn();
       }
     },
     true

@@ -276,6 +276,62 @@
   .reveal-zoom__focus-year {
     white-space: nowrap;
   }
+
+  /*
+   * Mobile: slightly different Chrome vs Safari settings.
+   * (html[data-browser] is set at boot in browser.js)
+   */
+  html[data-browser="chromium"] .tutorial-prompt-outline {
+    border-width: 2.5px;
+    border-radius: 9px;
+  }
+
+  html[data-browser="chromium"] .tutorial-callout {
+    font-size: clamp(1.16rem, 3.5vh, 1.4rem);
+    line-height: 1.18;
+    padding: 0.34rem 0.55rem;
+  }
+
+  html[data-browser="chromium"] .tutorial-callout--prompt {
+    margin-top: 0.1rem;
+  }
+
+  html[data-browser="safari"] .tutorial-prompt-outline {
+    border-width: 2px;
+    border-radius: 6px;
+  }
+
+  html[data-browser="safari"] .tutorial-callout {
+    font-size: clamp(1.22rem, 3.7vh, 1.48rem);
+    line-height: 1.15;
+  }
+
+  /* Extra clearance above Lock on Chromium so the coach tip doesn't crowd it. */
+  html[data-browser="chromium"] .tutorial-callout--lock {
+    max-width: min(15.5rem, calc(100vw - 2.25rem));
+  }
+
+  /*
+   * Chrome Android: browser chrome sits lower than Safari’s safe area, so lift
+   * Lock in, the scrubber timeline, and the live year digits together.
+   */
+  html[data-browser="chromium"] .btn-lock {
+    bottom: calc(1.2rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  html[data-browser="chromium"] .slider-host {
+    /* Matches the raised Lock in so year + track stay just above it. */
+    margin-bottom: 2.15rem;
+  }
+
+  html[data-browser="chromium"] .slider-live {
+    /* Nudge the big year a touch higher above the track. */
+    margin-bottom: 1.15rem;
+  }
+
+  html[data-browser="chromium"] .lock-move-nudge {
+    bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+  }
 }
 
 /* Portrait-only play on phones / narrow devices */
