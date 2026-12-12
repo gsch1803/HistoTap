@@ -1322,6 +1322,53 @@ body.is-start .site-header {
   transform: translateX(-50%) translate(3px, 3px);
 }
 
+/* Nudge when Lock in is pressed before the scrubber has been moved. */
+.lock-move-nudge {
+  position: fixed;
+  left: 50%;
+  bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(0.35rem);
+  z-index: 6;
+  width: min(22rem, calc(100% - 2rem));
+  margin: 0;
+  padding: 0.45rem 0.7rem 0.5rem;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  box-shadow: var(--shadow);
+  text-align: center;
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.lock-move-nudge.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  pointer-events: none;
+}
+
+.lock-move-nudge__title {
+  margin: 0;
+  font-family: var(--font-pixel);
+  font-size: clamp(1.35rem, 3.8vh, 1.7rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.lock-move-nudge__body {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-pixel);
+  font-size: clamp(1.05rem, 3vh, 1.25rem);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
 /* Zoomed guess-vs-answer timeline (matches guessing slider chrome) */
 .reveal-zoom {
   --reveal-tile: var(--accent);
