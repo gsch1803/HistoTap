@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from src import macrostrat, smithsonian, timetree, wikipedia
+from src import macrostrat, paleodb, smithsonian, timetree, wikipedia
 from src.merge import dedupe, summarize, write_outputs
 
 
@@ -19,6 +19,10 @@ def main() -> int:
     dropped = 0
 
     ev, d = macrostrat.fetch_events()
+    all_events.extend(ev)
+    dropped += d
+
+    ev, d = paleodb.fetch_events()
     all_events.extend(ev)
     dropped += d
 
