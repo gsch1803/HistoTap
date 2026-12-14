@@ -63,7 +63,18 @@ describe("desktop play layout", () => {
   });
 
   it("asks for denser labeled ticks on wide desktop", () => {
-    assert.match(scrubber, /maxLabelCount:\s*9/);
-    assert.match(scrubber, /targetDivisor:\s*8/);
+    assert.match(scrubber, /maxLabelCount:\s*10/);
+    assert.match(scrubber, /targetDivisor:\s*9/);
+  });
+
+  it("scales reveal and results type on desktop and clears the brand", () => {
+    const desktop = playDesktopBlock();
+    assert.match(desktop, /\.screen-reveal \.reveal-event/);
+    assert.match(desktop, /font-size:\s*clamp\(2\.55rem/);
+    assert.match(desktop, /\.screen-reveal \.reveal-story/);
+    assert.match(desktop, /#app:has\(\.screen-results\)/);
+    assert.match(desktop, /padding-top:\s*clamp\(7rem/);
+    assert.match(desktop, /\.results-total/);
+    assert.match(desktop, /font-size:\s*clamp\(4\.6rem/);
   });
 });

@@ -116,6 +116,37 @@ describe("planAxisFromSampledLeft (user algorithm)", () => {
     assert.ok(names.includes("Today"));
   });
 
+  it("forwards denser desktop caps so wide tracks can exceed 6 labels", () => {
+    // Modern window where a fine step can fit many majors without colliding.
+    const leftYa = PRESENT - 1900; // ~1900 → Today
+    const sparse = buildTimelineAxisMarks({
+      leftYa,
+      rightYa: 0,
+      presentYear: PRESENT,
+      trackWidthPx: 1100,
+      font: '600 16.8px "VT323", monospace',
+      padPx: 10,
+    });
+    const dense = buildTimelineAxisMarks({
+      leftYa,
+      rightYa: 0,
+      presentYear: PRESENT,
+      trackWidthPx: 1100,
+      font: '600 16.8px "VT323", monospace',
+      padPx: 10,
+      maxLabelCount: 10,
+      targetDivisor: 9,
+    });
+    const sparseN = sparse.marks.filter((m) => !m.minor && m.label).length;
+    const denseN = dense.marks.filter((m) => !m.minor && m.label).length;
+    assert.ok(sparseN <= MAX_LABEL_COUNT, `default capped at 6, got ${sparseN}`);
+    assert.ok(
+      denseN > sparseN,
+      `dense should beat default (${denseN} vs ${sparseN})`
+    );
+    assert.ok(denseN <= 10, `dense over cap: ${denseN}`);
+  });
+
   it("display marks stay inside a resolved Confucius-like left (no re-expand)", () => {
     // getRange may snap sample ~4971 → left 6025 (4000BC). Display must not
     // replan into 10,000BC|5000BC|Today off the left edge.
