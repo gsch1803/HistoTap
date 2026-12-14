@@ -1,0 +1,48 @@
+/**
+ * Desktop play layout must not leak into the phone stylesheet.
+ */
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, it } from "node:test";
+
+const styles = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
+const phone = readFileSync(new URL("../styles.phone.css", import.meta.url), "utf8");
+const scrubber = readFileSync(
+  new URL("../src/ui/scrubber27.js", import.meta.url),
+  "utf8"
+);
+
+function playDesktopBlock() {
+  const parts = styles.split("@media (min-width: 640px)");
+  return parts[parts.length - 1] || "";
+}
+
+describe("desktop play layout", () => {
+  it("gates desktop timeline/header tweaks behind min-width 640px", () => {
+    assert.match(styles, /@media \(min-width:\s*640px\)/);
+    const desktop = playDesktopBlock();
+    assert.match(desktop, /body:not\(\.is-start\) \.site-header/);
+    assert.match(desktop, /position:\s*fixed/);
+    assert.match(desktop, /\.slider-track/);
+    assert.match(desktop, /height:\s*clamp\(4\.35rem/);
+    assert.match(desktop, /\.slider-ticks/);
+    assert.match(desktop, /font-size:\s*clamp\(1\.4rem/);
+    assert.match(desktop, /\.slider-live/);
+    assert.match(desktop, /max-width:\s*min\(78rem/);
+  });
+
+  it("does not change Lock in inside the desktop block", () => {
+    assert.ok(!/\.btn-lock/.test(playDesktopBlock()));
+  });
+
+  it("keeps phone stylesheet at max-width 639px without desktop track height", () => {
+    assert.match(phone, /@media \(max-width:\s*639px\)/);
+    assert.ok(!/clamp\(4\.35rem, 9\.2vh, 5\.6rem\)/.test(phone));
+  });
+
+  it("passes live tick font into axis collision planning", () => {
+    assert.match(scrubber, /axisLabelFont/);
+    assert.match(scrubber, /padPx/);
+    assert.match(scrubber, /font,/);
+  });
+});

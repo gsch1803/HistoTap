@@ -2689,3 +2689,96 @@ html[data-browser="chromium"] .tutorial-prompt-outline {
     opacity: 1;
   }
 }
+
+/*
+ * Desktop / computer browser play layout (phones stay on styles.phone.css ≤639px).
+ * Lock in size/position unchanged.
+ */
+@media (min-width: 640px) {
+  /* Brand + tagline pinned to the window corners during play. */
+  body:not(.is-start) .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    max-width: none;
+    width: 100%;
+    margin: 0;
+    padding: 0.85rem clamp(1.1rem, 2.4vw, 2.25rem) 0.35rem;
+    box-sizing: border-box;
+    pointer-events: none;
+    background: transparent;
+  }
+
+  body:not(.is-start) .site-header .brand {
+    pointer-events: auto;
+    margin: 0;
+  }
+
+  body:not(.is-start) .brand-tag {
+    max-width: min(18rem, 28vw);
+    font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+  }
+
+  body:not(.is-start) .brand-tag__line {
+    display: block;
+  }
+
+  /* Room under the fixed header; widen the play column with the window. */
+  body:not(.is-start) #app {
+    max-width: min(72rem, 96vw);
+    padding-top: clamp(4.6rem, 9vh, 5.8rem);
+  }
+
+  body:not(.is-start) #app:has(.screen-round),
+  body:not(.is-start) #app:has(.screen-reveal) {
+    max-width: min(78rem, 97vw);
+    padding-left: clamp(0.75rem, 2.2vw, 2rem);
+    padding-right: clamp(0.75rem, 2.2vw, 2rem);
+  }
+
+  /* Taller timeline bar; handle layer matches so the knob stays centered. */
+  .slider-track,
+  .slider-handle-layer {
+    height: clamp(4.35rem, 9.2vh, 5.6rem);
+  }
+
+  .slider-ticks {
+    height: 2.45rem;
+    font-size: clamp(1.4rem, 2.15vw, 1.95rem);
+  }
+
+  .slider-ticks--above {
+    height: 2.25rem;
+  }
+
+  .slider-tick-dash {
+    height: 2.55rem;
+    margin: -2.15rem auto 0.14rem;
+  }
+
+  .slider-ticks--above .slider-tick-dash {
+    margin: 0.1rem auto -2.15rem;
+  }
+
+  .slider-tick--minor .slider-tick-dash {
+    height: 1.35rem;
+    margin-top: -1.15rem;
+  }
+
+  .slider-ticks--above .slider-tick--minor .slider-tick-dash {
+    margin-top: 0.08rem;
+    margin-bottom: -1.2rem;
+  }
+
+  /* Larger live year, shifted up above the track. */
+  .slider-live {
+    font-size: clamp(4.35rem, 11.5vh, 6.75rem);
+    margin: -0.35rem 0 1.45rem;
+  }
+
+  .slider-host {
+    margin-top: 0.15rem;
+  }
+}
