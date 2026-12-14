@@ -156,16 +156,34 @@ export function createSlider(container, opts) {
     }
   }
 
+  function axisLabelFont() {
+    try {
+      const cs = getComputedStyle(tickRow);
+      const weight = cs.fontWeight || "600";
+      const size = cs.fontSize || "16.8px";
+      const family = cs.fontFamily || '"VT323", "Courier New", monospace';
+      return `${weight} ${size} ${family}`;
+    } catch {
+      return undefined;
+    }
+  }
+
   function rebuildAxisMarks() {
     const trackWidthPx = Math.max(
       120,
       mainWrap.clientWidth || mainTrack.clientWidth || window.innerWidth || 360
     );
+    // Match collision math to the rendered tick font (desktop scales up; phone stays 1.05rem).
+    const font = axisLabelFont();
+    const sizePx = Number.parseFloat(String(font || "").match(/([\d.]+)px/)?.[1] || "16.8");
+    const padPx = Math.max(15, Math.round(sizePx * 0.9));
     const { marks } = buildTimelineAxisMarks({
       leftYa: leftYearsAgo,
       rightYa: 0,
       presentYear,
       trackWidthPx,
+      font,
+      padPx,
     });
     tickRow.replaceChildren();
     for (const tick of marks) {
