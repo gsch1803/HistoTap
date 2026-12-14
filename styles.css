@@ -2977,4 +2977,68 @@ html[data-browser="chromium"] .tutorial-prompt-outline {
   .reveal-zoom {
     padding-top: 3.75rem;
   }
+
+  /* Start / title page: fill the wide viewport with larger brand + CTAs. */
+  #app:has(.screen-start) {
+    max-width: min(58rem, 96vw);
+    padding: clamp(1.1rem, 3vh, 2rem) clamp(1.5rem, 3vw, 2.8rem)
+      calc(1.6rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .screen-start {
+    /* Pack the stack toward the middle instead of stretching phone-tall gaps. */
+    justify-content: center;
+    gap: clamp(2.4rem, 6vh, 4.2rem);
+    padding: clamp(1.2rem, 3.5vh, 2.4rem) 0;
+  }
+
+  .start-top,
+  .start-bottom {
+    max-width: min(40rem, 100%);
+    gap: 1.1rem;
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+
+  .start-bottom {
+    gap: 1.35rem;
+    padding-bottom: 0;
+  }
+
+  .start-brand {
+    font-size: clamp(6.4rem, 14vw, 9.6rem);
+    letter-spacing: 0.045em;
+    line-height: 0.88;
+  }
+
+  .start-tag {
+    font-size: clamp(1.95rem, 3vw, 2.55rem);
+    line-height: 1.15;
+  }
+
+  .start-pitch {
+    font-size: clamp(1.75rem, 2.6vw, 2.25rem);
+    margin-bottom: 0.85rem;
+  }
+
+  .start-actions {
+    gap: 1rem;
+  }
+
+  .btn.start-cta {
+    padding: 1.45rem 2.85rem;
+    font-size: clamp(2.45rem, 3.9vw, 3.35rem);
+    max-width: min(38rem, 94vw);
+  }
+
+  .btn.start-cta.start-cta--resume {
+    font-size: clamp(1.85rem, 2.9vw, 2.45rem);
+    padding: 1.2rem 2.1rem;
+    max-width: min(38rem, 94vw);
+  }
+
+  .start-random {
+    padding: 0.85rem 1.55rem;
+    font-size: clamp(1.5rem, 2.25vw, 1.9rem);
+  }
 }
