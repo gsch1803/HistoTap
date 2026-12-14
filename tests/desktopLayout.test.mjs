@@ -77,4 +77,15 @@ describe("desktop play layout", () => {
     assert.match(desktop, /\.results-total/);
     assert.match(desktop, /font-size:\s*clamp\(4\.6rem/);
   });
+
+  it("scales the start title page brand and CTAs on desktop only", () => {
+    const desktop = playDesktopBlock();
+    assert.match(desktop, /\.start-brand/);
+    assert.match(desktop, /font-size:\s*clamp\(5\.2rem/);
+    assert.match(desktop, /\.btn\.start-cta/);
+    assert.match(desktop, /font-size:\s*clamp\(2\.15rem/);
+    assert.match(desktop, /\.start-random/);
+    assert.match(desktop, /font-size:\s*clamp\(1\.35rem/);
+    assert.ok(!/\.start-brand/.test(phone));
+  });
 });
