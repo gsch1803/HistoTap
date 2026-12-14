@@ -9,7 +9,10 @@ Shows the event prompt above the anecdote/story. Keys:
   e         save
   q         quit (saves)
 
-Reads:  data/production-events.json  (items with non-empty story)
+Reads live daily sources:
+  data/approvedEvents.json  (which events are in the production/daily pool)
+  data/events.json          (story text the game actually shows)
+
 Writes: data/anecdote-ratings.json
         data/anecdote-taste-profile.json
 """
@@ -24,7 +27,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-EVENTS = ROOT / "data" / "production-events.json"
+EVENTS = ROOT / "data" / "events.json"
+APPROVED = ROOT / "data" / "approvedEvents.json"
 OUT = ROOT / "data" / "anecdote-ratings.json"
 PROFILE = ROOT / "data" / "anecdote-taste-profile.json"
 
@@ -122,19 +126,35 @@ def story_traits(story: str) -> dict:
 
 
 def load_items() -> list[dict]:
-    raw = json.loads(EVENTS.read_text(encoding="utf-8"))
+    """Approved daily/production pool × live events.json stories (what the game shows)."""
+    events_raw = json.loads(EVENTS.read_text(encoding="utf-8"))
+    by_id = {e["id"]: e for e in events_raw if e.get("id")}
+    approved = json.loads(APPROVED.read_text(encoding="utf-8"))
+    approved_rows = approved.get("events") if isinstance(approved, dict) else approved
     items = []
-    for e in raw:
+    seen: set[str] = set()
+    for row in approved_rows or []:
+        eid = row.get("id")
+        if not eid or eid in seen:
+            continue
+        # Skip tutorial stub — not a normal daily card.
+        if str(eid).startswith("tutorial-"):
+            continue
+        e = by_id.get(eid)
+        if not e:
+            continue
         story = (e.get("story") or "").strip()
-        event = (e.get("event") or e.get("productionTitle") or "").strip()
+        # Prefer the playable prompt text from approvedEvents when present.
+        event = (row.get("prompt") or e.get("event") or row.get("event") or "").strip()
         if not story or not event:
             continue
+        seen.add(eid)
         items.append(
             {
-                "id": e.get("id") or e.get("fromEventsId") or event[:48],
+                "id": eid,
                 "event": event,
                 "story": story,
-                "title": e.get("productionTitle") or e.get("fromEventsId") or "",
+                "title": row.get("event") or e.get("productionTitle") or eid,
                 "era": e.get("era"),
                 "type": e.get("type"),
                 "region": e.get("region"),
@@ -309,9 +329,12 @@ def main() -> int:
     if not EVENTS.exists():
         print(f"Missing {EVENTS}", file=sys.stderr)
         return 1
+    if not APPROVED.exists():
+        print(f"Missing {APPROVED}", file=sys.stderr)
+        return 1
     items = load_items()
     if not items:
-        print("No production events with stories found.", file=sys.stderr)
+        print("No approved daily events with stories found.", file=sys.stderr)
         return 1
 
     state = load_state()
