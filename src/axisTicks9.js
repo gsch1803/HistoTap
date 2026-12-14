@@ -642,9 +642,17 @@ export function planAxisForFixedWindow(opts) {
   const font = opts.font || AXIS_LABEL_FONT;
   const padPx = opts.padPx ?? LABEL_PAD_PX;
   const reserved = opts.reserved || [];
+  const maxLabels = Math.max(
+    MIN_LABEL_COUNT,
+    Number(opts.maxLabelCount) || MAX_LABEL_COUNT
+  );
+  const divisor = Math.max(
+    3,
+    Number(opts.targetDivisor) || TARGET_DIVISOR
+  );
 
   const span0 = Math.max(1, leftYa - rightYa);
-  let step = Math.max(1, niceStepNear(span0 / TARGET_DIVISOR));
+  let step = Math.max(1, niceStepNear(span0 / divisor));
 
   const collideOpts = {
     leftYa,
@@ -674,12 +682,12 @@ export function planAxisForFixedWindow(opts) {
     };
   };
 
-  // Pass 1: Today-anchored at span/5 (reject > MAX_LABEL_COUNT — step up).
+  // Pass 1: Today-anchored (reject > maxLabels — step up).
   {
     const draft = tryFixed(step, "today");
     if (
       draft.labels.length >= MIN_LABEL_COUNT &&
-      draft.labels.length <= MAX_LABEL_COUNT &&
+      draft.labels.length <= maxLabels &&
       !draft.collided
     ) {
       return {
@@ -704,7 +712,7 @@ export function planAxisForFixedWindow(opts) {
     last = draft;
     if (
       draft.labels.length >= MIN_LABEL_COUNT &&
-      draft.labels.length <= MAX_LABEL_COUNT &&
+      draft.labels.length <= maxLabels &&
       !draft.collided
     ) {
       return {
@@ -722,15 +730,15 @@ export function planAxisForFixedWindow(opts) {
     fallback.labels.length >= MIN_LABEL_COUNT
       ? forceFitLabels(fallback.labels, collideOpts)
       : forceFitLabels(
-          tryFixed(Math.max(1, niceStepNear(span0 / TARGET_DIVISOR)), "left")
+          tryFixed(Math.max(1, niceStepNear(span0 / divisor)), "left")
             .labels,
           collideOpts
         );
-  // Cap denser force-fits at MAX_LABEL_COUNT (keep edges + prefer 1BC/center).
+  // Cap denser force-fits at maxLabels (keep edges + prefer 1BC/center).
   let capped = labels;
-  if (capped.length > MAX_LABEL_COUNT) {
+  if (capped.length > maxLabels) {
     capped = forceFitLabels(capped, collideOpts);
-    while (capped.length > MAX_LABEL_COUNT) {
+    while (capped.length > maxLabels) {
       const middles = capped.filter(
         (t) => t.edge !== "start" && t.edge !== "end" && t.label !== "Today"
       );
@@ -741,7 +749,7 @@ export function planAxisForFixedWindow(opts) {
   }
   const stillBad =
     capped.length < MIN_LABEL_COUNT ||
-    capped.length > MAX_LABEL_COUNT ||
+    capped.length > maxLabels ||
     labelsCollide(capped, collideOpts);
   return {
     leftYa,

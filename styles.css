@@ -2705,7 +2705,9 @@ html[data-browser="chromium"] .tutorial-prompt-outline {
     max-width: none;
     width: 100%;
     margin: 0;
-    padding: 0.85rem clamp(1.1rem, 2.4vw, 2.25rem) 0.35rem;
+    /* Pull brand + tagline up toward the window corners. */
+    padding: 0.35rem clamp(1rem, 2.2vw, 2rem) 0.2rem;
+    align-items: flex-start;
     box-sizing: border-box;
     pointer-events: none;
     background: transparent;
@@ -2714,11 +2716,14 @@ html[data-browser="chromium"] .tutorial-prompt-outline {
   body:not(.is-start) .site-header .brand {
     pointer-events: auto;
     margin: 0;
+    font-size: clamp(4.4rem, 8.5vw, 6.1rem);
+    line-height: 0.9;
   }
 
   body:not(.is-start) .brand-tag {
-    max-width: min(18rem, 28vw);
-    font-size: clamp(1.25rem, 2.1vw, 1.65rem);
+    max-width: min(19rem, 30vw);
+    font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+    margin-top: 0.1rem;
   }
 
   body:not(.is-start) .brand-tag__line {
@@ -2728,7 +2733,7 @@ html[data-browser="chromium"] .tutorial-prompt-outline {
   /* Room under the fixed header; widen the play column with the window. */
   body:not(.is-start) #app {
     max-width: min(72rem, 96vw);
-    padding-top: clamp(4.6rem, 9vh, 5.8rem);
+    padding-top: clamp(5.2rem, 10vh, 6.6rem);
   }
 
   body:not(.is-start) #app:has(.screen-round),
@@ -2742,45 +2747,47 @@ html[data-browser="chromium"] .tutorial-prompt-outline {
   /* Taller timeline bar; handle layer matches so the knob stays centered. */
   .slider-track,
   .slider-handle-layer {
-    height: clamp(4.35rem, 9.2vh, 5.6rem);
+    height: clamp(4.85rem, 10vh, 6.1rem);
   }
 
   .slider-ticks {
-    height: 2.45rem;
-    font-size: clamp(1.4rem, 2.15vw, 1.95rem);
+    height: 2.85rem;
+    font-size: clamp(1.75rem, 2.55vw, 2.45rem);
   }
 
   .slider-ticks--above {
-    height: 2.25rem;
+    height: 2.65rem;
   }
 
   .slider-tick-dash {
-    height: 2.55rem;
-    margin: -2.15rem auto 0.14rem;
+    height: 2.85rem;
+    margin: -2.4rem auto 0.14rem;
   }
 
   .slider-ticks--above .slider-tick-dash {
-    margin: 0.1rem auto -2.15rem;
+    margin: 0.1rem auto -2.4rem;
   }
 
   .slider-tick--minor .slider-tick-dash {
-    height: 1.35rem;
-    margin-top: -1.15rem;
+    height: 1.5rem;
+    margin-top: -1.25rem;
   }
 
   .slider-ticks--above .slider-tick--minor .slider-tick-dash {
     margin-top: 0.08rem;
-    margin-bottom: -1.2rem;
+    margin-bottom: -1.35rem;
   }
 
-  /* Larger live year, shifted up above the track. */
+  /* Larger live year, lifted higher in the window above the track. */
   .slider-live {
-    font-size: clamp(4.35rem, 11.5vh, 6.75rem);
-    margin: -0.35rem 0 1.45rem;
+    font-size: clamp(5rem, 12.5vh, 7.6rem);
+    margin: -0.85rem 0 2.35rem;
   }
 
   .slider-host {
     margin-top: 0.15rem;
+    /* Park the scrubber block higher above Lock in. */
+    margin-bottom: 2.35rem;
   }
 
   /* Prompt / meta: center and size for wide columns (phone already centers). */
@@ -2805,9 +2812,10 @@ html[data-browser="chromium"] .tutorial-prompt-outline {
 
   .screen-round .round-event,
   .screen-reveal .reveal-event {
-    font-size: clamp(1.85rem, 2.55vw, 2.75rem);
-    line-height: 1.12;
-    margin-top: -0.25rem;
+    font-size: clamp(2.25rem, 3.15vw, 3.45rem);
+    line-height: 1.1;
+    margin-top: -0.15rem;
+    max-width: min(48rem, 100%);
   }
 
   .screen-round .round-hint,
@@ -2819,19 +2827,19 @@ html[data-browser="chromium"] .tutorial-prompt-outline {
 
   /* Larger scrubber knob for mouse; padding keeps overhang on-track. */
   .slider-handle {
-    width: 3.35rem;
-    height: 3.35rem;
-    margin-left: -1.675rem;
-    margin-top: -1.675rem;
+    width: 4.05rem;
+    height: 4.05rem;
+    margin-left: -2.025rem;
+    margin-top: -2.025rem;
   }
 
   .slider-main-wrap {
-    padding: 0 1.75rem;
+    padding: 0 2.15rem;
   }
 
   .slider-handle-layer {
-    left: 1.75rem;
-    right: 1.75rem;
+    left: 2.15rem;
+    right: 2.15rem;
   }
 
   .slider-handle:hover {
@@ -2844,8 +2852,8 @@ html[data-browser="chromium"] .tutorial-prompt-outline {
   }
 
   .reveal-zoom__ticks.slider-ticks {
-    height: 4.75rem;
-    font-size: clamp(1.3rem, 1.9vw, 1.75rem);
+    height: 5.1rem;
+    font-size: clamp(1.55rem, 2.2vw, 2.1rem);
   }
 
   .reveal-zoom__ticks.slider-ticks.is-stacked,
