@@ -704,10 +704,27 @@ function buildZoomTimeline(p) {
   // Edge labels: center on ends, clamp to timeline box; separate overlapping
   // Guess/Answer year copy horizontally (markers/dashes stay fixed).
   requestAnimationFrame(() => {
-    const bufferPx = REVEAL_EDGE_LABEL_BUFFER_PX;
-    const yearGapPx = 10;
+    const tickFontPx =
+      Number.parseFloat(
+        getComputedStyle(tickRow).fontSize ||
+          getComputedStyle(mainWrap).fontSize
+      ) || 16.8;
+    const bufferPx = Math.max(
+      REVEAL_EDGE_LABEL_BUFFER_PX,
+      Math.round(tickFontPx * 0.55)
+    );
+    const yearGapPx = Math.max(10, Math.round(tickFontPx * 0.55));
     const box = mainWrap.getBoundingClientRect();
     if (!(box.width > 0)) return;
+    const appBox = document.getElementById("app")?.getBoundingClientRect();
+    const leftBound = Math.max(
+      box.left + bufferPx,
+      (appBox?.left ?? box.left) + bufferPx
+    );
+    const rightBound = Math.min(
+      box.right - bufferPx,
+      (appBox?.right ?? box.right) - bufferPx
+    );
 
     // Keep the “X years off” score chip inside the timeline / viewport.
     {
@@ -735,16 +752,16 @@ function buildZoomTimeline(p) {
       lab.style.removeProperty("--label-nudge");
       const labRect = lab.getBoundingClientRect();
       if (edgeEl.classList.contains("is-start")) {
-        if (labRect.left < box.left + bufferPx) {
+        if (labRect.left < leftBound) {
           lab.style.setProperty(
             "--label-nudge",
-            `${box.left + bufferPx - labRect.left}px`
+            `${leftBound - labRect.left}px`
           );
         }
-      } else if (labRect.right > box.right - bufferPx) {
+      } else if (labRect.right > rightBound) {
         lab.style.setProperty(
           "--label-nudge",
-          `${box.right - bufferPx - labRect.right}px`
+          `${rightBound - labRect.right}px`
         );
       }
     }
