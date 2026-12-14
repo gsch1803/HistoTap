@@ -1,53 +1,48 @@
-"""Heuristic + calibrated ranking for timeline pipeline events.
+"""Importance ranking for the full timeline pipeline events.jsonl.
 
-Primary signal: Wikipedia Vital Articles tier (importance_prior).
-Secondary: category priors, recorded-history span bonus.
-Optional: overlay weights learned from thumb ratings.
+Vital Articles tier is used when present, but many deep-time rows lack it.
+Fallback signals:
+  - Wikidata sitelink counts (fame / encyclopedic importance)
+  - Deep-time milestone heuristics for untitled geologic/life rows
+  - Source-type prior (narrative Wikipedia timelines > Macrostrat begin/end)
+
+No preference for 3000 BCE–present; rank the whole file by importance.
 """
 
 from __future__ import annotations
 
+import json
+import math
+import re
 from pathlib import Path
 from typing import Any
 
-# Pipeline BP reference matches dates.py PRESENT=2000.
-YBP_RECORDED_MAX = 5000.0  # ~3000 BCE
-YBP_RECORDED_MIN = -50.0   # a bit past present
+from .fetch_util import get_json
 
-# Higher = more "HistoTap-interesting" a priori (events > random bios).
-CATEGORY_WEIGHT: dict[str, float] = {
-    "war": 1.15,
-    "battle": 1.12,
-    "revolution": 1.18,
-    "empire": 1.10,
-    "polity": 1.05,
-    "history": 1.08,
-    "treaty": 1.05,
-    "legal": 1.02,
-    "people": 0.95,  # still important when Vital L3; slightly down-weighted vs events
-    "society": 0.90,
-    "organization": 0.85,
-    "culture": 0.88,
-    "city": 0.80,
-    "country": 0.82,
-    "place": 0.75,
-    "disease": 0.95,
-    "technology": 0.92,
-    "science": 0.90,
-    "religion": 0.93,
-    "philosophy": 0.88,
-    "work": 0.70,
-    "film": 0.55,
-    "album": 0.50,
-    "game": 0.50,
-    "software": 0.55,
-    "life": 0.85,
-    "geologic": 0.80,
-    "human_evolution": 0.95,
-    "human_prehistory": 0.95,
-}
+WD_API = "https://www.wikidata.org/w/api.php"
 
-DEFAULT_CATEGORY_WEIGHT = 0.85
+# Famous deep-time / natural-history milestones (regex → importance 0–1).
+# Order: first match wins.
+MILESTONE_PATTERNS: list[tuple[float, re.Pattern[str]]] = [
+    (1.00, re.compile(r"(?i)\bearth forms\b|accretion disc.*sun|origin of the moon|moon originated")),
+    (0.98, re.compile(r"(?i)late heavy bombardment")),
+    (0.97, re.compile(r"(?i)great oxidation|oxygen.*atmosphere|photosynthesis")),
+    (0.96, re.compile(r"(?i)\bLUCA\b|last universal common ancestor")),
+    (0.96, re.compile(r"(?i)cambrian explosion")),
+    (0.95, re.compile(r"(?i)end[- ]?permian|permian.?triassic|great dying")),
+    (0.95, re.compile(r"(?i)cretaceous.?paleogene|k[-–]?pg|chicxulub|asteroid.*dinosaur|non[- ]avian dinosaur")),
+    (0.93, re.compile(r"(?i)\bhomo sapiens\b|anatomically modern human")),
+    (0.92, re.compile(r"(?i)out of africa|modern humans? (expand|leave|disperse)")),
+    (0.92, re.compile(r"(?i)\bagriculture\b|neolithic revolution|domestication of")),
+    (0.90, re.compile(r"(?i)eukaryot|multicellular|cambrian|ediacaran")),
+    (0.88, re.compile(r"(?i)\bdinosaur|tetrapod|flowering plant|angiosperm")),
+    (0.86, re.compile(r"(?i)\bfire\b|stone tool|acheulean|bipedal|australopithecus|\blucy\b")),
+    (0.84, re.compile(r"(?i)ice age|glacial|holocene|younger dryas")),
+    (0.80, re.compile(r"(?i)mass extinction|extinction event")),
+]
+
+INTERVAL_BOOKEND_RE = re.compile(r"(?i)\b(begins|ends)\b")
+WIKI_TIMELINE_RE = re.compile(r"(?i)wikipedia:\s*timeline")
 
 
 def load_jsonl(path: Path) -> list[dict]:
@@ -56,143 +51,287 @@ def load_jsonl(path: Path) -> list[dict]:
         for line in f:
             line = line.strip()
             if line:
-                rows.append(__import__("json").loads(line))
+                rows.append(json.loads(line))
     return rows
 
 
-def in_recorded_span(ybp: float) -> bool:
-    return YBP_RECORDED_MIN <= float(ybp) <= YBP_RECORDED_MAX
+def load_vital_index(path: Path) -> dict[str, dict]:
+    """title.casefold() → {vital_level, importance_prior}."""
+    out: dict[str, dict] = {}
+    if not path.exists():
+        return out
+    for row in load_jsonl(path):
+        title = (row.get("title") or "").strip()
+        if not title:
+            continue
+        key = title.casefold()
+        prev = out.get(key)
+        level = int(row.get("vital_level") or 99)
+        if prev is None or level < int(prev["vital_level"]):
+            out[key] = {
+                "vital_level": level,
+                "importance_prior": int(row.get("importance_prior") or (5 if level == 3 else 4)),
+                "title": title,
+            }
+    return out
 
 
-def base_score(event: dict, *, weights: dict[str, float] | None = None) -> dict[str, Any]:
-    """Return score breakdown. Higher = more likely you'd like it (importance-correlated)."""
+def _norm_tokens(text: str) -> set[str]:
+    s = re.sub(r"[^a-z0-9]+", " ", (text or "").casefold())
+    stop = {"the", "of", "a", "an", "and", "or", "to", "in", "on", "for", "from"}
+    return {t for t in s.split() if len(t) > 2 and t not in stop}
+
+
+def match_vital(event: dict, vital_index: dict[str, dict]) -> dict | None:
+    """Resolve Vital membership via wiki_title, then careful name overlap."""
+    if event.get("vital_level") is not None:
+        return {
+            "vital_level": int(event["vital_level"]),
+            "importance_prior": int(
+                event.get("importance_prior")
+                or (5 if event["vital_level"] == 3 else 4)
+            ),
+            "match": "field",
+        }
+    title = (event.get("wiki_title") or "").strip()
+    if title and title.casefold() in vital_index:
+        hit = vital_index[title.casefold()]
+        return {**hit, "match": "wiki_title"}
+
+    # Deep-time rows: require strong token overlap with a Vital title (avoid 'Trial' false hits).
+    name_toks = _norm_tokens(event.get("name") or "")
+    if len(name_toks) < 2:
+        return None
+    best = None
+    best_score = 0.0
+    for key, hit in vital_index.items():
+        vt = _norm_tokens(hit.get("title") or key)
+        if len(vt) < 2:
+            continue
+        # Prefer containment of the full vital title tokens in the event name.
+        if vt <= name_toks:
+            overlap = 1.0
+        else:
+            inter = len(name_toks & vt)
+            if inter == 0:
+                continue
+            overlap = inter / len(vt)
+            if overlap < 0.85:
+                continue
+        if overlap > best_score:
+            best_score = overlap
+            best = {**hit, "match": "name_overlap"}
+    return best
+
+
+def milestone_score(name: str) -> float:
+    for score, pat in MILESTONE_PATTERNS:
+        if pat.search(name or ""):
+            return score
+    return 0.0
+
+
+def source_prior(event: dict) -> float:
+    sources = " | ".join(event.get("sources") or [])
+    name = event.get("name") or ""
+    if INTERVAL_BOOKEND_RE.search(name) and "Macrostrat" in sources:
+        return 0.12
+    if "Macrostrat" in sources:
+        return 0.20
+    if WIKI_TIMELINE_RE.search(sources):
+        return 0.45
+    if "PaleoDB" in sources or "Paleobiology" in sources:
+        return 0.35
+    return 0.30
+
+
+def fetch_sitelink_counts(titles: list[str], *, batch_size: int = 40) -> dict[str, int]:
+    """enwiki title → Wikidata sitelink count."""
+    out: dict[str, int] = {}
+    titles = [t for t in titles if t]
+    for i in range(0, len(titles), batch_size):
+        batch = titles[i : i + batch_size]
+        if i and i % 200 == 0:
+            print(f"rank: sitelinks {i}/{len(titles)}")
+        try:
+            data = get_json(
+                WD_API,
+                params={
+                    "action": "wbgetentities",
+                    "sites": "enwiki",
+                    "titles": "|".join(batch),
+                    "props": "sitelinks",
+                    "format": "json",
+                },
+                sleep_s=0.7,
+            )
+        except Exception as err:
+            print(f"rank: sitelink batch failed @ {i}: {err}")
+            continue
+        entities = data.get("entities") or {}
+        for ent in entities.values():
+            if not isinstance(ent, dict) or "missing" in ent:
+                continue
+            sl = ent.get("sitelinks") or {}
+            en = (sl.get("enwiki") or {}).get("title")
+            if en:
+                n = len(sl)
+                out[en] = n
+                out[en.replace("_", " ")] = n
+    return out
+
+
+def load_or_fetch_sitelinks(
+    events: list[dict],
+    cache_path: Path,
+    *,
+    refresh: bool = False,
+) -> dict[str, int]:
+    if cache_path.exists() and not refresh:
+        return json.loads(cache_path.read_text(encoding="utf-8"))
+    titles = sorted(
+        {
+            e["wiki_title"]
+            for e in events
+            if isinstance(e.get("wiki_title"), str) and e["wiki_title"].strip()
+        }
+    )
+    print(f"rank: fetching sitelinks for {len(titles)} titles…")
+    counts = fetch_sitelink_counts(titles)
+    cache_path.write_text(json.dumps(counts, indent=2) + "\n", encoding="utf-8")
+    print(f"rank: cached {len(counts)} sitelink counts → {cache_path.name}")
+    return counts
+
+
+def _sitelink_component(count: int | None, max_links: int) -> float:
+    if not count or max_links <= 0:
+        return 0.0
+    # log scale so Wikipedia giants don't crush everything
+    return math.log1p(count) / math.log1p(max_links)
+
+
+def importance_score(
+    event: dict,
+    *,
+    vital_index: dict[str, dict],
+    sitelinks: dict[str, int] | None = None,
+    max_sitelinks: int = 1,
+    weights: dict[str, float] | None = None,
+) -> dict[str, Any]:
+    """Pure importance score in ~0–1 (can slightly exceed 1 before clamp)."""
     w = weights or {}
-    vital_level = event.get("vital_level")
-    prior = event.get("importance_prior")
-    if prior is None:
-        prior = 5 if vital_level == 3 else 4 if vital_level == 4 else 2
-    prior = float(prior)
+    vital_hit = match_vital(event, vital_index)
+    vital_level = vital_hit["vital_level"] if vital_hit else None
+    prior = vital_hit["importance_prior"] if vital_hit else None
 
-    # Map 1–5 prior → 0–1, with extra bump for L3.
-    vital_score = (prior - 1.0) / 4.0
     if vital_level == 3:
-        vital_score = min(1.0, vital_score + 0.08)
-
-    cat = str(event.get("category") or "history")
-    cat_w = float(CATEGORY_WEIGHT.get(cat, DEFAULT_CATEGORY_WEIGHT))
-    # Learned category multipliers (from thumbs), default 1.0
-    cat_w *= float(w.get(f"category:{cat}", 1.0))
-
-    ybp = float(event.get("ybp") or 0)
-    span_bonus = 1.0
-    if in_recorded_span(ybp):
-        span_bonus = float(w.get("recorded_span", 1.12))
+        vital_comp = 1.00
+    elif vital_level == 4:
+        vital_comp = 0.72
     else:
-        span_bonus = float(w.get("outside_span", 0.75))
+        vital_comp = 0.0
 
-    # Soft preference: denser modern coverage is fine, but don't crush antiquity.
-    era_w = 1.0
-    if ybp > 3000:
-        era_w = float(w.get("era:ancient_early", 1.0))
-    elif ybp > 1500:
-        era_w = float(w.get("era:ancient_late", 1.0))
-    elif ybp > 500:
-        era_w = float(w.get("era:postclassical", 1.0))
-    elif ybp > 200:
-        era_w = float(w.get("era:early_modern", 1.0))
+    title = event.get("wiki_title")
+    sl_count = None
+    if sitelinks and title:
+        sl_count = sitelinks.get(title) or sitelinks.get(str(title).replace("_", " "))
+    fame_comp = _sitelink_component(sl_count, max_sitelinks)
+
+    ms = milestone_score(str(event.get("name") or ""))
+    src = source_prior(event)
+
+    # Untitled / non-Vital deep-time: blend milestone + source.
+    deep_comp = max(ms, src * 0.5)
+    if ms > 0:
+        deep_comp = 0.55 * ms + 0.45 * max(src, 0.3)
+
+    # Learned category multipliers (optional, from thumbs).
+    cat = str(event.get("category") or "")
+    cat_mult = float(w.get(f"category:{cat}", 1.0))
+
+    if vital_comp > 0:
+        # Vital rows: tier dominates, fame breaks ties within a tier.
+        score = 0.72 * vital_comp + 0.28 * fame_comp
     else:
-        era_w = float(w.get("era:modern", 1.0))
+        # No Vital: fame if we somehow have it, else deep-time heuristics.
+        if fame_comp > 0:
+            score = 0.65 * fame_comp + 0.35 * deep_comp
+        else:
+            score = deep_comp
 
-    # Blend: Vital dominates (importance), category/span reshape.
-    score = vital_score * 0.70 + (cat_w / 1.2) * 0.20 + (span_bonus / 1.2) * 0.10
-    score *= era_w
-    score = max(0.0, min(1.5, score))
+    score *= cat_mult
+    score = max(0.0, min(1.25, score))
 
     return {
         "score": round(float(score), 4),
-        "vital_score": round(vital_score, 4),
-        "category_weight": round(cat_w, 4),
-        "span_bonus": round(span_bonus, 4),
-        "era_weight": round(era_w, 4),
-        "importance_prior": int(prior) if prior == int(prior) else prior,
         "vital_level": vital_level,
-        "in_recorded_span": in_recorded_span(ybp),
+        "importance_prior": prior,
+        "vital_match": vital_hit.get("match") if vital_hit else None,
+        "vital_component": round(vital_comp, 4),
+        "fame_component": round(fame_comp, 4),
+        "deep_component": round(deep_comp, 4),
+        "milestone_score": round(ms, 4),
+        "sitelinks": int(sl_count) if sl_count is not None else None,
     }
 
 
 def rank_events(
     events: list[dict],
     *,
+    vital_index: dict[str, dict] | None = None,
+    sitelinks: dict[str, int] | None = None,
     weights: dict[str, float] | None = None,
-    vital_only: bool = False,
-    recorded_only: bool = False,
     min_score: float = 0.0,
 ) -> list[dict]:
+    vital_index = vital_index or {}
+    max_sl = max(sitelinks.values()) if sitelinks else 1
     out: list[dict] = []
     for e in events:
-        if vital_only and e.get("vital_level") is None:
-            continue
-        ybp = float(e.get("ybp") or 0)
-        if recorded_only and not in_recorded_span(ybp):
-            continue
-        br = base_score(e, weights=weights)
+        br = importance_score(
+            e,
+            vital_index=vital_index,
+            sitelinks=sitelinks,
+            max_sitelinks=max_sl,
+            weights=weights,
+        )
         if br["score"] < min_score:
             continue
         row = dict(e)
         row.update(br)
         out.append(row)
-    out.sort(key=lambda r: (-float(r["score"]), int(r.get("vital_level") or 9), str(r.get("name") or "")))
+    out.sort(
+        key=lambda r: (
+            -float(r["score"]),
+            -(r.get("sitelinks") or 0),
+            int(r.get("vital_level") or 99),
+            str(r.get("name") or ""),
+        )
+    )
     for i, r in enumerate(out, start=1):
         r["rank"] = i
     return out
 
 
 def learn_weights_from_ratings(ratings: dict[str, dict], events_by_key: dict[str, dict]) -> dict[str, float]:
-    """Very light calibration: boost facets over-represented in likes vs dislikes."""
     from collections import Counter
 
     liked_cats: Counter = Counter()
     disliked_cats: Counter = Counter()
-    liked_era: Counter = Counter()
-    disliked_era: Counter = Counter()
-
-    def era_bucket(ybp: float) -> str:
-        if ybp > 3000:
-            return "ancient_early"
-        if ybp > 1500:
-            return "ancient_late"
-        if ybp > 500:
-            return "postclassical"
-        if ybp > 200:
-            return "early_modern"
-        return "modern"
-
     for key, rec in ratings.items():
         vote = rec.get("vote")
-        ev = events_by_key.get(key)
-        if not ev or vote not in (1, -1):
+        ev = events_by_key.get(key) or rec
+        if vote not in (1, -1):
             continue
         cat = str(ev.get("category") or "history")
-        era = era_bucket(float(ev.get("ybp") or 0))
         if vote == 1:
             liked_cats[cat] += 1
-            liked_era[era] += 1
         else:
             disliked_cats[cat] += 1
-            disliked_era[era] += 1
-
     weights: dict[str, float] = {}
     for cat in set(liked_cats) | set(disliked_cats):
         l, d = liked_cats[cat], disliked_cats[cat]
         if l + d < 3:
             continue
-        # Map like-rate to multiplier in ~0.7–1.3
         rate = (l + 1) / (l + d + 2)
         weights[f"category:{cat}"] = round(0.7 + 0.6 * rate, 3)
-    for era in set(liked_era) | set(disliked_era):
-        l, d = liked_era[era], disliked_era[era]
-        if l + d < 3:
-            continue
-        rate = (l + 1) / (l + d + 2)
-        weights[f"era:{era}"] = round(0.75 + 0.5 * rate, 3)
     return weights

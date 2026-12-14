@@ -31,6 +31,8 @@ from src.dates import PRESENT  # noqa: E402
 from src.event_rank import (  # noqa: E402
     learn_weights_from_ratings,
     load_jsonl,
+    load_or_fetch_sitelinks,
+    load_vital_index,
     rank_events,
 )
 
@@ -87,19 +89,22 @@ def event_key(e: dict) -> str:
 
 
 def build_pool(events: list[dict], n: int = 120) -> list[dict]:
-    """Stratified sample from Vital ranked list for calibration."""
-    ranked = rank_events(events, vital_only=True, recorded_only=True)
+    """Stratified sample from full importance ranking for calibration."""
+    vital_index = load_vital_index(ROOT / "vital_articles.jsonl")
+    sitelinks = None
+    cache = ROOT / "sitelink_counts.json"
+    if cache.exists():
+        sitelinks = json.loads(cache.read_text(encoding="utf-8"))
+    ranked = rank_events(events, vital_index=vital_index, sitelinks=sitelinks)
     if len(ranked) <= n:
         return ranked
-    # Take head (important) + mid + random tail so dislikes can teach.
     head = ranked[: n // 2]
     mid_start = max(0, len(ranked) // 3)
     mid = ranked[mid_start : mid_start + n // 4]
-    rest = [e for e in ranked[n // 2 :] if e not in mid]
+    rest = ranked[n // 2 :]
     random.seed(14)
     tail = random.sample(rest, k=min(n - len(head) - len(mid), len(rest)))
     pool = head + mid + tail
-    # Dedupe preserving order
     seen = set()
     out = []
     for e in pool:

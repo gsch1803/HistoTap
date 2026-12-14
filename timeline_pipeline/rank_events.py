@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Rank timeline pipeline events by likely-like / importance.
+"""Rank ALL timeline pipeline events by importance (not era).
 
-Reads events.jsonl (Vital-enriched merge). Writes ranked outputs.
+Signals (Vital alone is not enough — many deep-time rows lack it):
+  1. Vital Articles tier when known (L3 > L4)
+  2. Wikidata sitelink count (fame / encyclopedic importance)
+  3. Deep-time milestone heuristics + source prior for untitled rows
 
   python rank_events.py
-  python rank_events.py --vital-only --recorded-only --top 600
-
-Optional: apply learned weights from data/pipeline-event-ratings.json
-after you thumb-rate a sample with rate_pipeline_events.py.
+  python rank_events.py --top 500
+  python rank_events.py --refresh-sitelinks
 """
 
 from __future__ import annotations
@@ -22,9 +23,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
 
-from src.event_rank import load_jsonl, rank_events  # noqa: E402
+from src.event_rank import (  # noqa: E402
+    load_jsonl,
+    load_or_fetch_sitelinks,
+    load_vital_index,
+    rank_events,
+)
 
 DEFAULT_IN = ROOT / "events.jsonl"
+VITAL = ROOT / "vital_articles.jsonl"
+SITELINKS_CACHE = ROOT / "sitelink_counts.json"
 DEFAULT_OUT_JSONL = ROOT / "events_ranked.jsonl"
 DEFAULT_OUT_CSV = ROOT / "events_ranked.csv"
 RATINGS = ROOT.parent / "data" / "pipeline-event-ratings.json"
@@ -41,13 +49,8 @@ def load_weights() -> dict:
 
             state = json.loads(RATINGS.read_text(encoding="utf-8"))
             ratings = state.get("ratings") or {}
-            # Build key → event from ratings payloads or ranked file later
-            by_key = {}
-            for k, rec in ratings.items():
-                if isinstance(rec, dict) and rec.get("name"):
-                    by_key[k] = rec
-            learned = learn_weights_from_ratings(ratings, by_key)
-            weights.update(learned)
+            by_key = {k: v for k, v in ratings.items() if isinstance(v, dict)}
+            weights.update(learn_weights_from_ratings(ratings, by_key))
         except Exception as err:
             print(f"note: could not load learned weights ({err})")
     return weights
@@ -63,12 +66,14 @@ def write_outputs(rows: list[dict], jsonl: Path, csv_path: Path) -> None:
         "category",
         "vital_level",
         "importance_prior",
-        "in_recorded_span",
+        "sitelinks",
+        "vital_component",
+        "fame_component",
+        "deep_component",
+        "milestone_score",
+        "vital_match",
         "wiki_title",
         "wikidata_id",
-        "vital_score",
-        "category_weight",
-        "span_bonus",
         "precision",
         "sources",
     ]
@@ -85,18 +90,22 @@ def write_outputs(rows: list[dict], jsonl: Path, csv_path: Path) -> None:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Rank pipeline events by importance/like prior")
+    ap = argparse.ArgumentParser(description="Rank pipeline events by importance")
     ap.add_argument("--input", type=Path, default=DEFAULT_IN)
     ap.add_argument("--out-jsonl", type=Path, default=DEFAULT_OUT_JSONL)
     ap.add_argument("--out-csv", type=Path, default=DEFAULT_OUT_CSV)
-    ap.add_argument("--vital-only", action="store_true", help="Only Vital-tagged rows")
-    ap.add_argument(
-        "--recorded-only",
-        action="store_true",
-        help="Only ~3000 BCE–present span",
-    )
     ap.add_argument("--top", type=int, default=0, help="Keep top N (0 = all)")
     ap.add_argument("--min-score", type=float, default=0.0)
+    ap.add_argument(
+        "--refresh-sitelinks",
+        action="store_true",
+        help="Re-fetch Wikidata sitelink counts",
+    )
+    ap.add_argument(
+        "--no-sitelinks",
+        action="store_true",
+        help="Skip fame signal (Vital + deep heuristics only)",
+    )
     args = ap.parse_args()
 
     if not args.input.exists():
@@ -104,15 +113,21 @@ def main() -> int:
         return 1
 
     events = load_jsonl(args.input)
-    weights = load_weights()
-    if weights:
-        print(f"using weights ({len(weights)} keys):", dict(list(weights.items())[:8]))
+    vital_index = load_vital_index(VITAL)
+    print(f"loaded events={len(events)}, vital index={len(vital_index)}")
 
+    sitelinks = None
+    if not args.no_sitelinks:
+        sitelinks = load_or_fetch_sitelinks(
+            events, SITELINKS_CACHE, refresh=args.refresh_sitelinks
+        )
+
+    weights = load_weights()
     ranked = rank_events(
         events,
+        vital_index=vital_index,
+        sitelinks=sitelinks,
         weights=weights or None,
-        vital_only=args.vital_only,
-        recorded_only=args.recorded_only,
         min_score=args.min_score,
     )
     if args.top and args.top > 0:
@@ -122,16 +137,21 @@ def main() -> int:
 
     write_outputs(ranked, args.out_jsonl, args.out_csv)
 
-    cats = Counter(r.get("category") for r in ranked)
-    levels = Counter(r.get("vital_level") for r in ranked)
+    with_vital = sum(1 for r in ranked if r.get("vital_level") is not None)
+    with_sl = sum(1 for r in ranked if r.get("sitelinks"))
     print(f"wrote {args.out_jsonl.name} ({len(ranked)}), {args.out_csv.name}")
-    print("vital_level:", dict(levels))
-    print("top categories:", cats.most_common(8))
-    print("top 15:")
-    for r in ranked[:15]:
+    print(f"with vital_level={with_vital}, with sitelinks={with_sl}")
+    print("categories:", Counter(r.get("category") for r in ranked).most_common(8))
+    print("top 20:")
+    for r in ranked[:20]:
+        vl = r.get("vital_level")
+        sl = r.get("sitelinks")
         print(
-            f"  #{r['rank']:>3}  {r['score']:.3f}  L{r.get('vital_level') or '-'}  "
-            f"{r.get('category'):<12}  {r['name'][:60]}"
+            f"  #{r['rank']:>3}  {r['score']:.3f}  "
+            f"L{vl if vl is not None else '-'}  "
+            f"sl={sl if sl is not None else '-':>4}  "
+            f"{str(r.get('category') or ''):<16}  "
+            f"{(r.get('name') or '')[:55]}"
         )
     return 0
 
