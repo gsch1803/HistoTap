@@ -94,7 +94,13 @@ def main() -> int:
     ap.add_argument("--input", type=Path, default=DEFAULT_IN)
     ap.add_argument("--out-jsonl", type=Path, default=DEFAULT_OUT_JSONL)
     ap.add_argument("--out-csv", type=Path, default=DEFAULT_OUT_CSV)
-    ap.add_argument("--top", type=int, default=0, help="Keep top N (0 = all)")
+    ap.add_argument("--top", type=int, default=0, help="Keep top N in output files (0 = all)")
+    ap.add_argument(
+        "--print-top",
+        type=int,
+        default=100,
+        help="How many ranked rows to print to the console (0 = print all written)",
+    )
     ap.add_argument("--min-score", type=float, default=0.0)
     ap.add_argument(
         "--refresh-sitelinks",
@@ -142,16 +148,18 @@ def main() -> int:
     print(f"wrote {args.out_jsonl.name} ({len(ranked)}), {args.out_csv.name}")
     print(f"with vital_level={with_vital}, with sitelinks={with_sl}")
     print("categories:", Counter(r.get("category") for r in ranked).most_common(8))
-    print("top 20:")
-    for r in ranked[:20]:
+    n_print = len(ranked) if args.print_top == 0 else min(args.print_top, len(ranked))
+    print(f"top {n_print} (by importance):")
+    width = max(3, len(str(n_print)))
+    for r in ranked[:n_print]:
         vl = r.get("vital_level")
         sl = r.get("sitelinks")
         print(
-            f"  #{r['rank']:>3}  {r['score']:.3f}  "
+            f"  #{r['rank']:>{width}}  {r['score']:.3f}  "
             f"L{vl if vl is not None else '-'}  "
-            f"sl={sl if sl is not None else '-':>4}  "
+            f"sl={str(sl) if sl is not None else '-':>4}  "
             f"{str(r.get('category') or ''):<16}  "
-            f"{(r.get('name') or '')[:55]}"
+            f"{(r.get('name') or '')[:70]}"
         )
     return 0
 
