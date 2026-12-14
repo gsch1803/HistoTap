@@ -776,6 +776,9 @@ export function buildTimelineAxisMarks(opts) {
     font: opts.font,
     padPx: opts.padPx,
     reserved: opts.reserved,
+    // Desktop passes denser caps; phone keeps defaults when omitted.
+    maxLabelCount: opts.maxLabelCount,
+    targetDivisor: opts.targetDivisor,
   });
 
   const minorStep = finerAxisStep(plan.labelStep);

@@ -195,7 +195,8 @@ export function createSlider(container, opts) {
     const font = axisLabelFont();
     const sizePx = Number.parseFloat(String(font || "").match(/([\d.]+)px/)?.[1] || "16.8");
     const padPx = Math.max(15, Math.round(sizePx * 0.9));
-    // Wide desktop: allow denser labeled ticks (phone keeps the default of 6).
+    // Wide desktop: aim for ~10 labels, then step up / force-fit on collision.
+    // Phone keeps the default max of 6.
     const desktopWide =
       typeof window !== "undefined" &&
       window.matchMedia?.("(min-width: 640px)")?.matches;
@@ -207,7 +208,7 @@ export function createSlider(container, opts) {
       font,
       padPx,
       ...(desktopWide
-        ? { maxLabelCount: 9, targetDivisor: 8 }
+        ? { maxLabelCount: 10, targetDivisor: 9 }
         : {}),
     });
     tickRow.replaceChildren();
