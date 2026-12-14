@@ -2734,8 +2734,9 @@ html[data-browser="chromium"] .tutorial-prompt-outline {
   body:not(.is-start) #app:has(.screen-round),
   body:not(.is-start) #app:has(.screen-reveal) {
     max-width: min(78rem, 97vw);
-    padding-left: clamp(0.75rem, 2.2vw, 2rem);
-    padding-right: clamp(0.75rem, 2.2vw, 2rem);
+    /* Side air for long edge year labels against #app overflow clip. */
+    padding-left: clamp(1.1rem, 2.8vw, 2.6rem);
+    padding-right: clamp(1.1rem, 2.8vw, 2.6rem);
   }
 
   /* Taller timeline bar; handle layer matches so the knob stays centered. */
@@ -2780,5 +2781,102 @@ html[data-browser="chromium"] .tutorial-prompt-outline {
 
   .slider-host {
     margin-top: 0.15rem;
+  }
+
+  /* Prompt / meta: center and size for wide columns (phone already centers). */
+  .screen-round .round-label,
+  .screen-reveal .round-label {
+    font-size: clamp(1.22rem, 1.55vw, 1.55rem);
+    margin-top: 0.25rem;
+  }
+
+  .screen-round .round-event,
+  .screen-reveal .reveal-event,
+  .screen-round .round-hint,
+  .screen-reveal .round-hint,
+  .screen-reveal .reveal-hint {
+    text-align: center;
+    text-wrap: balance;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    max-width: min(44rem, 100%);
+  }
+
+  .screen-round .round-event,
+  .screen-reveal .reveal-event {
+    font-size: clamp(1.85rem, 2.55vw, 2.75rem);
+    line-height: 1.12;
+    margin-top: -0.25rem;
+  }
+
+  .screen-round .round-hint,
+  .screen-reveal .round-hint,
+  .screen-reveal .reveal-hint {
+    font-size: clamp(1.18rem, 1.65vw, 1.45rem);
+    margin-top: 0.35rem;
+  }
+
+  /* Larger scrubber knob for mouse; padding keeps overhang on-track. */
+  .slider-handle {
+    width: 3.35rem;
+    height: 3.35rem;
+    margin-left: -1.675rem;
+    margin-top: -1.675rem;
+  }
+
+  .slider-main-wrap {
+    padding: 0 1.75rem;
+  }
+
+  .slider-handle-layer {
+    left: 1.75rem;
+    right: 1.75rem;
+  }
+
+  .slider-handle:hover {
+    filter: brightness(1.07);
+  }
+
+  /* Reveal timeline: match play desktop proportions. */
+  .reveal-zoom__track.slider-track {
+    height: clamp(4.2rem, 8.8vh, 5.35rem);
+  }
+
+  .reveal-zoom__ticks.slider-ticks {
+    height: 4.75rem;
+    font-size: clamp(1.3rem, 1.9vw, 1.75rem);
+  }
+
+  .reveal-zoom__ticks.slider-ticks.is-stacked,
+  .reveal-zoom__track.is-stacked-focus ~ .reveal-zoom__ticks {
+    height: 6.5rem;
+  }
+
+  .reveal-zoom__handle--guess {
+    width: 2rem;
+    height: 2rem;
+    margin-left: -1rem;
+    margin-top: -1rem;
+  }
+
+  .reveal-zoom__handle--answer {
+    width: 2.55rem;
+    height: 2.55rem;
+    margin-left: -1.275rem;
+    margin-top: -1.275rem;
+  }
+
+  .reveal-zoom__slider.slider-main-wrap {
+    padding: 0 1.4rem;
+  }
+
+  .reveal-zoom__slider.slider-main-wrap > .slider-handle-layer {
+    left: 1.4rem;
+    right: 1.4rem;
+  }
+
+  .reveal-zoom {
+    padding-top: 3.75rem;
   }
 }

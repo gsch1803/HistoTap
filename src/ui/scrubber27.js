@@ -124,15 +124,33 @@ export function createSlider(container, opts) {
   tickRow.classList.add("slider-ticks--above");
 
   /**
-   * Edge labels stay centered on the timeline ends. Only if a label would
-   * paint past the *page window* edge do we nudge it inward by a small buffer.
+   * Edge labels stay centered on the timeline ends. Nudge inward if a label
+   * would paint past the viewport *or* the #app clip box (desktop wide column
+   * sits inset from the window; #app overflow:hidden was cropping year text).
    */
   function layoutEdgeLabels() {
-    const bufferPx = GAME_EDGE_LABEL_BUFFER_PX;
+    const fontPx = Number.parseFloat(getComputedStyle(tickRow).fontSize) || 16.8;
+    const bufferPx = Math.max(
+      GAME_EDGE_LABEL_BUFFER_PX,
+      Math.round(fontPx * 0.65)
+    );
     const vv = window.visualViewport;
     const viewLeft = vv ? vv.offsetLeft : 0;
     const viewRight = vv ? vv.offsetLeft + vv.width : window.innerWidth;
     if (!(viewRight > viewLeft)) return;
+    const appBox = document.getElementById("app")?.getBoundingClientRect();
+    const wrapBox = mainWrap.getBoundingClientRect();
+    const leftBound = Math.max(
+      viewLeft + bufferPx,
+      (appBox?.left ?? viewLeft) + bufferPx,
+      wrapBox.left + 2
+    );
+    const rightBound = Math.min(
+      viewRight - bufferPx,
+      (appBox?.right ?? viewRight) - bufferPx,
+      wrapBox.right - 2
+    );
+    if (!(rightBound > leftBound)) return;
     for (const t of tickRow.querySelectorAll(
       ".slider-tick.is-start, .slider-tick.is-end"
     )) {
@@ -141,16 +159,16 @@ export function createSlider(container, opts) {
       lab.style.removeProperty("--label-nudge");
       const labRect = lab.getBoundingClientRect();
       if (t.classList.contains("is-start")) {
-        if (labRect.left < viewLeft + bufferPx) {
+        if (labRect.left < leftBound) {
           lab.style.setProperty(
             "--label-nudge",
-            `${viewLeft + bufferPx - labRect.left}px`
+            `${leftBound - labRect.left}px`
           );
         }
-      } else if (labRect.right > viewRight - bufferPx) {
+      } else if (labRect.right > rightBound) {
         lab.style.setProperty(
           "--label-nudge",
-          `${viewRight - bufferPx - labRect.right}px`
+          `${rightBound - labRect.right}px`
         );
       }
     }

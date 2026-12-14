@@ -45,4 +45,18 @@ describe("desktop play layout", () => {
     assert.match(scrubber, /padPx/);
     assert.match(scrubber, /font,/);
   });
+
+  it("centers desktop prompts and grows the scrubber knob", () => {
+    const desktop = playDesktopBlock();
+    assert.match(desktop, /\.screen-round \.round-event/);
+    assert.match(desktop, /text-align:\s*center/);
+    assert.match(desktop, /\.slider-handle\s*\{[^}]*width:\s*3\.35rem/s);
+    assert.match(desktop, /\.reveal-zoom__track\.slider-track/);
+  });
+
+  it("clamps play edge labels against #app as well as the viewport", () => {
+    assert.match(scrubber, /getElementById\("app"\)/);
+    assert.match(scrubber, /leftBound/);
+    assert.match(scrubber, /rightBound/);
+  });
 });
