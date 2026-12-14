@@ -24,9 +24,9 @@ describe("desktop play layout", () => {
     assert.match(desktop, /body:not\(\.is-start\) \.site-header/);
     assert.match(desktop, /position:\s*fixed/);
     assert.match(desktop, /\.slider-track/);
-    assert.match(desktop, /height:\s*clamp\(4\.35rem/);
+    assert.match(desktop, /height:\s*clamp\(4\.85rem/);
     assert.match(desktop, /\.slider-ticks/);
-    assert.match(desktop, /font-size:\s*clamp\(1\.4rem/);
+    assert.match(desktop, /font-size:\s*clamp\(1\.75rem/);
     assert.match(desktop, /\.slider-live/);
     assert.match(desktop, /max-width:\s*min\(78rem/);
   });
@@ -50,13 +50,20 @@ describe("desktop play layout", () => {
     const desktop = playDesktopBlock();
     assert.match(desktop, /\.screen-round \.round-event/);
     assert.match(desktop, /text-align:\s*center/);
-    assert.match(desktop, /\.slider-handle\s*\{[^}]*width:\s*3\.35rem/s);
+    assert.match(desktop, /\.slider-handle\s*\{[^}]*width:\s*4\.05rem/s);
     assert.match(desktop, /\.reveal-zoom__track\.slider-track/);
+    assert.match(desktop, /font-size:\s*clamp\(4\.4rem/);
+    assert.match(desktop, /\.slider-ticks[^{]*\{[^}]*font-size:\s*clamp\(1\.75rem/s);
   });
 
   it("clamps play edge labels against #app as well as the viewport", () => {
     assert.match(scrubber, /getElementById\("app"\)/);
     assert.match(scrubber, /leftBound/);
     assert.match(scrubber, /rightBound/);
+  });
+
+  it("asks for denser labeled ticks on wide desktop", () => {
+    assert.match(scrubber, /maxLabelCount:\s*9/);
+    assert.match(scrubber, /targetDivisor:\s*8/);
   });
 });
