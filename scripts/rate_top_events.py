@@ -1,37 +1,36 @@
 #!/usr/bin/env python3
-"""Thumb-rate the top-N importance-ranked pipeline events as game-prompt candidates.
+"""Thumb-rate prompts currently on the approved / daily production list.
 
-Pool: first 150 rows of timeline_pipeline/events_ranked.jsonl (run rank_events.py first).
+Pool: data/approvedEvents.json (skips tutorial-*). Enriched with era/type/region
+from data/events.json when available.
 
-Keys (same as anecdote rater):
-  ↑ / y     thumb up (good prompt candidate)
-  ↓ / n     thumb down (bad / skip for game)
+Keys:
+  ↑ / y     thumb up (good prompt)
+  ↓ / n     thumb down (bad prompt)
   space / s soft skip
   ← / u     undo
   e         save
   q         quit (saves)
 
 Writes:
-  data/top-event-ratings.json
-  data/top-event-taste-profile.json
+  data/approved-prompt-ratings.json
+  data/approved-prompt-taste-profile.json
 """
 
 from __future__ import annotations
 
 import json
 import os
-import re
 import sys
 from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-RANKED = ROOT / "timeline_pipeline" / "events_ranked.jsonl"
-OUT = ROOT / "data" / "top-event-ratings.json"
-PROFILE = ROOT / "data" / "top-event-taste-profile.json"
-PRESENT = 2000.0  # pipeline BP reference
-DEFAULT_TOP = 150
+APPROVED = ROOT / "data" / "approvedEvents.json"
+EVENTS = ROOT / "data" / "events.json"
+OUT = ROOT / "data" / "approved-prompt-ratings.json"
+PROFILE = ROOT / "data" / "approved-prompt-taste-profile.json"
 
 
 def getch() -> str:
@@ -87,99 +86,55 @@ def wrap(text: str, width: int = 78) -> str:
     return "\n".join(lines)
 
 
-def ybp_to_label(ybp: float) -> str:
-    ybp = float(ybp)
-    if ybp >= 1_000_000_000:
-        return f"~{ybp / 1_000_000_000:.2f} Ga"
-    if ybp >= 1_000_000:
-        return f"~{ybp / 1_000_000:.2f} Ma"
-    if ybp >= 10_000:
-        return f"~{int(round(ybp)):,} ybp"
-    if ybp >= PRESENT:
-        bce = int(round(ybp - PRESENT + 1))
-        return f"~{bce} BCE"
-    year = int(round(PRESENT - ybp))
-    if year <= 0:
-        return "present"
-    return f"{year} CE"
+def format_date(date: dict | None) -> str:
+    if not isinstance(date, dict):
+        return "?"
+    label = date.get("label")
+    if label:
+        return str(label)
+    amount = date.get("amount")
+    unit = date.get("unit") or date.get("era") or ""
+    if amount is None:
+        return "?"
+    return f"{amount}{unit}"
 
 
-def era_bucket(ybp: float) -> str:
-    ybp = float(ybp)
-    if ybp > 12_000:
-        return "prehistory"
-    if ybp > 3000:
-        return "ancient_early"
-    if ybp > 1500:
-        return "ancient_late"
-    if ybp > 500:
-        return "postclassical"
-    if ybp > 200:
-        return "early_modern"
-    return "modern"
+def load_items() -> list[dict]:
+    approved = json.loads(APPROVED.read_text(encoding="utf-8"))
+    rows = approved.get("events") if isinstance(approved, dict) else approved
+    by_id: dict[str, dict] = {}
+    if EVENTS.exists():
+        for e in json.loads(EVENTS.read_text(encoding="utf-8")):
+            if e.get("id"):
+                by_id[e["id"]] = e
 
-
-def make_prompt(name: str, category: str | None) -> str:
-    """Draft HistoTap-style dating prompt from the ranked event name."""
-    n = (name or "").strip()
-    # Collapse wiki bold/cite noise sometimes present in deep-time names.
-    n = re.sub(r"'{2,}", "", n)
-    n = re.sub(r"\{\{.*?\}\}", "", n)
-    n = re.sub(r"\s+", " ", n).strip(" .")
-    if len(n) > 90:
-        n = n[:87].rsplit(" ", 1)[0] + "…"
-    cat = (category or "").casefold()
-    if cat == "people":
-        return f"Date the lifetime midpoint / era of {n}."
-    if cat in ("war", "battle", "revolution"):
-        return f"Date {n}."
-    if cat in ("empire", "polity", "country"):
-        return f"Date the height / founding era of {n}."
-    return f"Date {n}."
-
-
-def load_top(n: int = DEFAULT_TOP) -> list[dict]:
-    if not RANKED.exists():
-        raise FileNotFoundError(
-            f"Missing {RANKED} — run: python timeline_pipeline/rank_events.py"
+    items = []
+    for row in rows or []:
+        eid = row.get("id")
+        if not eid or str(eid).startswith("tutorial-"):
+            continue
+        prompt = (row.get("prompt") or "").strip()
+        title = (row.get("event") or "").strip()
+        if not prompt:
+            continue
+        live = by_id.get(eid) or {}
+        items.append(
+            {
+                "id": eid,
+                "title": title or eid,
+                "prompt": prompt,
+                "date": format_date(row.get("date")),
+                "timelineResolutionYears": row.get("timelineResolutionYears"),
+                "era": live.get("era"),
+                "type": live.get("type"),
+                "region": live.get("region"),
+                "difficulty": live.get("difficulty"),
+                "importance": live.get("importance"),
+                "popularity": live.get("popularity"),
+                "phrasing": live.get("phrasing"),
+            }
         )
-    rows = []
-    with RANKED.open(encoding="utf-8") as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            e = json.loads(line)
-            name = (e.get("name") or e.get("wiki_title") or "").strip()
-            if not name:
-                continue
-            key = str(
-                e.get("wikidata_id")
-                or e.get("wiki_title")
-                or e.get("id")
-                or name
-            )
-            rows.append(
-                {
-                    "id": key,
-                    "rank": e.get("rank") or len(rows) + 1,
-                    "name": name,
-                    "prompt": make_prompt(name, e.get("category")),
-                    "ybp": e.get("ybp"),
-                    "when": ybp_to_label(float(e.get("ybp") or 0)),
-                    "era": era_bucket(float(e.get("ybp") or 0)),
-                    "category": e.get("category"),
-                    "vital_level": e.get("vital_level"),
-                    "importance_prior": e.get("importance_prior"),
-                    "score": e.get("score"),
-                    "sitelinks": e.get("sitelinks"),
-                    "wiki_title": e.get("wiki_title"),
-                    "wikidata_id": e.get("wikidata_id"),
-                }
-            )
-            if len(rows) >= n:
-                break
-    return rows
+    return items
 
 
 def load_state() -> dict:
@@ -193,16 +148,20 @@ def load_state() -> dict:
 
 def facet_rows(item: dict) -> list[tuple[str, object]]:
     return [
-        ("category", item.get("category")),
         ("era", item.get("era")),
-        ("vital_level", item.get("vital_level")),
+        ("type", item.get("type")),
+        ("region", item.get("region")),
+        ("difficulty", item.get("difficulty")),
+        ("importance", item.get("importance")),
+        ("popularity", item.get("popularity")),
+        ("phrasing", item.get("phrasing")),
         (
-            "importance_band",
-            "high"
-            if (item.get("score") or 0) >= 0.95
-            else "mid"
-            if (item.get("score") or 0) >= 0.8
-            else "low",
+            "prompt_len",
+            "short"
+            if len((item.get("prompt") or "").split()) < 12
+            else "medium"
+            if len((item.get("prompt") or "").split()) < 20
+            else "long",
         ),
     ]
 
@@ -224,7 +183,7 @@ def build_profile(items: list[dict], ratings: dict) -> dict:
     like_t = tally(liked)
     dislike_t = tally(disliked)
     prefer, avoid = [], []
-    for facet in ("category", "era", "vital_level", "importance_band"):
+    for facet in ("era", "type", "region", "phrasing", "prompt_len", "difficulty"):
         lc = Counter(like_t.get(facet, {}))
         dc = Counter(dislike_t.get(facet, {}))
         for val, n in lc.items():
@@ -240,7 +199,7 @@ def build_profile(items: list[dict], ratings: dict) -> dict:
     if avoid:
         guidance.append("Avoid: " + ", ".join(avoid))
     if not guidance:
-        guidance.append("Not enough signal yet — keep rating top events.")
+        guidance.append("Not enough signal yet — keep rating approved prompts.")
 
     return {
         "updatedAt": datetime.now(timezone.utc).isoformat(),
@@ -251,11 +210,11 @@ def build_profile(items: list[dict], ratings: dict) -> dict:
         "avoid": avoid,
         "guidance": guidance,
         "likedExamples": [
-            {"id": it["id"], "prompt": it["prompt"], "name": it["name"], "when": it["when"]}
+            {"id": it["id"], "title": it["title"], "prompt": it["prompt"], "date": it["date"]}
             for it in liked[:20]
         ],
         "dislikedExamples": [
-            {"id": it["id"], "prompt": it["prompt"], "name": it["name"], "when": it["when"]}
+            {"id": it["id"], "title": it["title"], "prompt": it["prompt"], "date": it["date"]}
             for it in disliked[:20]
         ],
     }
@@ -267,7 +226,7 @@ def save(state: dict, items: list[dict]) -> None:
     disliked_n = sum(1 for r in ratings.values() if r.get("vote") == -1)
     profile = build_profile(items, ratings)
     state["exportedAt"] = datetime.now(timezone.utc).isoformat()
-    state["pool"] = "top_ranked_events"
+    state["pool"] = "approvedEvents"
     state["poolSize"] = len(items)
     state["counts"] = {
         "likes": liked_n,
@@ -290,51 +249,47 @@ def show(item: dict, state: dict, idx: int, total: int, left: int) -> None:
     mark = ""
     if prior:
         mark = {1: " [LIKED]", -1: " [DISLIKED]"}.get(prior.get("vote"), "")
-    print("Top-event prompt taste  ↑ good  ↓ bad  space skip  ← undo  e save  q quit")
+    print("Approved-prompt taste  ↑ good  ↓ bad  space skip  ← undo  e save  q quit")
     print(
         f"{idx + 1}/{total}  left {left}  liked {liked}  disliked {disliked}  "
         f"rated {liked + disliked}{mark}"
     )
     print()
     print("=" * 78)
-    print(f"IMPORTANCE RANK  #{item.get('rank')}   score={item.get('score')}")
-    print("=" * 78)
     print("EVENT")
     print("-" * 78)
-    print(wrap(item["name"]))
-    print()
-    print("DRAFT PROMPT")
-    print("-" * 78)
-    print(wrap(item["prompt"]))
+    print(wrap(item["title"]))
+    print(f"answer: {item.get('date')}   snap: {item.get('timelineResolutionYears')} yr")
     print()
     print("=" * 78)
-    print(
-        f"when: {item.get('when')}   era: {item.get('era')}   "
-        f"category: {item.get('category')}"
+    print("PROMPT")
+    print("-" * 78)
+    print(wrap(item["prompt"]))
+    print("=" * 78)
+    meta = " · ".join(
+        x
+        for x in (
+            item.get("era"),
+            item.get("type"),
+            item.get("region"),
+            f"imp {item['importance']}/5" if item.get("importance") is not None else None,
+            f"pop {item['popularity']}/5" if item.get("popularity") is not None else None,
+        )
+        if x
     )
-    print(
-        f"vital: L{item.get('vital_level')}   "
-        f"sitelinks: {item.get('sitelinks')}   "
-        f"id: {item['id']}"
-    )
+    if meta:
+        print(meta)
+    print(f"id: {item['id']}")
     print()
 
 
 def main() -> int:
-    top_n = DEFAULT_TOP
-    if len(sys.argv) > 1:
-        try:
-            top_n = int(sys.argv[1])
-        except ValueError:
-            print("usage: python scripts/rate_top_events.py [N]", file=sys.stderr)
-            return 1
-    try:
-        items = load_top(top_n)
-    except FileNotFoundError as err:
-        print(err, file=sys.stderr)
+    if not APPROVED.exists():
+        print(f"Missing {APPROVED}", file=sys.stderr)
         return 1
+    items = load_items()
     if not items:
-        print("No ranked events found.", file=sys.stderr)
+        print("No approved prompts found.", file=sys.stderr)
         return 1
 
     state = load_state()
@@ -350,7 +305,7 @@ def main() -> int:
         if i >= len(queue):
             save(state, items)
             clear()
-            print("Done — reached end of top-event queue.")
+            print("Done — reached end of approved prompt queue.")
             print(f"Saved → {OUT}")
             print(f"Profile → {PROFILE}")
             c = state.get("counts") or {}
@@ -390,15 +345,12 @@ def main() -> int:
         if k in ("up", "y", "Y", "\r"):
             state["ratings"][item["id"]] = {
                 "vote": 1,
-                "rank": item.get("rank"),
-                "name": item["name"],
+                "title": item["title"],
                 "prompt": item["prompt"],
-                "when": item.get("when"),
+                "date": item.get("date"),
                 "era": item.get("era"),
-                "category": item.get("category"),
-                "vital_level": item.get("vital_level"),
-                "score": item.get("score"),
-                "sitelinks": item.get("sitelinks"),
+                "type": item.get("type"),
+                "region": item.get("region"),
                 "ratedAt": datetime.now(timezone.utc).isoformat(),
             }
             state["history"].append(item["id"])
@@ -408,15 +360,12 @@ def main() -> int:
         if k in ("down", "n", "N"):
             state["ratings"][item["id"]] = {
                 "vote": -1,
-                "rank": item.get("rank"),
-                "name": item["name"],
+                "title": item["title"],
                 "prompt": item["prompt"],
-                "when": item.get("when"),
+                "date": item.get("date"),
                 "era": item.get("era"),
-                "category": item.get("category"),
-                "vital_level": item.get("vital_level"),
-                "score": item.get("score"),
-                "sitelinks": item.get("sitelinks"),
+                "type": item.get("type"),
+                "region": item.get("region"),
                 "ratedAt": datetime.now(timezone.utc).isoformat(),
             }
             state["history"].append(item["id"])
