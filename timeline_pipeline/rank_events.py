@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Rank ALL timeline pipeline events by importance (not era).
 
-Signals (Vital alone is not enough — many deep-time rows lack it):
-  1. Vital Articles tier when known (L3 > L4)
-  2. Wikidata sitelink count (fame / encyclopedic importance)
-  3. Deep-time milestone heuristics + source prior for untitled rows
+Signals (event-first for HistoTap — not celebrity fame):
+  1. Eventness (wars/revolutions/empires ≫ people ≫ entertainers)
+  2. Vital Articles tier when known (helps within event-like rows)
+  3. Sitelinks only as a light, event-gated tie-breaker
+  4. Deep-time milestone heuristics + source prior for untitled rows
 
   python rank_events.py
   python rank_events.py --top 500
@@ -64,6 +65,8 @@ def write_outputs(rows: list[dict], jsonl: Path, csv_path: Path) -> None:
         "name",
         "ybp",
         "category",
+        "eventness",
+        "eventness_reason",
         "vital_level",
         "importance_prior",
         "sitelinks",
@@ -156,10 +159,11 @@ def main() -> int:
         sl = r.get("sitelinks")
         print(
             f"  #{r['rank']:>{width}}  {r['score']:.3f}  "
+            f"ev={r.get('eventness', 0):.2f}  "
             f"L{vl if vl is not None else '-'}  "
             f"sl={str(sl) if sl is not None else '-':>4}  "
             f"{str(r.get('category') or ''):<16}  "
-            f"{(r.get('name') or '')[:70]}"
+            f"{(r.get('name') or '')[:62]}"
         )
     return 0
 

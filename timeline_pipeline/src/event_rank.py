@@ -1,12 +1,15 @@
 """Importance ranking for the full timeline pipeline events.jsonl.
 
-Vital Articles tier is used when present, but many deep-time rows lack it.
-Fallback signals:
-  - Wikidata sitelink counts (fame / encyclopedic importance)
-  - Deep-time milestone heuristics for untitled geologic/life rows
-  - Source-type prior (narrative Wikipedia timelines > Macrostrat begin/end)
+HistoTap wants **datable world-historical events**, not celebrity bios.
+Vital tier + sitelinks alone over-rank people (Jesus, Jackson, Mozart…).
 
-No preference for 3000 BCE–present; rank the whole file by importance.
+Signals:
+  - Eventness (category / instance-of): wars, revolutions, empires ≫ people ≫ entertainers
+  - Vital Articles tier when present (still useful within event-like rows)
+  - Sitelinks only as a light tie-breaker, and mostly for non-people
+  - Deep-time milestone heuristics for untitled geologic/life rows
+
+No preference for 3000 BCE–present; rank the whole file by event importance.
 """
 
 from __future__ import annotations
@@ -210,6 +213,129 @@ def _sitelink_component(count: int | None, max_links: int) -> float:
     return math.log1p(count) / math.log1p(max_links)
 
 
+# How "event-like" a category is for HistoTap dating prompts (0–1).
+EVENTNESS_BY_CATEGORY: dict[str, float] = {
+    "war": 1.00,
+    "battle": 1.00,
+    "revolution": 1.00,
+    "history": 0.98,
+    "empire": 0.95,
+    "polity": 0.92,
+    "treaty": 0.92,
+    "legal": 0.88,
+    "disease": 0.90,  # pandemics / plagues as events
+    "occurrence": 0.90,
+    "event": 0.95,
+    "culture": 0.70,  # archaeological cultures / eras
+    "human_prehistory": 0.85,
+    "human_evolution": 0.80,
+    "life": 0.75,  # deep-time milestones can be great
+    "geologic": 0.55,  # many bookends are weak; milestones still help via deep_comp
+    "society": 0.55,  # concepts (nationalism) — weaker than dated events
+    "organization": 0.45,
+    "country": 0.50,
+    "city": 0.40,
+    "place": 0.35,
+    "region": 0.40,
+    "religion": 0.50,
+    "philosophy": 0.35,
+    "science": 0.45,
+    "technology": 0.55,
+    "field": 0.30,
+    "art_movement": 0.45,
+    "art_genre": 0.35,
+    "people": 0.22,  # bios are not HistoTap's target
+    "work": 0.15,
+    "film": 0.08,
+    "album": 0.05,
+    "game": 0.05,
+    "software": 0.10,
+    "activity": 0.25,
+    "entity": 0.30,
+}
+
+# Wikidata instance-of QIDs that are entertainment / arts celebs (extra demotion).
+ENTERTAINER_QIDS = {
+    "Q33999",  # actor
+    "Q10800557",  # film actor
+    "Q177220",  # singer
+    "Q753110",  # songwriter
+    "Q639669",  # musician
+    "Q36834",  # composer
+    "Q483501",  # artist
+    "Q1028181",  # painter
+    "Q33231",  # photographer
+    "Q947873",  # television presenter
+    "Q2405480",  # voice actor
+    "Q11481802",  # film director? keep mild — actually Q2526255 film director
+    "Q2526255",  # film director
+    "Q28389",  # screenwriter
+    "Q158852",  # conductor
+    "Q486748",  # pianist
+    "Q1775415",  # rapper
+    "Q488205",  # singer-songwriter? 
+}
+
+# Political/military leaders still "people" but less demoted than celebs.
+# Do NOT include Q5 (human) — that would mark every person as a leader.
+LEADER_HINT_QIDS = {
+    "Q82955",  # politician
+    "Q116",  # monarch
+    "Q2304859",  # sovereign
+    "Q372436",  # statesperson
+    "Q189290",  # military officer
+    "Q47064",  # military personnel
+    "Q1402561",  # military leader
+    "Q30461",  # president
+    "Q484876",  # chief executive officer? skip
+    "Q1097498",  # ruler
+}
+
+
+# Encyclopedic topic pages that aren't crisp datable events.
+WEAK_TOPIC_TITLES = {
+    "hygiene",
+    "human history",
+    "ancient history",
+    "information age",
+    "early modern period",
+    "agriculture",  # concept; Neolithic Revolution is the event
+    "nationalism",
+    "globalization",
+    "hunting",
+}
+
+
+def eventness(event: dict) -> tuple[float, str]:
+    """Return (0–1 eventness, reason tag)."""
+    cat = str(event.get("category") or "")
+    base = EVENTNESS_BY_CATEGORY.get(cat, 0.40)
+    qids = set(event.get("instance_of") or [])
+    reason = f"cat:{cat or 'unknown'}"
+    title = (event.get("wiki_title") or event.get("name") or "").strip().casefold()
+
+    if cat == "people" or "Q5" in qids:
+        base = min(base, EVENTNESS_BY_CATEGORY["people"])
+        reason = "people"
+        if qids & ENTERTAINER_QIDS:
+            base = min(base, 0.08)
+            reason = "entertainer"
+        elif qids & LEADER_HINT_QIDS and not (qids & ENTERTAINER_QIDS):
+            # Slightly less harsh for rulers/generals/politicians — still below events.
+            base = max(base, 0.28)
+            reason = "leader_person"
+
+    # Conceptual society topics without a clear dated event → keep mid-low.
+    if cat == "society" and not event.get("wiki_title"):
+        base = min(base, 0.45)
+
+    if title in WEAK_TOPIC_TITLES or title.startswith("history of "):
+        base = min(base, 0.40)
+        reason = "weak_topic"
+
+    return base, reason
+
+
 def importance_score(
     event: dict,
     *,
@@ -218,7 +344,7 @@ def importance_score(
     max_sitelinks: int = 1,
     weights: dict[str, float] | None = None,
 ) -> dict[str, Any]:
-    """Pure importance score in ~0–1 (can slightly exceed 1 before clamp)."""
+    """Event-first importance for HistoTap (not raw Wikipedia fame)."""
     w = weights or {}
     vital_hit = match_vital(event, vital_index)
     vital_level = vital_hit["vital_level"] if vital_hit else None
@@ -239,25 +365,35 @@ def importance_score(
 
     ms = milestone_score(str(event.get("name") or ""))
     src = source_prior(event)
-
-    # Untitled / non-Vital deep-time: blend milestone + source.
     deep_comp = max(ms, src * 0.5)
     if ms > 0:
         deep_comp = 0.55 * ms + 0.45 * max(src, 0.3)
 
-    # Learned category multipliers (optional, from thumbs).
+    ev_ness, ev_reason = eventness(event)
     cat = str(event.get("category") or "")
     cat_mult = float(w.get(f"category:{cat}", 1.0))
 
+    # Core: eventness dominates. Vital helps events; fame is a weak tie-breaker
+    # and is gated by eventness so celebs can't ride sitelinks to the top.
     if vital_comp > 0:
-        # Vital rows: tier dominates, fame breaks ties within a tier.
-        score = 0.72 * vital_comp + 0.28 * fame_comp
+        score = (
+            0.42 * ev_ness
+            + 0.38 * vital_comp * (0.35 + 0.65 * ev_ness)
+            + 0.12 * fame_comp * ev_ness
+            + 0.08 * deep_comp
+        )
     else:
-        # No Vital: fame if we somehow have it, else deep-time heuristics.
-        if fame_comp > 0:
-            score = 0.65 * fame_comp + 0.35 * deep_comp
-        else:
-            score = deep_comp
+        score = (
+            0.50 * ev_ness
+            + 0.35 * deep_comp
+            + 0.15 * fame_comp * ev_ness
+        )
+
+    # Hard ceiling bands so people/celebs can't outrank major events even if L3.
+    if ev_reason == "entertainer":
+        score = min(score, 0.35)
+    elif ev_reason in ("people", "leader_person"):
+        score = min(score, 0.62)
 
     score *= cat_mult
     score = max(0.0, min(1.25, score))
@@ -270,6 +406,8 @@ def importance_score(
         "vital_component": round(vital_comp, 4),
         "fame_component": round(fame_comp, 4),
         "deep_component": round(deep_comp, 4),
+        "eventness": round(ev_ness, 4),
+        "eventness_reason": ev_reason,
         "milestone_score": round(ms, 4),
         "sitelinks": int(sl_count) if sl_count is not None else None,
     }
