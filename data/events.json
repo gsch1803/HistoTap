@@ -10109,7 +10109,7 @@
   },
   {
     "id": "prod-bronze-age-metallurgy-spreads",
-    "event": "Date the spread of bronze metallurgy, which raised the power of early states.",
+    "event": "Date the spread of bronze metallurgy, which started the Bronze Age.",
     "hint": "",
     "answer": {
       "amount": 3000,
@@ -10130,7 +10130,7 @@
     "status": "verified",
     "image": {
       "src": "media/events/evt-bronze-metallurgy.jpg",
-      "alt": "Date the spread of bronze metallurgy, which raised the power of early states.",
+      "alt": "Date the spread of bronze metallurgy, which started the Bronze Age.",
       "credit": "Wikipedia — Bronze Age"
     },
     "importance": 5,
