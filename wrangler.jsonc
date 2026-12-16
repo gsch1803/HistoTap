@@ -17,5 +17,17 @@
       "database_id": "868d156e-fdd5-446d-be19-04e7f50cf996",
       "migrations_dir": "migrations"
     }
-  ]
+  ],
+  // Required for Workers Builds PR previews (`npx wrangler preview`).
+  // Previews do not inherit production bindings; DB is shared so the
+  // results histogram still has real distribution data on preview URLs.
+  "previews": {
+    "d1_databases": [
+      {
+        "binding": "DB",
+        "database_name": "histotap-results",
+        "database_id": "868d156e-fdd5-446d-be19-04e7f50cf996"
+      }
+    ]
+  }
 }
