@@ -12,6 +12,8 @@ Served as a static asset by the existing Cloudflare Worker. Updates when this fi
 Local: `python3 -m http.server 8080` then open `http://localhost:8080/event-rate.html`  
 (API writes need the Worker + D1 + `ADMIN_SECRET`; local static-only mode still stores Bad ratings in localStorage.)
 
+The page loads its module and batch JSON via **root-absolute / `import.meta.url` paths**, so Cloudflare’s `/event-rate.html` → `/event-rate` redirect cannot break asset resolution. Viewing the batch does **not** require a secret; the secret is prompted only when you tap **Good**.
+
 ## How to use
 
 1. Unlock with **ADMIN_SECRET** (same secret as [`stats.html`](../stats.html)) when you tap **Good**, or via **Unlock secret**.
@@ -101,7 +103,7 @@ Generator details: [`docs/event-generator.md`](./event-generator.md).
 | D1 `vetted_events` | Good → durable pipeline rows (admin-gated) |
 | Copy results | Markdown + JSON for chat paste |
 
-Migration: [`migrations/0004_vetted_events.sql`](../migrations/0004_vetted_events.sql). Apply with Workers Builds / `wrangler d1 migrations apply histotap-results --remote`.
+Migration: [`migrations/0004_vetted_events.sql`](../migrations/0004_vetted_events.sql). Prefer applying with `wrangler d1 migrations apply histotap-results --remote`. The Worker also runs an idempotent `CREATE TABLE IF NOT EXISTS` / index bootstrap (once per isolate) before vetted list/export/save/delete, so a missing remote migration self-heals on the first authenticated `/api/vetted` call.
 
 ## Out of scope
 

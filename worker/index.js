@@ -12,6 +12,55 @@ const MAX_VETTED_BODY_BYTES = 32_768;
 /** Pipeline status after a Good rating in the event+prompt rater. */
 const VETTED_STATUS_AWAITING_ANECDOTE = "awaiting approved anecdote";
 
+/**
+ * Per-isolate cache keyed by the D1 binding: CREATE TABLE / INDEX for
+ * vetted_events runs once per DB. Retries on the next request if bootstrap failed.
+ * @type {WeakMap<object, Promise<void>>}
+ */
+const vettedSchemaByDb = new WeakMap();
+
+/**
+ * Idempotent schema matching migrations/0004_vetted_events.sql.
+ * Call before any vetted_events query so missing remote migrations self-heal.
+ * @param {{ DB: D1Database }} env
+ */
+async function ensureVettedSchema(env) {
+  let ready = vettedSchemaByDb.get(env.DB);
+  if (!ready) {
+    ready = (async () => {
+      await env.DB.batch([
+        env.DB.prepare(`CREATE TABLE IF NOT EXISTS vetted_events (
+  event_id TEXT PRIMARY KEY,
+  batch_id TEXT,
+  title TEXT NOT NULL,
+  prompt TEXT NOT NULL,
+  era TEXT,
+  year_label TEXT,
+  year_range_label TEXT,
+  theme TEXT,
+  why TEXT,
+  note TEXT,
+  status TEXT NOT NULL DEFAULT 'awaiting approved anecdote',
+  vetted_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  payload_json TEXT
+)`),
+        env.DB.prepare(
+          `CREATE INDEX IF NOT EXISTS idx_vetted_events_status ON vetted_events (status)`
+        ),
+        env.DB.prepare(
+          `CREATE INDEX IF NOT EXISTS idx_vetted_events_updated ON vetted_events (updated_at)`
+        ),
+      ]);
+    })().catch((err) => {
+      vettedSchemaByDb.delete(env.DB);
+      throw err;
+    });
+    vettedSchemaByDb.set(env.DB, ready);
+  }
+  await ready;
+}
+
 export default {
   /**
    * @param {Request} request
@@ -442,6 +491,7 @@ async function adminExportCsv(url, env) {
 async function listVetted(url, env) {
   const denied = requireAdmin(url, env);
   if (denied) return denied;
+  await ensureVettedSchema(env);
   const rows = await queryVetted(url, env);
   return json({
     count: rows.length,
@@ -457,6 +507,7 @@ async function listVetted(url, env) {
 async function exportVettedJson(url, env) {
   const denied = requireAdmin(url, env);
   if (denied) return denied;
+  await ensureVettedSchema(env);
   const status =
     url.searchParams.get("status") || VETTED_STATUS_AWAITING_ANECDOTE;
   const rows = await queryVetted(url, env, status);
@@ -511,6 +562,8 @@ async function upsertVetted(request, url, env) {
   if (!eventId || !title || !prompt) {
     return json({ error: "invalid_fields", message: "eventId, title, prompt required" }, 400);
   }
+
+  await ensureVettedSchema(env);
 
   const status = String(body.status || VETTED_STATUS_AWAITING_ANECDOTE).slice(0, 80);
   const now = new Date().toISOString();
@@ -596,6 +649,7 @@ async function deleteVetted(url, env) {
   if (!eventId) {
     return json({ error: "eventId_required" }, 400);
   }
+  await ensureVettedSchema(env);
   const result = await env.DB.prepare(`DELETE FROM vetted_events WHERE event_id = ?`)
     .bind(eventId)
     .run();
