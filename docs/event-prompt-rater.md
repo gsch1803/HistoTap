@@ -68,7 +68,15 @@ Writes distilled **rules** (not raw note dumps) into:
 
 Bad event notes → avoid / hard-no style rules. Bad prompt notes → prompt guidance. Good items → positive exemplars + locked prompt molds.
 
+Round-1 phone ratings are seeded in [`data/rater-feedback.json`](../data/rater-feedback.json) (coal deposits wording, no spore-fossil proxies, drop filler significance tails, Faraday “first”, Good exemplars). Push them to D1 with:
+
+```bash
+HISTOTAP_ADMIN_SECRET="$ADMIN_SECRET" npm run seed:feedback
+```
+
 Live **Generate new examples** also applies the same distillation from D1 feedback at request time (even before you run `distill:feedback` locally).
+
+Current phone seed batch: [`data/event-prompt-rate-batch.json`](../data/event-prompt-rate-batch.json) (`event-prompt-rate-v2`) — 10 fresh candidates after round-1, excluding the four Good/vetted ids.
 
 ## Generate new examples (Worker)
 

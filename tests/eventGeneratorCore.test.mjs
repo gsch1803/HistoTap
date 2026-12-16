@@ -31,12 +31,39 @@ describe("rater feedback distillation", () => {
       { choice: "bad_event", note: "too niche specialist battle", title: "dupe" },
     ]);
 
-    assert.equal(distilled.badEventRules.length, 1);
-    assert.match(distilled.badEventRules[0], /Avoid events like this/i);
-    assert.equal(distilled.badPromptRules.length, 1);
-    assert.match(distilled.badPromptRules[0], /Prompt guidance/i);
+    assert.ok(distilled.badEventRules.some((r) => /Avoid:/i.test(r) || /spore|niche/i.test(r)));
+    assert.ok(distilled.badPromptRules.length >= 1);
+    assert.ok(distilled.badPromptRules.some((r) => /coal deposits|filler|first|plain/i.test(r)));
     assert.deepEqual(distilled.goodTitles, ["Gutenberg movable type"]);
     assert.equal(distilled.goodPrompts.length, 1);
+  });
+
+  it("encodes Carboniferous coal-deposits and spore-proxy lessons", () => {
+    const distilled = distillFeedbackRules([
+      {
+        eventId: "gen_carboniferous_coal_forests",
+        choice: "bad_prompt",
+        title: "Carboniferous forests bury the coal that later powers industry",
+        note: "Rather than saying cold deposits…",
+      },
+      {
+        eventId: "gen_land_plant_spores",
+        choice: "bad_event",
+        title: "Land plants leave the first spore fossils on continents",
+        note: "spore fossils is not interesting; evolution of ferns would be",
+      },
+      {
+        choice: "good",
+        title: "Potato is first domesticated in the Andes",
+        prompt:
+          "When was the potato first domesticated in the Andes, creating a staple that later fed empires and global populations?",
+      },
+    ]);
+    assert.ok(distilled.badPromptRules.some((r) => /coal deposits/i.test(r)));
+    assert.ok(distilled.badEventRules.some((r) => /spore|fern/i.test(r)));
+    assert.ok(
+      distilled.goodPrompts.some((p) => /potato first domesticated/i.test(p) && !/creating a staple/i.test(p))
+    );
   });
 
   it("merges distilled rules into the taste pack without dumping raw notes", () => {

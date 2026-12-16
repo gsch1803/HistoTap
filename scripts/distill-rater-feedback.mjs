@@ -89,6 +89,12 @@ function renderProfileMarkdown(basePack, distilled, feedbackMeta) {
   } else {
     lines.push(`- _(none yet)_`);
   }
+  lines.push(``, `### Weak framing / rewrite cues`, ``);
+  if (distilled.weakFraming?.length) {
+    for (const r of distilled.weakFraming) lines.push(`- ${r}`);
+  } else {
+    lines.push(`- _(none yet)_`);
+  }
   lines.push(``, `### Positive exemplars (from Good)`, ``);
   if (distilled.goodTitles.length) {
     for (const t of distilled.goodTitles) lines.push(`- ${t}`);

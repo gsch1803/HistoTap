@@ -1,6 +1,121 @@
 {
-  "exportedAt": null,
+  "exportedAt": "2026-12-16T20:33:25.514Z",
   "choice": null,
-  "count": 0,
-  "ratings": []
+  "count": 10,
+  "batchId": "event-prompt-rate-v1",
+  "ratings": [
+    {
+      "eventId": "gen_carboniferous_coal_forests",
+      "batchId": "event-prompt-rate-v1",
+      "title": "Carboniferous forests bury the coal that later powers industry",
+      "prompt": "When did Carboniferous swamp forests bury the coal seams that later fueled the Industrial Revolution?",
+      "choice": "bad_prompt",
+      "note": "This is very close to being a good quality prompt. It is a good event. The prompt is‘s Rather than saying, cold deposits or something of that sort so if that wording is updated, then this will become a good quality prompt.",
+      "era": "Deep time",
+      "theme": "natural_history_disasters_extinctions",
+      "why": "Sets the fossil-fuel stockpile that remade energy, cities, and climate after steam.",
+      "ratedAt": "2026-12-16T20:12:44.107Z",
+      "vetted": false
+    },
+    {
+      "eventId": "gen_land_plant_spores",
+      "batchId": "event-prompt-rate-v1",
+      "title": "Land plants leave the first spore fossils on continents",
+      "prompt": "When did land plants leave the first spore fossils, beginning the greening of continents?",
+      "choice": "bad_event",
+      "note": "This event is odd. The introduction of plants to land is a very significant event, but the introduction of spore fossils is not actually interesting. Maybe if it was the evolution of ferns that could be an interesting event, but this itself is not.",
+      "era": "Deep time",
+      "theme": "natural_history_disasters_extinctions",
+      "ratedAt": "2026-12-16T20:14:05.404Z",
+      "vetted": false
+    },
+    {
+      "eventId": "gen_dog_domestication",
+      "batchId": "event-prompt-rate-v1",
+      "title": "Dogs are first domesticated from wolves",
+      "prompt": "When were dogs first domesticated from wolves, creating the earliest lasting human–animal partnership?",
+      "choice": "bad_prompt",
+      "note": "Overall, this is a pretty good prompt and definitely a good event. However, the wording is a little bit funky when it comes to the words \"creating the earliest lasting human-animal partnership.\" \"Earliest lasting\" just sounds odd, so I would like the wording here to be refined",
+      "era": "Prehistory",
+      "ratedAt": "2026-12-16T20:22:36.818Z",
+      "vetted": false
+    },
+    {
+      "eventId": "gen_potato_andes",
+      "batchId": "event-prompt-rate-v1",
+      "title": "Potato is first domesticated in the Andes",
+      "prompt": "When was the potato first domesticated in the Andes, creating a staple that later fed empires and global populations?",
+      "choice": "good",
+      "note": null,
+      "era": "Prehistory",
+      "ratedAt": "2026-12-16T20:30:00.103Z",
+      "vetted": true
+    },
+    {
+      "eventId": "gen_cleisthenes_democracy",
+      "batchId": "event-prompt-rate-v1",
+      "title": "Cleisthenes reorganizes Athens into a democratic citizen state",
+      "prompt": "When did Cleisthenes reorganize Athens into a democratic citizen state, founding classical democracy?",
+      "choice": "good",
+      "note": null,
+      "era": "Ancient",
+      "ratedAt": "2026-12-16T20:30:47.520Z",
+      "vetted": true
+    },
+    {
+      "eventId": "gen_augustus_principate",
+      "batchId": "event-prompt-rate-v1",
+      "title": "Augustus founds the Roman principate after civil war",
+      "prompt": "When did Augustus found the Roman principate, turning the Republic into a lasting imperial monarchy?",
+      "choice": "bad_prompt",
+      "note": null,
+      "era": "Ancient",
+      "ratedAt": "2026-12-16T20:30:59.926Z",
+      "vetted": false
+    },
+    {
+      "eventId": "gen_magellan_circumnavigation",
+      "batchId": "event-prompt-rate-v1",
+      "title": "Magellan expedition completes the first circumnavigation",
+      "prompt": "When did Magellan’s expedition complete the first circumnavigation, proving Earth could be sailed around?",
+      "choice": "bad_prompt",
+      "note": "This prompt isn't very good because the section that says \"proving Earth could be sailed around\" is not necessary to the prompt and is kind of wasted wording. This one kind of needs to be reworked.",
+      "era": "More recent",
+      "ratedAt": "2026-12-16T20:31:44.128Z",
+      "vetted": false
+    },
+    {
+      "eventId": "gen_faraday_induction",
+      "batchId": "event-prompt-rate-v1",
+      "title": "Faraday demonstrates electromagnetic induction",
+      "prompt": "When did Faraday demonstrate electromagnetic induction, the principle behind electric generators and transformers?",
+      "choice": "bad_prompt",
+      "note": "This one is close. It's a good event and a pretty good prompt. However, before moving this into production, it would need to better emphasize the importance of this event. It would say, \"When did Faraday first demonstrate electromagnetic induction?\" That sort of thing, to emphasi",
+      "era": "More recent",
+      "ratedAt": "2026-12-16T20:32:43.657Z",
+      "vetted": false
+    },
+    {
+      "eventId": "gen_container_shipping",
+      "batchId": "event-prompt-rate-v1",
+      "title": "Container shipping standardizes global trade logistics",
+      "prompt": "When did container shipping standardize cargo handling, collapsing the cost of moving goods worldwide?",
+      "choice": "good",
+      "note": null,
+      "era": "More recent",
+      "ratedAt": "2026-12-16T20:33:08.724Z",
+      "vetted": true
+    },
+    {
+      "eventId": "gen_gps_civilian",
+      "batchId": "event-prompt-rate-v1",
+      "title": "GPS becomes available for civilian navigation",
+      "prompt": "When did precise GPS become available for civilian use, making satellite navigation an everyday baseline?",
+      "choice": "good",
+      "note": null,
+      "era": "More recent",
+      "ratedAt": "2026-12-16T20:33:25.514Z",
+      "vetted": true
+    }
+  ]
 }

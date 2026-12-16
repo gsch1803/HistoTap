@@ -12,6 +12,7 @@
     "prepare:event-prompt-rate": "node scripts/prepare-event-prompt-rate-batch.mjs",
     "fetch:vetted": "node scripts/fetch-vetted-awaiting-anecdote.mjs",
     "fetch:feedback": "node scripts/fetch-rater-feedback.mjs",
+    "seed:feedback": "node scripts/seed-rater-feedback.mjs",
     "distill:feedback": "node scripts/distill-rater-feedback.mjs"
   },
   "devDependencies": {

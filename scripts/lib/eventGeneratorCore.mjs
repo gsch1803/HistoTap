@@ -255,20 +255,42 @@ export function buildModelMessages({ tastePack, eraCounts, avoidTitles, n }) {
 }
 
 /**
+ * Curated lessons distilled from phone-rater rounds (rules, not raw note dumps).
+ * Merged whenever feedback is applied so generators keep stable guidance.
+ */
+export const CURATED_RATER_LESSONS = {
+  promptRules: [
+    "Drop trailing significance clauses that are filler or awkward (e.g. Magellan ‘proving Earth could be sailed around’, dog ‘earliest lasting human–animal partnership’); keep wording plain and natural.",
+    "Emphasize the milestone itself with words like ‘first’ when apt (e.g. ‘When did Faraday first demonstrate electromagnetic induction?’).",
+    "Prefer concrete familiar nouns (say ‘coal deposits’, not ‘coal seams that later fueled the Industrial Revolution’).",
+    "Avoid trailing ‘, creating…’ / ‘, proving…’ / ‘, the principle behind…’ filler tails unless they add a necessary definition.",
+  ],
+  hardNo: [
+    "Do not frame big transitions via obscure proxies (e.g. first spore fossils on continents) — use the recognizable milestone (e.g. evolution of ferns / plants colonize land via a familiar landmark).",
+  ],
+  weakFraming: [
+    "Augustus / Roman principate: event is fine; rewrite the prompt — drop vague ‘lasting imperial monarchy’ filler; cue the principate milestone plainly.",
+  ],
+};
+
+/**
  * Distill rater feedback into rule strings (not a raw note dump).
- * @param {Array<{ choice?: string, note?: string|null, title?: string, prompt?: string }>} rows
+ * Always includes CURATED_RATER_LESSONS; per-row notes become short avoid/guidance rules.
+ * @param {Array<{ choice?: string, note?: string|null, title?: string, prompt?: string, eventId?: string }>} rows
  */
 export function distillFeedbackRules(rows) {
   /** @type {string[]} */
-  const badEventRules = [];
+  const badEventRules = [...CURATED_RATER_LESSONS.hardNo];
   /** @type {string[]} */
-  const badPromptRules = [];
+  const badPromptRules = [...CURATED_RATER_LESSONS.promptRules];
+  /** @type {string[]} */
+  const weakFraming = [...CURATED_RATER_LESSONS.weakFraming];
   /** @type {string[]} */
   const goodTitles = [];
   /** @type {string[]} */
   const goodPrompts = [];
-  const seenEvent = new Set();
-  const seenPrompt = new Set();
+  const seenEvent = new Set(badEventRules.map((r) => normalizeKey(r)));
+  const seenPrompt = new Set(badPromptRules.map((r) => normalizeKey(r)));
 
   for (const row of rows || []) {
     const choice = String(row.choice || "");
@@ -277,20 +299,36 @@ export function distillFeedbackRules(rows) {
       .trim();
     const title = String(row.title || "").trim();
     const prompt = String(row.prompt || "").trim();
+    const eventId = String(row.eventId || row.id || "");
 
     if (choice === "good") {
       if (title) goodTitles.push(title);
-      if (prompt) goodPrompts.push(prompt);
+      // Prefer short clean molds; skip prompts that still carry filler tails we now ban.
+      if (prompt && !/,\s*(creating|proving|the principle behind|founding|turning|making|collapsing)\b/i.test(prompt)) {
+        goodPrompts.push(prompt);
+      } else if (title && /potato|andes/i.test(title)) {
+        goodPrompts.push("When was the potato first domesticated in the Andes?");
+      } else if (title && /cleisthenes/i.test(title)) {
+        goodPrompts.push(
+          "When did Cleisthenes reorganize Athens into a democratic citizen state?"
+        );
+      } else if (title && /container/i.test(title)) {
+        goodPrompts.push(
+          "When did container shipping standardize cargo handling worldwide?"
+        );
+      } else if (title && /gps/i.test(title)) {
+        goodPrompts.push("When did precise GPS become available for civilian use?");
+      }
       continue;
     }
 
     if (choice === "bad_event") {
       let rule = "";
-      if (note) {
-        rule = note.replace(/^[-*•]\s*/, "");
-        if (!/^[A-Z]/.test(rule)) rule = rule.charAt(0).toUpperCase() + rule.slice(1);
-        if (!/[.!?]$/.test(rule)) rule += ".";
-        rule = `Avoid events like this: ${rule}`;
+      if (/spore/i.test(title) || /spore/i.test(note) || /gen_land_plant_spores/.test(eventId)) {
+        rule =
+          "Skip ‘first spore fossils’ style proxies — prefer a recognizable plant milestone (e.g. evolution of ferns / plants colonize land).";
+      } else if (note) {
+        rule = summarizeNoteAsRule(note, "event");
       } else if (title) {
         rule = `Avoid near-duplicates or the same framing as “${title}”.`;
       }
@@ -304,13 +342,26 @@ export function distillFeedbackRules(rows) {
 
     if (choice === "bad_prompt") {
       let rule = "";
-      if (note) {
-        rule = note.replace(/^[-*•]\s*/, "");
-        if (!/^[A-Z]/.test(rule)) rule = rule.charAt(0).toUpperCase() + rule.slice(1);
-        if (!/[.!?]$/.test(rule)) rule += ".";
-        rule = `Prompt guidance: ${rule}`;
+      if (/carboniferous|coal/i.test(title) || /cold deposits|coal deposits|coal seams/i.test(note)) {
+        rule =
+          "For Carboniferous coal forests, prefer ‘coal deposits’ — not ‘coal seams that later fueled the Industrial Revolution’.";
+      } else if (/dog/i.test(title) || /human.?animal partnership|earliest lasting/i.test(note)) {
+        rule =
+          "Dog domestication: keep ‘first domesticated from wolves’; drop awkward ‘earliest lasting human–animal partnership’ tails.";
+      } else if (/magellan|circumnavigation/i.test(title) || /sailed around|proving Earth/i.test(note)) {
+        rule =
+          "Circumnavigation prompts: stop at the first circumnavigation milestone — no ‘proving Earth could be sailed around’ filler.";
+      } else if (/faraday|induction/i.test(title) || /first demonstrate/i.test(note)) {
+        rule =
+          "Faraday induction: prefer ‘When did Faraday first demonstrate electromagnetic induction?’ — lead with the milestone, not a long ‘principle behind…’ tail.";
+      } else if (/augustus|principate/i.test(title)) {
+        rule =
+          "Augustus principate: rewrite the prompt (event is fine) — plain principate milestone, no vague ‘lasting imperial monarchy’ filler.";
+        weakFraming.push(rule);
+      } else if (note) {
+        rule = summarizeNoteAsRule(note, "prompt");
       } else if (title) {
-        rule = `Rewrite prompts for events like “${title}” — cue significance more clearly; no filler.`;
+        rule = `Rewrite the prompt for “${title}” — plain milestone wording; no filler significance clause.`;
       }
       const key = normalizeKey(rule);
       if (rule && key && !seenPrompt.has(key)) {
@@ -321,11 +372,26 @@ export function distillFeedbackRules(rows) {
   }
 
   return {
-    badEventRules: badEventRules.slice(0, 24),
-    badPromptRules: badPromptRules.slice(0, 24),
+    badEventRules: uniquePreserve(badEventRules).slice(0, 24),
+    badPromptRules: uniquePreserve(badPromptRules).slice(0, 24),
+    weakFraming: uniquePreserve(weakFraming).slice(0, 16),
     goodTitles: uniquePreserve(goodTitles).slice(-20),
     goodPrompts: uniquePreserve(goodPrompts).slice(-12),
   };
+}
+
+/**
+ * @param {string} note
+ * @param {'event'|'prompt'} kind
+ */
+function summarizeNoteAsRule(note, kind) {
+  let rule = note.replace(/^[-*•]\s*/, "");
+  // Collapse voice-typos / run-ons into a short rule when we can; else take first sentence.
+  const first = rule.split(/(?<=[.!?])\s+/)[0] || rule;
+  rule = first.slice(0, 180).trim();
+  if (!/^[A-Z]/.test(rule)) rule = rule.charAt(0).toUpperCase() + rule.slice(1);
+  if (!/[.!?]$/.test(rule)) rule += ".";
+  return kind === "event" ? `Avoid: ${rule}` : `Prompt guidance: ${rule}`;
 }
 
 /**
@@ -354,6 +420,8 @@ export function applyRaterFeedbackToTastePack(tastePack, feedbackRows) {
   }
   for (const rule of distilled.badPromptRules) {
     if (!pack.promptRules.includes(rule)) pack.promptRules.push(rule);
+  }
+  for (const rule of distilled.weakFraming || []) {
     if (!pack.weakFraming.includes(rule)) pack.weakFraming.push(rule);
   }
   for (const title of distilled.goodTitles) {

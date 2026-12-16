@@ -49,6 +49,8 @@ Pick events with the most impact and significance in forming the world as we kno
 - Multi-century/decade-vague turns; Columbian Exchange-as-start (prefer Columbus discovery); Pax Romana-as-start (prefer Roman Empire peak territorial control)
 - Niche domestication (reindeer); Chinese woodblock; Korean metal type; nylon stockings debut; daguerreotype announcement; origin of life; sewing needle (prefer clothes); exploration-framed Polynesia expansion
 - Skip obscure / specialist events without clear canonical status for a well-read player (not niche battles, minor admin, or specialist-only science).
+- Do not frame big transitions via obscure proxies (e.g. first spore fossils on continents) — use the recognizable milestone (e.g. evolution of ferns / plants colonize land via a familiar landmark).
+- Skip ‘first spore fossils’ style proxies — prefer a recognizable plant milestone (e.g. evolution of ferns / plants colonize land).
 
 ## Prompt guidance
 
@@ -67,6 +69,15 @@ Pick events with the most impact and significance in forming the world as we kno
 - Print → Gutenberg only; photography → oldest surviving photograph
 - Domestication: first domestication explicit + wild ancestor/location when interesting
 - Liked wording is locked as a mold for NEW events next batch — do not near-dupe liked prompts
+- Drop trailing significance clauses that are filler or awkward (e.g. Magellan ‘proving Earth could be sailed around’, dog ‘earliest lasting human–animal partnership’); keep wording plain and natural.
+- Emphasize the milestone itself with words like ‘first’ when apt (e.g. ‘When did Faraday first demonstrate electromagnetic induction?’).
+- Prefer concrete familiar nouns (say ‘coal deposits’, not ‘coal seams that later fueled the Industrial Revolution’).
+- Avoid trailing ‘, creating…’ / ‘, proving…’ / ‘, the principle behind…’ filler tails unless they add a necessary definition.
+- For Carboniferous coal forests, prefer ‘coal deposits’ — not ‘coal seams that later fueled the Industrial Revolution’.
+- Dog domestication: keep ‘first domesticated from wolves’; drop awkward ‘earliest lasting human–animal partnership’ tails.
+- Augustus principate: rewrite the prompt (event is fine) — plain principate milestone, no vague ‘lasting imperial monarchy’ filler.
+- Circumnavigation prompts: stop at the first circumnavigation milestone — no ‘proving Earth could be sailed around’ filler.
+- Faraday induction: prefer ‘When did Faraday first demonstrate electromagnetic induction?’ — lead with the milestone, not a long ‘principle behind…’ tail.
 
 ## Weak framing / rewrite cues
 
@@ -76,6 +87,8 @@ Pick events with the most impact and significance in forming the world as we kno
 - Pompeii: volcanic eruption buried towns must be clear
 - Define jargon in-question (C4, chloroplasts=sunlight→usable energy, sorghum what+why, chronometer/longitude-at-sea, Snowball, PETM, amniotic egg)
 - Snowball: prefer peak over thaw; Darby coke as invention of cheap iron smelting
+- Augustus / Roman principate: event is fine; rewrite the prompt — drop vague ‘lasting imperial monarchy’ filler; cue the principate milestone plainly.
+- Augustus principate: rewrite the prompt (event is fine) — plain principate milestone, no vague ‘lasting imperial monarchy’ filler.
 
 ## From phone rater feedback (distilled)
 
@@ -84,16 +97,36 @@ Bad **event** notes become avoid-rules; bad **prompt** notes become prompt guida
 
 ### Avoid (from Bad event)
 
-- _(none yet)_
+- Do not frame big transitions via obscure proxies (e.g. first spore fossils on continents) — use the recognizable milestone (e.g. evolution of ferns / plants colonize land via a familiar landmark).
+- Skip ‘first spore fossils’ style proxies — prefer a recognizable plant milestone (e.g. evolution of ferns / plants colonize land).
 
 ### Prompt adjustments (from Bad prompt)
 
-- _(none yet)_
+- Drop trailing significance clauses that are filler or awkward (e.g. Magellan ‘proving Earth could be sailed around’, dog ‘earliest lasting human–animal partnership’); keep wording plain and natural.
+- Emphasize the milestone itself with words like ‘first’ when apt (e.g. ‘When did Faraday first demonstrate electromagnetic induction?’).
+- Prefer concrete familiar nouns (say ‘coal deposits’, not ‘coal seams that later fueled the Industrial Revolution’).
+- Avoid trailing ‘, creating…’ / ‘, proving…’ / ‘, the principle behind…’ filler tails unless they add a necessary definition.
+- For Carboniferous coal forests, prefer ‘coal deposits’ — not ‘coal seams that later fueled the Industrial Revolution’.
+- Dog domestication: keep ‘first domesticated from wolves’; drop awkward ‘earliest lasting human–animal partnership’ tails.
+- Augustus principate: rewrite the prompt (event is fine) — plain principate milestone, no vague ‘lasting imperial monarchy’ filler.
+- Circumnavigation prompts: stop at the first circumnavigation milestone — no ‘proving Earth could be sailed around’ filler.
+- Faraday induction: prefer ‘When did Faraday first demonstrate electromagnetic induction?’ — lead with the milestone, not a long ‘principle behind…’ tail.
+
+### Weak framing / rewrite cues
+
+- Augustus / Roman principate: event is fine; rewrite the prompt — drop vague ‘lasting imperial monarchy’ filler; cue the principate milestone plainly.
+- Augustus principate: rewrite the prompt (event is fine) — plain principate milestone, no vague ‘lasting imperial monarchy’ filler.
 
 ### Positive exemplars (from Good)
 
-- _(none yet)_
+- Potato is first domesticated in the Andes
+- Cleisthenes reorganizes Athens into a democratic citizen state
+- Container shipping standardizes global trade logistics
+- GPS becomes available for civilian navigation
 
 ### Locked prompt molds (from Good)
 
-- _(none yet)_
+- When was the potato first domesticated in the Andes?
+- When did Cleisthenes reorganize Athens into a democratic citizen state?
+- When did container shipping standardize cargo handling worldwide?
+- When did precise GPS become available for civilian use?
