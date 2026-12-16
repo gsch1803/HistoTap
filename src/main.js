@@ -36,6 +36,7 @@ import {
   snapStepForGuess,
   weightedScore,
 } from "./scoring.js";
+import { assignAnecdoteVariant } from "./anecdoteVariants.js";
 import { selectProvider } from "./stats.js";
 import {
   clearAll,
@@ -555,7 +556,7 @@ async function beginPuzzle(eventsById, schedule, opts = {}) {
   }
 
   if (state.completed || state.currentRound >= 5) {
-    await showResults(items, state, puzzleNumber, presentYear);
+    await showResults(items, state, puzzleNumber, presentYear, playerId);
     return;
   }
   if (state.phase === "reveal" && state.guesses[state.currentRound]) {
@@ -592,6 +593,7 @@ function showRound(items, state, puzzleNumber, presentYear, playerId) {
       });
       const multiplier = multiplierForDifficulty(item.difficulty);
       const score = weightedScore(baseScore, item.difficulty);
+      const anecdote = assignAnecdoteVariant(item, { playerId });
       const guessRecord = {
         itemId: item.id,
         guessYearsAgo,
@@ -600,6 +602,8 @@ function showRound(items, state, puzzleNumber, presentYear, playerId) {
         multiplier,
         difficulty: item.difficulty,
         score,
+        anecdoteVariantId: anecdote.variantId,
+        anecdoteExperiment: anecdote.experiment,
       };
       state.guesses[roundIndex] = guessRecord;
       state.phase = "reveal";
@@ -618,6 +622,8 @@ function showRound(items, state, puzzleNumber, presentYear, playerId) {
         scoreVersion: SCORE_VERSION,
         mode: puzzleNumber >= 900000 ? "random" : "daily",
         timestamp: new Date().toISOString(),
+        anecdoteVariantId: anecdote.variantId,
+        anecdoteExperiment: anecdote.experiment,
       };
       saveResult(record);
       Promise.resolve(stats.submitResult(record)).catch(() => {});
@@ -640,11 +646,29 @@ function showReveal(items, state, puzzleNumber, presentYear, playerId) {
   // Reveal backdrop follows the correct answer, not the guess.
   setBackgroundForYearsAgo(answerYearsAgo, presentYear);
 
+  // Sticky A/B: reuse play-state id on refresh; else deterministic player hash.
+  const anecdote = assignAnecdoteVariant(item, {
+    playerId,
+    stickyVariantId: g.anecdoteVariantId,
+  });
+  if (
+    g.anecdoteVariantId !== anecdote.variantId ||
+    g.anecdoteExperiment !== anecdote.experiment
+  ) {
+    state.guesses[roundIndex] = {
+      ...g,
+      anecdoteVariantId: anecdote.variantId,
+      anecdoteExperiment: anecdote.experiment,
+    };
+    saveState(puzzleNumber, state);
+  }
+
   /** Last engagement payload posted (avoid identical re-POSTs). */
   let lastPostedKey = "";
 
   /**
    * Persist silent anecdote engagement onto the existing guess row (local + D1).
+   * Dwell/wiki are always tied to the assigned variant id.
    * @param {{ anecdoteDwellMs: number, wikipediaClicked: boolean }} data
    */
   function persistEngagement(data) {
@@ -653,6 +677,8 @@ function showReveal(items, state, puzzleNumber, presentYear, playerId) {
     const prev = state.guesses[roundIndex] || g;
     state.guesses[roundIndex] = {
       ...prev,
+      anecdoteVariantId: anecdote.variantId,
+      anecdoteExperiment: anecdote.experiment,
       anecdoteDwellMs: dwell,
       wikipediaClicked: wiki,
     };
@@ -672,12 +698,14 @@ function showReveal(items, state, puzzleNumber, presentYear, playerId) {
       scoreVersion: SCORE_VERSION,
       mode: puzzleNumber >= 900000 ? "random" : "daily",
       timestamp: new Date().toISOString(),
+      anecdoteVariantId: anecdote.variantId,
+      anecdoteExperiment: anecdote.experiment,
       anecdoteDwellMs: dwell,
       wikipediaClicked: wiki,
     };
     saveResult(record);
 
-    const key = `${dwell}:${wiki ? 1 : 0}`;
+    const key = `${anecdote.variantId}:${dwell}:${wiki ? 1 : 0}`;
     if (key === lastPostedKey) return;
     lastPostedKey = key;
     Promise.resolve(stats.submitResult(record)).catch(() => {});
@@ -686,6 +714,7 @@ function showReveal(items, state, puzzleNumber, presentYear, playerId) {
   view = renderReveal(app, {
     roundIndex,
     item,
+    storyText: anecdote.text,
     guessYearsAgo: g.guessYearsAgo,
     answerYearsAgo,
     score: g.score,
@@ -704,7 +733,7 @@ function showReveal(items, state, puzzleNumber, presentYear, playerId) {
         state.phase = "results";
         state.totalScore = state.guesses.reduce((s, x) => s + (x?.score ?? 0), 0);
         saveState(puzzleNumber, state);
-        showResults(items, state, puzzleNumber, presentYear);
+        showResults(items, state, puzzleNumber, presentYear, playerId);
       } else {
         state.currentRound = roundIndex + 1;
         state.phase = "round";
@@ -715,7 +744,7 @@ function showReveal(items, state, puzzleNumber, presentYear, playerId) {
   });
 }
 
-async function showResults(items, state, puzzleNumber, presentYear) {
+async function showResults(items, state, puzzleNumber, presentYear, playerId) {
   teardown();
   applyEraTheme(null);
   let distribution = null;
@@ -725,10 +754,19 @@ async function showResults(items, state, puzzleNumber, presentYear) {
     distribution = null;
   }
   const isRandomRun = puzzleNumber >= 900000;
+  // Keep the same anecdote variant the player saw on reveal (sticky id).
+  const anecdoteTexts = items.map((item, i) => {
+    const g = state.guesses[i];
+    return assignAnecdoteVariant(item, {
+      playerId,
+      stickyVariantId: g?.anecdoteVariantId,
+    }).text;
+  });
   view = renderResults(app, {
     puzzleNumber,
     items,
     guesses: state.guesses,
+    anecdoteTexts,
     distribution: isRandomRun ? null : distribution,
     presentYear: presentYear ?? new Date().getFullYear(),
     showShare: !isRandomRun,

@@ -35,6 +35,7 @@ import { renderHistogram } from "./histogram.js";
  *     baseScore?: number,
  *     multiplier?: number
  *   }[],
+ *   anecdoteTexts?: (string | null | undefined)[],
  *   distribution: { buckets: number[], count: number } | null,
  *   presentYear: number,
  *   showShare?: boolean,
@@ -47,6 +48,7 @@ export function renderResults(root, opts) {
     puzzleNumber,
     items,
     guesses,
+    anecdoteTexts = null,
     distribution,
     presentYear = new Date().getFullYear(),
     showShare = true,
@@ -108,7 +110,11 @@ export function renderResults(root, opts) {
     const guessLabel = formatYearsLabel(g?.guessYearsAgo, presentYear);
     const sourceUrl = item.source?.url || "";
     const sourceTitle = item.source?.title || "Wikipedia";
-    const story = String(item.story || "").trim();
+    const story = String(
+      anecdoteTexts?.[i] != null && anecdoteTexts[i] !== ""
+        ? anecdoteTexts[i]
+        : item.story || ""
+    ).trim();
     let anecdoteHtml = "";
     if (story || sourceUrl) {
       const body = story

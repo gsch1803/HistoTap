@@ -44,6 +44,7 @@ export function getState(puzzleNumber) {
  *   puzzleNumber, currentRound (0-4 or 5 if done),
  *   guesses: [{
  *     itemId, guessYearsAgo, score,
+ *     anecdoteVariantId?, anecdoteExperiment?,
  *     anecdoteDwellMs?, wikipediaClicked?
  *   } | null, ...],
  *   completed: boolean,
@@ -66,6 +67,8 @@ export function saveState(puzzleNumber, state) {
  *   score: number,
  *   scoreVersion: number,
  *   timestamp: string,
+ *   anecdoteVariantId?: string | null,
+ *   anecdoteExperiment?: string | null,
  *   anecdoteDwellMs?: number,
  *   wikipediaClicked?: boolean
  * }} record

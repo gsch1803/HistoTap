@@ -238,6 +238,7 @@ import { attachRevealTutorialCoach } from "./tutorialCoach.js";
  *   isLast: boolean,
  *   tutorial?: boolean,
  *   nextLabel?: string,
+ *   storyText?: string | null,
  *   baselineDwellMs?: number,
  *   baselineWikipediaClicked?: boolean,
  *   onEngagement?: (data: { anecdoteDwellMs: number, wikipediaClicked: boolean }) => void,
@@ -258,6 +259,7 @@ export function renderReveal(root, opts) {
     isLast,
     tutorial = false,
     nextLabel = null,
+    storyText = null,
     baselineDwellMs = 0,
     baselineWikipediaClicked = false,
     onEngagement = null,
@@ -418,7 +420,11 @@ export function renderReveal(root, opts) {
 
   const story = document.createElement("p");
   story.className = "reveal-story";
-  story.textContent = item.story || "";
+  // storyText: assigned A/B variant (falls back to legacy item.story).
+  story.textContent =
+    storyText != null && storyText !== ""
+      ? String(storyText)
+      : item.story || "";
   screen.append(story);
 
   const nextBtn = document.createElement("button");
