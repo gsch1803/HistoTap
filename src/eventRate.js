@@ -168,7 +168,7 @@ function ensureSecret() {
   let secret = getSecret();
   if (secret) return secret;
   const entered = window.prompt(
-    "Enter ADMIN_SECRET to save Good ratings to the vetted pipeline (same secret as stats.html)."
+    "Enter ADMIN_SECRET (same secret as stats.html) for vetted saves, Save feedback, and Generate new examples."
   );
   if (entered == null) return "";
   secret = String(entered).trim();
