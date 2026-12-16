@@ -72,6 +72,18 @@ node --test
 
 The validator checks unique ids, required fields, units/eras/difficulties/types, that each answer falls in its labeled era (half-open boundaries, reference year 2026), schedule completeness (one item per era, difficulty order easy/easy/medium/hard/hard), and warns on blacklisted emojis and story/source issues.
 
+## Prompt generator (event → prompt)
+
+Taste-fit CLI that turns an event into a player-facing prompt using a compact pack (not chat history). Canonical loop: **update taste profile docs → refresh pack → generate** (no freeform feedback-inject CLI).
+
+```bash
+npm run refresh:prompt-taste-pack -- --check
+npm run generate:prompt -- --event "Jenner publishes smallpox vaccine" --year 1798 --notes "Edward Jenner; vaccine publication"
+npm run generate:prompt -- --batch events.json --meta
+```
+
+See [docs/prompt-generator.md](docs/prompt-generator.md) and `data/generator/prompt-taste-pack.json` (shares `data/generator/` with the event generator).
+
 ## Add events & schedule puzzles
 
 1. Append an object to `data/events.json` using the schema below.

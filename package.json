@@ -5,7 +5,9 @@
   "scripts": {
     "deploy": "wrangler deploy",
     "preview": "wrangler preview",
-    "test": "node --test"
+    "test": "node --test",
+    "generate:prompt": "node scripts/generate_prompt.mjs",
+    "refresh:prompt-taste-pack": "node scripts/refresh_prompt_taste_pack.mjs"
   },
   "devDependencies": {
     "wrangler": "4.172.1"

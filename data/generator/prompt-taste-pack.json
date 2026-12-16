@@ -1,0 +1,179 @@
+{
+  "id": "prompt-taste-pack",
+  "version": 1,
+  "updatedAt": "2026-12-16",
+  "sources": [
+    "docs/event-taste-profile.md (Question prompt taste)",
+    "docs/taste-summary.md (Prompt taste)",
+    "Prompt Taste v1–v6 + f50; n10–n22 locked exemplars"
+  ],
+  "northStar": "Cue the player to the event they're guessing; explain the event if the name isn't self-clarifying; convey significance; keep wording precise and efficient with no purposeless phrasing.",
+  "outputShape": "One player-facing question string. Prefer a 'When …?' ask. Do not include the answer year in the prompt.",
+  "hardBans": [
+    {
+      "id": "no_em_dash",
+      "rule": "NEVER use em dashes (—). Use commas, parentheses, or separate sentences."
+    },
+    {
+      "id": "no_filler_trailing",
+      "rule": "No vague filler trailing clauses that don't help the player guess (e.g. 'anchoring East Asian food systems'; ', as the earliest…' tails; olive 'the tree behind olive oil')."
+    },
+    {
+      "id": "no_date_compare",
+      "rule": "No date-referencing comparisons (e.g. 'centuries before Gutenberg'). Prefer the world-shaping event itself."
+    },
+    {
+      "id": "no_weasel",
+      "rule": "Avoid weasel words such as 'clearly'."
+    },
+    {
+      "id": "no_first_invented",
+      "rule": "Avoid 'first invented' (oxymoron). Prefer 'invented' or 'first made/produced'."
+    },
+    {
+      "id": "no_tuber_jargon",
+      "rule": "Avoid odd crop jargon like 'tuber'; use clearer crop language."
+    }
+  ],
+  "styleRules": [
+    {
+      "id": "tilde_not_about",
+      "rule": "Prefer '~' over 'about' for quantities (e.g. '~90% of all marine species')."
+    },
+    {
+      "id": "extinction_scale",
+      "rule": "Extinctions: include scale + 'all' where appropriate (e.g. '~90% of all marine species killed off'; end-Triassic 'wipe out ~75% of species on earth…')."
+    },
+    {
+      "id": "define_jargon",
+      "rule": "Define technical terms in-question when not popular (Cambrian, Green Sahara, amniotic egg, PETM, Snowball Earth, chronometer/longitude-at-sea, C4, chloroplasts = sunlight → usable energy, sorghum, etc.)."
+    },
+    {
+      "id": "obscure_needs_why",
+      "rule": "Unpopular / less-known events MUST include what happened AND why it matters."
+    },
+    {
+      "id": "lead_direct",
+      "rule": "Lead with scale/impact or a plain direct question; punchy, not choppy/awkward grammar."
+    },
+    {
+      "id": "human_ancestors",
+      "rule": "Clarify human ancestors (Lucy, Homo erectus) as human ancestors / our ancestors."
+    },
+    {
+      "id": "familiar_places",
+      "rule": "Prefer familiar place names (Australia over Sahul)."
+    },
+    {
+      "id": "full_names",
+      "rule": "Use full names when helpful (Edward Jenner, Alessandro Volta, Guglielmo Marconi, Alexander Graham Bell)."
+    },
+    {
+      "id": "punctuation_clauses",
+      "rule": "Use punctuation to separate ideas in multi-clause domestication/crop prompts."
+    }
+  ],
+  "framing": {
+    "invention": [
+      "Clear direct framing ('When was the wheel invented?'). Prefer invention over debut/clothing spin-offs.",
+      "Include where it happened as a helpful clue WITHOUT implying it might have been invented earlier elsewhere. Convey true invention AND place (e.g. 'When was paper invented in China…').",
+      "Print → Gutenberg only. Photography → oldest surviving photograph. Zero/India → separate first-occurrence from India location."
+    ],
+    "domestication": [
+      "When the claim is a first, make first domestication explicit.",
+      "Don't merely repeat 'domesticated'; add wild ancestor and/or location when interesting.",
+      "Denser useful info; no tropics-spread filler; no olive-oil-tree filler.",
+      "Farming: specific (region + what farming meant), not bare 'When did agriculture begin?'"
+    ],
+    "science": [
+      "Prefer unifying theory / idea acceptance over discovery theater.",
+      "Include significance of publications/discoveries (Darwin = natural selection; Jenner = vaccine publication)."
+    ],
+    "power_law_battle": [
+      "State real structural significance for law/creed/battle cards.",
+      "Never literacy-only importance; never assume Nicene Creed is known.",
+      "Consequence battles need lasting payoff (e.g. how long independence was saved; why invasion was notable).",
+      "Carthage/Rome end: prefer 'lone dominating power in the Mediterranean.'",
+      "Pax Romana-style unclear starts → crisp peak frames (Roman Empire peak territorial control)."
+    ],
+    "natural_history": [
+      "Snowball Earth: define what it is; prefer peak visual over thaw.",
+      "One shock per card; no overly wide date spans.",
+      "No BIF/rust-layer rock-fingerprint prompts."
+    ]
+  },
+  "lockedExemplars": [
+    {
+      "id": "chicken_dom",
+      "prompt": "When were chickens first domesticated, from wild red junglefowl in Southeast Asia?",
+      "notes": "First domestication + wild ancestor; punctuation to separate ideas"
+    },
+    {
+      "id": "marconi_wireless",
+      "prompt": "When did Guglielmo Marconi send the first radio communication signals, inventing practical wireless communication?",
+      "notes": "Practical-wireless frame; full name"
+    },
+    {
+      "id": "oldest_photo",
+      "prompt": "When was the oldest surviving photograph taken, marking the birth of photography?",
+      "notes": "Prefer over daguerreotype / Niepce variants"
+    }
+  ],
+  "moldExemplars": [
+    {
+      "prompt": "When was the wheel invented?",
+      "frame": "invention"
+    },
+    {
+      "prompt": "When was paper invented in China, the writing surface that later remade record-keeping worldwide?",
+      "frame": "invention_place"
+    },
+    {
+      "prompt": "When were horses domesticated from wild horses on the Eurasian steppe?",
+      "frame": "domestication"
+    },
+    {
+      "prompt": "When were ~90% of all marine species killed off in Earth's worst mass extinction? (the End-Permian mass extinction)",
+      "frame": "extinction_scale"
+    },
+    {
+      "prompt": "When did our human ancestors first control fire?",
+      "frame": "human_ancestors"
+    },
+    {
+      "prompt": "When did Qin Shi Huang unify China's warring states into the first Chinese empire, setting the model for later dynasties?",
+      "frame": "state_significance"
+    },
+    {
+      "prompt": "When did Alessandro Volta invent the electric battery, the first continuous source of electric current?",
+      "frame": "science_invention"
+    },
+    {
+      "prompt": "When did the amniotic egg evolve, an egg that can be laid on land without drying out?",
+      "frame": "define_jargon"
+    }
+  ],
+  "lint": {
+    "emDash": { "pattern": "—|–", "flag": "em_dash", "fix": "replace_with_comma" },
+    "firstInvented": { "pattern": "\\bfirst invented\\b", "flag": "first_invented", "fix": "prefer_invented_or_first_made" },
+    "weaselClearly": { "pattern": "\\bclearly\\b", "flag": "weasel_clearly" },
+    "dateCompare": {
+      "pattern": "\\b(centuries|decades|years)\\s+before\\b|\\blong before\\b|\\bbefore Gutenberg\\b",
+      "flag": "date_compare"
+    },
+    "aboutQuantity": { "pattern": "\\babout\\s+\\d", "flag": "about_quantity", "fix": "prefer_tilde" },
+    "tuber": { "pattern": "\\btuber\\b", "flag": "tuber_jargon" },
+    "asTheEarliestTail": { "pattern": ",\\s*as the earliest\\b", "flag": "filler_as_the_earliest" },
+    "yearInPrompt": { "pattern": "\\b(1[0-9]{3}|20[0-2][0-9])\\b|\\b\\d{1,4}\\s*(BC|BCE|AD|CE)\\b", "flag": "year_in_prompt", "note": "Avoid embedding the answer year unless essential to identify the event." }
+  },
+  "categoryHints": {
+    "domestication": ["domesticat", "wild ", "junglefowl", "ancestor", "farming", "agriculture", "crop"],
+    "invention": ["invent", "patent", "first made", "first produced", "device", "machine", "engine"],
+    "extinction": ["extinct", "mass extinction", "killed off", "wipe out", "die-off"],
+    "science": ["publish", "theory", "discover", "vaccine", "structure of", "laws of"],
+    "battle": ["battle", "siege", "invasion", "war of", "defeat"],
+    "law_creed": ["code", "edict", "law", "creed", "council of"],
+    "ancestor": ["lucy", "homo ", "australopithecus", "human ancestor", "our ancestor"]
+  },
+  "compactSystemBrief": "You write HistoTap date-guess prompts. North star: cue the event; clarify if the name isn't self-explaining; convey significance; precise efficient wording; no purposeless phrasing. Hard bans: no em dashes; no filler trailing clauses; no date-referencing comparisons ('centuries before X'); no weasel 'clearly'; no 'first invented' (use invented / first made); no 'tuber' jargon. Prefer '~' over 'about' for quantities. Extinctions need scale + 'all' when apt. Define jargon in-question. Obscure events need what happened AND why it matters. Lead with scale or a plain direct 'When…?' ask. Clarify human ancestors. Prefer familiar place names and full personal names when helpful. Inventions: direct ask + place as true invention clue (no false-elsewhere implication). Domestication: make FIRST explicit; add wild ancestor/location; punctuate multi-clause asks. Science: significance of the idea/publication. Law/battle: real structural stakes. One shock per card. Liked wording is a mold for NEW events — do not near-dupe locked exemplars. Output ONLY the prompt string."
+}
