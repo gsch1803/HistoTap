@@ -11,7 +11,7 @@ import {
   revealMetricKind,
   revealUsesCalendar,
   TODAY_GUESS_SNARK,
-} from "../src/ui/answerReveal36.js";
+} from "../src/ui/answerReveal37.js";
 
 const PRESENT = 2026;
 
@@ -46,5 +46,23 @@ describe("reveal calendar vs ya/kya threshold", () => {
 
   it("exposes the Today-guess snark copy", () => {
     assert.match(TODAY_GUESS_SNARK, /wouldn't be history yet/i);
+  });
+
+  it("keeps inclusive calendar ranges on the answer mark (30–33AD)", () => {
+    const answer = {
+      amount: 30,
+      unit: "CE",
+      minAmount: 30,
+      maxAmount: 33,
+      label: "30–33AD",
+      range: {
+        from: { amount: 30, unit: "CE" },
+        to: { amount: 33, unit: "CE" },
+      },
+    };
+    const ya = answerToYearsAgo(answer, PRESENT);
+    const label = compactRevealAnswerLabel(answer, ya, PRESENT);
+    assert.match(label, /30/);
+    assert.match(label, /33/);
   });
 });

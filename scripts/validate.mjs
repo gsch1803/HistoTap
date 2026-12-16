@@ -207,6 +207,57 @@ for (const item of events) {
         fail(`${item.id}: CE/BCE amount must be integer >= 1 (no year 0)`);
       }
     }
+    // Optional inclusive year window: minAmount/maxAmount and/or range.from/to.
+    const hasMinMax =
+      ans.minAmount != null ||
+      ans.maxAmount != null ||
+      (ans.range && (ans.range.from || ans.range.to));
+    if (hasMinMax) {
+      const fromAmt =
+        ans.range?.from?.amount != null
+          ? Number(ans.range.from.amount)
+          : ans.minAmount != null
+            ? Number(ans.minAmount)
+            : null;
+      const toAmt =
+        ans.range?.to?.amount != null
+          ? Number(ans.range.to.amount)
+          : ans.maxAmount != null
+            ? Number(ans.maxAmount)
+            : null;
+      const fromUnit = ans.range?.from?.unit || ans.unit;
+      const toUnit = ans.range?.to?.unit || ans.unit;
+      if (
+        !Number.isFinite(fromAmt) ||
+        !Number.isFinite(toAmt) ||
+        !UNITS.includes(fromUnit) ||
+        !UNITS.includes(toUnit)
+      ) {
+        fail(`${item.id}: ranged answer needs finite min/max (or range.from/to)`);
+      } else if (fromUnit !== toUnit) {
+        fail(`${item.id}: ranged answer units must match (${fromUnit} vs ${toUnit})`);
+      } else if (fromAmt === toAmt) {
+        warn(`${item.id}: ranged answer has identical endpoints (use a point amount)`);
+      } else {
+        if (
+          (fromUnit === "CE" || fromUnit === "BCE") &&
+          (!Number.isInteger(fromAmt) ||
+            !Number.isInteger(toAmt) ||
+            fromAmt < 1 ||
+            toAmt < 1)
+        ) {
+          fail(`${item.id}: CE/BCE range amounts must be integers >= 1`);
+        }
+        // Keep amount inside the inclusive window (midpoint convention for analytics).
+        const lo = Math.min(fromAmt, toAmt);
+        const hi = Math.max(fromAmt, toAmt);
+        if (ans.amount < lo || ans.amount > hi) {
+          fail(
+            `${item.id}: answer.amount ${ans.amount} must lie within range [${lo}, ${hi}]`
+          );
+        }
+      }
+    }
     const computed = eraForAnswer(ans);
     if (computed !== item.era) {
       fail(

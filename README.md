@@ -95,6 +95,22 @@ The validator checks unique ids, required fields, units/eras/difficulties/types,
 }
 ```
 
+**Year ranges (optional):** when the historical date is an inclusive window (e.g. crucifixion ≈ 30–33 CE), keep a point `amount`/`unit` for backward compatibility and add `minAmount`/`maxAmount` (same unit) and/or `range: { from, to }`. Any guess inside the window scores **100**; outside, distance is to the **nearest edge**, then the normal score falloff applies. Analytics / histogram still record a single `answerYearsAgo` — the **midpoint** of the window (snapped like a point answer).
+
+```json
+"answer": {
+  "amount": 30,
+  "unit": "CE",
+  "minAmount": 30,
+  "maxAmount": 33,
+  "label": "30–33AD",
+  "range": {
+    "from": { "amount": 30, "unit": "CE" },
+    "to": { "amount": 33, "unit": "CE" }
+  }
+}
+```
+
 Optional `image` is shown only on the **reveal** screen (`loading="lazy"`). Seed images are the Wikipedia **page image** for each event’s source article (refresh with `python scripts/fetch_wiki_pageimages.py`). Keep files under `media/events/` as compressed JPEGs. Without `image`, the emoji fallback is used. Do **not** embed image bytes in `events.json`.
 
 `unit` is one of `CE` | `BCE` | `kya` | `mya` | `bya`. There is **no year 0**: 1 BCE is followed by 1 CE.
