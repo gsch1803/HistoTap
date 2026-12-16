@@ -72,6 +72,18 @@ node --test
 
 The validator checks unique ids, required fields, units/eras/difficulties/types, that each answer falls in its labeled era (half-open boundaries, reference year 2026), schedule completeness (one item per era, difficulty order easy/easy/medium/hard/hard), and warns on blacklisted emojis and story/source issues.
 
+## Generate taste-fit event candidates
+
+Token-efficient generator: compact taste pack + seen-events novelty index (not the full chat/profile dump). Era mix ~20% deep time / 20% prehistory / 20% ancient / 40% more recent.
+
+```bash
+npm run generate:events:seen          # refresh seen index from checklists + pools
+npm run generate:events -- --n 10 --md
+# no API key: npm run generate:events -- --n 10 --emit-prompt
+```
+
+Details: [`docs/event-generator.md`](./docs/event-generator.md).
+
 ## Add events & schedule puzzles
 
 1. Append an object to `data/events.json` using the schema below.
