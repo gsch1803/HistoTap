@@ -261,7 +261,7 @@ function render() {
     </div>
     <p class="meta">
       <span>${escapeHtml(ev.era || "Event")}</span>
-      ${ev.theme ? `<span>${escapeHtml(ev.theme)}</span>` : ""}
+      ${ev.theme ? `<span>${escapeHtml(formatTheme(ev.theme))}</span>` : ""}
     </p>
     <h2 class="event-title">${escapeHtml(ev.title)}</h2>
     <p class="year">${escapeHtml(yearBits || "Year TBD")}</p>
@@ -373,6 +373,13 @@ function onAction(ev) {
     setStatus("", false);
     render();
   } else if (act === "clear") clearProgress();
+}
+
+function formatTheme(theme) {
+  return String(theme || "")
+    .replace(/_/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
 }
 
 function escapeHtml(s) {
