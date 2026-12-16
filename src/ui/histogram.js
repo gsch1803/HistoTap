@@ -5,6 +5,27 @@
 import { HISTOGRAM_BUCKET_SIZE, SCORE_MAX_TOTAL } from "../config.js";
 
 /**
+ * English ordinal for a whole number (1 → "1st", 11 → "11th", 23 → "23rd").
+ * @param {number} n
+ * @returns {string}
+ */
+export function formatOrdinal(n) {
+  const value = Math.trunc(Number(n));
+  if (!Number.isFinite(value)) return String(n);
+
+  const abs = Math.abs(value) % 100;
+  const teens = abs >= 11 && abs <= 13;
+  const ones = abs % 10;
+  let suffix = "th";
+  if (!teens) {
+    if (ones === 1) suffix = "st";
+    else if (ones === 2) suffix = "nd";
+    else if (ones === 3) suffix = "rd";
+  }
+  return `${value}${suffix}`;
+}
+
+/**
  * @param {HTMLElement} root
  * @param {{
  *   distribution: { buckets: number[], count: number } | null,
@@ -37,6 +58,7 @@ export function renderHistogram(root, opts) {
   const percentile = Math.round(
     ((below + buckets[yourBucket] * 0.5) / count) * 100
   );
+  const percentileLabel = formatOrdinal(percentile);
 
   const title = document.createElement("h2");
   title.className = "histogram-title";
@@ -44,14 +66,14 @@ export function renderHistogram(root, opts) {
 
   const sub = document.createElement("p");
   sub.className = "histogram-sub";
-  sub.textContent = `You \u00b7 ${yourTotal}/${SCORE_MAX_TOTAL} \u00b7 ~${percentile}th percentile \u00b7 n=${count.toLocaleString("en-US")}`;
+  sub.textContent = `You · ${yourTotal}/${SCORE_MAX_TOTAL} · ~${percentileLabel} percentile · n=${count.toLocaleString("en-US")}`;
 
   const chart = document.createElement("div");
   chart.className = "histogram-chart";
   chart.setAttribute("role", "img");
   chart.setAttribute(
     "aria-label",
-    `Score distribution histogram, you scored ${yourTotal} out of ${SCORE_MAX_TOTAL}, about the ${percentile}th percentile`
+    `Score distribution histogram, you scored ${yourTotal} out of ${SCORE_MAX_TOTAL}, about the ${percentileLabel} percentile`
   );
 
   buckets.forEach((n, i) => {
