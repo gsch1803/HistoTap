@@ -219,6 +219,7 @@ function tileCssColor(baseScore) {
 }
 
 import { ERROR_ANECDOTES } from "../errorAnecdotes.js";
+import { attachRevealEngagement } from "../revealEngagement.js";
 import { applyEraTheme } from "../theme.js";
 import { attachRevealTutorialCoach } from "./tutorialCoach.js";
 
@@ -237,6 +238,10 @@ import { attachRevealTutorialCoach } from "./tutorialCoach.js";
  *   isLast: boolean,
  *   tutorial?: boolean,
  *   nextLabel?: string,
+ *   storyText?: string | null,
+ *   baselineDwellMs?: number,
+ *   baselineWikipediaClicked?: boolean,
+ *   onEngagement?: (data: { anecdoteDwellMs: number, wikipediaClicked: boolean }) => void,
  *   onNext: () => void
  * }} opts
  */
@@ -254,6 +259,10 @@ export function renderReveal(root, opts) {
     isLast,
     tutorial = false,
     nextLabel = null,
+    storyText = null,
+    baselineDwellMs = 0,
+    baselineWikipediaClicked = false,
+    onEngagement = null,
     onNext,
   } = opts;
 
@@ -411,7 +420,11 @@ export function renderReveal(root, opts) {
 
   const story = document.createElement("p");
   story.className = "reveal-story";
-  story.textContent = item.story || "";
+  // storyText: assigned A/B variant (falls back to legacy item.story).
+  story.textContent =
+    storyText != null && storyText !== ""
+      ? String(storyText)
+      : item.story || "";
   screen.append(story);
 
   const nextBtn = document.createElement("button");
@@ -420,10 +433,25 @@ export function renderReveal(root, opts) {
   nextBtn.textContent =
     nextLabel ||
     (tutorial ? "Begin today's quest" : isLast ? "See results" : "Next");
-  nextBtn.addEventListener("click", onNext);
+  nextBtn.addEventListener("click", () => {
+    engagement?.flush();
+    onNext();
+  });
   screen.append(nextBtn);
 
   root.append(screen);
+
+  /** @type {ReturnType<typeof attachRevealEngagement> | null} */
+  let engagement = null;
+  if (typeof onEngagement === "function") {
+    engagement = attachRevealEngagement({
+      anecdoteEl: story,
+      wikiLinks: screen.querySelectorAll("a.reveal-image-credit__more"),
+      baselineDwellMs,
+      baselineWikipediaClicked,
+      onUpdate: onEngagement,
+    });
+  }
 
   requestAnimationFrame(() => {
     screen.querySelector(".reveal-zoom")?.classList.add("is-ready");
@@ -431,6 +459,8 @@ export function renderReveal(root, opts) {
 
   return {
     destroy() {
+      engagement?.flush();
+      engagement = null;
       revealCoach?.destroy();
       root.innerHTML = "";
     },

@@ -29,4 +29,22 @@ Drop refined copy / images here without rewriting the whole pool.
 }
 ```
 
+### Anecdote A/B (optional)
+
+To test 2+ anecdotes for the same event without rewriting the pool pipeline, add:
+
+```json
+{
+  "rome-founding": {
+    "anecdoteExperiment": "rome-founding-ab-v1",
+    "anecdotes": [
+      { "id": "control", "text": "First anecdote…" },
+      { "id": "alt", "text": "Alternate anecdote…" }
+    ]
+  }
+}
+```
+
+Players get a sticky variant (hash of player id + experiment key; also saved on the play guess so refresh mid-reveal does not flip). Analytics store `anecdoteVariantId` / `anecdoteExperiment` with dwell. No A/B UI in play. If `anecdotes` is omitted, legacy `story` is treated as variant `default`.
+
 Only listed fields replace the base event. Schedule edits belong in `data/schedule.json` (the studio can export a schedule patch too).

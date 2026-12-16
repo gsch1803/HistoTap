@@ -155,7 +155,8 @@ Live play POSTs each lock-in to `/api/results` (same Worker as the static site).
 
 API sketch:
 
-- `POST /api/results` — `{ playerId, puzzleNumber, itemId, guessYearsAgo, answerYearsAgo, score, … }`
+- `POST /api/results` — `{ playerId, puzzleNumber, itemId, guessYearsAgo, answerYearsAgo, score, anecdoteVariantId?, anecdoteExperiment?, anecdoteDwellMs?, wikipediaClicked?, … }` (A/B + engagement upsert onto the same guess row; not shown in play UI)
+- Anecdote A/B (optional on events): `anecdotes: [{ id, text }]`, `anecdoteExperiment?`. Assignment is sticky per `playerId` + experiment key (also stored on the local guess). Legacy `story` alone becomes variant `default`.
 - `GET /api/distribution?puzzle=N` — histogram for completed daily runs
 - `GET /api/admin/summary?secret=…&puzzle=N`
 - `GET /api/admin/guesses?secret=…`
@@ -170,6 +171,8 @@ API sketch:
 | `src/scoring.js`, `src/range.js` | Pure, DOM-free (runnable in Node) |
 | `src/storage.js` | **Only** module that touches `localStorage` |
 | `src/stats.js` | Provider interface + noop / mock |
+| `src/anecdoteVariants.js` | Sticky anecdote A/B assignment (silent) |
+| `src/revealEngagement.js` | Silent reveal dwell + wiki click |
 | `src/ui/*` | Screens and slider |
 
 Do not add accounts, ads, analytics, archives, hard mode, or leaderboards in v1.
