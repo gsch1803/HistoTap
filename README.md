@@ -41,7 +41,7 @@ Rate contrasting reveal anecdotes on a phone (Prefer A / Prefer B / Both bad / G
 
 ### Event + prompt phone rater
 
-Rate taste-fit **generated events and prompts** on a phone (Good / Bad event / Bad prompt + optional note). **Good** writes a durable D1 vetted row (`awaiting approved anecdote`, gated by `ADMIN_SECRET`); Bad stays local feedback. Leaving Good un-vets.
+Rate taste-fit **generated events and prompts** on a phone (Good / Bad event / Bad prompt + optional note). **Good** writes a durable D1 vetted row (`awaiting approved anecdote`, gated by `ADMIN_SECRET`). **Save feedback** syncs all ratings + notes; **Generate new examples** runs the generator on the Worker (needs `OPENAI_API_KEY`). Vetted events never reappear.
 
 - **Live:** https://histotap.gschueller10.workers.dev/event-rate.html
 - **Vetted list:** https://histotap.gschueller10.workers.dev/vetted.html
@@ -50,6 +50,8 @@ Rate taste-fit **generated events and prompts** on a phone (Good / Bad event / B
 - **Seed batch:** [`data/event-prompt-rate-batch.json`](./data/event-prompt-rate-batch.json)
 - **Regen batch:** `npm run generate:events -- --n 10 --md` then `node scripts/prepare-event-prompt-rate-batch.mjs data/generator/out/<batch>.json`
 - **Pipeline pickup:** `HISTOTAP_ADMIN_SECRET=… npm run fetch:vetted`
+- **Feedback export:** `HISTOTAP_ADMIN_SECRET=… npm run fetch:feedback` → `data/rater-feedback.json`
+- **Distill taste:** `npm run distill:feedback`
 
 ### Author studio (refine future games)
 
@@ -202,6 +204,8 @@ Live play POSTs each lock-in to `/api/results` (same Worker as the static site).
    `wrangler d1 migrations apply histotap-results --remote`
 4. **Set admin secret**  
    Worker `histotap` → Settings → Variables → Encrypt `ADMIN_SECRET` to a long random string.
+   For **Generate new examples** on the phone rater, also encrypt `OPENAI_API_KEY` (optional `OPENAI_MODEL`, default `gpt-4o-mini`).
+   For **Generate new examples** on the phone rater, also encrypt `OPENAI_API_KEY` (optional `OPENAI_MODEL`, default `gpt-4o-mini`).
 5. Open `https://histotap.gschueller10.workers.dev/stats.html` and unlock with that secret.
 
 API sketch:

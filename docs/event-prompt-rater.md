@@ -10,20 +10,23 @@ https://histotap.gschueller10.workers.dev/event-rate.html
 Served as a static asset by the existing Cloudflare Worker. Updates when this file ships on `main`.
 
 Local: `python3 -m http.server 8080` then open `http://localhost:8080/event-rate.html`  
-(API writes need the Worker + D1 + `ADMIN_SECRET`; local static-only mode still stores Bad ratings in localStorage.)
+(API writes need the Worker + D1 + `ADMIN_SECRET`; Generate new examples also needs `OPENAI_API_KEY`.)
 
-The page loads its module and batch JSON via **root-absolute / `import.meta.url` paths**, so Cloudflare’s `/event-rate.html` → `/event-rate` redirect cannot break asset resolution. Viewing the batch does **not** require a secret; the secret is prompted only when you tap **Good**.
+The page loads its module and batch JSON via **root-absolute / `import.meta.url` paths**, so Cloudflare’s `/event-rate.html` → `/event-rate` redirect cannot break asset resolution. Viewing the batch does **not** require a secret; the secret is prompted for **Good**, **Save feedback**, and **Generate new examples**.
 
 ## How to use
 
-1. Unlock with **ADMIN_SECRET** (same secret as [`stats.html`](../stats.html)) when you tap **Good**, or via **Unlock secret**.
+1. Unlock with **ADMIN_SECRET** (same secret as [`stats.html`](../stats.html)) when prompted, or via **Unlock secret**.
 2. Read the event title, year, generated **prompt**, and optional why-line.
 3. Tap **Good** (keep event + prompt → durable vetted row), **Bad event**, or **Bad prompt**.
 4. Optional free-text feedback.
-5. Advance with **Next**. Seed batch has **10** events.
-6. Tap **Copy results** for local ratings, or open **[Vetted list](../vetted.html)** for the pipeline queue.
+5. Advance with **Next**. Seed / generated batches have **10** events.
+6. On the review screen:
+   - **Save feedback** — syncs every rating + note to D1 (`rater_feedback`) so you never need Copy/paste.
+   - **Generate new examples** — runs the same taste-fit generator on the Worker (uses updated taste pack + distilled feedback; skips anything already in `vetted_events`).
+   - **Copy results** still works for a local markdown/JSON dump.
 
-Progress for the current batch also stays in `localStorage` (`histotap:v1:event-prompt-ratings`).
+Progress for the current batch also stays in `localStorage`. Live generated batches stay in `sessionStorage` until you generate again or clear the tab.
 
 ## What Good does
 
@@ -33,77 +36,80 @@ Progress for the current batch also stays in `localStorage` (`histotap:v1:event-
 status = "awaiting approved anecdote"
 ```
 
-Gated by `ADMIN_SECRET` (query, `X-Admin-Secret` header, or JSON `secret`) so random visitors cannot write junk.
+Gated by `ADMIN_SECRET` (query, `X-Admin-Secret` header, or JSON `secret`).
 
-Leaving Good for **Bad event** / **Bad prompt** **deletes** that row (un-vet). Bad ratings are feedback only (localStorage + Copy results) — they are not stored as vetted pipeline rows.
+Leaving Good for **Bad event** / **Bad prompt** **deletes** that row (un-vet).
 
-## Rating schema (local export)
+**Never repeat vetted:** generate + boot filter drop any event whose stable `eventId` or normalized title already exists in `vetted_events`.
 
-```json
-{
-  "eventId": "gen_example",
-  "choice": "good | bad_event | bad_prompt",
-  "note": "optional string or null",
-  "ratedAt": "2026-12-16T19:00:00.000Z",
-  "batchId": "event-prompt-rate-v1",
-  "vetted": true
-}
+## Save feedback (server)
+
+`POST /api/feedback` upserts all choices (`good | bad_event | bad_prompt`) + notes.
+
+```bash
+# Export
+curl -sS "https://histotap.gschueller10.workers.dev/api/feedback/export.json?secret=$ADMIN_SECRET" \
+  -o data/rater-feedback.json
+
+# Or:
+HISTOTAP_ADMIN_SECRET="$ADMIN_SECRET" npm run fetch:feedback
 ```
 
-Seed batch: [`data/event-prompt-rate-batch.json`](../data/event-prompt-rate-batch.json).
+### Distill into taste profile / pack
+
+```bash
+npm run distill:feedback
+```
+
+Writes distilled **rules** (not raw note dumps) into:
+
+- [`data/event-taste-profile.md`](../data/event-taste-profile.md) — durable prose
+- [`data/generator/taste-pack.json`](../data/generator/taste-pack.json) — what `generate:events` and `/api/rater/generate` read
+
+Bad event notes → avoid / hard-no style rules. Bad prompt notes → prompt guidance. Good items → positive exemplars + locked prompt molds.
+
+Live **Generate new examples** also applies the same distillation from D1 feedback at request time (even before you run `distill:feedback` locally).
+
+## Generate new examples (Worker)
+
+`POST /api/rater/generate` requires:
+
+| Binding / secret | Purpose |
+| --- | --- |
+| `ADMIN_SECRET` | Auth (already used for stats / vetted) |
+| `OPENAI_API_KEY` | Live taste-fit LLM call (set in Cloudflare Worker secrets) |
+| `OPENAI_MODEL` | Optional; default `gpt-4o-mini` |
+| `DB` / `ASSETS` | Already configured |
+
+If `OPENAI_API_KEY` is missing, the API returns `openai_key_unset` with setup instructions — the offline CLI (`npm run generate:events -- --emit-prompt` / `--apply`) still works for committed batches.
 
 ## View / export the vetted list
 
 Phone UI: https://histotap.gschueller10.workers.dev/vetted.html  
-(unlock with `ADMIN_SECRET`; default filter is `awaiting approved anecdote`)
-
-API (same secret):
 
 ```bash
-# JSON list
-curl -sS "https://histotap.gschueller10.workers.dev/api/vetted?secret=$ADMIN_SECRET&status=awaiting%20approved%20anecdote"
-
-# Downloadable export for the anecdote pipeline
-curl -sS "https://histotap.gschueller10.workers.dev/api/vetted/export.json?secret=$ADMIN_SECRET&status=awaiting%20approved%20anecdote" \
-  -o data/generator/vetted-awaiting-anecdote.json
-
-# Or:
 HISTOTAP_ADMIN_SECRET="$ADMIN_SECRET" npm run fetch:vetted
 ```
 
-### Pipeline pickup
-
-1. Fetch `awaiting approved anecdote` via the export URL / `npm run fetch:vetted`.
-2. Each item has `eventId`, `title`, `prompt`, era/year fields, and `status`.
-3. Write / approve an anecdote for that event (e.g. anecdote A/B rater or author studio).
-4. Later, update the row’s `status` in D1 when anecdotes are approved (manual SQL / follow-up tooling). Until then, the export is the queue of “needs anecdote” items.
-
-## Generate a new rating batch
+## Generate a committed rating batch (CLI)
 
 ```bash
-# With OPENAI_API_KEY:
 npm run generate:events -- --n 10 --md --batch-id rate-seed-v2
-
-# Without a key: emit the compact prompt, get model JSON, then apply:
-npm run generate:events -- --n 10 --emit-prompt --batch-id rate-seed-v2
-npm run generate:events -- --apply response.json --n 10 --md --batch-id rate-seed-v2
-
-# Publish into the phone rater:
 node scripts/prepare-event-prompt-rate-batch.mjs data/generator/out/rate-seed-v2.json \
   --batch-id event-prompt-rate-v2
 ```
-
-Generator details: [`docs/event-generator.md`](./event-generator.md).
 
 ## Persistence
 
 | Layer | What |
 | --- | --- |
-| `localStorage` | Per-phone rating progress + Bad feedback |
-| D1 `vetted_events` | Good → durable pipeline rows (admin-gated) |
-| Copy results | Markdown + JSON for chat paste |
+| `localStorage` | Per-phone rating progress |
+| `sessionStorage` | Live generated batch (until tab clear) |
+| D1 `vetted_events` | Good → durable pipeline rows |
+| D1 `rater_feedback` | All ratings + notes via Save feedback |
+| Copy results | Optional markdown + JSON paste |
 
-Migration: [`migrations/0004_vetted_events.sql`](../migrations/0004_vetted_events.sql). Prefer applying with `wrangler d1 migrations apply histotap-results --remote`. The Worker also runs an idempotent `CREATE TABLE IF NOT EXISTS` / index bootstrap (once per isolate) before vetted list/export/save/delete, so a missing remote migration self-heals on the first authenticated `/api/vetted` call.
+Migrations: [`0004_vetted_events.sql`](../migrations/0004_vetted_events.sql), [`0005_rater_feedback.sql`](../migrations/0005_rater_feedback.sql). The Worker also `CREATE TABLE IF NOT EXISTS` both schemas on first authenticated use.
 
 ## Out of scope
 

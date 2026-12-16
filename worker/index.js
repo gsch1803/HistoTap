@@ -1,14 +1,17 @@
 /**
  * HistoTap API worker: store guesses, score distribution, admin export,
- * and vetted event+prompt pipeline rows.
+ * vetted event+prompt pipeline rows, rater feedback, and live batch generation.
  * Static assets are served by the ASSETS binding for non-/api routes
  * (see wrangler.jsonc run_worker_first).
  */
+
+import { generateRaterBatch } from "./raterGenerate.js";
 
 const HISTOGRAM_BUCKET_SIZE = 50;
 const SCORE_MAX_TOTAL = 1000;
 const MAX_BODY_BYTES = 8_192;
 const MAX_VETTED_BODY_BYTES = 32_768;
+const MAX_FEEDBACK_BODY_BYTES = 262_144;
 /** Pipeline status after a Good rating in the event+prompt rater. */
 const VETTED_STATUS_AWAITING_ANECDOTE = "awaiting approved anecdote";
 
@@ -61,10 +64,61 @@ async function ensureVettedSchema(env) {
   await ready;
 }
 
+/**
+ * Per-isolate cache for rater_feedback schema bootstrap.
+ * @type {WeakMap<object, Promise<void>>}
+ */
+const feedbackSchemaByDb = new WeakMap();
+
+/**
+ * Idempotent schema matching migrations/0005_rater_feedback.sql.
+ * @param {{ DB: D1Database }} env
+ */
+async function ensureFeedbackSchema(env) {
+  let ready = feedbackSchemaByDb.get(env.DB);
+  if (!ready) {
+    ready = (async () => {
+      await env.DB.batch([
+        env.DB.prepare(`CREATE TABLE IF NOT EXISTS rater_feedback (
+  event_id TEXT PRIMARY KEY,
+  batch_id TEXT,
+  title TEXT NOT NULL,
+  prompt TEXT,
+  choice TEXT NOT NULL,
+  note TEXT,
+  era TEXT,
+  theme TEXT,
+  why TEXT,
+  rated_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL,
+  payload_json TEXT
+)`),
+        env.DB.prepare(
+          `CREATE INDEX IF NOT EXISTS idx_rater_feedback_choice ON rater_feedback (choice)`
+        ),
+        env.DB.prepare(
+          `CREATE INDEX IF NOT EXISTS idx_rater_feedback_updated ON rater_feedback (updated_at)`
+        ),
+      ]);
+    })().catch((err) => {
+      feedbackSchemaByDb.delete(env.DB);
+      throw err;
+    });
+    feedbackSchemaByDb.set(env.DB, ready);
+  }
+  await ready;
+}
+
 export default {
   /**
    * @param {Request} request
-   * @param {{ DB?: D1Database, ASSETS?: { fetch: typeof fetch }, ADMIN_SECRET?: string }} env
+   * @param {{
+   *   DB?: D1Database,
+   *   ASSETS?: { fetch: typeof fetch },
+   *   ADMIN_SECRET?: string,
+   *   OPENAI_API_KEY?: string,
+   *   OPENAI_MODEL?: string,
+   * }} env
    */
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -112,6 +166,18 @@ export default {
       }
       if (url.pathname === "/api/vetted" && request.method === "DELETE") {
         return await deleteVetted(url, env);
+      }
+      if (url.pathname === "/api/feedback" && request.method === "POST") {
+        return await upsertFeedback(request, url, env);
+      }
+      if (url.pathname === "/api/feedback" && request.method === "GET") {
+        return await listFeedback(url, env);
+      }
+      if (url.pathname === "/api/feedback/export.json" && request.method === "GET") {
+        return await exportFeedbackJson(url, env);
+      }
+      if (url.pathname === "/api/rater/generate" && request.method === "POST") {
+        return await generateRaterBatchHandler(request, url, env);
       }
       if (url.pathname === "/api/health" && request.method === "GET") {
         return json({ ok: true });
@@ -658,6 +724,346 @@ async function deleteVetted(url, env) {
     eventId,
     deleted: Number(result?.meta?.changes || 0),
   });
+}
+
+/**
+ * Persist phone-rater ratings (all choices + notes) for pipeline / taste distillation.
+ * @param {Request} request
+ * @param {URL} url
+ * @param {{ DB: D1Database, ADMIN_SECRET?: string }} env
+ */
+async function upsertFeedback(request, url, env) {
+  const text = await request.text();
+  if (text.length > MAX_FEEDBACK_BODY_BYTES) {
+    return json({ error: "payload_too_large" }, 413);
+  }
+  let body;
+  try {
+    body = JSON.parse(text || "{}");
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+
+  const denied = requireAdmin(url, env, {
+    headerSecret: request.headers.get("x-admin-secret"),
+    bodySecret: body?.secret,
+  });
+  if (denied) return denied;
+
+  await ensureFeedbackSchema(env);
+
+  const ratings = Array.isArray(body.ratings)
+    ? body.ratings
+    : body.eventId
+      ? [body]
+      : [];
+  if (!ratings.length) {
+    return json({ error: "ratings_required" }, 400);
+  }
+
+  const now = new Date().toISOString();
+  let saved = 0;
+  const stmts = [];
+
+  for (const raw of ratings.slice(0, 500)) {
+    const eventId = String(raw.eventId || raw.id || "")
+      .trim()
+      .slice(0, 120);
+    const title = String(raw.title || "")
+      .trim()
+      .slice(0, 300);
+    const choice = String(raw.choice || "")
+      .trim()
+      .slice(0, 32);
+    if (!eventId || !title || !["good", "bad_event", "bad_prompt"].includes(choice)) {
+      continue;
+    }
+    const prompt = raw.prompt == null ? null : String(raw.prompt).slice(0, 1200);
+    const note = raw.note == null ? null : String(raw.note).slice(0, 280);
+    const batchId = raw.batchId == null ? null : String(raw.batchId).slice(0, 120);
+    const era = raw.era == null ? null : String(raw.era).slice(0, 64);
+    const theme = raw.theme == null ? null : String(raw.theme).slice(0, 80);
+    const why = raw.why == null ? null : String(raw.why).slice(0, 600);
+    const ratedAt =
+      typeof raw.ratedAt === "string" && raw.ratedAt
+        ? raw.ratedAt.slice(0, 40)
+        : now;
+    const payload = {
+      eventId,
+      batchId,
+      title,
+      prompt,
+      choice,
+      note,
+      era,
+      theme,
+      why,
+      ratedAt,
+      year: raw.year || null,
+      yearRange: raw.yearRange || null,
+    };
+
+    stmts.push(
+      env.DB.prepare(
+        `INSERT INTO rater_feedback (
+          event_id, batch_id, title, prompt, choice, note, era, theme, why,
+          rated_at, updated_at, payload_json
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(event_id) DO UPDATE SET
+          batch_id = excluded.batch_id,
+          title = excluded.title,
+          prompt = excluded.prompt,
+          choice = excluded.choice,
+          note = excluded.note,
+          era = excluded.era,
+          theme = excluded.theme,
+          why = excluded.why,
+          rated_at = excluded.rated_at,
+          updated_at = excluded.updated_at,
+          payload_json = excluded.payload_json`
+      ).bind(
+        eventId,
+        batchId,
+        title,
+        prompt,
+        choice,
+        note,
+        era,
+        theme,
+        why,
+        ratedAt,
+        now,
+        JSON.stringify(payload)
+      )
+    );
+    saved += 1;
+  }
+
+  if (!stmts.length) {
+    return json({ error: "no_valid_ratings" }, 400);
+  }
+
+  // D1 batch max is generous; chunk for safety.
+  for (let i = 0; i < stmts.length; i += 40) {
+    await env.DB.batch(stmts.slice(i, i + 40));
+  }
+
+  return json({ ok: true, saved, updatedAt: now });
+}
+
+/**
+ * @param {URL} url
+ * @param {{ DB: D1Database, ADMIN_SECRET?: string }} env
+ */
+async function listFeedback(url, env) {
+  const denied = requireAdmin(url, env);
+  if (denied) return denied;
+  await ensureFeedbackSchema(env);
+  const rows = await queryFeedback(url, env);
+  return json({
+    count: rows.length,
+    choice: url.searchParams.get("choice") || null,
+    events: rows.map(rowToFeedback),
+  });
+}
+
+/**
+ * @param {URL} url
+ * @param {{ DB: D1Database, ADMIN_SECRET?: string }} env
+ */
+async function exportFeedbackJson(url, env) {
+  const denied = requireAdmin(url, env);
+  if (denied) return denied;
+  await ensureFeedbackSchema(env);
+  const rows = await queryFeedback(url, env);
+  const body = {
+    exportedAt: new Date().toISOString(),
+    choice: url.searchParams.get("choice") || null,
+    count: rows.length,
+    ratings: rows.map(rowToFeedback),
+  };
+  return new Response(JSON.stringify(body, null, 2) + "\n", {
+    status: 200,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "content-disposition": 'attachment; filename="histotap-rater-feedback.json"',
+      "cache-control": "no-store",
+    },
+  });
+}
+
+/**
+ * @param {URL} url
+ * @param {{ DB: D1Database }} env
+ */
+async function queryFeedback(url, env) {
+  const choice = url.searchParams.get("choice");
+  const limit = Math.min(
+    5000,
+    Math.max(1, Math.floor(Number(url.searchParams.get("limit") || 2000)))
+  );
+  if (choice) {
+    const { results } = await env.DB.prepare(
+      `SELECT * FROM rater_feedback WHERE choice = ? ORDER BY updated_at DESC LIMIT ?`
+    )
+      .bind(String(choice).slice(0, 32), limit)
+      .all();
+    return results || [];
+  }
+  const { results } = await env.DB.prepare(
+    `SELECT * FROM rater_feedback ORDER BY updated_at DESC LIMIT ?`
+  )
+    .bind(limit)
+    .all();
+  return results || [];
+}
+
+/** @param {Record<string, unknown>} row */
+function rowToFeedback(row) {
+  let payload = null;
+  if (typeof row.payload_json === "string" && row.payload_json) {
+    try {
+      payload = JSON.parse(row.payload_json);
+    } catch {
+      payload = null;
+    }
+  }
+  return {
+    eventId: row.event_id,
+    batchId: row.batch_id,
+    title: row.title,
+    prompt: row.prompt,
+    choice: row.choice,
+    note: row.note,
+    era: row.era,
+    theme: row.theme,
+    why: row.why,
+    ratedAt: row.rated_at,
+    updatedAt: row.updated_at,
+    year: payload?.year || null,
+    yearRange: payload?.yearRange || null,
+  };
+}
+
+/**
+ * Generate a fresh 10-event rater batch using the taste-fit generator + feedback.
+ * Requires Worker secret OPENAI_API_KEY (and ADMIN_SECRET).
+ * @param {Request} request
+ * @param {URL} url
+ * @param {{
+ *   DB: D1Database,
+ *   ASSETS?: { fetch: typeof fetch },
+ *   ADMIN_SECRET?: string,
+ *   OPENAI_API_KEY?: string,
+ *   OPENAI_MODEL?: string,
+ * }} env
+ */
+async function generateRaterBatchHandler(request, url, env) {
+  const text = await request.text();
+  if (text.length > MAX_BODY_BYTES) {
+    return json({ error: "payload_too_large" }, 413);
+  }
+  let body;
+  try {
+    body = JSON.parse(text || "{}");
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+
+  const denied = requireAdmin(url, env, {
+    headerSecret: request.headers.get("x-admin-secret"),
+    bodySecret: body?.secret,
+  });
+  if (denied) return denied;
+
+  if (!env.OPENAI_API_KEY) {
+    return json(
+      {
+        error: "openai_key_unset",
+        message:
+          "Set Worker secret OPENAI_API_KEY in the Cloudflare dashboard (same place as ADMIN_SECRET) so Generate new examples can call the taste-fit generator. Optional: OPENAI_MODEL (default gpt-4o-mini).",
+      },
+      503
+    );
+  }
+
+  if (!env.ASSETS) {
+    return json(
+      {
+        error: "assets_unbound",
+        message: "ASSETS binding missing — cannot load taste-pack / seen-events.",
+      },
+      503
+    );
+  }
+
+  await ensureVettedSchema(env);
+  await ensureFeedbackSchema(env);
+
+  const [tastePack, seen, vettedRows, feedbackRows] = await Promise.all([
+    fetchAssetJson(env, "/data/generator/taste-pack.json"),
+    fetchAssetJson(env, "/data/generator/seen-events.json"),
+    listAllVettedTitles(env),
+    listAllFeedback(env),
+  ]);
+
+  try {
+    const result = await generateRaterBatch({
+      tastePack,
+      seen,
+      feedbackRows,
+      vettedRows,
+      openaiKey: env.OPENAI_API_KEY,
+      model: env.OPENAI_MODEL || body.model || "gpt-4o-mini",
+      n: body.n || 10,
+    });
+    return json({ ok: true, ...result });
+  } catch (err) {
+    const code = err?.code || "generate_failed";
+    const status = code === "openai_error" && err.status === 401 ? 502 : 500;
+    return json(
+      {
+        error: code,
+        message: String(err?.message || err),
+        rejected: err?.rejected || undefined,
+      },
+      status
+    );
+  }
+}
+
+/**
+ * @param {{ ASSETS: { fetch: typeof fetch } }} env
+ * @param {string} pathname
+ */
+async function fetchAssetJson(env, pathname) {
+  const res = await env.ASSETS.fetch(new Request(`https://assets.local${pathname}`));
+  if (!res.ok) {
+    throw new Error(`Failed to load ${pathname}: ${res.status}`);
+  }
+  return res.json();
+}
+
+/** @param {{ DB: D1Database }} env */
+async function listAllVettedTitles(env) {
+  const { results } = await env.DB.prepare(
+    `SELECT event_id AS eventId, title FROM vetted_events LIMIT 5000`
+  ).all();
+  return results || [];
+}
+
+/** @param {{ DB: D1Database }} env */
+async function listAllFeedback(env) {
+  const { results } = await env.DB.prepare(
+    `SELECT event_id AS eventId, title, prompt, choice, note FROM rater_feedback LIMIT 5000`
+  ).all();
+  return (results || []).map((r) => ({
+    eventId: r.eventId,
+    title: r.title,
+    prompt: r.prompt,
+    choice: r.choice,
+    note: r.note,
+  }));
 }
 
 /**
