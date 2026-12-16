@@ -30,6 +30,15 @@ Then open `http://localhost:8080`.
 Fresh random run: `http://localhost:8080/?dev=1&mockstats=1&reset=1`  
 Fixed day example: `http://localhost:8080/?dev=1&puzzle=1&mockstats=1&reset=1`
 
+### Anecdote A/B phone rater
+
+Rate contrasting reveal anecdotes on a phone (Prefer A / Prefer B / Both bad / Good as-is), with localStorage progress and **Copy results** for pasting into Cursor.
+
+- **Live:** https://histotap.gschueller10.workers.dev/anecdote-rate.html
+- **Local:** `http://localhost:8080/anecdote-rate.html`
+- **Doc:** [`docs/anecdote-ab-rater.md`](./docs/anecdote-ab-rater.md)
+- **Seed pairs:** [`data/anecdote-ab-pairs.json`](./data/anecdote-ab-pairs.json)
+
 ### Author studio (refine future games)
 
 Open **`/author.html`** while the static server is running:
