@@ -1,0 +1,187 @@
+{
+  "round": "Natural history checklist 4",
+  "completedAt": "2026-12-15",
+  "timezone": "America/Chicago",
+  "description": "Natural-history / deep-time boundary probes after checklists 1–3; user marked like, dislike, or neutral, with per-option notes.",
+  "analysis": "Likes evolutionary stage-setters (chloroplasts, sex, insect flight, amniotes), idea-acceptance science (plate tectonics accepted), dated human tech firsts (stone tools, controlled fire, atlatl as invention, bow/arrow), erectus expansion, crop firsts (coffee/cotton/olive), and crisp climate/landscape turns (Younger Dryas onset, Missoula floods). Rejects broad undatable taxa (grasses), species-range-as-event (Neanderthal range, hobbit lived), undated terrace ag, and events whose year is baked into the name (8.2 ka). Neutral on science papers/experiments pending publish≈accept precision (Alvarez paper, Helmont, Hubble, Pasteur), culture/tech only under invention frames (Jōmon pottery invented; sewing tailored), Lucy only with a specific individual date, qanat if earliest irrigation tunnels, Toba if near-extinction consequence emphasized, Santorini if consequence clearer than one town.",
+  "likes": [
+    "plates_accepted",
+    "chloroplasts",
+    "sex",
+    "insects_flight",
+    "amniotes",
+    "stone_tools",
+    "control_fire_dated",
+    "atlatl",
+    "bow_arrow",
+    "erectus_range",
+    "coffee",
+    "cotton",
+    "olive",
+    "dryas_onset",
+    "missoula"
+  ],
+  "dislikes": [
+    "grasses",
+    "neanderthal_range",
+    "hobbit_lived",
+    "terrace",
+    "8200_event"
+  ],
+  "neutral": [
+    "alvarez_paper",
+    "helmont_willow",
+    "hubble_expansion",
+    "pasteur_germ",
+    "sewing_tailored",
+    "ceramics_jomon",
+    "lucy_lived",
+    "quipu",
+    "qanat",
+    "nile_flood",
+    "toba_dated",
+    "santorini_dated"
+  ],
+  "labels": {
+    "plates_accepted": "Plate tectonics accepted",
+    "chloroplasts": "Origin of chloroplasts",
+    "sex": "Origin of sexual reproduction",
+    "insects_flight": "Insects evolve flight",
+    "amniotes": "Amniotes appear",
+    "stone_tools": "Stone tools",
+    "control_fire_dated": "Controlled use of fire (dated)",
+    "atlatl": "Invention of the atlatl",
+    "bow_arrow": "Bow and arrow",
+    "erectus_range": "Homo erectus range / Old World expansion",
+    "coffee": "Coffee",
+    "cotton": "Cotton domestication",
+    "olive": "Olive domestication",
+    "dryas_onset": "Younger Dryas onset",
+    "missoula": "Missoula floods",
+    "grasses": "Grasses / grasslands",
+    "neanderthal_range": "Neanderthal geographic range",
+    "hobbit_lived": "When Homo floresiensis lived",
+    "terrace": "Agricultural terracing",
+    "8200_event": "8.2 ka climate event",
+    "alvarez_paper": "Alvarez asteroid paper published",
+    "helmont_willow": "Helmont willow experiment",
+    "hubble_expansion": "Hubble expansion / other galaxies",
+    "pasteur_germ": "Pasteur germ theory",
+    "sewing_tailored": "Tailored sewing / clothing",
+    "ceramics_jomon": "Jōmon ceramics",
+    "lucy_lived": "When Lucy lived",
+    "quipu": "Quipu",
+    "qanat": "Qanat",
+    "nile_flood": "Nile flood",
+    "toba_dated": "Toba (dated)",
+    "santorini_dated": "Santorini / Thera (dated)"
+  },
+  "notes": {
+    "hubble_expansion": "reframe as learning other galaxies exist / galaxies moving",
+    "pasteur_germ": "if publish≈accept, use precise publishing date",
+    "chloroplasts": "want narrower date",
+    "grasses": "too broad time range",
+    "atlatl": "frame as \"Invention of the atlatl\"",
+    "ceramics_jomon": "only if \"pottery invented\"",
+    "lucy_lived": "need specific date when Lucy the individual lived",
+    "neanderthal_range": "ranges not events",
+    "hobbit_lived": "ranges not events",
+    "coffee": "great",
+    "terrace": "no specific date",
+    "qanat": "like if framed as earliest irrigation tunnels",
+    "8200_event": "bad that year is in the name",
+    "toba_dated": "good IF emphasized near-human-extinction consequence",
+    "santorini_dated": "unclear consequence if only one town"
+  },
+  "rubricUpdatesFromNotes": [
+    "Prefer crisp invention / dated-first frames (\"Invention of the atlatl\"; pottery invented) over culture labels or undated tech.",
+    "Species geographic ranges and lifespan spans are not events — skip Neanderthal range / hobbit-lived style prompts; erectus expansion can work if framed as a dated dispersal turn.",
+    "Avoid events whose year is baked into the name (e.g. 8.2 ka); prefer consequence-named climate turns (Younger Dryas onset, Missoula).",
+    "Science: reframe discovery theater as world-model updates (other galaxies exist / moving); if publish≈accept, pin a precise publishing date.",
+    "Disaster/eruption prompts need structural payoff (Toba ≈ near-human extinction; Santorini needs more than one-town ruin); skip undated terrace / too-broad taxa (grasses).",
+    "Crop firsts remain strong (coffee, cotton, olive); chloroplasts liked but want a narrower date; Lucy only with a specific individual date; qanat OK as earliest irrigation tunnels."
+  ],
+  "categories": {
+    "evolutionary_milestones": {
+      "selected": [
+        "Origin of chloroplasts",
+        "Origin of sexual reproduction",
+        "Insects evolve flight",
+        "Amniotes appear"
+      ],
+      "notSelected": [
+        "Grasses / grasslands"
+      ],
+      "neutral": []
+    },
+    "science_acceptance_and_papers": {
+      "selected": [
+        "Plate tectonics accepted"
+      ],
+      "notSelected": [],
+      "neutral": [
+        "Alvarez asteroid paper published",
+        "Helmont willow experiment",
+        "Hubble expansion / other galaxies",
+        "Pasteur germ theory"
+      ]
+    },
+    "human_tech_and_weapons": {
+      "selected": [
+        "Stone tools",
+        "Controlled use of fire (dated)",
+        "Invention of the atlatl",
+        "Bow and arrow"
+      ],
+      "notSelected": [],
+      "neutral": [
+        "Tailored sewing / clothing",
+        "Jōmon ceramics"
+      ]
+    },
+    "human_dispersal_and_individuals": {
+      "selected": [
+        "Homo erectus range / Old World expansion"
+      ],
+      "notSelected": [
+        "Neanderthal geographic range",
+        "When Homo floresiensis lived"
+      ],
+      "neutral": [
+        "When Lucy lived"
+      ]
+    },
+    "domestication_crops": {
+      "selected": [
+        "Coffee",
+        "Cotton domestication",
+        "Olive domestication"
+      ],
+      "notSelected": [],
+      "neutral": []
+    },
+    "landscape_climate_disasters": {
+      "selected": [
+        "Younger Dryas onset",
+        "Missoula floods"
+      ],
+      "notSelected": [
+        "Agricultural terracing",
+        "8.2 ka climate event"
+      ],
+      "neutral": [
+        "Nile flood",
+        "Toba (dated)",
+        "Santorini / Thera (dated)"
+      ]
+    },
+    "culture_and_infrastructure": {
+      "selected": [],
+      "notSelected": [],
+      "neutral": [
+        "Quipu",
+        "Qanat"
+      ]
+    }
+  }
+}
