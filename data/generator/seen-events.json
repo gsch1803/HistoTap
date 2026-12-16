@@ -1,0 +1,7163 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-16T19:51:16.687Z",
+  "docsDir": "/cursor/stores/bc-a5295525-63ed-4ccc-a2fb-381b854267f9/docs",
+  "sourceCount": 34,
+  "sources": [
+    "candidate-batch-1-rankings.json",
+    "candidate-batch-50-era-balanced.json",
+    "candidate-batch-50-prompts-v2.json",
+    "taste-checklist-era-balanced-10.json",
+    "taste-checklist-era-balanced-10b.json",
+    "taste-checklist-f50-partial.json",
+    "taste-checklist-mold-fit-10.json",
+    "taste-checklist-mold-fit-10b.json",
+    "taste-checklist-n10-batch.json",
+    "taste-checklist-n11-batch.json",
+    "taste-checklist-n12-batch.json",
+    "taste-checklist-n14-batch.json",
+    "taste-checklist-n15-batch.json",
+    "taste-checklist-n17-batch.json",
+    "taste-checklist-n18-batch.json",
+    "taste-checklist-n19-batch.json",
+    "taste-checklist-n20-batch.json",
+    "taste-checklist-n22-batch.json",
+    "taste-checklist-natural-history-1.json",
+    "taste-checklist-natural-history-2.json",
+    "taste-checklist-natural-history-3.json",
+    "taste-checklist-natural-history-4.json",
+    "taste-checklist-natural-history-5.json",
+    "taste-checklist-natural-history-6.json",
+    "taste-checklist-prompts-v1.json",
+    "taste-checklist-prompts-v2.json",
+    "taste-checklist-prompts-v3.json",
+    "taste-checklist-prompts-v4.json",
+    "taste-checklist-prompts-v5.json",
+    "taste-checklist-prompts-v6.json",
+    "taste-checklist-round1.json",
+    "taste-checklist-round3.json",
+    "taste-checklist-round4.json",
+    "taste-questionnaire.json"
+  ],
+  "count": 1779,
+  "uniqueIds": 1357,
+  "uniqueTitles": 1295,
+  "events": [
+    {
+      "id": "cand-spanish-flu",
+      "title": "1918 influenza pandemic"
+    },
+    {
+      "id": "8200_event",
+      "title": "8.2 ka climate event"
+    },
+    {
+      "id": null,
+      "title": "8.2 ka climate event"
+    },
+    {
+      "id": "p6_permian",
+      "title": "~90% of all marine species killed off in Earth's worst mass extinction"
+    },
+    {
+      "id": "toba-eruption",
+      "title": "A colossal volcanic eruption empties the Toba caldera on the island of Sumatra"
+    },
+    {
+      "id": "otzi-death",
+      "title": "A Copper Age traveler later nicknamed Ötzi dies high in the Ötztal Alps and is freeze-dried in ice"
+    },
+    {
+      "id": "justinian-plague",
+      "title": "A deadly pandemic later called the Plague of Justinian strikes Constantinople during Justinian’s reign"
+    },
+    {
+      "id": "catalhoyuk",
+      "title": "A dense Neolithic settlement of rooftop-entry houses flourishes at Çatalhöyük on the Konya Plain"
+    },
+    {
+      "id": "hohle-fels-flute",
+      "title": "A flute carved from griffon vulture bone is made in the caves of the Swabian Jura"
+    },
+    {
+      "id": "evt-antarctic-ice-sheet",
+      "title": "A permanent Antarctic ice sheet forms, locking water into ice and cooling Earth into a modern icehouse climate."
+    },
+    {
+      "id": "evt-decolonization",
+      "title": "A postwar decolonization wave ends formal European empires across Asia and Africa and remaps sovereignty."
+    },
+    {
+      "id": "evt-ozone-layer",
+      "title": "A protective ozone layer forms, blocking lethal ultraviolet light and making land surfaces livable for complex life."
+    },
+    {
+      "id": "chicxulub-impact",
+      "title": "A roughly ten-kilometer asteroid strikes the Yucatán Peninsula, leading to the extinction of the non-avian dinosaurs"
+    },
+    {
+      "id": "venus-of-willendorf",
+      "title": "A sculptor carves the limestone figurine later nicknamed the Venus of Willendorf"
+    },
+    {
+      "id": "pompeii-eruption",
+      "title": "A sudden eruption of Mount Vesuvius buries the Roman towns of Pompeii and Herculaneum on the Bay of Naples"
+    },
+    {
+      "id": "cand-abbasid-baghdad",
+      "title": "Abbasid Baghdad as imperial-scientific hub"
+    },
+    {
+      "id": "prompt-cand-abbasid-baghdad",
+      "title": "Abbasid Baghdad as imperial-scientific hub"
+    },
+    {
+      "id": "evt-abbasid-baghdad",
+      "title": "Abbasid Baghdad becomes an imperial and scientific hub, a capital of trade, translation, and learning."
+    },
+    {
+      "id": "evt-battle-of-talas",
+      "title": "Abbasid forces stop Tang expansion at Talas in Central Asia, helping papermaking knowledge move west."
+    },
+    {
+      "id": "cuneiform-uruk",
+      "title": "Accountants in the city of Uruk press the first proto-cuneiform signs into clay tablets"
+    },
+    {
+      "id": "cand-persian-empire",
+      "title": "Achaemenid Persian Empire"
+    },
+    {
+      "id": "prompt-cand-persian-empire",
+      "title": "Achaemenid Persian Empire"
+    },
+    {
+      "id": "cand-agriculture",
+      "title": "Agricultural revolution begins"
+    },
+    {
+      "id": "prompt-cand-agriculture",
+      "title": "Agricultural revolution begins"
+    },
+    {
+      "id": "terrace",
+      "title": "Agricultural terracing"
+    },
+    {
+      "id": null,
+      "title": "Agricultural terracing"
+    },
+    {
+      "id": "p2_farming",
+      "title": "Agriculture begins"
+    },
+    {
+      "id": null,
+      "title": "Agriculture begins"
+    },
+    {
+      "id": "e2_agriculture_start",
+      "title": "Agriculture begins in the Fertile Crescent"
+    },
+    {
+      "id": null,
+      "title": "Agriculture begins in the Fertile Crescent"
+    },
+    {
+      "id": "cand2-aksum-christian",
+      "title": "Aksum adopts Christianity"
+    },
+    {
+      "id": "prompt-cand2-aksum-christian",
+      "title": "Aksum adopts Christianity"
+    },
+    {
+      "id": "evt-aksum-christian",
+      "title": "Aksum adopts Christianity, becoming one of the earliest Christian states and anchoring a lasting highland church."
+    },
+    {
+      "id": "evt-september-11",
+      "title": "Al-Qaeda's September 11 attacks strike the United States, triggering a global war on terror."
+    },
+    {
+      "id": null,
+      "title": "al-Qarawiyyin university"
+    },
+    {
+      "id": "p6_volta",
+      "title": "Alessandro Volta invent the electric battery, the first continuous source of electric current"
+    },
+    {
+      "id": "f50_alexander",
+      "title": "Alexander dies after conquering Persia"
+    },
+    {
+      "id": null,
+      "title": "Alexander dies at 32"
+    },
+    {
+      "id": "cand-alexander",
+      "title": "Alexander’s conquests / Hellenistic world"
+    },
+    {
+      "id": "prompt-cand3-alexander-dies",
+      "title": "Alexander the Great dies"
+    },
+    {
+      "id": "alexander-dies-babylon",
+      "title": "Alexander the Great dies in Babylon after forging a short-lived empire from Greece to the Indus"
+    },
+    {
+      "id": "p6_alexander",
+      "title": "Alexander the Great invade the Persian Empire, beginning the conquests that spread Greek culture across Asia"
+    },
+    {
+      "id": "evt-alexander",
+      "title": "Alexander's conquests create a Hellenistic world that spreads Greek political and cultural influence across Egypt and Asia."
+    },
+    {
+      "id": "prompt-cand-alexander",
+      "title": "Alexander's conquests / Hellenistic world"
+    },
+    {
+      "id": "cand2-algerian-independence",
+      "title": "Algeria wins independence"
+    },
+    {
+      "id": "prompt-cand2-algerian-independence",
+      "title": "Algeria wins independence"
+    },
+    {
+      "id": "evt-algerian-independence",
+      "title": "Algeria wins independence after a brutal anti-colonial war that ends French Algeria."
+    },
+    {
+      "id": "evt-battle-of-waterloo",
+      "title": "Allied armies defeat Napoleon at Waterloo, ending his return and closing a generation of European revolutionary wars."
+    },
+    {
+      "id": "evt-d-day",
+      "title": "Allied forces land in Normandy on D-Day, opening the decisive Western front that helps crush Nazi Germany."
+    },
+    {
+      "id": "cand-phoenician-alphabet",
+      "title": "Alphabetic writing spreads from the Levant"
+    },
+    {
+      "id": "prompt-cand-phoenician-alphabet",
+      "title": "Alphabetic writing spreads from the Levant"
+    },
+    {
+      "id": "evt-phoenician-alphabet",
+      "title": "Alphabetic writing spreads from the Levant as a small set of letters makes literacy far easier and seeds later alphabets."
+    },
+    {
+      "id": null,
+      "title": "Altamira cave art accepted as Paleolithic"
+    },
+    {
+      "id": null,
+      "title": "Alvarez asteroid hypothesis"
+    },
+    {
+      "id": "alvarez_paper",
+      "title": "Alvarez asteroid paper published"
+    },
+    {
+      "id": null,
+      "title": "Alvarez asteroid paper published"
+    },
+    {
+      "id": "alvarez_1980",
+      "title": "Alvarez et al. publish asteroid–extinction paper"
+    },
+    {
+      "id": null,
+      "title": "Alvarez et al. publish asteroid–extinction paper"
+    },
+    {
+      "id": "amazon",
+      "title": "Amazon rainforest"
+    },
+    {
+      "id": null,
+      "title": "Amazon rainforest"
+    },
+    {
+      "id": null,
+      "title": "'America' named on map"
+    },
+    {
+      "id": "cand-american-independence",
+      "title": "American Declaration of Independence"
+    },
+    {
+      "id": "prompt-cand-american-independence",
+      "title": "American Declaration of Independence"
+    },
+    {
+      "id": "n18_amniote_egg",
+      "title": "Amniote egg"
+    },
+    {
+      "id": null,
+      "title": "Amniote egg"
+    },
+    {
+      "id": "f50_amniote_egg",
+      "title": "Amniote egg evolves"
+    },
+    {
+      "id": "amniotes",
+      "title": "Amniotes appear"
+    },
+    {
+      "id": null,
+      "title": "Amniotes appear"
+    },
+    {
+      "id": "cand-amniotic-egg",
+      "title": "Amniotic egg evolves"
+    },
+    {
+      "id": "cand-homo-sapiens",
+      "title": "Anatomically modern Homo sapiens appear"
+    },
+    {
+      "id": "prompt-cand-homo-sapiens",
+      "title": "Anatomically modern Homo sapiens appear"
+    },
+    {
+      "id": "evt-homo-sapiens",
+      "title": "Anatomically modern Homo sapiens appear in Africa, beginning our species and the ancestry of all living humans."
+    },
+    {
+      "id": "homo-sapiens-appear",
+      "title": "Anatomically modern Homo sapiens appear in Africa, beginning our species’ deep history"
+    },
+    {
+      "id": "evt-potato-andes",
+      "title": "Andean peoples domesticate the potato, later a global staple that transforms Eurasian diets and demography."
+    },
+    {
+      "id": "cambrian-explosion",
+      "title": "Animal body plans diversify rapidly in the oceans during the Cambrian explosion"
+    },
+    {
+      "id": "n11_multicellular",
+      "title": "Animals become multicellular"
+    },
+    {
+      "id": null,
+      "title": "Animals become multicellular"
+    },
+    {
+      "id": "cand-animals-on-land",
+      "title": "Animals permanently colonize land"
+    },
+    {
+      "id": "prompt-cand-animals-on-land",
+      "title": "Animals permanently colonize land"
+    },
+    {
+      "id": "evt-animals-on-land",
+      "title": "Animals permanently colonize land, bringing food webs out of the water onto the continents."
+    },
+    {
+      "id": "f50_antarctica_ice",
+      "title": "Antarctic ice sheet forms"
+    },
+    {
+      "id": "p2_ice_antarctica",
+      "title": "Antarctic ice sheet forms"
+    },
+    {
+      "id": "cand2-antarctic-ice-sheet",
+      "title": "Antarctic ice sheet forms"
+    },
+    {
+      "id": "prompt-cand2-antarctic-ice-sheet",
+      "title": "Antarctic ice sheet forms"
+    },
+    {
+      "id": "cand-penicillin",
+      "title": "Antibiotics enter medicine"
+    },
+    {
+      "id": "prompt-cand-penicillin",
+      "title": "Antibiotics enter medicine"
+    },
+    {
+      "id": "evt-penicillin",
+      "title": "Antibiotics enter medicine as drugs that kill bacteria turn once-fatal infections into treatable illnesses."
+    },
+    {
+      "id": "cand-apartheid-ends",
+      "title": "Apartheid ends in South Africa"
+    },
+    {
+      "id": "n12_apollo11",
+      "title": "Apollo 11"
+    },
+    {
+      "id": null,
+      "title": "Apollo 11"
+    },
+    {
+      "id": "prompt-cand3-apollo-11",
+      "title": "Apollo 11 lands on the Moon"
+    },
+    {
+      "id": "evt-moon-landing",
+      "title": "Apollo 11 lands on the Moon, putting the first humans on another world at the peak of Cold War techno-politics."
+    },
+    {
+      "id": "cand-moon-landing",
+      "title": "Apollo 11 Moon landing"
+    },
+    {
+      "id": "prompt-cand-moon-landing",
+      "title": "Apollo 11 Moon landing"
+    },
+    {
+      "id": "evt-battle-of-yarmouk",
+      "title": "Arab armies defeat Byzantium at Yarmouk, opening the Levant to the early Islamic caliphate."
+    },
+    {
+      "id": "prompt-cand3-arab-spring",
+      "title": "Arab Spring uprisings begin"
+    },
+    {
+      "id": null,
+      "title": "ARPANET first message"
+    },
+    {
+      "id": "e2_internet_arpanet",
+      "title": "ARPANET first message sent"
+    },
+    {
+      "id": null,
+      "title": "ARPANET first message sent"
+    },
+    {
+      "id": "prompt-cand3-internet-arpanet",
+      "title": "ARPANET sends its first message"
+    },
+    {
+      "id": "arthropods-on-land",
+      "title": "Arthropods become among the first animals to live permanently on land"
+    },
+    {
+      "id": "lascaux-cave",
+      "title": "Artists decorate the Lascaux Cave in southwestern France, later nicknamed the Sistine Chapel of Prehistory"
+    },
+    {
+      "id": "sulawesi-pig-art",
+      "title": "Artists on Sulawesi paint a life-size warty pig in a limestone cave, among the earliest known figurative images"
+    },
+    {
+      "id": "chauvet-cave",
+      "title": "Artists paint vivid animals deep inside the Chauvet Cave in what is now southern France"
+    },
+    {
+      "id": null,
+      "title": "Ashoka at Kalinga"
+    },
+    {
+      "id": "c_ashoka_edicts",
+      "title": "Ashoka issues rock edicts"
+    },
+    {
+      "id": null,
+      "title": "Ashoka issues rock edicts"
+    },
+    {
+      "id": "prompt-cand3-ashoka-edicts",
+      "title": "Ashoka’s edicts are carved"
+    },
+    {
+      "id": "cand-ashoka",
+      "title": "Ashoka’s Mauryan empire and dhamma turn"
+    },
+    {
+      "id": "p6_asphalt",
+      "title": "asphalt first used to pave a city street in Paris, inventing the modern asphalt road"
+    },
+    {
+      "id": "p2_kpg",
+      "title": "Asteroid ends non-avian dinosaurs"
+    },
+    {
+      "id": "asteroid_family",
+      "title": "Asteroid family"
+    },
+    {
+      "id": null,
+      "title": "Asteroid family"
+    },
+    {
+      "id": "n22_astrolabe",
+      "title": "Astrolabe"
+    },
+    {
+      "id": null,
+      "title": "Astrolabe"
+    },
+    {
+      "id": "p2_democracy_athens",
+      "title": "Athenian democracy begins"
+    },
+    {
+      "id": "battle-of-marathon",
+      "title": "Athenian hoplites defeat a Persian landing force on the plain of Marathon"
+    },
+    {
+      "id": "first-olympics",
+      "title": "Athletes gather at Olympia for the first recorded Olympic Games in ancient Greece"
+    },
+    {
+      "id": "atlantic_slave_trade",
+      "title": "Atlantic slave trade becomes a system"
+    },
+    {
+      "id": null,
+      "title": "Atlantic slave trade becomes a system"
+    },
+    {
+      "id": "cand-atlantic-slave-trade",
+      "title": "Atlantic slave trade becomes a system"
+    },
+    {
+      "id": "prompt-cand-atlantic-slave-trade",
+      "title": "Atlantic slave trade becomes a system"
+    },
+    {
+      "id": "prompt-cand3-hiroshima",
+      "title": "Atomic bomb dropped on Hiroshima"
+    },
+    {
+      "id": "cand2-pearl-harbor",
+      "title": "Attack on Pearl Harbor"
+    },
+    {
+      "id": "prompt-cand2-pearl-harbor",
+      "title": "Attack on Pearl Harbor"
+    },
+    {
+      "id": "prompt-cand3-attila",
+      "title": "Attila’s campaigns peak"
+    },
+    {
+      "id": "p6_augustus",
+      "title": "Augustus become Rome's first emperor, ending the Republic and founding the Roman Empire"
+    },
+    {
+      "id": "f50_augustus",
+      "title": "Augustus becomes first Roman emperor"
+    },
+    {
+      "id": null,
+      "title": "Augustus first emperor"
+    },
+    {
+      "id": "p2_lucy_species",
+      "title": "Australopithecus afarensis living"
+    },
+    {
+      "id": "n22_azolla",
+      "title": "Azolla event"
+    },
+    {
+      "id": null,
+      "title": "Azolla event"
+    },
+    {
+      "id": "prompt-cand3-baghdad-founded",
+      "title": "Baghdad is founded"
+    },
+    {
+      "id": null,
+      "title": "Bakelite"
+    },
+    {
+      "id": "n10_banana_png",
+      "title": "Banana domestication"
+    },
+    {
+      "id": null,
+      "title": "Banana domestication"
+    },
+    {
+      "id": "banana",
+      "title": "Banana domestication"
+    },
+    {
+      "id": "n12_banded_iron",
+      "title": "Banded iron formations"
+    },
+    {
+      "id": null,
+      "title": "Banded iron formations"
+    },
+    {
+      "id": null,
+      "title": "Banded iron formations lock in"
+    },
+    {
+      "id": "cand2-bantu-expansion",
+      "title": "Bantu expansion begins"
+    },
+    {
+      "id": "prompt-cand2-bantu-expansion",
+      "title": "Bantu expansion begins"
+    },
+    {
+      "id": "n19_barley_fertile",
+      "title": "Barley domestication"
+    },
+    {
+      "id": null,
+      "title": "Barley domestication"
+    },
+    {
+      "id": "n22_actium",
+      "title": "Battle of Actium"
+    },
+    {
+      "id": null,
+      "title": "Battle of Actium"
+    },
+    {
+      "id": "cand2-battle-of-actium",
+      "title": "Battle of Actium"
+    },
+    {
+      "id": "prompt-cand2-battle-of-actium",
+      "title": "Battle of Actium"
+    },
+    {
+      "id": "cand2-battle-of-adwa",
+      "title": "Battle of Adwa"
+    },
+    {
+      "id": "prompt-cand2-battle-of-adwa",
+      "title": "Battle of Adwa"
+    },
+    {
+      "id": "n19_battle_cannae",
+      "title": "Battle of Cannae"
+    },
+    {
+      "id": null,
+      "title": "Battle of Cannae"
+    },
+    {
+      "id": "n17_battle_gaza",
+      "title": "Battle of Gaza"
+    },
+    {
+      "id": null,
+      "title": "Battle of Gaza"
+    },
+    {
+      "id": "prompt-cand3-battle-of-kadesh",
+      "title": "Battle of Kadesh"
+    },
+    {
+      "id": "cand2-battle-of-manzikert",
+      "title": "Battle of Manzikert"
+    },
+    {
+      "id": "prompt-cand2-battle-of-manzikert",
+      "title": "Battle of Manzikert"
+    },
+    {
+      "id": "n14_battle_marathon",
+      "title": "Battle of Marathon"
+    },
+    {
+      "id": null,
+      "title": "Battle of Marathon"
+    },
+    {
+      "id": "prompt-cand3-marathon",
+      "title": "Battle of Marathon"
+    },
+    {
+      "id": "n15_battle_salamis",
+      "title": "Battle of Salamis"
+    },
+    {
+      "id": null,
+      "title": "Battle of Salamis"
+    },
+    {
+      "id": "cand2-battle-of-salamis",
+      "title": "Battle of Salamis"
+    },
+    {
+      "id": "prompt-cand2-battle-of-salamis",
+      "title": "Battle of Salamis"
+    },
+    {
+      "id": "cand2-battle-of-talas",
+      "title": "Battle of Talas"
+    },
+    {
+      "id": "prompt-cand2-battle-of-talas",
+      "title": "Battle of Talas"
+    },
+    {
+      "id": null,
+      "title": "Battle of Talas 751"
+    },
+    {
+      "id": "cand2-teutoburg-forest",
+      "title": "Battle of the Teutoburg Forest"
+    },
+    {
+      "id": "prompt-cand2-teutoburg-forest",
+      "title": "Battle of the Teutoburg Forest"
+    },
+    {
+      "id": "n18_battle_thermopylae",
+      "title": "Battle of Thermopylae"
+    },
+    {
+      "id": null,
+      "title": "Battle of Thermopylae"
+    },
+    {
+      "id": "prompt-cand3-battle-tours",
+      "title": "Battle of Tours / Poitiers"
+    },
+    {
+      "id": "cand2-battle-of-waterloo",
+      "title": "Battle of Waterloo"
+    },
+    {
+      "id": "prompt-cand2-battle-of-waterloo",
+      "title": "Battle of Waterloo"
+    },
+    {
+      "id": "cand2-battle-of-yarmouk",
+      "title": "Battle of Yarmouk"
+    },
+    {
+      "id": "prompt-cand2-battle-of-yarmouk",
+      "title": "Battle of Yarmouk"
+    },
+    {
+      "id": "beer_sumer",
+      "title": "Beer brewing in Sumer"
+    },
+    {
+      "id": null,
+      "title": "Beer brewing in Sumer"
+    },
+    {
+      "id": "behavioral_modernity",
+      "title": "Behavioral modernity"
+    },
+    {
+      "id": null,
+      "title": "Behavioral modernity"
+    },
+    {
+      "id": "prompt-cand3-telephone-bell",
+      "title": "Bell demonstrates the telephone"
+    },
+    {
+      "id": "n19_telephone_bell",
+      "title": "Bell invents the telephone"
+    },
+    {
+      "id": null,
+      "title": "Bell invents the telephone"
+    },
+    {
+      "id": null,
+      "title": "Beringia land bridge"
+    },
+    {
+      "id": "cand2-berlin-airlift",
+      "title": "Berlin Airlift begins"
+    },
+    {
+      "id": "prompt-cand2-berlin-airlift",
+      "title": "Berlin Airlift begins"
+    },
+    {
+      "id": null,
+      "title": "Berlin Conference 1884-85"
+    },
+    {
+      "id": "prompt-cand3-berlin-wall-falls",
+      "title": "Berlin Wall falls"
+    },
+    {
+      "id": "prompt-cand3-berlin-wall-built",
+      "title": "Berlin Wall goes up"
+    },
+    {
+      "id": null,
+      "title": "Bessemer"
+    },
+    {
+      "id": "f50_birds_flight",
+      "title": "Birds achieve powered flight"
+    },
+    {
+      "id": "n19_birds_from_dinos",
+      "title": "Birds evolve from dinosaurs"
+    },
+    {
+      "id": null,
+      "title": "Birds evolve from dinosaurs"
+    },
+    {
+      "id": "cand2-birds-evolve",
+      "title": "Birds evolve from dinosaurs"
+    },
+    {
+      "id": "prompt-cand2-birds-evolve",
+      "title": "Birds evolve from dinosaurs"
+    },
+    {
+      "id": "evt-birds-evolve",
+      "title": "Birds evolve from feathered theropod dinosaurs, founding the only dinosaur lineage that survives today."
+    },
+    {
+      "id": "birds_survive",
+      "title": "Birds survive the K–Pg"
+    },
+    {
+      "id": null,
+      "title": "Birds survive the K–Pg"
+    },
+    {
+      "id": "n14_black_death_china",
+      "title": "Black Death in China"
+    },
+    {
+      "id": null,
+      "title": "Black Death in China"
+    },
+    {
+      "id": null,
+      "title": "Black Death labor shortage, 1350s"
+    },
+    {
+      "id": "cand-black-death",
+      "title": "Black Death pandemic"
+    },
+    {
+      "id": "prompt-cand-black-death",
+      "title": "Black Death pandemic"
+    },
+    {
+      "id": "p2_black_death",
+      "title": "Black Death reaches Europe"
+    },
+    {
+      "id": "black_death",
+      "title": "Black Death reaches Europe"
+    },
+    {
+      "id": null,
+      "title": "Black Death reaches Europe"
+    },
+    {
+      "id": "prompt-cand3-black-death",
+      "title": "Black Death reaches Europe"
+    },
+    {
+      "id": null,
+      "title": "Black Sea flood hypothesis"
+    },
+    {
+      "id": "f50_blade_tools",
+      "title": "Blade-tool technology spreads"
+    },
+    {
+      "id": "prompt-cand3-russian-revolution-1917",
+      "title": "Bolsheviks seize power in Russia"
+    },
+    {
+      "id": null,
+      "title": "Bone sewing needles"
+    },
+    {
+      "id": "bow_arrow",
+      "title": "Bow and arrow"
+    },
+    {
+      "id": null,
+      "title": "Bow and arrow"
+    },
+    {
+      "id": null,
+      "title": "Boycott"
+    },
+    {
+      "id": null,
+      "title": "Bread and beer"
+    },
+    {
+      "id": "evt-bretton-woods",
+      "title": "Bretton Woods founds postwar monetary rules plus the IMF and World Bank that structure global finance."
+    },
+    {
+      "id": "cand2-bretton-woods",
+      "title": "Bretton Woods system founded"
+    },
+    {
+      "id": "prompt-cand2-bretton-woods",
+      "title": "Bretton Woods system founded"
+    },
+    {
+      "id": "cand-abolition-britain",
+      "title": "Britain abolishes the slave trade"
+    },
+    {
+      "id": "prompt-cand-abolition-britain",
+      "title": "Britain abolishes the slave trade"
+    },
+    {
+      "id": "evt-abolition-britain",
+      "title": "Britain abolishes the slave trade, and a major imperial power's ban accelerates a global turn against legal slavery."
+    },
+    {
+      "id": "evt-opium-war",
+      "title": "Britain forces Qing China open in the First Opium War, beginning the unequal-treaty era."
+    },
+    {
+      "id": "cand-bronze-metallurgy",
+      "title": "Bronze Age metallurgy spreads"
+    },
+    {
+      "id": "prompt-cand-bronze-metallurgy",
+      "title": "Bronze Age metallurgy spreads"
+    },
+    {
+      "id": "evt-bronze-metallurgy",
+      "title": "Bronze Age metallurgy spreads as alloyed metal tools and weapons raise the productive and military ceiling of early states."
+    },
+    {
+      "id": "f50_bronze",
+      "title": "Bronze alloys in regular use"
+    },
+    {
+      "id": null,
+      "title": "Bronze alloys in regular use"
+    },
+    {
+      "id": "prompt-cand3-buddhas-death",
+      "title": "Buddha’s death"
+    },
+    {
+      "id": "p2_buddha",
+      "title": "Buddhism founded"
+    },
+    {
+      "id": "cand-axial-buddha",
+      "title": "Buddhism founded"
+    },
+    {
+      "id": "prompt-cand-axial-buddha",
+      "title": "Buddhism founded"
+    },
+    {
+      "id": "great-pyramid-giza",
+      "title": "Builders complete the Great Pyramid of Khufu, the largest of the three pyramids on Egypt’s Giza plateau"
+    },
+    {
+      "id": "stonehenge-sarsen",
+      "title": "Builders erect the famous sarsen stone circle and trilithons at Stonehenge on Salisbury Plain"
+    },
+    {
+      "id": "newgrange-passage",
+      "title": "Builders in Ireland finish the great passage tomb at Newgrange, aligned to the winter solstice sunrise"
+    },
+    {
+      "id": "n14_c4_photosynthesis",
+      "title": "C4 photosynthesis"
+    },
+    {
+      "id": null,
+      "title": "C4 photosynthesis"
+    },
+    {
+      "id": "cacao",
+      "title": "Cacao domesticated in Amazonia / Mesoamerica"
+    },
+    {
+      "id": null,
+      "title": "Cacao domesticated in Amazonia / Mesoamerica"
+    },
+    {
+      "id": "p6_rubicon",
+      "title": "Caesar cross the Rubicon, starting the war that ended the Roman Republic"
+    },
+    {
+      "id": "p2_caeser_rubicon",
+      "title": "Caesar crosses the Rubicon"
+    },
+    {
+      "id": null,
+      "title": "Cambrian explosion"
+    },
+    {
+      "id": "p2_cambrian",
+      "title": "Cambrian explosion of animal body plans"
+    },
+    {
+      "id": "cand-cambrian-explosion",
+      "title": "Cambrian explosion of animal body plans"
+    },
+    {
+      "id": "prompt-cand-cambrian-explosion",
+      "title": "Cambrian explosion of animal body plans"
+    },
+    {
+      "id": "prompt-cand3-cambrian-explosion",
+      "title": "Cambrian explosion of animals"
+    },
+    {
+      "id": null,
+      "title": "Cannae"
+    },
+    {
+      "id": null,
+      "title": "cardigan/raglan"
+    },
+    {
+      "id": "cand2-carthage-founded",
+      "title": "Carthage is founded"
+    },
+    {
+      "id": "prompt-cand2-carthage-founded",
+      "title": "Carthage is founded"
+    },
+    {
+      "id": "evt-carthage-founded",
+      "title": "Carthage is founded as a Phoenician colony that becomes the West Mediterranean's great commercial and naval power."
+    },
+    {
+      "id": "prompt-cand3-catalhoyuk",
+      "title": "Çatalhöyük is occupied"
+    },
+    {
+      "id": "evt-fall-of-granada",
+      "title": "Catholic monarchs take Granada, ending Muslim rule in Iberia and freeing resources for Atlantic expansion."
+    },
+    {
+      "id": "cand2-cattle-domestication",
+      "title": "Cattle are domesticated"
+    },
+    {
+      "id": "prompt-cand2-cattle-domestication",
+      "title": "Cattle are domesticated"
+    },
+    {
+      "id": "evt-cattle-domestication",
+      "title": "Cattle are domesticated, supplying meat, milk, labor, and wealth that transform farming and pastoral societies."
+    },
+    {
+      "id": "f50_cattle_dom",
+      "title": "Cattle domesticated"
+    },
+    {
+      "id": "n12_cattle_dom",
+      "title": "Cattle domestication"
+    },
+    {
+      "id": null,
+      "title": "Cattle domestication"
+    },
+    {
+      "id": null,
+      "title": "Cave art"
+    },
+    {
+      "id": "evt-maurya-founded",
+      "title": "Chandragupta founds the Mauryan Empire, the first pan-Indian imperial state spanning much of the subcontinent."
+    },
+    {
+      "id": "cand-charlemagne",
+      "title": "Charlemagne crowned emperor"
+    },
+    {
+      "id": "prompt-cand-charlemagne",
+      "title": "Charlemagne crowned emperor"
+    },
+    {
+      "id": "evt-charlemagne",
+      "title": "Charlemagne is crowned emperor, rebooting the western imperial idea and shaping medieval European political geography."
+    },
+    {
+      "id": "prompt-cand3-chernobyl",
+      "title": "Chernobyl nuclear disaster"
+    },
+    {
+      "id": "n15_chicken_dom",
+      "title": "Chicken domestication"
+    },
+    {
+      "id": null,
+      "title": "Chicken domestication"
+    },
+    {
+      "id": "chickpea",
+      "title": "Chickpea domesticated"
+    },
+    {
+      "id": null,
+      "title": "Chickpea domesticated"
+    },
+    {
+      "id": "n18_chickpea_near_east",
+      "title": "Chickpea domestication"
+    },
+    {
+      "id": null,
+      "title": "Chickpea domestication"
+    },
+    {
+      "id": null,
+      "title": "Chicxulub crater forms"
+    },
+    {
+      "id": "prompt-cand3-asteroid-chicxulub",
+      "title": "Chicxulub impact"
+    },
+    {
+      "id": "c_asteroid_family_vok",
+      "title": "Chicxulub impactor strikes Earth"
+    },
+    {
+      "id": null,
+      "title": "Chicxulub impactor strikes Earth"
+    },
+    {
+      "id": "n15_printing_china_woodblock",
+      "title": "Chinese woodblock printing"
+    },
+    {
+      "id": null,
+      "title": "Chinese woodblock printing"
+    },
+    {
+      "id": null,
+      "title": "Chloroplasts"
+    },
+    {
+      "id": "n15_chloroplasts",
+      "title": "Chloroplasts / primary endosymbiosis"
+    },
+    {
+      "id": null,
+      "title": "Christmas Truce"
+    },
+    {
+      "id": "columbus-1492",
+      "title": "Christopher Columbus makes landfall in the Bahamas on behalf of the Spanish crown"
+    },
+    {
+      "id": "cand-classical-athens-democracy",
+      "title": "Classical Athenian democracy"
+    },
+    {
+      "id": "prompt-cand-classical-athens-democracy",
+      "title": "Classical Athenian democracy"
+    },
+    {
+      "id": "evt-classical-athens-democracy",
+      "title": "Classical Athenian democracy becomes an influential experiment in citizen self-rule and lasting political vocabulary."
+    },
+    {
+      "id": "trojan-war-traditional",
+      "title": "Classical Greek tradition dates the legendary fall of Troy to a specific year used by later chronographers"
+    },
+    {
+      "id": "f50_control_fire",
+      "title": "Clear controlled fire at Wonderwerk"
+    },
+    {
+      "id": null,
+      "title": "Clothes begin"
+    },
+    {
+      "id": null,
+      "title": "Clovis culture appears"
+    },
+    {
+      "id": "industrial_coal",
+      "title": "Coal-powered industry takes off in Britain"
+    },
+    {
+      "id": null,
+      "title": "Coal-powered industry takes off in Britain"
+    },
+    {
+      "id": "coffee",
+      "title": "Coffee"
+    },
+    {
+      "id": null,
+      "title": "Coffee"
+    },
+    {
+      "id": "n17_coffee_ethiopia",
+      "title": "Coffee domestication"
+    },
+    {
+      "id": null,
+      "title": "Coffee domestication"
+    },
+    {
+      "id": "cand2-coinage-lydia",
+      "title": "Coinage is invented"
+    },
+    {
+      "id": "prompt-cand2-coinage-lydia",
+      "title": "Coinage is invented"
+    },
+    {
+      "id": "cand-fall-western-rome",
+      "title": "Collapse of the Western Roman Empire"
+    },
+    {
+      "id": "prompt-cand-fall-western-rome",
+      "title": "Collapse of the Western Roman Empire"
+    },
+    {
+      "id": null,
+      "title": "Columbian Exchange"
+    },
+    {
+      "id": "columbian_exchange_start",
+      "title": "Columbian Exchange begins"
+    },
+    {
+      "id": null,
+      "title": "Columbian Exchange begins"
+    },
+    {
+      "id": "cand-columbian-exchange",
+      "title": "Columbian voyages / Atlantic exchange begins"
+    },
+    {
+      "id": "prompt-cand-columbian-exchange",
+      "title": "Columbian voyages / Atlantic exchange begins"
+    },
+    {
+      "id": "evt-columbian-exchange",
+      "title": "Columbian voyages begin the Atlantic exchange that links the hemispheres as crops, people, silver, and disease remake the global economy."
+    },
+    {
+      "id": "p6_columbus",
+      "title": "Columbus reach the Caribbean, opening lasting contact between Europe and the Americas"
+    },
+    {
+      "id": "f50_columbus",
+      "title": "Columbus reaches the Caribbean"
+    },
+    {
+      "id": "prompt-cand3-columbus-1492",
+      "title": "Columbus reaches the Caribbean"
+    },
+    {
+      "id": "eukaryotic-cells",
+      "title": "Complex cells with nuclei—eukaryotes—arise, enabling later animals, plants, and fungi"
+    },
+    {
+      "id": "cand-axial-confucius",
+      "title": "Confucian tradition takes shape"
+    },
+    {
+      "id": "prompt-cand-axial-confucius",
+      "title": "Confucian tradition takes shape"
+    },
+    {
+      "id": "prompt-cand3-confucius",
+      "title": "Confucius teaches in Lu"
+    },
+    {
+      "id": "cand2-congress-of-vienna",
+      "title": "Congress of Vienna"
+    },
+    {
+      "id": "prompt-cand2-congress-of-vienna",
+      "title": "Congress of Vienna"
+    },
+    {
+      "id": "caesar-assassination",
+      "title": "Conspirators led by Brutus and Cassius stab Julius Caesar during a Senate meeting in Rome"
+    },
+    {
+      "id": "cand-constantine-christian-empire",
+      "title": "Constantine and Christian Roman power"
+    },
+    {
+      "id": "prompt-cand-constantine-christian-empire",
+      "title": "Constantine and Christian Roman power"
+    },
+    {
+      "id": "edict-of-milan",
+      "title": "Constantine and Licinius agree to grant Christians legal tolerance across the Roman Empire"
+    },
+    {
+      "id": "evt-constantine-christian-empire",
+      "title": "Constantine elevates Christian power in Rome, moving Christianity from a persecuted sect to an imperial religion."
+    },
+    {
+      "id": "prompt-cand3-constantine-conversion",
+      "title": "Constantine favors Christianity"
+    },
+    {
+      "id": "f50_constantine",
+      "title": "Constantine legalizes Christianity"
+    },
+    {
+      "id": "n11_constantinople",
+      "title": "Constantinople 1453"
+    },
+    {
+      "id": null,
+      "title": "Constantinople 1453"
+    },
+    {
+      "id": "prompt-cand3-fall-of-constantinople-1453",
+      "title": "Constantinople falls to the Ottomans"
+    },
+    {
+      "id": "cand2-container-shipping",
+      "title": "Container shipping standardized"
+    },
+    {
+      "id": "prompt-cand2-container-shipping",
+      "title": "Container shipping standardized"
+    },
+    {
+      "id": null,
+      "title": "Controlled use of fire"
+    },
+    {
+      "id": "control_fire_dated",
+      "title": "Controlled use of fire"
+    },
+    {
+      "id": null,
+      "title": "Cook at Botany Bay"
+    },
+    {
+      "id": null,
+      "title": "Copernicus"
+    },
+    {
+      "id": "n12_copernicus",
+      "title": "Copernicus heliocentrism"
+    },
+    {
+      "id": null,
+      "title": "Copernicus heliocentrism"
+    },
+    {
+      "id": "f50_copernicus",
+      "title": "Copernicus publishes heliocentrism"
+    },
+    {
+      "id": "cand2-copernicus-heliocentrism",
+      "title": "Copernicus publishes heliocentrism"
+    },
+    {
+      "id": "prompt-cand2-copernicus-heliocentrism",
+      "title": "Copernicus publishes heliocentrism"
+    },
+    {
+      "id": "evt-copernicus-heliocentrism",
+      "title": "Copernicus publishes heliocentrism, displacing Earth from the cosmic center and remapping the heavens."
+    },
+    {
+      "id": "p6_copper",
+      "title": "copper smelting begin in the Near East"
+    },
+    {
+      "id": "f50_copper_smelt",
+      "title": "Copper smelting begins"
+    },
+    {
+      "id": null,
+      "title": "Cortes topples Tenochtitlan"
+    },
+    {
+      "id": "n17_cotton_indus",
+      "title": "Cotton domestication"
+    },
+    {
+      "id": null,
+      "title": "Cotton domestication"
+    },
+    {
+      "id": "cotton",
+      "title": "Cotton domestication"
+    },
+    {
+      "id": "n15_council_nicaea",
+      "title": "Council of Nicaea"
+    },
+    {
+      "id": null,
+      "title": "Council of Nicaea"
+    },
+    {
+      "id": "cand2-council-of-nicaea",
+      "title": "Council of Nicaea"
+    },
+    {
+      "id": "prompt-cand2-council-of-nicaea",
+      "title": "Council of Nicaea"
+    },
+    {
+      "id": "prompt-cand3-covid-pandemic",
+      "title": "COVID-19 pandemic declared"
+    },
+    {
+      "id": "terracotta-army",
+      "title": "Craftsmen bury thousands of life-size terracotta soldiers to guard the tomb of China’s First Emperor"
+    },
+    {
+      "id": "n14_crick_watson_code",
+      "title": "Crick/Watson genetic code"
+    },
+    {
+      "id": null,
+      "title": "Crick/Watson genetic code"
+    },
+    {
+      "id": "n14_crispr_edit",
+      "title": "CRISPR gene editing"
+    },
+    {
+      "id": null,
+      "title": "CRISPR gene editing"
+    },
+    {
+      "id": "p2_jesus_cruc",
+      "title": "Crucifixion of Jesus"
+    },
+    {
+      "id": "prompt-cand3-jesus-crucifixion",
+      "title": "Crucifixion of Jesus"
+    },
+    {
+      "id": "n10_cryogenian_thaw",
+      "title": "Cryogenian / Snowball Earth thaw"
+    },
+    {
+      "id": null,
+      "title": "Cryogenian / Snowball Earth thaw"
+    },
+    {
+      "id": null,
+      "title": "Cuban Missile Crisis"
+    },
+    {
+      "id": "cand2-cuban-missile-crisis",
+      "title": "Cuban Missile Crisis"
+    },
+    {
+      "id": "prompt-cand2-cuban-missile-crisis",
+      "title": "Cuban Missile Crisis"
+    },
+    {
+      "id": null,
+      "title": "cuneiform/first writing"
+    },
+    {
+      "id": null,
+      "title": "Cuvier establishes extinction"
+    },
+    {
+      "id": null,
+      "title": "Cyrus/Persian Empire"
+    },
+    {
+      "id": "p6_persian",
+      "title": "Cyrus the Great found the Achaemenid Persian Empire, the first empire to span three continents from India to Greece"
+    },
+    {
+      "id": null,
+      "title": "D-Day"
+    },
+    {
+      "id": "prompt-cand3-dday",
+      "title": "D-Day landings in Normandy"
+    },
+    {
+      "id": "cand2-d-day",
+      "title": "D-Day Normandy landings"
+    },
+    {
+      "id": "prompt-cand2-d-day",
+      "title": "D-Day Normandy landings"
+    },
+    {
+      "id": null,
+      "title": "da Gama to India"
+    },
+    {
+      "id": "n17_daguerreotype",
+      "title": "Daguerreotype announcement"
+    },
+    {
+      "id": null,
+      "title": "Daguerreotype announcement"
+    },
+    {
+      "id": null,
+      "title": "Dancing plague"
+    },
+    {
+      "id": "c_coke_smelting",
+      "title": "Darby smelts iron with coke"
+    },
+    {
+      "id": null,
+      "title": "Darby smelts iron with coke"
+    },
+    {
+      "id": "p6_darwin",
+      "title": "Darwin publish On the Origin of Species, introducing evolution by natural selection"
+    },
+    {
+      "id": "cand-darwin-evolution",
+      "title": "Darwin publishes evolution by natural selection"
+    },
+    {
+      "id": "prompt-cand-darwin-evolution",
+      "title": "Darwin publishes evolution by natural selection"
+    },
+    {
+      "id": "evt-darwin-evolution",
+      "title": "Darwin publishes evolution by natural selection, offering a unifying theory of life's diversity that reshapes biology and humanity's place in nature."
+    },
+    {
+      "id": null,
+      "title": "Darwin publishes On the Origin of Species"
+    },
+    {
+      "id": "prompt-cand3-darwin-origin",
+      "title": "Darwin publishes On the Origin of Species"
+    },
+    {
+      "id": "f50_darwin",
+      "title": "Darwin publishes Origin of Species"
+    },
+    {
+      "id": "prod-roman-empire-under-augustus",
+      "title": "Date Augustus becoming Rome's first emperor, which unified the Mediterranean under one system."
+    },
+    {
+      "id": "prod-bell-demonstrates-the-telephone",
+      "title": "Date Bell's first telephone demonstration, the start of electric voice communication."
+    },
+    {
+      "id": "prod-charlemagne-crowned-emperor",
+      "title": "Date Charlemagne's coronation by the Pope, which revived a Western empire."
+    },
+    {
+      "id": "prod-classical-athenian-democracy",
+      "title": "Date Cleisthenes' reforms, which created Athenian democracy and citizen self-government."
+    },
+    {
+      "id": "prod-columbus-reaches-the-caribbean",
+      "title": "Date Columbus's first landfall in the Americas, which began lasting European contact."
+    },
+    {
+      "id": "prod-confucian-tradition-takes-shape",
+      "title": "Date Confucius's teaching career, which founded the ethical system behind East Asian governance."
+    },
+    {
+      "id": "prod-copernicus-publishes-heliocentrism",
+      "title": "Date Copernicus's publication of heliocentrism, which placed the Sun at the cosmic center."
+    },
+    {
+      "id": "prod-achaemenid-persian-empire",
+      "title": "Date Cyrus the Great founding the Achaemenid Persian Empire, the first to span three continents."
+    },
+    {
+      "id": "prod-d-day-normandy-landings",
+      "title": "Date D-Day, the Allied Normandy invasion that opened the Western Front against Germany."
+    },
+    {
+      "id": "prod-darwin-publishes-evolution-by-natural-selection",
+      "title": "Date Darwin's theory of natural selection being published, reshaping biology and humanity's place in nature."
+    },
+    {
+      "id": "prod-earth-accretes-as-a-planet",
+      "title": "Date Earth's formation as a planet, the only known home of life."
+    },
+    {
+      "id": "prod-einstein-publishes-special-relativity",
+      "title": "Date Einstein's special relativity paper, which linked space and time and reshaped physics."
+    },
+    {
+      "id": "prod-fleming-notices-penicillin",
+      "title": "Date Fleming's discovery of penicillin's antibacterial effect, which led to antibiotics."
+    },
+    {
+      "id": "prod-galileo-turns-a-telescope-on-the-sky",
+      "title": "Date Galileo's first telescope observations, which supported a Sun-centered cosmos."
+    },
+    {
+      "id": "prod-g-bekli-tepe-s-stone-circles-rise",
+      "title": "Date Göbekli Tepe's stone circles, monumental sites built by hunter-gatherers before farming."
+    },
+    {
+      "id": "prod-movable-type-printing-in-europe-gutenberg",
+      "title": "Date Gutenberg's movable-type printing in Europe, which enabled mass-produced books."
+    },
+    {
+      "id": "prod-haitian-revolution",
+      "title": "Date Haiti's independence, the only successful slave revolt to found a state."
+    },
+    {
+      "id": "prod-nazis-seize-power-in-germany",
+      "title": "Date Hitler's appointment as German chancellor, which began the Nazi dictatorship."
+    },
+    {
+      "id": "prod-humans-control-fire",
+      "title": "Date humans' earliest controlled use of fire for cooking, warmth, and light."
+    },
+    {
+      "id": "prod-humans-enter-the-americas",
+      "title": "Date humans' first entry into the Americas, which peopled two continents."
+    },
+    {
+      "id": "prod-india-wins-independence-and-partition",
+      "title": "Date Indian independence and the Partition of British India into India and Pakistan."
+    },
+    {
+      "id": "prod-state-of-israel-declared",
+      "title": "Date Israel's declaration of statehood, which began the first Arab-Israeli war."
+    },
+    {
+      "id": "prod-attack-on-pearl-harbor",
+      "title": "Date Japan's attack on Pearl Harbor, which brought the US into World War II."
+    },
+    {
+      "id": "prod-jenner-pioneers-vaccination",
+      "title": "Date Jenner's first smallpox vaccination using cowpox, which founded modern vaccination."
+    },
+    {
+      "id": "prod-jericho-s-early-fortifications",
+      "title": "Date Jericho's early walled settlement, one of the earliest fortified towns."
+    },
+    {
+      "id": "prod-justinian-s-law-code-compiled",
+      "title": "Date Justinian's Corpus Juris Civilis, the Roman law code that shaped European law."
+    },
+    {
+      "id": "prod-magna-carta-is-sealed",
+      "title": "Date King John's sealing of Magna Carta, the first written limit on English royal power."
+    },
+    {
+      "id": "prod-luther-posts-the-ninety-five-theses",
+      "title": "Date Luther's Ninety-five Theses, the public challenge that sparked the Reformation."
+    },
+    {
+      "id": "prod-magna-carta-reissued-under-henry-iii",
+      "title": "Date Magna Carta's reissue under Henry III, which entrenched limits on English kings."
+    },
+    {
+      "id": "prod-mount-tambora-erupts",
+      "title": "Date Mount Tambora's eruption, the largest in recorded history, which caused global famine."
+    },
+    {
+      "id": "prod-napoleon-crowns-himself-emperor",
+      "title": "Date Napoleon's coronation as Emperor of the French, which ended the French Republic."
+    },
+    {
+      "id": "prod-nixon-resigns-after-watergate",
+      "title": "Date Nixon's resignation over Watergate, the only resignation of a US president."
+    },
+    {
+      "id": "prod-germ-theory-remakes-medicine",
+      "title": "Date Pasteur's work establishing germ theory, which proved microbes cause disease."
+    },
+    {
+      "id": "prod-qin-unifies-china",
+      "title": "Date Qin's unification of China, which created the first centralized imperial state."
+    },
+    {
+      "id": "prod-rome-destroys-carthage",
+      "title": "Date Rome's destruction of Carthage, which ended its main rival in the western Mediterranean."
+    },
+    {
+      "id": "prod-traditional-founding-of-rome",
+      "title": "Date Rome's traditional founding by Romulus, according to Roman legend."
+    },
+    {
+      "id": "prod-apartheid-ends-in-south-africa",
+      "title": "Date South Africa's first multiracial election, which ended apartheid and white minority rule."
+    },
+    {
+      "id": "prod-genghis-khan-proclaimed",
+      "title": "Date Temüjin's proclamation as Genghis Khan, which united the Mongols and began their empire."
+    },
+    {
+      "id": "prod-vertebrates-move-onto-land-tetrapods",
+      "title": "Date tetrapods' move onto land, ancestors of amphibians, reptiles, birds, and mammals."
+    },
+    {
+      "id": "prod-internet-protocols-connect-computers-worldwide",
+      "title": "Date the adoption of TCP/IP, the protocols that joined networks into the global Internet."
+    },
+    {
+      "id": "prod-salk-polio-vaccine-succeeds",
+      "title": "Date the announcement that Salk's polio vaccine worked, which began polio's decline."
+    },
+    {
+      "id": "prod-julius-caesar-is-assassinated",
+      "title": "Date the assassination of Julius Caesar, which led to the end of the Roman Republic."
+    },
+    {
+      "id": "prod-john-f-kennedy-assassinated",
+      "title": "Date the assassination of US President John F. Kennedy."
+    },
+    {
+      "id": "prod-mexica-aztec-power-peaks-in-central-mexico",
+      "title": "Date the Aztec Triple Alliance's formation, when Mexica power rose in central Mexico."
+    },
+    {
+      "id": "prod-battle-of-marathon",
+      "title": "Date the Battle of Marathon, where Athens defeated Persia's first major invasion of Greece."
+    },
+    {
+      "id": "prod-battle-of-salamis",
+      "title": "Date the Battle of Salamis, where Greek ships beat Persia's fleet and saved Greece."
+    },
+    {
+      "id": "prod-battle-of-the-teutoburg-forest",
+      "title": "Date the Battle of the Teutoburg Forest, where Germanic tribes destroyed three Roman legions."
+    },
+    {
+      "id": "prod-battle-of-waterloo",
+      "title": "Date the Battle of Waterloo, Napoleon's final defeat, which ended the Napoleonic Wars."
+    },
+    {
+      "id": "prod-life-of-jesus-beginning-of-christianity",
+      "title": "Date the birth of Jesus, the central figure of Christianity."
+    },
+    {
+      "id": "prod-black-death-reaches-europe",
+      "title": "Date the Black Death's arrival in Europe, which killed roughly a third or more of its people."
+    },
+    {
+      "id": "prod-bolsheviks-seize-power-in-russia",
+      "title": "Date the Bolshevik seizure of power in Petrograd, which ended Russia's provisional government."
+    },
+    {
+      "id": "prod-buddhism-founded-buddha-s-teaching-career",
+      "title": "Date the Buddha's teaching career, which founded Buddhism and shaped Asia."
+    },
+    {
+      "id": "prod-cambrian-explosion-of-animal-body-plans",
+      "title": "Date the Cambrian explosion, when most major animal body plans first appeared."
+    },
+    {
+      "id": "prod-chicxulub-impact",
+      "title": "Date the Chicxulub asteroid impact, which triggered the extinction of the dinosaurs."
+    },
+    {
+      "id": "prod-crucifixion-of-jesus",
+      "title": "Date the crucifixion of Jesus, the central event of Christian faith."
+    },
+    {
+      "id": "prod-first-crusade-captures-jerusalem",
+      "title": "Date the Crusader capture of Jerusalem, which created lasting Crusader states."
+    },
+    {
+      "id": "prod-cuban-missile-crisis",
+      "title": "Date the Cuban Missile Crisis, the closest the US and USSR came to nuclear war."
+    },
+    {
+      "id": "prod-alexander-the-great-dies",
+      "title": "Date the death of Alexander the Great, which split his empire among rival generals."
+    },
+    {
+      "id": "prod-spanish-armada-fails",
+      "title": "Date the defeat of the Spanish Armada by England, which shifted naval power to Protestant states."
+    },
+    {
+      "id": "prod-soviet-union-dissolves",
+      "title": "Date the dissolution of the Soviet Union into fifteen states, which ended the Cold War."
+    },
+    {
+      "id": "prod-dogs-are-domesticated",
+      "title": "Date the domestication of dogs, the first animal humans domesticated."
+    },
+    {
+      "id": "prod-horses-are-domesticated",
+      "title": "Date the domestication of horses, which changed travel, war, and steppe societies."
+    },
+    {
+      "id": "prod-potato-is-domesticated",
+      "title": "Date the domestication of the potato in the Andes, later a global staple crop."
+    },
+    {
+      "id": "prod-anatomically-modern-homo-sapiens-appear",
+      "title": "Date the earliest anatomically modern Homo sapiens, the ancestors of all living people."
+    },
+    {
+      "id": "prod-oldowan-stone-tools-appear",
+      "title": "Date the earliest Oldowan stone tools, the first known toolmaking by hominins."
+    },
+    {
+      "id": "prod-the-wheel-is-invented-for-transport",
+      "title": "Date the earliest wheeled vehicles, which transformed trade and warfare."
+    },
+    {
+      "id": "prod-writing-is-invented",
+      "title": "Date the earliest writing, which enabled records, law, and administration."
+    },
+    {
+      "id": "prod-large-multicellular-life-ediacaran-biota",
+      "title": "Date the Ediacaran biota, the first large multicellular life forms."
+    },
+    {
+      "id": "prod-constantine-and-christian-roman-power",
+      "title": "Date the Edict of Milan, which legalized Christianity across the Roman Empire."
+    },
+    {
+      "id": "prod-emancipation-proclamation",
+      "title": "Date the Emancipation Proclamation, which made ending slavery a US Civil War aim."
+    },
+    {
+      "id": "prod-end-cretaceous-extinction-non-avian-dinosaurs-die",
+      "title": "Date the end-Cretaceous mass extinction that killed the non-avian dinosaurs."
+    },
+    {
+      "id": "prod-end-of-world-war-ii-un-order",
+      "title": "Date the end of World War II, which began the UN era and the nuclear Cold War."
+    },
+    {
+      "id": "tutorial-WWII",
+      "title": "Date the end of WWII, marked by the japanese signing of the Instrument of Surrender."
+    },
+    {
+      "id": "prod-end-permian-mass-extinction",
+      "title": "Date the end-Permian mass extinction, the largest die-off in Earth's history."
+    },
+    {
+      "id": "prod-end-triassic-mass-extinction",
+      "title": "Date the end-Triassic mass extinction, which let dinosaurs come to dominate land."
+    },
+    {
+      "id": "prod-photosynthesis-evolves",
+      "title": "Date the evolution of photosynthesis, which began producing oxygen from sunlight."
+    },
+    {
+      "id": "prod-amniotic-egg-evolves",
+      "title": "Date the evolution of the amniotic egg, which let vertebrates breed on dry land."
+    },
+    {
+      "id": "prod-fall-of-the-berlin-wall",
+      "title": "Date the fall of the Berlin Wall, which signaled the end of the Cold War in Europe."
+    },
+    {
+      "id": "prod-sasanian-empire-collapses",
+      "title": "Date the fall of the Sasanian Empire to Arab conquest, which ended pre-Islamic Persian rule."
+    },
+    {
+      "id": "prod-collapse-of-the-western-roman-empire",
+      "title": "Date the fall of the Western Roman Empire, which ended ancient Roman rule in the West."
+    },
+    {
+      "id": "prod-electric-power-enters-daily-life",
+      "title": "Date the first central power stations, which began electrifying cities and industry."
+    },
+    {
+      "id": "prod-first-circumnavigation-of-earth",
+      "title": "Date the first circumnavigation of Earth, completed by Magellan's expedition."
+    },
+    {
+      "id": "prod-antibiotics-enter-medicine",
+      "title": "Date the first clinical use of penicillin as a drug, which began the antibiotic era."
+    },
+    {
+      "id": "prod-apollo-11-lands-on-the-moon",
+      "title": "Date the first crewed Moon landing, when humans first walked on another world."
+    },
+    {
+      "id": "prod-haber-bosch-process-industrializes",
+      "title": "Date the first industrial Haber–Bosch plant, which made synthetic fertilizer from air."
+    },
+    {
+      "id": "prod-mammals-originate",
+      "title": "Date the first mammals, warm-blooded milk-feeding animals that later dominated land."
+    },
+    {
+      "id": "prod-primates-appear",
+      "title": "Date the first primates, the tree-living mammal order that includes humans."
+    },
+    {
+      "id": "prod-powered-airplane-flight-begins",
+      "title": "Date the first sustained powered airplane flight, which began the age of aviation."
+    },
+    {
+      "id": "prod-nuclear-weapons-usher-in-the-atomic-age",
+      "title": "Date the first use of nuclear weapons in war, which began the atomic age."
+    },
+    {
+      "id": "prod-first-vertebrates-appear",
+      "title": "Date the first vertebrates, animals with backbones that lead to fish and humans."
+    },
+    {
+      "id": "prod-protective-ozone-layer-forms",
+      "title": "Date the formation of Earth's ozone layer, which blocked UV and made land habitable."
+    },
+    {
+      "id": "prod-antarctic-ice-sheet-forms-1st-entry",
+      "title": "Date the formation of the Antarctic ice sheet, which began Earth's modern icehouse climate."
+    },
+    {
+      "id": "prod-people-s-republic-of-china-is-founded",
+      "title": "Date the founding of the People's Republic of China under Communist Party rule."
+    },
+    {
+      "id": "prod-moon-forms-after-a-giant-impact",
+      "title": "Date the giant impact that formed the Moon, which stabilized Earth's climate and tides."
+    },
+    {
+      "id": "prod-great-oxidation-event",
+      "title": "Date the Great Oxidation Event, when oxygen began accumulating permanently in the air."
+    },
+    {
+      "id": "prod-gutenberg-bible-printed",
+      "title": "Date the Gutenberg Bible's printing, the first major European book in movable type."
+    },
+    {
+      "id": "prod-rise-of-islam-hijra-early-community",
+      "title": "Date the Hijra, Muhammad's move to Medina, which began the Muslim community and calendar."
+    },
+    {
+      "id": "prod-paper-is-invented-in-china",
+      "title": "Date the invention of paper in China, which made records and later printing cheap."
+    },
+    {
+      "id": "prod-late-bronze-age-collapse",
+      "title": "Date the Late Bronze Age collapse, when palace states from Greece to the Levant fell."
+    },
+    {
+      "id": "prod-sputnik-opens-the-space-age",
+      "title": "Date the launch of Sputnik 1, the first artificial satellite, which began the Space Age."
+    },
+    {
+      "id": "prod-louisiana-purchase",
+      "title": "Date the Louisiana Purchase, when the US bought France's western territory and doubled in size."
+    },
+    {
+      "id": "prod-modern-humans-expand-out-of-africa",
+      "title": "Date the main expansion of modern humans out of Africa, which peopled Eurasia."
+    },
+    {
+      "id": "prod-mayflower-pilgrims-land-in-new-england",
+      "title": "Date the Mayflower Pilgrims' landing in New England, an early lasting English colony."
+    },
+    {
+      "id": "prod-norman-conquest-of-england",
+      "title": "Date the Norman Conquest of England, which reshaped its rulers, language, and ties to Europe."
+    },
+    {
+      "id": "prod-panama-canal-opens",
+      "title": "Date the opening of the Panama Canal, which joined the Atlantic and Pacific for shipping."
+    },
+    {
+      "id": "prod-silk-road-networks-link-eurasia",
+      "title": "Date the opening of the Silk Road networks, which linked Eurasia through trade, ideas, and disease."
+    },
+    {
+      "id": "prod-suez-canal-opens",
+      "title": "Date the opening of the Suez Canal, which linked the Mediterranean and Red Seas."
+    },
+    {
+      "id": "prod-origin-of-life-on-earth",
+      "title": "Date the origin of life on Earth, the source of all living things."
+    },
+    {
+      "id": "prod-ottomans-take-constantinople",
+      "title": "Date the Ottoman capture of Constantinople, which ended the Byzantine Empire."
+    },
+    {
+      "id": "prod-parthenon-is-completed",
+      "title": "Date the Parthenon's completion, the Athenian temple that defined classical architecture."
+    },
+    {
+      "id": "prod-enlightenment-ideas-challenge-old-authority",
+      "title": "Date the peak of the Enlightenment, when reason and rights challenged absolute monarchy."
+    },
+    {
+      "id": "prod-scientific-revolution-copernicus-newton-arc",
+      "title": "Date the peak of the Scientific Revolution, which built modern science on math and evidence."
+    },
+    {
+      "id": "prod-german-empire-is-proclaimed",
+      "title": "Date the proclamation of the German Empire, which unified Germany under Prussia."
+    },
+    {
+      "id": "prod-darwin-publishes-on-the-origin-of-species",
+      "title": "Date the publication of Darwin's On the Origin of Species, which introduced natural selection."
+    },
+    {
+      "id": "prod-newton-publishes-the-principia",
+      "title": "Date the publication of Newton's Principia, which set out the laws of motion and gravity."
+    },
+    {
+      "id": "prod-thirteenth-amendment-abolishes-slavery",
+      "title": "Date the ratification of the Thirteenth Amendment, which abolished slavery in the US."
+    },
+    {
+      "id": "prod-olmec-civilization-rises",
+      "title": "Date the rise of the Olmec, Mesoamerica's first complex society and a model for later cultures."
+    },
+    {
+      "id": "prod-russian-revolution-soviet-power",
+      "title": "Date the Russian Revolution that created the Soviet state, the first lasting Marxist government."
+    },
+    {
+      "id": "prod-bronze-age-metallurgy-spreads",
+      "title": "Date the spread of bronze metallurgy, which started the Bronze Age."
+    },
+    {
+      "id": "prod-gunpowder-weapons-remake-warfare",
+      "title": "Date the spread of gunpowder weapons, which ended the dominance of castles and knights."
+    },
+    {
+      "id": "prod-agricultural-revolution-begins",
+      "title": "Date the start of agriculture, which made villages, states, and cities possible."
+    },
+    {
+      "id": "prod-inca-empire-unifies-the-andes",
+      "title": "Date the start of Inca imperial expansion under Pachacuti, which unified the Andes."
+    },
+    {
+      "id": "prod-mongol-empire-expansions",
+      "title": "Date the start of Mongol conquests, which built the largest contiguous land empire."
+    },
+    {
+      "id": "prod-black-death-pandemic",
+      "title": "Date the start of the Black Death in Afro-Eurasia, which transformed labor, faith, and states."
+    },
+    {
+      "id": "prod-columbian-voyages-atlantic-exchange-begins",
+      "title": "Date the start of the Columbian Exchange, which linked the hemispheres through trade and disease."
+    },
+    {
+      "id": "prod-french-revolution",
+      "title": "Date the start of the French Revolution, which ended the monarchy and spread modern politics."
+    },
+    {
+      "id": "prod-great-depression-begins",
+      "title": "Date the start of the Great Depression, the global economic collapse of the 1930s."
+    },
+    {
+      "id": "prod-alexander-s-conquests-hellenistic-world",
+      "title": "Date the start of the Hellenistic Age, when Greek rule and culture spread across Egypt and Asia."
+    },
+    {
+      "id": "prod-industrial-revolution-begins",
+      "title": "Date the start of the Industrial Revolution, when fossil-fueled machines transformed economies."
+    },
+    {
+      "id": "prod-korean-war-begins",
+      "title": "Date the start of the Korean War, the first major hot war of the Cold War."
+    },
+    {
+      "id": "prod-nuremberg-trials-begin",
+      "title": "Date the start of the Nuremberg Trials, which prosecuted Nazi leaders and shaped international law."
+    },
+    {
+      "id": "prod-protestant-reformation",
+      "title": "Date the start of the Protestant Reformation, which split Western Christianity."
+    },
+    {
+      "id": "prod-viking-age-raids-begin",
+      "title": "Date the start of the Viking Age, when Norse raiders began hitting Europe's coasts."
+    },
+    {
+      "id": "prod-younger-dryas-cold-snap",
+      "title": "Date the start of the Younger Dryas, an abrupt cold snap during Ice Age warming."
+    },
+    {
+      "id": "prod-world-war-i-begins",
+      "title": "Date the start of World War I, the industrial war that destroyed four empires."
+    },
+    {
+      "id": "prod-storming-of-the-bastille",
+      "title": "Date the storming of the Bastille, the Paris uprising that symbolically began the French Revolution."
+    },
+    {
+      "id": "prod-treaty-of-versailles",
+      "title": "Date the Treaty of Versailles, which ended WWI and punished Germany."
+    },
+    {
+      "id": "prod-egypt-unifies-as-one-kingdom",
+      "title": "Date the unification of Upper and Lower Egypt, which founded pharaonic Egypt."
+    },
+    {
+      "id": "prod-us-civil-rights-act-passes",
+      "title": "Date the US Civil Rights Act, which banned segregation and discrimination by law."
+    },
+    {
+      "id": "prod-american-declaration-of-independence",
+      "title": "Date the US Declaration of Independence, which separated the colonies from Britain."
+    },
+    {
+      "id": "prod-apollo-11-moon-landing",
+      "title": "Date the US Moon landing that won the Space Race against the USSR."
+    },
+    {
+      "id": "prod-smallpox-declared-eradicated",
+      "title": "Date the WHO's declaration that smallpox was eradicated, the first disease wiped out by humans."
+    },
+    {
+      "id": "prod-iron-smelting-becomes-widespread",
+      "title": "Date the widespread adoption of iron smelting, which made hard metal tools cheap."
+    },
+    {
+      "id": "prod-wright-brothers-first-powered-flight",
+      "title": "Date the Wright brothers' first controlled, powered airplane flight."
+    },
+    {
+      "id": "prod-postwar-decolonization-wave",
+      "title": "Date the 'Year of Africa,' when 17 colonies gained independence in the decolonization wave."
+    },
+    {
+      "id": "prod-tiktaalik-bridges-fish-and-tetrapods",
+      "title": "Date Tiktaalik, a fish with limb-like fins that shows the move toward land vertebrates."
+    },
+    {
+      "id": "prod-vasco-da-gama-reaches-india",
+      "title": "Date Vasco da Gama's arrival in India, which opened a direct sea route from Europe to Asia."
+    },
+    {
+      "id": "prod-vesuvius-buries-pompeii",
+      "title": "Date Vesuvius's eruption that buried Pompeii and Herculaneum, preserving Roman daily life."
+    },
+    {
+      "id": "prod-dna-s-double-helix-is-revealed",
+      "title": "Date Watson and Crick's published model of DNA's double helix, the base of modern genetics."
+    },
+    {
+      "id": "prod-practical-steam-power-takes-off",
+      "title": "Date Watt's steam engine entering commercial use, which powered factories, mines, and railways."
+    },
+    {
+      "id": "prod-antarctic-ice-sheet-forms-2nd-entry",
+      "title": "Date when Antarctica first became permanently glaciated, locking water into ice and cooling Earth."
+    },
+    {
+      "id": "n10_kt_boundary_clay",
+      "title": "Deccan Traps / K–Pg boundary clay"
+    },
+    {
+      "id": null,
+      "title": "Deccan Traps / K–Pg boundary clay"
+    },
+    {
+      "id": null,
+      "title": "Declaration of Rights of Man"
+    },
+    {
+      "id": null,
+      "title": "Denisovan DNA identified"
+    },
+    {
+      "id": "n17_devonian_extinction",
+      "title": "Devonian extinction"
+    },
+    {
+      "id": null,
+      "title": "Devonian extinction"
+    },
+    {
+      "id": null,
+      "title": "Dinosauria named"
+    },
+    {
+      "id": "p2_dino_dominate",
+      "title": "Dinosaurs become dominant land animals"
+    },
+    {
+      "id": "p6_triassic_dinos",
+      "title": "dinosaurs become the dominant land animals after the Triassic-Jurassic extinction"
+    },
+    {
+      "id": "oxygen_discovered",
+      "title": "Discovery of oxygen"
+    },
+    {
+      "id": null,
+      "title": "Discovery of oxygen"
+    },
+    {
+      "id": "oxygen_element",
+      "title": "Discovery of oxygen as an element"
+    },
+    {
+      "id": null,
+      "title": "Discovery of oxygen as an element"
+    },
+    {
+      "id": null,
+      "title": "DNA helix"
+    },
+    {
+      "id": "cand-dna-structure",
+      "title": "DNA’s double helix is revealed"
+    },
+    {
+      "id": "n11_dna_structure",
+      "title": "DNA structure"
+    },
+    {
+      "id": null,
+      "title": "DNA structure"
+    },
+    {
+      "id": "dna_structure",
+      "title": "DNA structure discovered"
+    },
+    {
+      "id": null,
+      "title": "DNA structure discovered"
+    },
+    {
+      "id": "prompt-cand-dna-structure",
+      "title": "DNA's double helix is revealed"
+    },
+    {
+      "id": "evt-dna-structure",
+      "title": "DNA's double helix is revealed, mapping the molecule of heredity and founding modern genetics and biotech."
+    },
+    {
+      "id": "dodo_extinct",
+      "title": "Dodo goes extinct"
+    },
+    {
+      "id": null,
+      "title": "Dodo goes extinct"
+    },
+    {
+      "id": null,
+      "title": "Dog domestication"
+    },
+    {
+      "id": null,
+      "title": "Doggerland finally submerged"
+    },
+    {
+      "id": "cand-dog-domestication",
+      "title": "Dogs are domesticated"
+    },
+    {
+      "id": "prompt-cand-dog-domestication",
+      "title": "Dogs are domesticated"
+    },
+    {
+      "id": "evt-dog-domestication",
+      "title": "Dogs are domesticated in the first animal partnership that reshapes hunting, guarding, and human societies."
+    },
+    {
+      "id": "p2_dog",
+      "title": "Dogs domesticated"
+    },
+    {
+      "id": "c_dog_first",
+      "title": "Dogs first domesticated"
+    },
+    {
+      "id": null,
+      "title": "Dogs first domesticated"
+    },
+    {
+      "id": "p6_dog",
+      "title": "dogs first domesticated, humanity's first companion animal"
+    },
+    {
+      "id": "domesday",
+      "title": "Domesday Book compiled"
+    },
+    {
+      "id": null,
+      "title": "Domesday Book compiled"
+    },
+    {
+      "id": "lucy-afarensis",
+      "title": "Donald Johanson and his team discover the Australopithecus skeleton nicknamed Lucy at Hadar in Ethiopia"
+    },
+    {
+      "id": "double_entry",
+      "title": "Double-entry bookkeeping"
+    },
+    {
+      "id": null,
+      "title": "Double-entry bookkeeping"
+    },
+    {
+      "id": "p2_oil_drake",
+      "title": "Drake Well strikes oil"
+    },
+    {
+      "id": null,
+      "title": "Dust Bowl"
+    },
+    {
+      "id": "cand-voc-joint-stock",
+      "title": "Dutch East India Company pioneers the joint-stock empire firm"
+    },
+    {
+      "id": "prompt-cand-voc-joint-stock",
+      "title": "Dutch East India Company pioneers the joint-stock empire firm"
+    },
+    {
+      "id": "p2_beer",
+      "title": "Earliest beer invented"
+    },
+    {
+      "id": "beer_earliest",
+      "title": "Earliest beer invented"
+    },
+    {
+      "id": null,
+      "title": "Earliest beer invented"
+    },
+    {
+      "id": "p2_bread",
+      "title": "Earliest bread baked"
+    },
+    {
+      "id": "bread_earliest",
+      "title": "Earliest bread baked"
+    },
+    {
+      "id": null,
+      "title": "Earliest bread baked"
+    },
+    {
+      "id": "prompt-cand3-first-dinosaurs",
+      "title": "Earliest dinosaurs appear"
+    },
+    {
+      "id": "earliest_qanat",
+      "title": "Earliest qanat / underground irrigation tunnels"
+    },
+    {
+      "id": null,
+      "title": "Earliest qanat / underground irrigation tunnels"
+    },
+    {
+      "id": "cand2-stone-tools-oldowan",
+      "title": "Earliest stone tools appear"
+    },
+    {
+      "id": "prompt-cand2-stone-tools-oldowan",
+      "title": "Earliest stone tools appear"
+    },
+    {
+      "id": "prompt-cand3-hominins-bipedal",
+      "title": "Early hominins walk upright"
+    },
+    {
+      "id": "first-land-plants",
+      "title": "Early plants colonize land, greening continents and changing soils and atmosphere"
+    },
+    {
+      "id": "cand-earth-forms",
+      "title": "Earth accretes as a planet"
+    },
+    {
+      "id": "prompt-cand-earth-forms",
+      "title": "Earth accretes as a planet"
+    },
+    {
+      "id": "evt-earth-forms",
+      "title": "Earth accretes as a planet, establishing the home world for all known life."
+    },
+    {
+      "id": "berlin-wall-fall",
+      "title": "East German authorities open the Berlin Wall after a bungled press conference sparks a rush to the crossings"
+    },
+    {
+      "id": "cand2-great-schism",
+      "title": "East–West Christian Schism"
+    },
+    {
+      "id": "prompt-cand2-great-schism",
+      "title": "East–West Christian Schism"
+    },
+    {
+      "id": "f50_ediacara",
+      "title": "Ediacaran biota appear"
+    },
+    {
+      "id": "n14_edict_milan",
+      "title": "Edict of Milan"
+    },
+    {
+      "id": null,
+      "title": "Edict of Milan"
+    },
+    {
+      "id": "p6_lightbulb",
+      "title": "Edison demonstrate a practical long-lasting electric light bulb that could light homes and streets"
+    },
+    {
+      "id": "prompt-cand3-edison-light",
+      "title": "Edison’s practical electric light"
+    },
+    {
+      "id": "p6_jenner",
+      "title": "Edward Jenner publish the cowpox vaccine method against smallpox"
+    },
+    {
+      "id": "djoser-step-pyramid",
+      "title": "Egypt builds the first great pyramid in stone—a stepped royal tomb that invents monumental stone architecture on a national scale"
+    },
+    {
+      "id": "p2_egypt_unify",
+      "title": "Egypt unified under first pharaohs"
+    },
+    {
+      "id": "cand2-egyptian-unification",
+      "title": "Egypt unifies as one kingdom"
+    },
+    {
+      "id": "prompt-cand2-egyptian-unification",
+      "title": "Egypt unifies as one kingdom"
+    },
+    {
+      "id": "evt-egyptian-unification",
+      "title": "Egypt unifies as one Nile kingdom, inventing durable pharaonic kingship over Upper and Lower Egypt."
+    },
+    {
+      "id": "eiffel_iron",
+      "title": "Eiffel Tower"
+    },
+    {
+      "id": null,
+      "title": "Eiffel Tower"
+    },
+    {
+      "id": "cand2-einstein-relativity",
+      "title": "Einstein publishes general relativity"
+    },
+    {
+      "id": "prompt-cand2-einstein-relativity",
+      "title": "Einstein publishes general relativity"
+    },
+    {
+      "id": "evt-einstein-relativity",
+      "title": "Einstein publishes general relativity, recasting gravity as curved spacetime and rewriting modern physics."
+    },
+    {
+      "id": "p2_relativity",
+      "title": "Einstein publishes special relativity"
+    },
+    {
+      "id": "prompt-cand3-einstein-relativity",
+      "title": "Einstein publishes special relativity"
+    },
+    {
+      "id": "cand-electric-power",
+      "title": "Electric power enters daily life"
+    },
+    {
+      "id": "prompt-cand-electric-power",
+      "title": "Electric power enters daily life"
+    },
+    {
+      "id": "evt-electric-power",
+      "title": "Electric power enters daily life as generated electricity lights cities and runs motors, remaking work and night."
+    },
+    {
+      "id": "p2_telegraph",
+      "title": "Electric telegraph demonstrated"
+    },
+    {
+      "id": null,
+      "title": "emancipation of Russian serfs"
+    },
+    {
+      "id": "cand2-emancipation-proclamation",
+      "title": "Emancipation Proclamation"
+    },
+    {
+      "id": "prompt-cand2-emancipation-proclamation",
+      "title": "Emancipation Proclamation"
+    },
+    {
+      "id": null,
+      "title": "Emmer / einkorn wheat domesticated"
+    },
+    {
+      "id": "ashoka-edicts",
+      "title": "Emperor Ashoka has moral edicts carved on pillars and rocks across the Mauryan Empire after the Kalinga war"
+    },
+    {
+      "id": "hagia-sophia-completed",
+      "title": "Emperor Justinian consecrates the great church of Hagia Sophia in Constantinople"
+    },
+    {
+      "id": "cand-kpg-extinction",
+      "title": "End-Cretaceous extinction"
+    },
+    {
+      "id": null,
+      "title": "end of apartheid"
+    },
+    {
+      "id": "n10_punic_wars_end",
+      "title": "End of the Punic Wars"
+    },
+    {
+      "id": null,
+      "title": "End of the Punic Wars"
+    },
+    {
+      "id": "cand-ww2-end-un",
+      "title": "End of World War II / UN order"
+    },
+    {
+      "id": "prompt-cand-ww2-end-un",
+      "title": "End of World War II / UN order"
+    },
+    {
+      "id": "cand2-end-ordovician-extinction",
+      "title": "End-Ordovician mass extinction"
+    },
+    {
+      "id": "prompt-cand2-end-ordovician-extinction",
+      "title": "End-Ordovician mass extinction"
+    },
+    {
+      "id": null,
+      "title": "End-Permian extinction"
+    },
+    {
+      "id": "p2_permian_ext",
+      "title": "End-Permian mass extinction"
+    },
+    {
+      "id": "cand-end-permian",
+      "title": "End-Permian mass extinction"
+    },
+    {
+      "id": "prompt-cand-end-permian",
+      "title": "End-Permian mass extinction"
+    },
+    {
+      "id": "n15_end_triassic",
+      "title": "End-Triassic extinction"
+    },
+    {
+      "id": null,
+      "title": "End-Triassic extinction"
+    },
+    {
+      "id": "cand2-end-triassic-extinction",
+      "title": "End-Triassic mass extinction"
+    },
+    {
+      "id": "prompt-cand2-end-triassic-extinction",
+      "title": "End-Triassic mass extinction"
+    },
+    {
+      "id": "evt-glorious-revolution",
+      "title": "England's Glorious Revolution replaces a king with parliamentary consent, locking in constitutional limits on monarchy."
+    },
+    {
+      "id": "magna-carta",
+      "title": "English barons force King John to seal Magna Carta, limiting royal abuses, at Runnymede beside the Thames"
+    },
+    {
+      "id": "english_channel",
+      "title": "English Channel forms / Britain becomes an island"
+    },
+    {
+      "id": null,
+      "title": "English Channel forms / Britain becomes an island"
+    },
+    {
+      "id": "cand-enlightenment",
+      "title": "Enlightenment ideas challenge old authority"
+    },
+    {
+      "id": "prompt-cand-enlightenment",
+      "title": "Enlightenment ideas challenge old authority"
+    },
+    {
+      "id": "evt-enlightenment",
+      "title": "Enlightenment ideas challenge old authority as reason, rights, and skepticism of absolute rule reshape Atlantic politics and science."
+    },
+    {
+      "id": "evt-battle-of-adwa",
+      "title": "Ethiopia defeats Italy at Adwa, remaining the major African state to keep independence in the Scramble era."
+    },
+    {
+      "id": "evt-eukaryotes",
+      "title": "Eukaryotic cells arise with nuclei, forming the cellular basis of animals, plants, and fungi."
+    },
+    {
+      "id": "cand-scramble-africa",
+      "title": "European powers partition Africa"
+    },
+    {
+      "id": "prompt-cand-scramble-africa",
+      "title": "European powers partition Africa"
+    },
+    {
+      "id": "evt-scramble-africa",
+      "title": "European powers partition Africa in a colonial carve-up that imposes foreign borders and extraction across nearly an entire continent."
+    },
+    {
+      "id": "p2_flowers",
+      "title": "Evolution of flowers"
+    },
+    {
+      "id": null,
+      "title": "Fall of Constantinople 1453"
+    },
+    {
+      "id": "cand2-fall-of-granada",
+      "title": "Fall of Granada"
+    },
+    {
+      "id": "prompt-cand2-fall-of-granada",
+      "title": "Fall of Granada"
+    },
+    {
+      "id": null,
+      "title": "Fall of Saigon"
+    },
+    {
+      "id": "cand-berlin-wall-fall",
+      "title": "Fall of the Berlin Wall"
+    },
+    {
+      "id": "prompt-cand-berlin-wall-fall",
+      "title": "Fall of the Berlin Wall"
+    },
+    {
+      "id": "n15_faraday_induction",
+      "title": "Faraday electromagnetic induction"
+    },
+    {
+      "id": null,
+      "title": "Faraday electromagnetic induction"
+    },
+    {
+      "id": "p6_farming",
+      "title": "farming begin in the Fertile Crescent, as people first grew crops and lived in settled villages"
+    },
+    {
+      "id": "asphalt_roads",
+      "title": "First asphalt roads"
+    },
+    {
+      "id": null,
+      "title": "First asphalt roads"
+    },
+    {
+      "id": "cand2-magellan-circumnavigation",
+      "title": "First circumnavigation of Earth"
+    },
+    {
+      "id": "prompt-cand2-magellan-circumnavigation",
+      "title": "First circumnavigation of Earth"
+    },
+    {
+      "id": null,
+      "title": "first coffeehouses"
+    },
+    {
+      "id": "cand2-first-crusade",
+      "title": "First Crusade captures Jerusalem"
+    },
+    {
+      "id": "prompt-cand2-first-crusade",
+      "title": "First Crusade captures Jerusalem"
+    },
+    {
+      "id": "prompt-cand3-iphone",
+      "title": "First iPhone announced"
+    },
+    {
+      "id": "f50_irrigation",
+      "title": "First large-scale irrigation"
+    },
+    {
+      "id": "irrigation_first",
+      "title": "First large-scale irrigation"
+    },
+    {
+      "id": null,
+      "title": "First large-scale irrigation"
+    },
+    {
+      "id": "f50_photo",
+      "title": "First lasting photograph"
+    },
+    {
+      "id": "f50_asphalt_paris",
+      "title": "First modern asphalt road in Paris"
+    },
+    {
+      "id": "cand-first-empire-akkad",
+      "title": "First multi-city empire"
+    },
+    {
+      "id": "cand2-opium-war",
+      "title": "First Opium War"
+    },
+    {
+      "id": "prompt-cand2-opium-war",
+      "title": "First Opium War"
+    },
+    {
+      "id": null,
+      "title": "first paper money"
+    },
+    {
+      "id": "n18_first_photograph",
+      "title": "First photograph"
+    },
+    {
+      "id": null,
+      "title": "First photograph"
+    },
+    {
+      "id": "n19_photography_niepce",
+      "title": "First photograph"
+    },
+    {
+      "id": "p2_flight",
+      "title": "First powered airplane flight"
+    },
+    {
+      "id": "p2_rail",
+      "title": "First public steam passenger railway"
+    },
+    {
+      "id": "cand-first-cities-uruk",
+      "title": "First true cities rise in Mesopotamia"
+    },
+    {
+      "id": "cand-vertebrates",
+      "title": "First vertebrates appear"
+    },
+    {
+      "id": "prompt-cand-vertebrates",
+      "title": "First vertebrates appear"
+    },
+    {
+      "id": "f50_penicillin",
+      "title": "Fleming discovers penicillin"
+    },
+    {
+      "id": "prompt-cand3-penicillin-fleming",
+      "title": "Fleming notices penicillin"
+    },
+    {
+      "id": "flowers",
+      "title": "Flowering plants"
+    },
+    {
+      "id": null,
+      "title": "Flowering plants"
+    },
+    {
+      "id": "f50_angiosperm",
+      "title": "Flowering plants radiate"
+    },
+    {
+      "id": "cand-flowering-plants",
+      "title": "Flowering plants radiate"
+    },
+    {
+      "id": "prompt-cand-flowering-plants",
+      "title": "Flowering plants radiate"
+    },
+    {
+      "id": "evt-flowering-plants",
+      "title": "Flowering plants radiate as angiosperms transform ecosystems with flowers, fruits, and pollinator partnerships."
+    },
+    {
+      "id": "battle-tours",
+      "title": "Frankish forces under Charles Martel halt a large Umayyad raid near Tours and Poitiers in west-central Gaul"
+    },
+    {
+      "id": "cand-french-revolution",
+      "title": "French Revolution"
+    },
+    {
+      "id": "prompt-cand-french-revolution",
+      "title": "French Revolution"
+    },
+    {
+      "id": "p2_french_rev",
+      "title": "French Revolution begins"
+    },
+    {
+      "id": "n11_telescope_galileo",
+      "title": "Galileo telescope / moons of Jupiter"
+    },
+    {
+      "id": null,
+      "title": "Galileo telescope / moons of Jupiter"
+    },
+    {
+      "id": null,
+      "title": "Galileo trial"
+    },
+    {
+      "id": "prompt-cand3-galileo-telescope",
+      "title": "Galileo turns a telescope on the sky"
+    },
+    {
+      "id": "p2_galileo_telescope",
+      "title": "Galileo turns telescope to the sky"
+    },
+    {
+      "id": "prompt-cand3-genghis-khan",
+      "title": "Genghis Khan proclaimed"
+    },
+    {
+      "id": "cand-germ-theory",
+      "title": "Germ theory remakes medicine"
+    },
+    {
+      "id": "prompt-cand-germ-theory",
+      "title": "Germ theory remakes medicine"
+    },
+    {
+      "id": "evt-germ-theory",
+      "title": "Germ theory remakes medicine by proving microbes cause disease and enabling hygiene, vaccines, and surgery that slash death rates."
+    },
+    {
+      "id": "cand2-german-unification",
+      "title": "German Empire is proclaimed"
+    },
+    {
+      "id": "prompt-cand2-german-unification",
+      "title": "German Empire is proclaimed"
+    },
+    {
+      "id": null,
+      "title": "German unification 1871"
+    },
+    {
+      "id": "evt-teutoburg-forest",
+      "title": "Germanic forces annihilate three Roman legions in the Teutoburg Forest, freezing Rome's permanent expansion east of the Rhine."
+    },
+    {
+      "id": null,
+      "title": "Gettysburg"
+    },
+    {
+      "id": "prompt-cand3-lincoln-gettysburg",
+      "title": "Gettysburg Address"
+    },
+    {
+      "id": "cand2-ghana-empire-peak",
+      "title": "Ghana Empire dominates Sahel trade"
+    },
+    {
+      "id": "prompt-cand2-ghana-empire-peak",
+      "title": "Ghana Empire dominates Sahel trade"
+    },
+    {
+      "id": "cand2-ghana-independence",
+      "title": "Ghana wins independence"
+    },
+    {
+      "id": "prompt-cand2-ghana-independence",
+      "title": "Ghana wins independence"
+    },
+    {
+      "id": "evt-ghana-independence",
+      "title": "Ghana wins independence as the first sub-Saharan British colony to leave empire, sparking African decolonization."
+    },
+    {
+      "id": "cand2-glorious-revolution",
+      "title": "Glorious Revolution"
+    },
+    {
+      "id": "prompt-cand2-glorious-revolution",
+      "title": "Glorious Revolution"
+    },
+    {
+      "id": "n14_goat_dom",
+      "title": "Goat domestication"
+    },
+    {
+      "id": null,
+      "title": "Goat domestication"
+    },
+    {
+      "id": null,
+      "title": "Göbekli Tepe"
+    },
+    {
+      "id": "f50_gobekli",
+      "title": "Göbekli Tepe built"
+    },
+    {
+      "id": "prompt-cand3-gobekli-tepe",
+      "title": "Göbekli Tepe’s stone circles rise"
+    },
+    {
+      "id": "n22_gps",
+      "title": "GPS"
+    },
+    {
+      "id": null,
+      "title": "GPS"
+    },
+    {
+      "id": "prompt-cand3-reconquista-ends",
+      "title": "Granada falls — Reconquista ends"
+    },
+    {
+      "id": "prompt-cand3-sui-canal",
+      "title": "Grand Canal links China’s rivers"
+    },
+    {
+      "id": "n20_grape_wine",
+      "title": "Grape wine"
+    },
+    {
+      "id": null,
+      "title": "Grape wine"
+    },
+    {
+      "id": "grape_wine",
+      "title": "Grape wine production begins"
+    },
+    {
+      "id": null,
+      "title": "Grape wine production begins"
+    },
+    {
+      "id": "grasses",
+      "title": "Grasses / grasslands"
+    },
+    {
+      "id": null,
+      "title": "Grasses / grasslands"
+    },
+    {
+      "id": "cand2-great-depression",
+      "title": "Great Depression begins"
+    },
+    {
+      "id": "prompt-cand2-great-depression",
+      "title": "Great Depression begins"
+    },
+    {
+      "id": null,
+      "title": "Great Emu War"
+    },
+    {
+      "id": null,
+      "title": "Great Fire of London"
+    },
+    {
+      "id": null,
+      "title": "Great Oxidation Event"
+    },
+    {
+      "id": "cand-great-oxidation",
+      "title": "Great Oxidation Event"
+    },
+    {
+      "id": "e2_goe_named",
+      "title": "Great Oxidation Event oxygenates Earth"
+    },
+    {
+      "id": null,
+      "title": "Great Oxidation Event oxygenates Earth"
+    },
+    {
+      "id": null,
+      "title": "Great Oxidation oxygen crash / “oxygen overshoot”"
+    },
+    {
+      "id": null,
+      "title": "Great Pyramid"
+    },
+    {
+      "id": "f50_pyramid_giza",
+      "title": "Great Pyramid of Giza completed"
+    },
+    {
+      "id": null,
+      "title": "Great Stink"
+    },
+    {
+      "id": "cand2-great-zimbabwe-peak",
+      "title": "Great Zimbabwe reaches its peak"
+    },
+    {
+      "id": "prompt-cand2-great-zimbabwe-peak",
+      "title": "Great Zimbabwe reaches its peak"
+    },
+    {
+      "id": "evt-great-zimbabwe-peak",
+      "title": "Great Zimbabwe reaches its peak as a stone capital concentrating southern African gold trade and state power."
+    },
+    {
+      "id": null,
+      "title": "Greek fire"
+    },
+    {
+      "id": "evt-battle-of-salamis",
+      "title": "Greek fleets smash a Persian armada at Salamis, saving independent city-states and shaping classical Greece."
+    },
+    {
+      "id": null,
+      "title": "Green Revolution"
+    },
+    {
+      "id": "cand-green-revolution",
+      "title": "Green Revolution multiplies harvests"
+    },
+    {
+      "id": "prompt-cand-green-revolution",
+      "title": "Green Revolution multiplies harvests"
+    },
+    {
+      "id": "green_rev_mexico",
+      "title": "Green Revolution wheat released in Mexico"
+    },
+    {
+      "id": null,
+      "title": "Green Revolution wheat released in Mexico"
+    },
+    {
+      "id": null,
+      "title": "Green Sahara"
+    },
+    {
+      "id": null,
+      "title": "guillotine"
+    },
+    {
+      "id": "n19_gunpowder_china",
+      "title": "Gunpowder invented"
+    },
+    {
+      "id": null,
+      "title": "Gunpowder invented"
+    },
+    {
+      "id": "p6_gunpowder",
+      "title": "gunpowder invented in China, the explosive mixture that later remade warfare worldwide"
+    },
+    {
+      "id": "cand-gunpowder-warfare",
+      "title": "Gunpowder weapons remake warfare"
+    },
+    {
+      "id": "prompt-cand-gunpowder-warfare",
+      "title": "Gunpowder weapons remake warfare"
+    },
+    {
+      "id": "evt-gunpowder-warfare",
+      "title": "Gunpowder weapons remake warfare as explosives and guns break the old castle-and-knight monopoly on military power."
+    },
+    {
+      "id": "prompt-cand3-gutenberg-bible",
+      "title": "Gutenberg Bible printed"
+    },
+    {
+      "id": "p6_gutenberg",
+      "title": "Gutenberg finish printing his Bible, the first major book made with movable type in Europe"
+    },
+    {
+      "id": "n20_gutenberg",
+      "title": "Gutenberg movable type"
+    },
+    {
+      "id": null,
+      "title": "Gutenberg movable type"
+    },
+    {
+      "id": null,
+      "title": "Gutenberg press"
+    },
+    {
+      "id": "p2_print_guten",
+      "title": "Gutenberg prints the Bible"
+    },
+    {
+      "id": "f50_gutenberg",
+      "title": "Gutenberg prints with movable type"
+    },
+    {
+      "id": null,
+      "title": "Haber-Bosch"
+    },
+    {
+      "id": "haber_bosch",
+      "title": "Haber–Bosch ammonia process industrializes"
+    },
+    {
+      "id": null,
+      "title": "Haber–Bosch ammonia process industrializes"
+    },
+    {
+      "id": "p2_fertilizer",
+      "title": "Haber-Bosch fertilizer process"
+    },
+    {
+      "id": "f50_haber",
+      "title": "Haber–Bosch process industrializes"
+    },
+    {
+      "id": "cand2-haber-bosch",
+      "title": "Haber–Bosch process industrializes"
+    },
+    {
+      "id": "prompt-cand2-haber-bosch",
+      "title": "Haber–Bosch process industrializes"
+    },
+    {
+      "id": "hominin_bipedal",
+      "title": "Habitual bipedalism in hominins"
+    },
+    {
+      "id": null,
+      "title": "Habitual bipedalism in hominins"
+    },
+    {
+      "id": "prompt-cand3-control-of-fire",
+      "title": "Habitual use of fire by humans"
+    },
+    {
+      "id": "prompt-cand3-hadrian-wall",
+      "title": "Hadrian’s Wall is begun"
+    },
+    {
+      "id": "haiti_earthquake",
+      "title": "Haiti earthquake"
+    },
+    {
+      "id": null,
+      "title": "Haiti earthquake"
+    },
+    {
+      "id": null,
+      "title": "Haiti independence 1804"
+    },
+    {
+      "id": "cand-haitian-revolution",
+      "title": "Haitian Revolution"
+    },
+    {
+      "id": null,
+      "title": "Hammurabi"
+    },
+    {
+      "id": "cand-hammurabi-law",
+      "title": "Hammurabi issues a public law code"
+    },
+    {
+      "id": "f50_hammurabi_law",
+      "title": "Hammurabi issues his law code"
+    },
+    {
+      "id": "prompt-cand3-hammurabi-code",
+      "title": "Hammurabi’s law stela is raised"
+    },
+    {
+      "id": "c_hammurabi",
+      "title": "Hammurabi stele of laws issued"
+    },
+    {
+      "id": null,
+      "title": "Hammurabi stele of laws issued"
+    },
+    {
+      "id": "cand-han-china",
+      "title": "Han China consolidates a lasting imperial order"
+    },
+    {
+      "id": "prompt-cand-han-china",
+      "title": "Han China consolidates a lasting imperial order"
+    },
+    {
+      "id": "evt-han-china",
+      "title": "Han China consolidates a lasting imperial order of bureaucracy, ideology, and later exams that shapes East Asia for centuries."
+    },
+    {
+      "id": null,
+      "title": "Han dynasty"
+    },
+    {
+      "id": "prompt-cand3-han-founded",
+      "title": "Han dynasty founded"
+    },
+    {
+      "id": "n22_han_silk_road",
+      "title": "Han Silk Road"
+    },
+    {
+      "id": null,
+      "title": "Han Silk Road"
+    },
+    {
+      "id": "n10_harrison_chronometer",
+      "title": "Harrison chronometer"
+    },
+    {
+      "id": null,
+      "title": "Harrison chronometer"
+    },
+    {
+      "id": null,
+      "title": "Hastings 1066"
+    },
+    {
+      "id": "helmont_willow",
+      "title": "Helmont willow experiment"
+    },
+    {
+      "id": null,
+      "title": "Helmont willow experiment"
+    },
+    {
+      "id": "prompt-cand3-investiture-canossa",
+      "title": "Henry IV at Canossa"
+    },
+    {
+      "id": null,
+      "title": "Henry VIII breaks with Rome"
+    },
+    {
+      "id": null,
+      "title": "Hijra"
+    },
+    {
+      "id": "prompt-cand3-hegira",
+      "title": "Hijra — Muhammad’s move to Medina"
+    },
+    {
+      "id": "prompt-cand3-hitler-chancellor",
+      "title": "Hitler becomes German chancellor"
+    },
+    {
+      "id": "evt-nazis-seize-power",
+      "title": "Hitler is appointed German chancellor, beginning a Nazi dictatorship that unleashes genocide and world war."
+    },
+    {
+      "id": null,
+      "title": "Holocene warm period begins"
+    },
+    {
+      "id": "cand2-hominin-bipedalism",
+      "title": "Hominins become habitual bipeds"
+    },
+    {
+      "id": "prompt-cand2-hominin-bipedalism",
+      "title": "Hominins become habitual bipeds"
+    },
+    {
+      "id": "evt-hominin-bipedalism",
+      "title": "Hominins become habitual bipeds, freeing the hands and marking a defining shift on the human line."
+    },
+    {
+      "id": "erectus_range",
+      "title": "Homo erectus range / Old World expansion"
+    },
+    {
+      "id": null,
+      "title": "Homo erectus range / Old World expansion"
+    },
+    {
+      "id": "cand-homo-erectus-dispersal",
+      "title": "Homo erectus spreads beyond Africa"
+    },
+    {
+      "id": "prompt-cand-homo-erectus-dispersal",
+      "title": "Homo erectus spreads beyond Africa"
+    },
+    {
+      "id": "evt-homo-erectus-dispersal",
+      "title": "Homo erectus spreads beyond Africa as the first human species to colonize much of Eurasia."
+    },
+    {
+      "id": "f50_homo_erectus",
+      "title": "Homo erectus spreads from Africa"
+    },
+    {
+      "id": null,
+      "title": "Homo floresiensis described"
+    },
+    {
+      "id": "homo_sapiens",
+      "title": "Homo sapiens appears"
+    },
+    {
+      "id": null,
+      "title": "Homo sapiens appears"
+    },
+    {
+      "id": "n20_horse_steppe",
+      "title": "Horse domestication"
+    },
+    {
+      "id": null,
+      "title": "Horse domestication"
+    },
+    {
+      "id": "cand-horse-domestication",
+      "title": "Horses are domesticated"
+    },
+    {
+      "id": "prompt-cand-horse-domestication",
+      "title": "Horses are domesticated"
+    },
+    {
+      "id": "evt-horse-domestication",
+      "title": "Horses are domesticated, and riding and draft power transform travel, war, and steppe empires."
+    },
+    {
+      "id": "p2_horse",
+      "title": "Horses domesticated"
+    },
+    {
+      "id": "p6_horse",
+      "title": "horses domesticated from wild horses on the Eurasian steppe"
+    },
+    {
+      "id": "tutankhamun-tomb",
+      "title": "Howard Carter opens the nearly intact tomb of Tutankhamun in Egypt’s Valley of the Kings"
+    },
+    {
+      "id": "hubble_expansion",
+      "title": "Hubble expansion / other galaxies"
+    },
+    {
+      "id": null,
+      "title": "Hubble expansion / other galaxies"
+    },
+    {
+      "id": "cand-control-of-fire",
+      "title": "Humans control fire"
+    },
+    {
+      "id": "prompt-cand-control-of-fire",
+      "title": "Humans control fire"
+    },
+    {
+      "id": "evt-control-of-fire",
+      "title": "Humans control fire, gaining cooked food, warmth, and night light as a lasting energy and safety advantage."
+    },
+    {
+      "id": "cand2-peopling-americas",
+      "title": "Humans enter the Americas"
+    },
+    {
+      "id": "prompt-cand2-peopling-americas",
+      "title": "Humans enter the Americas"
+    },
+    {
+      "id": "evt-peopling-americas",
+      "title": "Humans enter the Americas, crossing into the Western Hemisphere and beginning to people two continents."
+    },
+    {
+      "id": "p6_irrigation",
+      "title": "humans first use large-scale irrigation in Mesopotamia"
+    },
+    {
+      "id": "p2_clothes",
+      "title": "Humans invent clothing"
+    },
+    {
+      "id": "other_galaxies",
+      "title": "Humans learn other galaxies exist"
+    },
+    {
+      "id": null,
+      "title": "Humans learn other galaxies exist"
+    },
+    {
+      "id": "cand2-peopling-australia",
+      "title": "Humans reach Sahul"
+    },
+    {
+      "id": "prompt-cand2-peopling-australia",
+      "title": "Humans reach Sahul"
+    },
+    {
+      "id": "evt-peopling-australia",
+      "title": "Humans reach Sahul, crossing open water to settle the long-isolated Australia–New Guinea continent."
+    },
+    {
+      "id": "gobekli-tepe",
+      "title": "Hunter-gatherers raise monumental T-shaped stone pillars at Göbekli Tepe in southeastern Anatolia"
+    },
+    {
+      "id": null,
+      "title": "Hutton proposes deep time"
+    },
+    {
+      "id": "cand2-mid-pleistocene-transition",
+      "title": "Ice-age cycles lengthen"
+    },
+    {
+      "id": "prompt-cand2-mid-pleistocene-transition",
+      "title": "Ice-age cycles lengthen"
+    },
+    {
+      "id": "evt-mid-pleistocene-transition",
+      "title": "Ice-age cycles lengthen into roughly hundred-thousand-year rhythms that dominate later Pleistocene climate."
+    },
+    {
+      "id": "cand-inca-empire",
+      "title": "Inca Empire unifies the Andes"
+    },
+    {
+      "id": "prompt-cand-inca-empire",
+      "title": "Inca Empire unifies the Andes"
+    },
+    {
+      "id": "prompt-cand3-india-independence",
+      "title": "India gains independence"
+    },
+    {
+      "id": "cand-india-independence",
+      "title": "India wins independence"
+    },
+    {
+      "id": "prompt-cand-india-independence",
+      "title": "India wins independence"
+    },
+    {
+      "id": "evt-india-independence",
+      "title": "India wins independence amid Partition as British rule ends and a new democracy is born with mass displacement and new borders."
+    },
+    {
+      "id": "cand2-indus-script",
+      "title": "Indus cities invent a script"
+    },
+    {
+      "id": "prompt-cand2-indus-script",
+      "title": "Indus cities invent a script"
+    },
+    {
+      "id": "evt-indus-script",
+      "title": "Indus cities invent a script on seals, showing complex administration in Bronze Age South Asia."
+    },
+    {
+      "id": "cand-indus-urban",
+      "title": "Indus Valley cities flourish"
+    },
+    {
+      "id": "cand-industrial-revolution",
+      "title": "Industrial Revolution begins"
+    },
+    {
+      "id": "prompt-cand-industrial-revolution",
+      "title": "Industrial Revolution begins"
+    },
+    {
+      "id": "n12_insects_flight",
+      "title": "Insects evolve flight"
+    },
+    {
+      "id": null,
+      "title": "Insects evolve flight"
+    },
+    {
+      "id": "insects_flight",
+      "title": "Insects evolve flight"
+    },
+    {
+      "id": "evt-container-shipping",
+      "title": "Intermodal container shipping is standardized, slashing cargo costs and enabling hyper-global manufacturing."
+    },
+    {
+      "id": "cand-internet",
+      "title": "Internet protocols connect computers worldwide"
+    },
+    {
+      "id": "prompt-cand-internet",
+      "title": "Internet protocols connect computers worldwide"
+    },
+    {
+      "id": "evt-internet",
+      "title": "Internet protocols connect computers worldwide, turning isolated machines into a global information system."
+    },
+    {
+      "id": "e2_cheap_iron",
+      "title": "Invention of cheap coke-smelted iron"
+    },
+    {
+      "id": null,
+      "title": "Invention of cheap coke-smelted iron"
+    },
+    {
+      "id": "clothes_invented",
+      "title": "Invention of clothing"
+    },
+    {
+      "id": null,
+      "title": "Invention of clothing"
+    },
+    {
+      "id": "f50_gunpowder",
+      "title": "Invention of gunpowder"
+    },
+    {
+      "id": "gunpowder",
+      "title": "Invention of gunpowder"
+    },
+    {
+      "id": null,
+      "title": "Invention of gunpowder"
+    },
+    {
+      "id": "printing_movable",
+      "title": "Invention of movable-type printing"
+    },
+    {
+      "id": null,
+      "title": "Invention of movable-type printing"
+    },
+    {
+      "id": "paper_china",
+      "title": "Invention of paper"
+    },
+    {
+      "id": null,
+      "title": "Invention of paper"
+    },
+    {
+      "id": "atlatl",
+      "title": "Invention of the atlatl"
+    },
+    {
+      "id": null,
+      "title": "Invention of the atlatl"
+    },
+    {
+      "id": "atlatl_invented",
+      "title": "Invention of the atlatl"
+    },
+    {
+      "id": "c_bow_sahara",
+      "title": "Invention of the bow and arrow in Africa"
+    },
+    {
+      "id": null,
+      "title": "Invention of the bow and arrow in Africa"
+    },
+    {
+      "id": "n17_compass_china_invent",
+      "title": "Invention of the magnetic compass"
+    },
+    {
+      "id": null,
+      "title": "Invention of the magnetic compass"
+    },
+    {
+      "id": "compass_china",
+      "title": "Invention of the magnetic compass"
+    },
+    {
+      "id": "f50_plow",
+      "title": "Invention of the plow"
+    },
+    {
+      "id": "sail_invented",
+      "title": "Invention of the sail"
+    },
+    {
+      "id": null,
+      "title": "Invention of the sail"
+    },
+    {
+      "id": "needle_invented",
+      "title": "Invention of the sewing needle"
+    },
+    {
+      "id": null,
+      "title": "Invention of the sewing needle"
+    },
+    {
+      "id": "stirrup",
+      "title": "Invention of the stirrup"
+    },
+    {
+      "id": null,
+      "title": "Invention of the stirrup"
+    },
+    {
+      "id": "e2_telephone",
+      "title": "Invention of the telephone"
+    },
+    {
+      "id": null,
+      "title": "Invention of the telephone"
+    },
+    {
+      "id": "f50_transistor",
+      "title": "Invention of the transistor"
+    },
+    {
+      "id": "transistor_invented",
+      "title": "Invention of the transistor"
+    },
+    {
+      "id": null,
+      "title": "Invention of the transistor"
+    },
+    {
+      "id": "p2_wheel",
+      "title": "Invention of the wheel"
+    },
+    {
+      "id": "e2_wheel_invented",
+      "title": "Invention of the wheel"
+    },
+    {
+      "id": null,
+      "title": "Invention of the wheel"
+    },
+    {
+      "id": "wheel_invented",
+      "title": "Invention of the wheel"
+    },
+    {
+      "id": "writing_invented",
+      "title": "Invention of writing"
+    },
+    {
+      "id": null,
+      "title": "Invention of writing"
+    },
+    {
+      "id": "f50_writing_sumer",
+      "title": "Invention of writing in Sumer"
+    },
+    {
+      "id": "p2_writing",
+      "title": "Invention of written language"
+    },
+    {
+      "id": "cand2-iranian-revolution",
+      "title": "Iranian Revolution"
+    },
+    {
+      "id": "prompt-cand2-iranian-revolution",
+      "title": "Iranian Revolution"
+    },
+    {
+      "id": null,
+      "title": "Iridium layer found worldwide"
+    },
+    {
+      "id": null,
+      "title": "Irish famine"
+    },
+    {
+      "id": "p2_iron_age",
+      "title": "Iron Age begins in the Near East"
+    },
+    {
+      "id": null,
+      "title": "iron smelting"
+    },
+    {
+      "id": "cand-iron-smelting",
+      "title": "Iron smelting becomes widespread"
+    },
+    {
+      "id": "prompt-cand-iron-smelting",
+      "title": "Iron smelting becomes widespread"
+    },
+    {
+      "id": "evt-iron-smelting",
+      "title": "Iron smelting becomes widespread, putting cheaper hard metal tools and weapons beyond scarce bronze elites."
+    },
+    {
+      "id": "irrigation",
+      "title": "Irrigation"
+    },
+    {
+      "id": null,
+      "title": "Irrigation"
+    },
+    {
+      "id": "evt-islam-begins",
+      "title": "Islam rises with the Hijra and early community, founding a world religion and a rapidly expanding political order."
+    },
+    {
+      "id": "meiji-restoration",
+      "title": "Japan’s Meiji leaders overthrow the Tokugawa shogunate and restore imperial rule in a modernizing revolution from above"
+    },
+    {
+      "id": "evt-pearl-harbor",
+      "title": "Japan's attack on Pearl Harbor pulls the United States fully into World War II as a decisive Allied power."
+    },
+    {
+      "id": "evt-jenner-vaccination",
+      "title": "Jenner pioneers cowpox vaccination against smallpox, founding the modern vaccine tradition."
+    },
+    {
+      "id": "cand2-jenner-vaccination",
+      "title": "Jenner pioneers vaccination"
+    },
+    {
+      "id": "prompt-cand2-jenner-vaccination",
+      "title": "Jenner pioneers vaccination"
+    },
+    {
+      "id": "e2_smallpox_jenner",
+      "title": "Jenner publishes cowpox vaccination"
+    },
+    {
+      "id": null,
+      "title": "Jenner publishes cowpox vaccination"
+    },
+    {
+      "id": "smallpox_vaccine",
+      "title": "Jenner publishes cowpox vaccination"
+    },
+    {
+      "id": "p2_vaccine",
+      "title": "Jenner publishes cowpox vaccine"
+    },
+    {
+      "id": "f50_jenner",
+      "title": "Jenner publishes vaccination"
+    },
+    {
+      "id": null,
+      "title": "Jenner vaccine"
+    },
+    {
+      "id": "prompt-cand3-jericho-walls",
+      "title": "Jericho’s early fortifications"
+    },
+    {
+      "id": "prompt-cand3-davidic-jerusalem",
+      "title": "Jerusalem becomes an Israelite capital"
+    },
+    {
+      "id": "gutenberg-bible",
+      "title": "Johannes Gutenberg and his workshop print copies of the Bible with movable metal type in Mainz"
+    },
+    {
+      "id": "prompt-cand3-jfk-assassinated",
+      "title": "John F. Kennedy assassinated"
+    },
+    {
+      "id": "ceramics_jomon",
+      "title": "Jōmon ceramics"
+    },
+    {
+      "id": null,
+      "title": "Jōmon ceramics"
+    },
+    {
+      "id": "prompt-cand3-julius-caesar-assassinated",
+      "title": "Julius Caesar is assassinated"
+    },
+    {
+      "id": "n12_justinian_code",
+      "title": "Justinian Code"
+    },
+    {
+      "id": null,
+      "title": "Justinian Code"
+    },
+    {
+      "id": "prompt-cand3-justinian-code",
+      "title": "Justinian’s law code compiled"
+    },
+    {
+      "id": "cand-justinian-code",
+      "title": "Justinian’s law code is compiled"
+    },
+    {
+      "id": "cand-justinian-plague",
+      "title": "Justinianic plague pandemic"
+    },
+    {
+      "id": "prompt-cand-justinian-plague",
+      "title": "Justinianic plague pandemic"
+    },
+    {
+      "id": "prompt-cand-justinian-code",
+      "title": "Justinian's law code is compiled"
+    },
+    {
+      "id": "evt-justinian-code",
+      "title": "Justinian's law code is compiled, reorganizing Roman law into a reference that shapes medieval and modern legal systems."
+    },
+    {
+      "id": null,
+      "title": "K–Pg extinction"
+    },
+    {
+      "id": "kpg_winter",
+      "title": "K–Pg impact winter"
+    },
+    {
+      "id": null,
+      "title": "K–Pg impact winter"
+    },
+    {
+      "id": "prompt-cand3-mlk-dream",
+      "title": "King delivers ‘I Have a Dream’"
+    },
+    {
+      "id": "hammurabi-code",
+      "title": "King Hammurabi of Babylon has a tall basalt stele carved with hundreds of laws and a royal prologue"
+    },
+    {
+      "id": "n10_movable_type_korea",
+      "title": "Korean metal movable type"
+    },
+    {
+      "id": null,
+      "title": "Korean metal movable type"
+    },
+    {
+      "id": "cand2-korean-war",
+      "title": "Korean War begins"
+    },
+    {
+      "id": "prompt-cand2-korean-war",
+      "title": "Korean War begins"
+    },
+    {
+      "id": null,
+      "title": "Krakatoa"
+    },
+    {
+      "id": "evt-kushite-egypt",
+      "title": "Kushite kings of Nubia reunite Egypt as pharaohs of the Twenty-Fifth Dynasty."
+    },
+    {
+      "id": "cand2-kushite-egypt",
+      "title": "Kushite kings rule Egypt"
+    },
+    {
+      "id": "prompt-cand2-kushite-egypt",
+      "title": "Kushite kings rule Egypt"
+    },
+    {
+      "id": null,
+      "title": "Lake Agassiz drains"
+    },
+    {
+      "id": "land_plants",
+      "title": "Land plants colonize continents"
+    },
+    {
+      "id": null,
+      "title": "Land plants colonize continents"
+    },
+    {
+      "id": "language",
+      "title": "Language origins"
+    },
+    {
+      "id": null,
+      "title": "Language origins"
+    },
+    {
+      "id": "lapita",
+      "title": "Lapita culture"
+    },
+    {
+      "id": null,
+      "title": "Lapita culture"
+    },
+    {
+      "id": "cand-ediacaran-multicellular",
+      "title": "Large multicellular life"
+    },
+    {
+      "id": "prompt-cand-ediacaran-multicellular",
+      "title": "Large multicellular life"
+    },
+    {
+      "id": "evt-ediacaran-multicellular",
+      "title": "Large multicellular life appears in the Ediacaran, bridging earlier microbes to later animal ecosystems."
+    },
+    {
+      "id": "prompt-cand3-lascaux",
+      "title": "Lascaux cave paintings"
+    },
+    {
+      "id": null,
+      "title": "Last Glacial Maximum"
+    },
+    {
+      "id": "cand-holocene-begins",
+      "title": "Last Ice Age ends / Holocene begins"
+    },
+    {
+      "id": "prompt-cand-holocene-begins",
+      "title": "Last Ice Age ends / Holocene begins"
+    },
+    {
+      "id": null,
+      "title": "Last mammoth dies"
+    },
+    {
+      "id": "mammoth_wrangel_end",
+      "title": "Last mammoths die on Wrangel Island"
+    },
+    {
+      "id": null,
+      "title": "Last mammoths die on Wrangel Island"
+    },
+    {
+      "id": "cand2-last-neanderthals",
+      "title": "Last Neanderthal populations vanish"
+    },
+    {
+      "id": "prompt-cand2-last-neanderthals",
+      "title": "Last Neanderthal populations vanish"
+    },
+    {
+      "id": null,
+      "title": "Late Bronze Age collapse"
+    },
+    {
+      "id": "cand2-bronze-age-collapse",
+      "title": "Late Bronze Age collapse"
+    },
+    {
+      "id": "prompt-cand2-bronze-age-collapse",
+      "title": "Late Bronze Age collapse"
+    },
+    {
+      "id": "f50_end_devon",
+      "title": "Late Devonian extinction"
+    },
+    {
+      "id": "cand2-end-devonian-extinction",
+      "title": "Late Devonian extinctions"
+    },
+    {
+      "id": "prompt-cand2-end-devonian-extinction",
+      "title": "Late Devonian extinctions"
+    },
+    {
+      "id": "evt-end-devonian-extinction",
+      "title": "Late Devonian extinctions collapse reef and marine communities, reshaping early vertebrate life."
+    },
+    {
+      "id": null,
+      "title": "Late Ordovician extinction"
+    },
+    {
+      "id": "p2_ordovician_ext",
+      "title": "Late Ordovician mass extinction"
+    },
+    {
+      "id": null,
+      "title": "Lepanto"
+    },
+    {
+      "id": "n18_library_alexandria",
+      "title": "Library of Alexandria"
+    },
+    {
+      "id": null,
+      "title": "Library of Alexandria"
+    },
+    {
+      "id": null,
+      "title": "Library of Alexandria decline"
+    },
+    {
+      "id": "evt-origin-of-life",
+      "title": "Life begins on Earth, and every organism afterward descends from that transition to biology."
+    },
+    {
+      "id": "cand-jesus-christianity",
+      "title": "Life of Jesus / beginning of Christianity"
+    },
+    {
+      "id": "prompt-cand-jesus-christianity",
+      "title": "Life of Jesus / beginning of Christianity"
+    },
+    {
+      "id": "evt-emancipation-proclamation",
+      "title": "Lincoln's Emancipation Proclamation reframes the Civil War against slavery and frees enslaved people in rebel states."
+    },
+    {
+      "id": "n22_lindbergh",
+      "title": "Lindbergh solo Atlantic flight"
+    },
+    {
+      "id": null,
+      "title": "Lindbergh solo Atlantic flight"
+    },
+    {
+      "id": "little_ice",
+      "title": "Little Ice Age"
+    },
+    {
+      "id": null,
+      "title": "Little Ice Age"
+    },
+    {
+      "id": "llama",
+      "title": "Llama domestication"
+    },
+    {
+      "id": null,
+      "title": "Llama domestication"
+    },
+    {
+      "id": "tiktaalik-tetrapods",
+      "title": "Lobe-finned fishes like Tiktaalik bridge water and land as tetrapods begin their move onto continents"
+    },
+    {
+      "id": "oxygen_crisis_lomagundi",
+      "title": "Lomagundi–Jatuli oxygen overshoot"
+    },
+    {
+      "id": null,
+      "title": "Lomagundi–Jatuli oxygen overshoot"
+    },
+    {
+      "id": "prompt-cand3-louisiana-purchase",
+      "title": "Louisiana Purchase"
+    },
+    {
+      "id": null,
+      "title": "Lucy fossil discovery"
+    },
+    {
+      "id": "p6_lucy",
+      "title": "Lucy live, the famous Australopithecus fossil of an early human ancestor"
+    },
+    {
+      "id": "lucy_individual",
+      "title": "Lucy lived"
+    },
+    {
+      "id": null,
+      "title": "Lucy lived"
+    },
+    {
+      "id": "p2_luther",
+      "title": "Luther posts Ninety-Five Theses"
+    },
+    {
+      "id": "prompt-cand3-luther-95-theses",
+      "title": "Luther posts the Ninety-five Theses"
+    },
+    {
+      "id": null,
+      "title": "Lyell’s Principles of Geology"
+    },
+    {
+      "id": "prompt-cand3-eu-maastricht",
+      "title": "Maastricht Treaty founds the EU"
+    },
+    {
+      "id": null,
+      "title": "Magellan naming Pacific"
+    },
+    {
+      "id": "p6_magellan",
+      "title": "Magellan's expedition complete the first circumnavigation of Earth"
+    },
+    {
+      "id": "evt-magellan-circumnavigation",
+      "title": "Magellan's expedition completes the first circumnavigation, proving Earth can be sailed around as one ocean world."
+    },
+    {
+      "id": "prompt-cand3-magna-carta",
+      "title": "Magna Carta is sealed"
+    },
+    {
+      "id": "prompt-cand3-magna-carta-reissue",
+      "title": "Magna Carta reissued under Henry III"
+    },
+    {
+      "id": "f50_compass",
+      "title": "Magnetic compass invented in China"
+    },
+    {
+      "id": null,
+      "title": "Maize domesticated in Mexico"
+    },
+    {
+      "id": "cand2-maize-domestication",
+      "title": "Maize is domesticated"
+    },
+    {
+      "id": "prompt-cand2-maize-domestication",
+      "title": "Maize is domesticated"
+    },
+    {
+      "id": "evt-maize-domestication",
+      "title": "Maize is domesticated from teosinte, creating the crop that later sustains Mesoamerican cities and empires."
+    },
+    {
+      "id": "cand-mammal-origins",
+      "title": "Mammals originate"
+    },
+    {
+      "id": "prompt-cand-mammal-origins",
+      "title": "Mammals originate"
+    },
+    {
+      "id": "evt-mammal-origins",
+      "title": "Mammals originate as warm-blooded, milk-feeding vertebrates that later inherit the post-dinosaur world."
+    },
+    {
+      "id": "cand2-mansa-musa-hajj",
+      "title": "Mansa Musa’s pilgrimage"
+    },
+    {
+      "id": "prompt-cand2-mansa-musa-hajj",
+      "title": "Mansa Musa’s pilgrimage"
+    },
+    {
+      "id": "evt-mansa-musa-hajj",
+      "title": "Mansa Musa's pilgrimage displays Mali's gold wealth and advertises a Sahel empire to the wider world."
+    },
+    {
+      "id": null,
+      "title": "Marco Polo returns"
+    },
+    {
+      "id": null,
+      "title": "Marconi radio"
+    },
+    {
+      "id": "n11_radio",
+      "title": "Marconi radio / practical wireless"
+    },
+    {
+      "id": "n12_marconi_radio",
+      "title": "Marconi radio / practical wireless"
+    },
+    {
+      "id": null,
+      "title": "Marconi radio / practical wireless"
+    },
+    {
+      "id": "radio_marconi",
+      "title": "Marconi radio / wireless"
+    },
+    {
+      "id": null,
+      "title": "Marconi radio / wireless"
+    },
+    {
+      "id": null,
+      "title": "Mary Anning biography"
+    },
+    {
+      "id": "cand2-maurya-founded",
+      "title": "Mauryan Empire is founded"
+    },
+    {
+      "id": "prompt-cand2-maurya-founded",
+      "title": "Mauryan Empire is founded"
+    },
+    {
+      "id": null,
+      "title": "maverick"
+    },
+    {
+      "id": "prompt-cand3-mayflower",
+      "title": "Mayflower Pilgrims land in New England"
+    },
+    {
+      "id": null,
+      "title": "mechanical clock"
+    },
+    {
+      "id": "med_sapropel",
+      "title": "Mediterranean sapropel"
+    },
+    {
+      "id": null,
+      "title": "Mediterranean sapropel"
+    },
+    {
+      "id": null,
+      "title": "Megafauna extinctions"
+    },
+    {
+      "id": "prompt-cand3-meiji-restoration",
+      "title": "Meiji Restoration begins"
+    },
+    {
+      "id": "cand-meiji-restoration",
+      "title": "Meiji Restoration remakes Japan"
+    },
+    {
+      "id": "prompt-cand-meiji-restoration",
+      "title": "Meiji Restoration remakes Japan"
+    },
+    {
+      "id": "mendel",
+      "title": "Mendel’s genetics"
+    },
+    {
+      "id": null,
+      "title": "Mendel’s genetics"
+    },
+    {
+      "id": "n11_mendeleev",
+      "title": "Mendeleev periodic table"
+    },
+    {
+      "id": null,
+      "title": "Mendeleev periodic table"
+    },
+    {
+      "id": "n20_mendeleev",
+      "title": "Mendeleev periodic table"
+    },
+    {
+      "id": "f50_periodic",
+      "title": "Mendeleev publishes periodic table"
+    },
+    {
+      "id": "p2_periodic",
+      "title": "Mendeleev publishes periodic table"
+    },
+    {
+      "id": "periodic_table",
+      "title": "Mendeleev publishes the periodic table"
+    },
+    {
+      "id": null,
+      "title": "Mendeleev publishes the periodic table"
+    },
+    {
+      "id": null,
+      "title": "Metallurgy begins"
+    },
+    {
+      "id": "cand-aztec-mexica",
+      "title": "Mexica/Aztec power peaks in central Mexico"
+    },
+    {
+      "id": "prompt-cand-aztec-mexica",
+      "title": "Mexica/Aztec power peaks in central Mexico"
+    },
+    {
+      "id": "evt-aztec-mexica",
+      "title": "Mexica power peaks in central Mexico as a dense Mesoamerican empire concentrates people, tribute, and ritual power before European contact."
+    },
+    {
+      "id": null,
+      "title": "Midway"
+    },
+    {
+      "id": null,
+      "title": "Miller–Urey origin-of-life experiment"
+    },
+    {
+      "id": "prompt-cand3-ming-founded",
+      "title": "Ming dynasty founded"
+    },
+    {
+      "id": "missoula",
+      "title": "Missoula floods"
+    },
+    {
+      "id": null,
+      "title": "Missoula floods"
+    },
+    {
+      "id": "n14_mitochondria",
+      "title": "Mitochondrial endosymbiosis"
+    },
+    {
+      "id": null,
+      "title": "Mitochondrial endosymbiosis"
+    },
+    {
+      "id": "cand-out-of-africa",
+      "title": "Modern humans expand out of Africa"
+    },
+    {
+      "id": "prompt-cand-out-of-africa",
+      "title": "Modern humans expand out of Africa"
+    },
+    {
+      "id": "out-of-africa-migration",
+      "title": "Modern humans expand out of Africa in a migration that peopled the wider world"
+    },
+    {
+      "id": "evt-out-of-africa",
+      "title": "Modern humans expand out of Africa in the founding migration that peoples Eurasia and beyond."
+    },
+    {
+      "id": "p2_out_africa",
+      "title": "Modern humans leave Africa"
+    },
+    {
+      "id": "cand-mongol-empire",
+      "title": "Mongol Empire expansions"
+    },
+    {
+      "id": "prompt-cand-mongol-empire",
+      "title": "Mongol Empire expansions"
+    },
+    {
+      "id": "evt-mongol-empire",
+      "title": "Mongol expansions build the largest contiguous land empire and rewire Eurasian trade, violence, and exchange."
+    },
+    {
+      "id": null,
+      "title": "Mongols sack Baghdad 1258"
+    },
+    {
+      "id": null,
+      "title": "Montgomery bus boycott"
+    },
+    {
+      "id": null,
+      "title": "Moon-forming impact"
+    },
+    {
+      "id": "cand-moon-forms",
+      "title": "Moon forms after a giant impact"
+    },
+    {
+      "id": "prompt-cand-moon-forms",
+      "title": "Moon forms after a giant impact"
+    },
+    {
+      "id": "cand2-tambora-eruption",
+      "title": "Mount Tambora erupts"
+    },
+    {
+      "id": "prompt-cand2-tambora-eruption",
+      "title": "Mount Tambora erupts"
+    },
+    {
+      "id": "evt-tambora-eruption",
+      "title": "Mount Tambora erupts in the largest historic blast, cooling climate into a year without a summer and famine."
+    },
+    {
+      "id": "cand-printing-press",
+      "title": "Movable-type printing in Europe"
+    },
+    {
+      "id": "prompt-cand-printing-press",
+      "title": "Movable-type printing in Europe"
+    },
+    {
+      "id": "evt-printing-press",
+      "title": "Movable-type printing spreads in Europe with Gutenberg, accelerating the Reformation, science, and literacy through mass text reproduction."
+    },
+    {
+      "id": "hijra-mecca-medina",
+      "title": "Muhammad and his followers migrate from Mecca to Yathrib, later called Medina, in the Hijra"
+    },
+    {
+      "id": null,
+      "title": "naming of Australia"
+    },
+    {
+      "id": "prompt-cand3-napoleon-emperor",
+      "title": "Napoleon crowns himself emperor"
+    },
+    {
+      "id": "cand2-nazis-seize-power",
+      "title": "Nazis seize power in Germany"
+    },
+    {
+      "id": "prompt-cand2-nazis-seize-power",
+      "title": "Nazis seize power in Germany"
+    },
+    {
+      "id": "neanderthal_admixture",
+      "title": "Neanderthal admixture"
+    },
+    {
+      "id": null,
+      "title": "Neanderthal admixture"
+    },
+    {
+      "id": null,
+      "title": "Neanderthal extinction"
+    },
+    {
+      "id": "neanderthal_range",
+      "title": "Neanderthal geographic range"
+    },
+    {
+      "id": null,
+      "title": "Neanderthal geographic range"
+    },
+    {
+      "id": null,
+      "title": "Neanderthal named"
+    },
+    {
+      "id": "cand2-neanderthals-appear",
+      "title": "Neanderthals emerge in Eurasia"
+    },
+    {
+      "id": "prompt-cand2-neanderthals-appear",
+      "title": "Neanderthals emerge in Eurasia"
+    },
+    {
+      "id": "evt-neanderthals-appear",
+      "title": "Neanderthals emerge in Eurasia as a sister human species adapted to Ice Age Europe and West Asia."
+    },
+    {
+      "id": "apollo-11",
+      "title": "Neil Armstrong and Buzz Aldrin walk on the Moon after Apollo 11’s landing in the Sea of Tranquility"
+    },
+    {
+      "id": "n17_steam_newcomen",
+      "title": "Newcomen steam engine"
+    },
+    {
+      "id": null,
+      "title": "Newcomen steam engine"
+    },
+    {
+      "id": null,
+      "title": "Newton Principia"
+    },
+    {
+      "id": "p6_newton",
+      "title": "Newton publish the Principia, laying out the laws of motion and universal gravity"
+    },
+    {
+      "id": "f50_newton",
+      "title": "Newton publishes Principia"
+    },
+    {
+      "id": "cand2-newton-principia",
+      "title": "Newton publishes the Principia"
+    },
+    {
+      "id": "prompt-cand2-newton-principia",
+      "title": "Newton publishes the Principia"
+    },
+    {
+      "id": "evt-newton-principia",
+      "title": "Newton publishes the Principia, uniting motion and gravity in the mathematical frame of classical physics."
+    },
+    {
+      "id": "nile_flood",
+      "title": "Nile flood"
+    },
+    {
+      "id": null,
+      "title": "Nile flood"
+    },
+    {
+      "id": null,
+      "title": "Ninety-Five Theses"
+    },
+    {
+      "id": "prompt-cand3-watergate",
+      "title": "Nixon resigns after Watergate"
+    },
+    {
+      "id": "dynamite_nobel",
+      "title": "Nobel invents dynamite"
+    },
+    {
+      "id": null,
+      "title": "Nobel invents dynamite"
+    },
+    {
+      "id": "n18_dynamite_nobel",
+      "title": "Nobel invents dynamite"
+    },
+    {
+      "id": "cand-norman-conquest",
+      "title": "Norman Conquest of England"
+    },
+    {
+      "id": "prompt-cand-norman-conquest",
+      "title": "Norman Conquest of England"
+    },
+    {
+      "id": "evt-korean-war",
+      "title": "North Korea invades the South, turning the Cold War hot and freezing a lasting division of the peninsula."
+    },
+    {
+      "id": "cand-nuclear-age",
+      "title": "Nuclear weapons usher in the atomic age"
+    },
+    {
+      "id": "cand2-nuremberg-trials",
+      "title": "Nuremberg Trials begin"
+    },
+    {
+      "id": "prompt-cand2-nuremberg-trials",
+      "title": "Nuremberg Trials begin"
+    },
+    {
+      "id": "n12_nylon_invented",
+      "title": "Nylon invented"
+    },
+    {
+      "id": null,
+      "title": "Nylon invented"
+    },
+    {
+      "id": "c_nylon",
+      "title": "Nylon invented at DuPont"
+    },
+    {
+      "id": null,
+      "title": "Nylon invented at DuPont"
+    },
+    {
+      "id": "n10_nylon_debut",
+      "title": "Nylon stockings / clothing debut"
+    },
+    {
+      "id": null,
+      "title": "Nylon stockings / clothing debut"
+    },
+    {
+      "id": null,
+      "title": "NZ women's vote 1893"
+    },
+    {
+      "id": "[object Object]",
+      "title": "[object Object]"
+    },
+    {
+      "id": "evt-battle-of-actium",
+      "title": "Octavian defeats Antony and Cleopatra at Actium, ending the Republic's civil wars and enabling empire."
+    },
+    {
+      "id": null,
+      "title": "October Revolution 1917"
+    },
+    {
+      "id": "n20_photo_oldest",
+      "title": "Oldest surviving photograph"
+    },
+    {
+      "id": null,
+      "title": "Oldest surviving photograph"
+    },
+    {
+      "id": "prompt-cand3-stone-tools-oldowan",
+      "title": "Oldowan stone tools appear"
+    },
+    {
+      "id": "n11_olive_dom",
+      "title": "Olive domestication"
+    },
+    {
+      "id": null,
+      "title": "Olive domestication"
+    },
+    {
+      "id": "olive",
+      "title": "Olive domestication"
+    },
+    {
+      "id": "cand2-olmeca-rise",
+      "title": "Olmec civilization rises"
+    },
+    {
+      "id": "prompt-cand2-olmeca-rise",
+      "title": "Olmec civilization rises"
+    },
+    {
+      "id": "evt-olmeca-rise",
+      "title": "Olmec civilization rises in Mesoamerica, setting early patterns of cities, ritual, and iconography later cultures inherit."
+    },
+    {
+      "id": "cand2-oil-shock-1973",
+      "title": "OPEC oil embargo shock"
+    },
+    {
+      "id": "prompt-cand2-oil-shock-1973",
+      "title": "OPEC oil embargo shock"
+    },
+    {
+      "id": "evt-oil-shock-1973",
+      "title": "OPEC's oil embargo multiplies energy prices and shows producer states can jolt the world economy."
+    },
+    {
+      "id": "n22_ordovician_plants",
+      "title": "Ordovician land plants"
+    },
+    {
+      "id": null,
+      "title": "Ordovician land plants"
+    },
+    {
+      "id": "chloroplasts",
+      "title": "Origin of chloroplasts"
+    },
+    {
+      "id": null,
+      "title": "Origin of chloroplasts"
+    },
+    {
+      "id": "n17_eukaryotes",
+      "title": "Origin of eukaryotes"
+    },
+    {
+      "id": null,
+      "title": "Origin of eukaryotes"
+    },
+    {
+      "id": "eukaryotes",
+      "title": "Origin of eukaryotes"
+    },
+    {
+      "id": "n18_life_origin",
+      "title": "Origin of life"
+    },
+    {
+      "id": null,
+      "title": "Origin of life"
+    },
+    {
+      "id": "cand-origin-of-life",
+      "title": "Origin of life on Earth"
+    },
+    {
+      "id": "prompt-cand-origin-of-life",
+      "title": "Origin of life on Earth"
+    },
+    {
+      "id": "sex",
+      "title": "Origin of sexual reproduction"
+    },
+    {
+      "id": null,
+      "title": "Origin of sexual reproduction"
+    },
+    {
+      "id": "fall-constantinople",
+      "title": "Ottoman forces under Mehmed II breach the walls of Constantinople and capture the Byzantine capital"
+    },
+    {
+      "id": "cand-fall-constantinople",
+      "title": "Ottomans take Constantinople"
+    },
+    {
+      "id": "prompt-cand-fall-constantinople",
+      "title": "Ottomans take Constantinople"
+    },
+    {
+      "id": "p6_fire",
+      "title": "our human ancestors first control fire"
+    },
+    {
+      "id": null,
+      "title": "Out of Africa"
+    },
+    {
+      "id": null,
+      "title": "Owen’s public dinosaur lectures"
+    },
+    {
+      "id": "great-oxidation-event",
+      "title": "Oxygen from early photosynthesis permanently transforms Earth’s atmosphere in the Great Oxidation Event"
+    },
+    {
+      "id": "n11_ozone_layer",
+      "title": "Ozone layer becomes possible"
+    },
+    {
+      "id": null,
+      "title": "Ozone layer becomes possible"
+    },
+    {
+      "id": "p4_antarctica",
+      "title": "p4_antarctica"
+    },
+    {
+      "id": "p4_australia",
+      "title": "p4_australia"
+    },
+    {
+      "id": "p4_beer",
+      "title": "p4_beer"
+    },
+    {
+      "id": "p4_bread",
+      "title": "p4_bread"
+    },
+    {
+      "id": "p4_cambrian",
+      "title": "p4_cambrian"
+    },
+    {
+      "id": "p4_clothes",
+      "title": "p4_clothes"
+    },
+    {
+      "id": "p4_dog",
+      "title": "p4_dog"
+    },
+    {
+      "id": "p4_farming",
+      "title": "p4_farming"
+    },
+    {
+      "id": "p4_fire",
+      "title": "p4_fire"
+    },
+    {
+      "id": "p4_flowers",
+      "title": "p4_flowers"
+    },
+    {
+      "id": "p4_kpg",
+      "title": "p4_kpg"
+    },
+    {
+      "id": "p4_lucy",
+      "title": "p4_lucy"
+    },
+    {
+      "id": "p4_ordovician",
+      "title": "p4_ordovician"
+    },
+    {
+      "id": "p4_out_africa",
+      "title": "p4_out_africa"
+    },
+    {
+      "id": "p4_permian",
+      "title": "p4_permian"
+    },
+    {
+      "id": "p4_pottery",
+      "title": "p4_pottery"
+    },
+    {
+      "id": "p4_triassic_dinos",
+      "title": "p4_triassic_dinos"
+    },
+    {
+      "id": "p4_whales",
+      "title": "p4_whales"
+    },
+    {
+      "id": "p4_wheel",
+      "title": "p4_wheel"
+    },
+    {
+      "id": "p4_writing",
+      "title": "p4_writing"
+    },
+    {
+      "id": "p5_alphabet",
+      "title": "p5_alphabet"
+    },
+    {
+      "id": "p5_americas",
+      "title": "p5_americas"
+    },
+    {
+      "id": "p5_angiosperm_spread",
+      "title": "p5_angiosperm_spread"
+    },
+    {
+      "id": "p5_antarctica",
+      "title": "p5_antarctica"
+    },
+    {
+      "id": "p5_asphalt",
+      "title": "p5_asphalt"
+    },
+    {
+      "id": "p5_athens",
+      "title": "p5_athens"
+    },
+    {
+      "id": "p5_augustus",
+      "title": "p5_augustus"
+    },
+    {
+      "id": "p5_birds_flight",
+      "title": "p5_birds_flight"
+    },
+    {
+      "id": "p5_black_death",
+      "title": "p5_black_death"
+    },
+    {
+      "id": "p5_cambrian",
+      "title": "p5_cambrian"
+    },
+    {
+      "id": "p5_columbus",
+      "title": "p5_columbus"
+    },
+    {
+      "id": "p5_copper",
+      "title": "p5_copper"
+    },
+    {
+      "id": "p5_darwin",
+      "title": "p5_darwin"
+    },
+    {
+      "id": "p5_dog",
+      "title": "p5_dog"
+    },
+    {
+      "id": "p5_drake",
+      "title": "p5_drake"
+    },
+    {
+      "id": "p5_egypt",
+      "title": "p5_egypt"
+    },
+    {
+      "id": "p5_erectus",
+      "title": "p5_erectus"
+    },
+    {
+      "id": "p5_fall_rome",
+      "title": "p5_fall_rome"
+    },
+    {
+      "id": "p5_farming",
+      "title": "p5_farming"
+    },
+    {
+      "id": "p5_fire",
+      "title": "p5_fire"
+    },
+    {
+      "id": "p5_flight",
+      "title": "p5_flight"
+    },
+    {
+      "id": "p5_gunpowder",
+      "title": "p5_gunpowder"
+    },
+    {
+      "id": "p5_gutenberg",
+      "title": "p5_gutenberg"
+    },
+    {
+      "id": "p5_haber",
+      "title": "p5_haber"
+    },
+    {
+      "id": "p5_hammurabi",
+      "title": "p5_hammurabi"
+    },
+    {
+      "id": "p5_horse",
+      "title": "p5_horse"
+    },
+    {
+      "id": "p5_iron_age",
+      "title": "p5_iron_age"
+    },
+    {
+      "id": "p5_irrigation",
+      "title": "p5_irrigation"
+    },
+    {
+      "id": "p5_jenner",
+      "title": "p5_jenner"
+    },
+    {
+      "id": "p5_lightbulb",
+      "title": "p5_lightbulb"
+    },
+    {
+      "id": "p5_luther",
+      "title": "p5_luther"
+    },
+    {
+      "id": "p5_mammals_after_kpg",
+      "title": "p5_mammals_after_kpg"
+    },
+    {
+      "id": "p5_neanderthal_extinct",
+      "title": "p5_neanderthal_extinct"
+    },
+    {
+      "id": "p5_newton",
+      "title": "p5_newton"
+    },
+    {
+      "id": "p5_ordovician",
+      "title": "p5_ordovician"
+    },
+    {
+      "id": "p5_paper",
+      "title": "p5_paper"
+    },
+    {
+      "id": "p5_permian",
+      "title": "p5_permian"
+    },
+    {
+      "id": "p5_persian",
+      "title": "p5_persian"
+    },
+    {
+      "id": "p5_photo",
+      "title": "p5_photo"
+    },
+    {
+      "id": "p5_plow",
+      "title": "p5_plow"
+    },
+    {
+      "id": "p5_qin",
+      "title": "p5_qin"
+    },
+    {
+      "id": "p5_rubicon",
+      "title": "p5_rubicon"
+    },
+    {
+      "id": "p5_sahara_green",
+      "title": "p5_sahara_green"
+    },
+    {
+      "id": "p5_sputnik",
+      "title": "p5_sputnik"
+    },
+    {
+      "id": "p5_suez",
+      "title": "p5_suez"
+    },
+    {
+      "id": "p5_transistor",
+      "title": "p5_transistor"
+    },
+    {
+      "id": "p5_triassic_dinos",
+      "title": "p5_triassic_dinos"
+    },
+    {
+      "id": "p5_volta",
+      "title": "p5_volta"
+    },
+    {
+      "id": "p5_watt",
+      "title": "p5_watt"
+    },
+    {
+      "id": "p5_wine",
+      "title": "p5_wine"
+    },
+    {
+      "id": "altamira-cave",
+      "title": "Painters cover the ceiling of Altamira Cave in northern Spain with vivid polychrome bison"
+    },
+    {
+      "id": null,
+      "title": "Panama Canal"
+    },
+    {
+      "id": "panama_canal",
+      "title": "Panama Canal opens"
+    },
+    {
+      "id": null,
+      "title": "Panama Canal opens"
+    },
+    {
+      "id": "cand2-panama-canal",
+      "title": "Panama Canal opens"
+    },
+    {
+      "id": "prompt-cand2-panama-canal",
+      "title": "Panama Canal opens"
+    },
+    {
+      "id": "cand2-pangea-breaks",
+      "title": "Pangaea breaks apart"
+    },
+    {
+      "id": "prompt-cand2-pangea-breaks",
+      "title": "Pangaea breaks apart"
+    },
+    {
+      "id": "evt-pangea-breaks",
+      "title": "Pangaea breaks apart, opening the Atlantic and isolating faunas on drifting continents."
+    },
+    {
+      "id": "prompt-cand3-pangea",
+      "title": "Pangaea is assembled"
+    },
+    {
+      "id": "p2_paper",
+      "title": "Paper invented in China"
+    },
+    {
+      "id": "cand-paper-china",
+      "title": "Paper is invented in China"
+    },
+    {
+      "id": "prompt-cand-paper-china",
+      "title": "Paper is invented in China"
+    },
+    {
+      "id": "evt-paper-china",
+      "title": "Paper is invented in China as a cheap writing surface that multiplies record-keeping, exams, and later printing."
+    },
+    {
+      "id": "prompt-cand3-paris-climate",
+      "title": "Paris climate agreement"
+    },
+    {
+      "id": "prompt-cand3-parthenon",
+      "title": "Parthenon is completed"
+    },
+    {
+      "id": null,
+      "title": "Partitions of Poland"
+    },
+    {
+      "id": "n15_pasteur_germ",
+      "title": "Pasteur germ theory"
+    },
+    {
+      "id": null,
+      "title": "Pasteur germ theory"
+    },
+    {
+      "id": "pasteur_germ",
+      "title": "Pasteur germ theory"
+    },
+    {
+      "id": "c_vaccine_rabies",
+      "title": "Pasteur gives first rabies vaccine"
+    },
+    {
+      "id": null,
+      "title": "Pasteur gives first rabies vaccine"
+    },
+    {
+      "id": "pasteur_1861",
+      "title": "Pasteur publishes germ / spontaneous-generation refutation"
+    },
+    {
+      "id": null,
+      "title": "Pasteur publishes germ / spontaneous-generation refutation"
+    },
+    {
+      "id": "p2_germ_theory",
+      "title": "Pasteur publishes germ theory work"
+    },
+    {
+      "id": "n10_pasteur_rabies",
+      "title": "Pasteur rabies vaccine"
+    },
+    {
+      "id": null,
+      "title": "Pasteur rabies vaccine"
+    },
+    {
+      "id": "pasteurization",
+      "title": "Pasteurization"
+    },
+    {
+      "id": null,
+      "title": "Pasteurization"
+    },
+    {
+      "id": null,
+      "title": "Pax Mongolica"
+    },
+    {
+      "id": "n19_pax_romana_start",
+      "title": "Pax Romana begins"
+    },
+    {
+      "id": null,
+      "title": "Pax Romana begins"
+    },
+    {
+      "id": null,
+      "title": "Peace of Westphalia"
+    },
+    {
+      "id": "cand2-peace-of-westphalia",
+      "title": "Peace of Westphalia"
+    },
+    {
+      "id": "prompt-cand2-peace-of-westphalia",
+      "title": "Peace of Westphalia"
+    },
+    {
+      "id": null,
+      "title": "Pearl Street grid"
+    },
+    {
+      "id": null,
+      "title": "Peel's police"
+    },
+    {
+      "id": "penicillin_discovered",
+      "title": "Penicillin discovered"
+    },
+    {
+      "id": null,
+      "title": "Penicillin discovered"
+    },
+    {
+      "id": "penicillin_clinical",
+      "title": "Penicillin first used clinically"
+    },
+    {
+      "id": null,
+      "title": "Penicillin first used clinically"
+    },
+    {
+      "id": null,
+      "title": "penicillin mold"
+    },
+    {
+      "id": "p2_australia",
+      "title": "People first inhabit Australia"
+    },
+    {
+      "id": "p6_americas",
+      "title": "people first reach the Americas"
+    },
+    {
+      "id": "f50_sahul_cross",
+      "title": "People reach Sahul"
+    },
+    {
+      "id": null,
+      "title": "People reach Sahul"
+    },
+    {
+      "id": "cand-prc-1949",
+      "title": "People’s Republic of China is founded"
+    },
+    {
+      "id": "prompt-cand3-prc-1949",
+      "title": "People’s Republic of China proclaimed"
+    },
+    {
+      "id": "prompt-cand-prc-1949",
+      "title": "People's Republic of China is founded"
+    },
+    {
+      "id": null,
+      "title": "Peopling of the Americas"
+    },
+    {
+      "id": "p2_persian",
+      "title": "Persian Empire founded by Cyrus"
+    },
+    {
+      "id": null,
+      "title": "PETM rapid warming"
+    },
+    {
+      "id": "f50_alphabet_phoen",
+      "title": "Phoenician alphabet spreads"
+    },
+    {
+      "id": "photosynthesis",
+      "title": "Photosynthesis"
+    },
+    {
+      "id": null,
+      "title": "Photosynthesis"
+    },
+    {
+      "id": "cand-photosynthesis",
+      "title": "Photosynthesis evolves"
+    },
+    {
+      "id": "prompt-cand-photosynthesis",
+      "title": "Photosynthesis evolves"
+    },
+    {
+      "id": "evt-photosynthesis",
+      "title": "Photosynthesis evolves as life learns to harvest sunlight and begins pumping oxygen into the atmosphere."
+    },
+    {
+      "id": "n19_photosynthesis_starts",
+      "title": "Photosynthesis starts"
+    },
+    {
+      "id": null,
+      "title": "Photosynthesis starts"
+    },
+    {
+      "id": null,
+      "title": "Pig War"
+    },
+    {
+      "id": null,
+      "title": "Piltdown Man exposed as fraud"
+    },
+    {
+      "id": null,
+      "title": "Pizarro captures Atahualpa"
+    },
+    {
+      "id": "cand2-cajamarca",
+      "title": "Pizarro captures Atahualpa"
+    },
+    {
+      "id": "prompt-cand2-cajamarca",
+      "title": "Pizarro captures Atahualpa"
+    },
+    {
+      "id": "evt-cajamarca",
+      "title": "Pizarro captures Atahualpa at Cajamarca, unlocking Spanish conquest of the Inca Andes."
+    },
+    {
+      "id": "p2_land_plants",
+      "title": "Plants colonize land"
+    },
+    {
+      "id": "cand-land-plants",
+      "title": "Plants colonize land"
+    },
+    {
+      "id": "prompt-cand-land-plants",
+      "title": "Plants colonize land"
+    },
+    {
+      "id": "evt-land-plants",
+      "title": "Plants colonize land, greening the continents and beginning soils, carbon cycles, and land habitats."
+    },
+    {
+      "id": "c_ordovician_plants",
+      "title": "Plants leave the water for land"
+    },
+    {
+      "id": null,
+      "title": "Plants leave the water for land"
+    },
+    {
+      "id": null,
+      "title": "Plassey 1757"
+    },
+    {
+      "id": null,
+      "title": "plate tectonics"
+    },
+    {
+      "id": null,
+      "title": "Plate tectonics accepted"
+    },
+    {
+      "id": "plates_accepted",
+      "title": "Plate tectonics accepted"
+    },
+    {
+      "id": "plow",
+      "title": "Plow"
+    },
+    {
+      "id": null,
+      "title": "Plow"
+    },
+    {
+      "id": null,
+      "title": "Polynesian expansion across the Pacific"
+    },
+    {
+      "id": "n17_pompeii_bury",
+      "title": "Pompeii buried"
+    },
+    {
+      "id": null,
+      "title": "Pompeii buried"
+    },
+    {
+      "id": "charlemagne-crowned",
+      "title": "Pope Leo III crowns Charlemagne emperor in Rome on Christmas Day"
+    },
+    {
+      "id": "concrete_portland",
+      "title": "Portland cement"
+    },
+    {
+      "id": null,
+      "title": "Portland cement"
+    },
+    {
+      "id": "cand-zero-numeral",
+      "title": "Positional zero transforms calculation"
+    },
+    {
+      "id": "prompt-cand-zero-numeral",
+      "title": "Positional zero transforms calculation"
+    },
+    {
+      "id": "evt-zero-numeral",
+      "title": "Positional zero transforms calculation as place-value numerals make advanced math and accounting practical."
+    },
+    {
+      "id": "cand-decolonization",
+      "title": "Postwar decolonization wave"
+    },
+    {
+      "id": "prompt-cand-decolonization",
+      "title": "Postwar decolonization wave"
+    },
+    {
+      "id": "irish_potato_blight",
+      "title": "Potato blight famine begins in Ireland"
+    },
+    {
+      "id": null,
+      "title": "Potato blight famine begins in Ireland"
+    },
+    {
+      "id": "n15_potato_andes",
+      "title": "Potato domestication"
+    },
+    {
+      "id": null,
+      "title": "Potato domestication"
+    },
+    {
+      "id": "potato",
+      "title": "Potato domestication"
+    },
+    {
+      "id": "cand2-potato-andes",
+      "title": "Potato is domesticated"
+    },
+    {
+      "id": "prompt-cand2-potato-andes",
+      "title": "Potato is domesticated"
+    },
+    {
+      "id": null,
+      "title": "Pottery in common use"
+    },
+    {
+      "id": "f50_pottery_invent",
+      "title": "Pottery invented"
+    },
+    {
+      "id": "pottery_invented",
+      "title": "Pottery invented"
+    },
+    {
+      "id": null,
+      "title": "Pottery invented"
+    },
+    {
+      "id": "cand-powered-flight",
+      "title": "Powered airplane flight begins"
+    },
+    {
+      "id": "prompt-cand-powered-flight",
+      "title": "Powered airplane flight begins"
+    },
+    {
+      "id": "evt-powered-flight",
+      "title": "Powered airplane flight begins as humans leave the ground under engine power, launching modern air travel and air war."
+    },
+    {
+      "id": "p2_lightbulb",
+      "title": "Practical electric light bulb"
+    },
+    {
+      "id": "f50_edison_bulb",
+      "title": "Practical incandescent bulb demonstrated"
+    },
+    {
+      "id": "cand-steam-engine",
+      "title": "Practical steam power takes off"
+    },
+    {
+      "id": "prompt-cand-steam-engine",
+      "title": "Practical steam power takes off"
+    },
+    {
+      "id": "evt-steam-engine",
+      "title": "Practical steam power takes off as engines that turn heat into motion unlock factories, mines, and railways."
+    },
+    {
+      "id": "chloroplast_narrow",
+      "title": "Primary chloroplast endosymbiosis"
+    },
+    {
+      "id": null,
+      "title": "Primary chloroplast endosymbiosis"
+    },
+    {
+      "id": "cand-primates",
+      "title": "Primates appear"
+    },
+    {
+      "id": "prompt-cand-primates",
+      "title": "Primates appear"
+    },
+    {
+      "id": "evt-primates",
+      "title": "Primates appear as tree-living mammals with grasping hands and forward eyes, beginning the line that includes humans."
+    },
+    {
+      "id": "cand2-ozone-layer",
+      "title": "Protective ozone layer forms"
+    },
+    {
+      "id": "prompt-cand2-ozone-layer",
+      "title": "Protective ozone layer forms"
+    },
+    {
+      "id": "cand-protestant-reformation",
+      "title": "Protestant Reformation"
+    },
+    {
+      "id": "prompt-cand-protestant-reformation",
+      "title": "Protestant Reformation"
+    },
+    {
+      "id": null,
+      "title": "Proto-writing"
+    },
+    {
+      "id": "qanat",
+      "title": "Qanat"
+    },
+    {
+      "id": null,
+      "title": "Qanat"
+    },
+    {
+      "id": "p2_great_wall_qin",
+      "title": "Qin links early Great Wall sections"
+    },
+    {
+      "id": "p6_qin",
+      "title": "Qin Shi Huang unify China's warring states into the first Chinese empire, setting the model for later dynasties"
+    },
+    {
+      "id": "f50_qin_unify",
+      "title": "Qin unifies China"
+    },
+    {
+      "id": "e2_qin_unify",
+      "title": "Qin unifies China"
+    },
+    {
+      "id": null,
+      "title": "Qin unifies China"
+    },
+    {
+      "id": "n20_qin_unify",
+      "title": "Qin unifies China"
+    },
+    {
+      "id": "cand-qin-unify-china",
+      "title": "Qin unifies China"
+    },
+    {
+      "id": "prompt-cand-qin-unify-china",
+      "title": "Qin unifies China"
+    },
+    {
+      "id": null,
+      "title": "Qin unifies China 221 BC"
+    },
+    {
+      "id": "evt-qin-unify-china",
+      "title": "Qin unifies China and creates the imperial Chinese state template of standardization and central rule."
+    },
+    {
+      "id": null,
+      "title": "quarantine/Venice"
+    },
+    {
+      "id": "quipu",
+      "title": "Quipu"
+    },
+    {
+      "id": null,
+      "title": "Quipu"
+    },
+    {
+      "id": "n18_radio_atlantic",
+      "title": "Radio Atlantic crossing"
+    },
+    {
+      "id": null,
+      "title": "Radio Atlantic crossing"
+    },
+    {
+      "id": "radiocarbon",
+      "title": "Radiocarbon dating"
+    },
+    {
+      "id": null,
+      "title": "Radiocarbon dating"
+    },
+    {
+      "id": "n10_reindeer_dom",
+      "title": "Reindeer domestication / herding"
+    },
+    {
+      "id": null,
+      "title": "Reindeer domestication / herding"
+    },
+    {
+      "id": "p2_rice",
+      "title": "Rice farming begins in China"
+    },
+    {
+      "id": null,
+      "title": "Rice farming takes hold in China"
+    },
+    {
+      "id": "cand2-rice-domestication",
+      "title": "Rice is domesticated"
+    },
+    {
+      "id": "prompt-cand2-rice-domestication",
+      "title": "Rice is domesticated"
+    },
+    {
+      "id": "evt-rice-domestication",
+      "title": "Rice is domesticated, becoming the caloric foundation for dense populations across East and South Asia."
+    },
+    {
+      "id": "cand-eukaryotes",
+      "title": "Rise of eukaryotic cells"
+    },
+    {
+      "id": "prompt-cand-eukaryotes",
+      "title": "Rise of eukaryotic cells"
+    },
+    {
+      "id": "cand-islam-begins",
+      "title": "Rise of Islam"
+    },
+    {
+      "id": "prompt-cand-islam-begins",
+      "title": "Rise of Islam"
+    },
+    {
+      "id": "n20_rome_peak",
+      "title": "Roman Empire peak territorial control"
+    },
+    {
+      "id": null,
+      "title": "Roman Empire peak territorial control"
+    },
+    {
+      "id": "cand-roman-empire-peak-or-augustus",
+      "title": "Roman Empire under Augustus"
+    },
+    {
+      "id": "prompt-cand-roman-empire-peak-or-augustus",
+      "title": "Roman Empire under Augustus"
+    },
+    {
+      "id": "rome-founding",
+      "title": "Roman tradition marks the founding of Rome by Romulus on the Palatine Hill"
+    },
+    {
+      "id": "evt-great-schism",
+      "title": "Rome and Constantinople break communion in the East–West Schism, splitting Christendom into Catholic and Orthodox churches."
+    },
+    {
+      "id": null,
+      "title": "Rome destroys Carthage"
+    },
+    {
+      "id": "cand2-punic-wars-end",
+      "title": "Rome destroys Carthage"
+    },
+    {
+      "id": "prompt-cand2-punic-wars-end",
+      "title": "Rome destroys Carthage"
+    },
+    {
+      "id": "evt-punic-wars-end",
+      "title": "Rome destroys Carthage, ending its greatest rival and mastering the western Mediterranean."
+    },
+    {
+      "id": "e2_twelve_tables",
+      "title": "Rome publishes the Twelve Tables"
+    },
+    {
+      "id": null,
+      "title": "Rome publishes the Twelve Tables"
+    },
+    {
+      "id": "f50_rome_founded",
+      "title": "Rome traditionally founded"
+    },
+    {
+      "id": "n10_rosso_trilingual",
+      "title": "Rosetta Stone trilingual"
+    },
+    {
+      "id": null,
+      "title": "Rosetta Stone trilingual"
+    },
+    {
+      "id": null,
+      "title": "Rubicon"
+    },
+    {
+      "id": "cand-russian-revolution",
+      "title": "Russian Revolution / Soviet power"
+    },
+    {
+      "id": "prompt-cand-russian-revolution",
+      "title": "Russian Revolution / Soviet power"
+    },
+    {
+      "id": "cand2-rwanda-genocide",
+      "title": "Rwandan genocide"
+    },
+    {
+      "id": "prompt-cand2-rwanda-genocide",
+      "title": "Rwandan genocide"
+    },
+    {
+      "id": "n22_sabin",
+      "title": "Sabin oral polio vaccine"
+    },
+    {
+      "id": null,
+      "title": "Sabin oral polio vaccine"
+    },
+    {
+      "id": "sahara_desiccation",
+      "title": "Sahara desiccation"
+    },
+    {
+      "id": null,
+      "title": "Sahara desiccation"
+    },
+    {
+      "id": null,
+      "title": "Salamis"
+    },
+    {
+      "id": "c_polio_salk",
+      "title": "Salk polio vaccine announced effective"
+    },
+    {
+      "id": null,
+      "title": "Salk polio vaccine announced effective"
+    },
+    {
+      "id": "cand2-polio-vaccine",
+      "title": "Salk polio vaccine succeeds"
+    },
+    {
+      "id": "prompt-cand2-polio-vaccine",
+      "title": "Salk polio vaccine succeeds"
+    },
+    {
+      "id": null,
+      "title": "Salt March"
+    },
+    {
+      "id": "santorini_dated",
+      "title": "Santorini / Thera"
+    },
+    {
+      "id": null,
+      "title": "Santorini / Thera"
+    },
+    {
+      "id": null,
+      "title": "Sarajevo assassination"
+    },
+    {
+      "id": "sargon-of-akkad",
+      "title": "Sargon of Akkad forges what many call the first multi-ethnic empire in Mesopotamia"
+    },
+    {
+      "id": "cand2-sassanian-fall",
+      "title": "Sasanian Empire collapses"
+    },
+    {
+      "id": "prompt-cand2-sassanian-fall",
+      "title": "Sasanian Empire collapses"
+    },
+    {
+      "id": "cand-scientific-revolution",
+      "title": "Scientific Revolution"
+    },
+    {
+      "id": "prompt-cand-scientific-revolution",
+      "title": "Scientific Revolution"
+    },
+    {
+      "id": "scopes",
+      "title": "Scopes trial"
+    },
+    {
+      "id": null,
+      "title": "Scopes trial"
+    },
+    {
+      "id": "evt-battle-of-manzikert",
+      "title": "Seljuk Turks defeat Byzantium at Manzikert, opening Anatolia to lasting Turkic settlement."
+    },
+    {
+      "id": "cand2-september-11",
+      "title": "September 11 attacks"
+    },
+    {
+      "id": "prompt-cand2-september-11",
+      "title": "September 11 attacks"
+    },
+    {
+      "id": "cand2-seven-years-war",
+      "title": "Seven Years’ War reshapes empires"
+    },
+    {
+      "id": "prompt-cand2-seven-years-war",
+      "title": "Seven Years’ War reshapes empires"
+    },
+    {
+      "id": "n20_sex_repro",
+      "title": "Sexual reproduction"
+    },
+    {
+      "id": null,
+      "title": "Sexual reproduction"
+    },
+    {
+      "id": "n11_sheep_dom",
+      "title": "Sheep domestication"
+    },
+    {
+      "id": null,
+      "title": "Sheep domestication"
+    },
+    {
+      "id": "sheep",
+      "title": "Sheep domestication"
+    },
+    {
+      "id": "f50_p_tr_traps",
+      "title": "Siberian Traps erupt"
+    },
+    {
+      "id": "magma_siberia",
+      "title": "Siberian Traps eruptions"
+    },
+    {
+      "id": null,
+      "title": "Siberian Traps eruptions"
+    },
+    {
+      "id": null,
+      "title": "Siege of Vienna 1683"
+    },
+    {
+      "id": "cand-silk-roads",
+      "title": "Silk Road networks link Eurasia"
+    },
+    {
+      "id": "prompt-cand-silk-roads",
+      "title": "Silk Road networks link Eurasia"
+    },
+    {
+      "id": "evt-silk-roads",
+      "title": "Silk Road networks link Eurasia as long-distance routes move goods, ideas, and diseases across continents."
+    },
+    {
+      "id": "silk",
+      "title": "Silk / sericulture"
+    },
+    {
+      "id": null,
+      "title": "Silk / sericulture"
+    },
+    {
+      "id": "prompt-cand3-smallpox-eradicated",
+      "title": "Smallpox declared eradicated"
+    },
+    {
+      "id": "eradicate_smallpox",
+      "title": "Smallpox eradicated"
+    },
+    {
+      "id": null,
+      "title": "Smallpox eradicated"
+    },
+    {
+      "id": null,
+      "title": "smallpox eradicated 1980"
+    },
+    {
+      "id": "cand2-smallpox-eradicated",
+      "title": "Smallpox is eradicated"
+    },
+    {
+      "id": "prompt-cand2-smallpox-eradicated",
+      "title": "Smallpox is eradicated"
+    },
+    {
+      "id": "evt-smallpox-eradicated",
+      "title": "Smallpox is eradicated by a global vaccination campaign, the first human disease eliminated worldwide."
+    },
+    {
+      "id": null,
+      "title": "Snowball Earth"
+    },
+    {
+      "id": "snowball_thaw",
+      "title": "Snowball Earth finally thaws"
+    },
+    {
+      "id": null,
+      "title": "Snowball Earth finally thaws"
+    },
+    {
+      "id": "cand-snowball-earth",
+      "title": "Snowball Earth glaciations"
+    },
+    {
+      "id": "f50_snowball_peak",
+      "title": "Snowball Earth peaks"
+    },
+    {
+      "id": null,
+      "title": "Socrates trial"
+    },
+    {
+      "id": "n12_solon_reforms",
+      "title": "Solon reforms"
+    },
+    {
+      "id": null,
+      "title": "Solon reforms"
+    },
+    {
+      "id": "n22_sorghum",
+      "title": "Sorghum domestication"
+    },
+    {
+      "id": null,
+      "title": "Sorghum domestication"
+    },
+    {
+      "id": "cand2-fall-of-ussr",
+      "title": "Soviet Union dissolves"
+    },
+    {
+      "id": "prompt-cand2-fall-of-ussr",
+      "title": "Soviet Union dissolves"
+    },
+    {
+      "id": "soybean",
+      "title": "Soybean domesticated in China"
+    },
+    {
+      "id": null,
+      "title": "Soybean domesticated in China"
+    },
+    {
+      "id": "n19_soybean_china",
+      "title": "Soybean domestication"
+    },
+    {
+      "id": null,
+      "title": "Soybean domestication"
+    },
+    {
+      "id": "evt-latin-american-independence",
+      "title": "Spanish American independence wars break most of Spain's American empire into new republics."
+    },
+    {
+      "id": "cand2-latin-american-independence",
+      "title": "Spanish American independence wars peak"
+    },
+    {
+      "id": "prompt-cand2-latin-american-independence",
+      "title": "Spanish American independence wars peak"
+    },
+    {
+      "id": "cand2-spanish-armada",
+      "title": "Spanish Armada fails"
+    },
+    {
+      "id": "prompt-cand2-spanish-armada",
+      "title": "Spanish Armada fails"
+    },
+    {
+      "id": "prompt-cand3-spanish-armada",
+      "title": "Spanish Armada sails against England"
+    },
+    {
+      "id": "fall-of-tenochtitlan",
+      "title": "Spanish forces and Indigenous allies capture Tenochtitlan, ending the Aztec Empire’s capital on Lake Texcoco"
+    },
+    {
+      "id": "cand2-revolutions-1848",
+      "title": "Springtime of Nations revolts"
+    },
+    {
+      "id": "prompt-cand2-revolutions-1848",
+      "title": "Springtime of Nations revolts"
+    },
+    {
+      "id": "n20_sputnik",
+      "title": "Sputnik"
+    },
+    {
+      "id": null,
+      "title": "Sputnik"
+    },
+    {
+      "id": "prompt-cand3-sputnik",
+      "title": "Sputnik 1 orbits Earth"
+    },
+    {
+      "id": "p6_sputnik",
+      "title": "Sputnik 1 reach orbit, the first artificial satellite and the start of the Space Age"
+    },
+    {
+      "id": "f50_sputnik",
+      "title": "Sputnik 1 reaches orbit"
+    },
+    {
+      "id": "sputnik",
+      "title": "Sputnik 1 reaches orbit"
+    },
+    {
+      "id": null,
+      "title": "Sputnik 1 reaches orbit"
+    },
+    {
+      "id": "cand-sputnik",
+      "title": "Sputnik opens the Space Age"
+    },
+    {
+      "id": "prompt-cand-sputnik",
+      "title": "Sputnik opens the Space Age"
+    },
+    {
+      "id": "evt-sputnik",
+      "title": "Sputnik opens the Space Age as an artificial satellite proves spaceflight is real and triggers a global tech race."
+    },
+    {
+      "id": null,
+      "title": "Stalingrad"
+    },
+    {
+      "id": "evt-coinage-lydia",
+      "title": "Stamped precious-metal coinage is invented, standardizing exchange and remaking markets from Anatolia outward."
+    },
+    {
+      "id": "cand2-israel-independence",
+      "title": "State of Israel declared"
+    },
+    {
+      "id": "prompt-cand2-israel-independence",
+      "title": "State of Israel declared"
+    },
+    {
+      "id": null,
+      "title": "stirrup"
+    },
+    {
+      "id": "stone_tools",
+      "title": "Stone tools"
+    },
+    {
+      "id": null,
+      "title": "Stone tools"
+    },
+    {
+      "id": null,
+      "title": "Storegga tsunami"
+    },
+    {
+      "id": "prompt-cand3-french-revolution-bastille",
+      "title": "Storming of the Bastille"
+    },
+    {
+      "id": "ediacaran-biota",
+      "title": "Strange soft-bodied multicellular organisms of the Ediacaran biota flourish on seafloors before modern animals dominate"
+    },
+    {
+      "id": "younger_dryas_named",
+      "title": "Sudden return of Ice Age cold"
+    },
+    {
+      "id": null,
+      "title": "Sudden return of Ice Age cold"
+    },
+    {
+      "id": "suess",
+      "title": "Suess effect"
+    },
+    {
+      "id": null,
+      "title": "Suess effect"
+    },
+    {
+      "id": null,
+      "title": "Suez Canal"
+    },
+    {
+      "id": "f50_suez",
+      "title": "Suez Canal opens"
+    },
+    {
+      "id": "suez_canal",
+      "title": "Suez Canal opens"
+    },
+    {
+      "id": null,
+      "title": "Suez Canal opens"
+    },
+    {
+      "id": "cand2-suez-canal-opens",
+      "title": "Suez Canal opens"
+    },
+    {
+      "id": "prompt-cand2-suez-canal-opens",
+      "title": "Suez Canal opens"
+    },
+    {
+      "id": "sugarcane",
+      "title": "Sugarcane domesticated in New Guinea"
+    },
+    {
+      "id": null,
+      "title": "Sugarcane domesticated in New Guinea"
+    },
+    {
+      "id": "n17_antibiotics_sulfonamide",
+      "title": "Sulfonamide antibiotics"
+    },
+    {
+      "id": null,
+      "title": "Sulfonamide antibiotics"
+    },
+    {
+      "id": "cand2-pangea-assembles",
+      "title": "Supercontinent Pangaea assembles"
+    },
+    {
+      "id": "prompt-cand2-pangea-assembles",
+      "title": "Supercontinent Pangaea assembles"
+    },
+    {
+      "id": "n22_sweet_potato_polynesia",
+      "title": "Sweet potato reaches Polynesia"
+    },
+    {
+      "id": null,
+      "title": "Sweet potato reaches Polynesia"
+    },
+    {
+      "id": null,
+      "title": "Sykes-Picot 1916"
+    },
+    {
+      "id": "sewing_tailored",
+      "title": "Tailored sewing / clothing"
+    },
+    {
+      "id": null,
+      "title": "Tailored sewing / clothing"
+    },
+    {
+      "id": null,
+      "title": "Taiping Rebellion"
+    },
+    {
+      "id": null,
+      "title": "Tambora"
+    },
+    {
+      "id": "prompt-cand3-tang-founded",
+      "title": "Tang dynasty founded"
+    },
+    {
+      "id": "cand2-tang-dynasty-founded",
+      "title": "Tang dynasty is founded"
+    },
+    {
+      "id": "prompt-cand2-tang-dynasty-founded",
+      "title": "Tang dynasty is founded"
+    },
+    {
+      "id": "taung",
+      "title": "Taung child discovery"
+    },
+    {
+      "id": null,
+      "title": "Taung child discovery"
+    },
+    {
+      "id": "tea_china",
+      "title": "Tea domesticated / cultivated in China"
+    },
+    {
+      "id": null,
+      "title": "Tea domesticated / cultivated in China"
+    },
+    {
+      "id": "cand-telegraph-global",
+      "title": "Telegraph cables shrink the world"
+    },
+    {
+      "id": "prompt-cand-telegraph-global",
+      "title": "Telegraph cables shrink the world"
+    },
+    {
+      "id": "evt-telegraph-global",
+      "title": "Telegraph cables shrink the world by carrying near-instant messages across oceans so governments and markets can act at global speed."
+    },
+    {
+      "id": null,
+      "title": "telegraph first message"
+    },
+    {
+      "id": "n14_tesla_ac",
+      "title": "Tesla AC / War of the Currents"
+    },
+    {
+      "id": null,
+      "title": "Tesla AC / War of the Currents"
+    },
+    {
+      "id": "n20_tetrapod_land",
+      "title": "Tetrapods move onto land"
+    },
+    {
+      "id": null,
+      "title": "Tetrapods move onto land"
+    },
+    {
+      "id": "tetrapods",
+      "title": "Tetrapods move onto land"
+    },
+    {
+      "id": "evt-tetrapods",
+      "title": "Tetrapods move onto land as limbed vertebrates leave full-time aquatic life, ancestral to amphibians, reptiles, birds, and mammals."
+    },
+    {
+      "id": "p6_tetrapods",
+      "title": "tetrapods, the first four-limbed vertebrates, leave the water for land"
+    },
+    {
+      "id": "baghdad-founded",
+      "title": "The Abbasid caliph al-Mansur founds a new round capital, Baghdad, on the Tigris"
+    },
+    {
+      "id": "evt-persian-empire",
+      "title": "The Achaemenid Persian Empire becomes the first super-regional empire spanning three continents and a model of imperial administration."
+    },
+    {
+      "id": "evt-agriculture",
+      "title": "The agricultural revolution begins as food production enables villages, states, and dense civilizations."
+    },
+    {
+      "id": "evt-american-independence",
+      "title": "The American Declaration of Independence marks a republican break from empire and becomes a model text for later revolutions."
+    },
+    {
+      "id": "p6_amniotes",
+      "title": "the amniotic egg evolve, an egg that can be laid on land without drying out"
+    },
+    {
+      "id": "evt-atlantic-slave-trade",
+      "title": "The Atlantic slave trade becomes a system in which forced African labor fuels New World plantations and reshapes demographics on three continents."
+    },
+    {
+      "id": "evt-bantu-expansion",
+      "title": "The Bantu expansion begins as farming and iron-using peoples spread across much of sub-Saharan Africa."
+    },
+    {
+      "id": "evt-berlin-airlift",
+      "title": "The Berlin Airlift supplies blockaded West Berlin by plane, proving Cold War resolve without open war."
+    },
+    {
+      "id": "evt-berlin-wall-fall",
+      "title": "The Berlin Wall falls, symbolizing and accelerating the end of the Cold War in Europe."
+    },
+    {
+      "id": "evt-black-death",
+      "title": "The Black Death kills a huge share of Afro-Eurasia's population and transforms labor, faith, and states."
+    },
+    {
+      "id": "p6_black_death",
+      "title": "the Black Death reach Europe, killing up to half the population within about five years"
+    },
+    {
+      "id": "p6_bronze",
+      "title": "the Bronze Age begin in the Near East, when bronze tools and weapons came into wide use"
+    },
+    {
+      "id": "evt-axial-buddha",
+      "title": "The Buddha's teaching career founds Buddhism, beginning a major world religion that reshapes Asia."
+    },
+    {
+      "id": "evt-cambrian-explosion",
+      "title": "The Cambrian explosion fills the seas with most major animal body plans, founding animal diversity."
+    },
+    {
+      "id": "p6_cambrian",
+      "title": "the Cambrian explosion occur, the short period of time when most major animal body plans first appeared"
+    },
+    {
+      "id": "evt-axial-confucius",
+      "title": "The Confucian tradition takes shape as an ethical-political system that structures East Asian governance for millennia."
+    },
+    {
+      "id": "evt-congress-of-vienna",
+      "title": "The Congress of Vienna redraws Europe after Napoleon and invents a lasting concert-of-powers diplomacy."
+    },
+    {
+      "id": "declaration-independence",
+      "title": "The Continental Congress adopts the Declaration of Independence in Philadelphia"
+    },
+    {
+      "id": "evt-council-of-nicaea",
+      "title": "The Council of Nicaea defines core Christian doctrine and church structure that shape later Christendom."
+    },
+    {
+      "id": "evt-cuban-missile-crisis",
+      "title": "The Cuban Missile Crisis brings the United States and USSR to the brink of nuclear war."
+    },
+    {
+      "id": "thirty-years-war-start",
+      "title": "The Defenestration of Prague helps ignite the Thirty Years’ War across the Holy Roman Empire"
+    },
+    {
+      "id": "p6_drake",
+      "title": "the Drake Well in Pennsylvania strike oil, the first commercially successful oil well and the start of the modern oil in"
+    },
+    {
+      "id": "evt-voc-joint-stock",
+      "title": "The Dutch East India Company pioneers the joint-stock empire firm, letting investors pool capital for global trade and colonial power."
+    },
+    {
+      "id": "evt-stone-tools-oldowan",
+      "title": "The earliest stone tools appear, beginning a technological tradition that multiplies human ecological power."
+    },
+    {
+      "id": "evt-end-ordovician-extinction",
+      "title": "The End-Ordovician mass extinction empties early ocean ecosystems in one of Earth's Big Five die-offs."
+    },
+    {
+      "id": "evt-end-permian",
+      "title": "The end-Permian mass extinction causes the largest known die-off and resets Earth life before dinosaurs and mammals rise."
+    },
+    {
+      "id": "end-permian-extinction",
+      "title": "The end-Permian mass extinction wipes out most marine species in Earth’s greatest die-off"
+    },
+    {
+      "id": "evt-end-triassic-extinction",
+      "title": "The End-Triassic mass extinction clears ecological space that dinosaurs later dominate."
+    },
+    {
+      "id": "evt-first-crusade",
+      "title": "The First Crusade captures Jerusalem, launching centuries of crusading conflict between Latin and Muslim powers."
+    },
+    {
+      "id": "evt-vertebrates",
+      "title": "The first vertebrates appear as animals with backbones, founding the lineage that leads to fish, tetrapods, and humans."
+    },
+    {
+      "id": "evt-french-revolution",
+      "title": "The French Revolution overthrows the ancien regime and exports nationalism, rights talk, and modern politics."
+    },
+    {
+      "id": "evt-german-unification",
+      "title": "The German Empire is proclaimed under Prussian leadership, remaking Europe's balance of power."
+    },
+    {
+      "id": "fall-western-rome",
+      "title": "The Germanic commander Odoacer deposes Romulus Augustulus, the last Western Roman emperor in Italy"
+    },
+    {
+      "id": "evt-ghana-empire-peak",
+      "title": "The Ghana Empire dominates Sahel gold–salt routes, making West Africa a hub of trans-Saharan wealth."
+    },
+    {
+      "id": "evt-great-depression",
+      "title": "The Great Depression begins as a global economic collapse that destroys jobs and fuels extremism."
+    },
+    {
+      "id": "great_dying_named",
+      "title": "The Great Dying kills most species"
+    },
+    {
+      "id": null,
+      "title": "The Great Dying kills most species"
+    },
+    {
+      "id": "p6_goe",
+      "title": "the Great Oxidation Event begin, when free oxygen first flooded Earth's atmosphere"
+    },
+    {
+      "id": "p6_pyramid_giza",
+      "title": "the Great Pyramid of Giza completed, the largest of Egypt's pyramids"
+    },
+    {
+      "id": "evt-green-revolution",
+      "title": "The Green Revolution multiplies harvests as high-yield crops and fertilizers help avert famine for hundreds of millions."
+    },
+    {
+      "id": "p6_sahara_green",
+      "title": "the Green Sahara end, when North Africa shifted from grassland and lakes into the Sahara Desert we know today"
+    },
+    {
+      "id": "evt-haber-bosch",
+      "title": "The Haber–Bosch process industrializes, pulling nitrogen from air for fertilizer that enables modern population growth."
+    },
+    {
+      "id": "p6_haber",
+      "title": "the Haber-Bosch process start industrial fertilizer production, the chemistry that still feeds much of the world"
+    },
+    {
+      "id": "evt-inca-empire",
+      "title": "The Inca Empire unifies the Andes into a vast state linked by roads, storehouses, and centralized rule without wheeled transport."
+    },
+    {
+      "id": "evt-industrial-revolution",
+      "title": "The Industrial Revolution begins as fossil-fueled machines transform energy, cities, wealth, and the planet."
+    },
+    {
+      "id": "evt-iranian-revolution",
+      "title": "The Iranian Revolution topples the Shah and founds an Islamic Republic that remakes Middle East politics."
+    },
+    {
+      "id": "p6_iron_age",
+      "title": "the Iron Age begin in the Near East, when iron replaced bronze as the most useful metal for tools and weapons"
+    },
+    {
+      "id": "evt-justinian-plague",
+      "title": "The Justinianic plague becomes the first recorded bubonic pandemic and a massive demographic shock."
+    },
+    {
+      "id": "evt-holocene-begins",
+      "title": "The last Ice Age ends and the Holocene begins, opening a warmer, stabler climate window for farming and civilization."
+    },
+    {
+      "id": "evt-last-neanderthals",
+      "title": "The last Neanderthal populations vanish, leaving Homo sapiens as the sole surviving human species."
+    },
+    {
+      "id": "evt-bronze-age-collapse",
+      "title": "The Late Bronze Age collapse topples palace states from Greece to the Levant, ending an interconnected eastern Mediterranean order."
+    },
+    {
+      "id": "evt-jesus-christianity",
+      "title": "The life of Jesus begins Christianity, founding a world religion that remakes Europe, Africa, and global politics."
+    },
+    {
+      "id": "evt-meiji-restoration",
+      "title": "The Meiji Restoration remakes Japan by overturning feudal rule and industrializing into a modern great power within decades."
+    },
+    {
+      "id": "evt-moon-forms",
+      "title": "The Moon forms after a giant impact, creating Earth's large satellite that stabilizes climate and tides for later life."
+    },
+    {
+      "id": "narmer-palette",
+      "title": "The Narmer Palette depicts an early Egyptian ruler subduing foes while wearing both the White and Red Crowns"
+    },
+    {
+      "id": "evt-norman-conquest",
+      "title": "The Norman Conquest of England remakes the English state, its language elite, and its ties to continental Europe."
+    },
+    {
+      "id": "evt-nuremberg-trials",
+      "title": "The Nuremberg Trials prosecute Nazi leaders for crimes against humanity, founding modern international criminal law."
+    },
+    {
+      "id": "p6_photo",
+      "title": "the oldest surviving photograph taken, a permanent camera image that still exists today"
+    },
+    {
+      "id": "evt-fall-constantinople",
+      "title": "The Ottomans take Constantinople, ending the Byzantine Empire and anchoring a new Eurasian imperial order."
+    },
+    {
+      "id": "p6_petm",
+      "title": "the Paleocene-Eocene Thermal Maximum begin, a sudden global warming spike that remade climates and life"
+    },
+    {
+      "id": "evt-panama-canal",
+      "title": "The Panama Canal opens, joining Atlantic and Pacific shipping and projecting U.S. power across the isthmus."
+    },
+    {
+      "id": "evt-peace-of-westphalia",
+      "title": "The Peace of Westphalia ends the Thirty Years' War and entrenches sovereign-state diplomacy in Europe."
+    },
+    {
+      "id": "evt-prc-1949",
+      "title": "The People's Republic of China is founded as the world's most populous country remakes itself under Communist Party rule."
+    },
+    {
+      "id": "p6_plow",
+      "title": "the plow invented in Mesopotamia"
+    },
+    {
+      "id": "evt-protestant-reformation",
+      "title": "The Protestant Reformation splits Western Christianity and fuels wars, literacy, and modern confessional states."
+    },
+    {
+      "id": "evt-russian-revolution",
+      "title": "The Russian Revolution creates Soviet power, the first enduring Marxist state and a bipolar twentieth-century ideology."
+    },
+    {
+      "id": "evt-rwanda-genocide",
+      "title": "The Rwandan genocide massacres Tutsis, exposing the failure of international prevention after the Holocaust era."
+    },
+    {
+      "id": "evt-polio-vaccine",
+      "title": "The Salk polio vaccine succeeds, beginning the end of a childhood paralysis epidemic that terrified parents."
+    },
+    {
+      "id": "evt-sassanian-fall",
+      "title": "The Sasanian Empire collapses under Arab conquest, ending the last pre-Islamic Persian empire."
+    },
+    {
+      "id": "evt-scientific-revolution",
+      "title": "The Scientific Revolution from Copernicus to Newton remakes authority over nature through mathematical physics and empiricism."
+    },
+    {
+      "id": "evt-seven-years-war",
+      "title": "The Seven Years' War ends with Britain gaining primacy in Canada and India, setting the stage for later revolutions."
+    },
+    {
+      "id": "evt-fall-of-ussr",
+      "title": "The Soviet Union dissolves, ending Cold War bipolar order and freeing fifteen independent states."
+    },
+    {
+      "id": "evt-spanish-armada",
+      "title": "The Spanish Armada fails against England, shifting naval momentum toward the Protestant North."
+    },
+    {
+      "id": "evt-revolutions-1848",
+      "title": "The Springtime of Nations uprisings sweep Europe demanding constitutions and nations, even where later crushed."
+    },
+    {
+      "id": "evt-israel-independence",
+      "title": "The State of Israel is declared after the Holocaust, immediately sparking regional war and a lasting conflict."
+    },
+    {
+      "id": "p6_suez",
+      "title": "the Suez Canal open, cutting the sea route between Europe and Asia by thousands of miles"
+    },
+    {
+      "id": "evt-suez-canal-opens",
+      "title": "The Suez Canal opens, linking Mediterranean and Red Sea and remaking Europe–Asia empire logistics."
+    },
+    {
+      "id": "evt-pangea-assembles",
+      "title": "The supercontinent Pangaea assembles, fusing nearly all landmasses and remaking climate and evolutionary isolation."
+    },
+    {
+      "id": "evt-tang-dynasty-founded",
+      "title": "The Tang dynasty is founded, opening a cosmopolitan Chinese golden age that models East Asian statecraft."
+    },
+    {
+      "id": "evt-minoan-thera",
+      "title": "The Thera volcano devastates the Aegean, wrecking Minoan networks in one of antiquity's defining disasters."
+    },
+    {
+      "id": "evt-abolition-slavery-us",
+      "title": "The Thirteenth Amendment abolishes slavery nationwide in the United States after the Civil War."
+    },
+    {
+      "id": "p6_toba",
+      "title": "the Toba supervolcano erupt, one of the largest eruptions of the last 2 million years"
+    },
+    {
+      "id": "evt-tokugawa-begins",
+      "title": "The Tokugawa shogunate begins, locking Japan into centuries of internal peace and tightly controlled foreign contact."
+    },
+    {
+      "id": "p6_transistor",
+      "title": "the transistor invented at Bell Labs, the switch that made modern computers and electronics possible"
+    },
+    {
+      "id": "evt-transistor-invented",
+      "title": "The transistor is invented, replacing bulky vacuum tubes and making modern computers and electronics possible."
+    },
+    {
+      "id": "evt-treaty-of-versailles",
+      "title": "The Treaty of Versailles settles World War I, punishing Germany and planting seeds of later European conflict."
+    },
+    {
+      "id": "evt-civil-rights-act",
+      "title": "The U.S. Civil Rights Act bans major forms of racial segregation and discrimination, remaking American civic life."
+    },
+    {
+      "id": "evt-un-charter",
+      "title": "The United Nations Charter is signed, creating a permanent global forum meant to prevent another world war."
+    },
+    {
+      "id": "evt-fall-western-rome",
+      "title": "The Western Roman Empire collapses, ending classical Mediterranean political unity in the West as the medieval order begins."
+    },
+    {
+      "id": "p6_fall_rome",
+      "title": "the Western Roman Empire fall, traditionally marking the end of ancient Rome in the West"
+    },
+    {
+      "id": "cand-wheel",
+      "title": "The wheel is invented for transport"
+    },
+    {
+      "id": "prompt-cand-wheel",
+      "title": "The wheel is invented for transport"
+    },
+    {
+      "id": "evt-wheel",
+      "title": "The wheel is invented for transport, and wheeled vehicles multiply the speed and scale of trade and armies."
+    },
+    {
+      "id": "p6_flight",
+      "title": "the Wright brothers make the first powered, controlled airplane flight at Kitty Hawk"
+    },
+    {
+      "id": "wright-first-flight",
+      "title": "The Wright brothers make the first sustained powered airplane flights at Kitty Hawk, North Carolina"
+    },
+    {
+      "id": "p6_younger_dryas",
+      "title": "the Younger Dryas begin, a sudden return to near-glacial cold near the end of the last ice age"
+    },
+    {
+      "id": "evt-younger-dryas",
+      "title": "The Younger Dryas cold snap abruptly returns near-glacial conditions and stresses late Ice Age societies."
+    },
+    {
+      "id": "thera_minoan",
+      "title": "Thera eruption disrupts Minoan civilization"
+    },
+    {
+      "id": null,
+      "title": "Thera eruption disrupts Minoan civilization"
+    },
+    {
+      "id": null,
+      "title": "Thera / Santorini eruption"
+    },
+    {
+      "id": "cand2-minoan-thera",
+      "title": "Thera volcano devastates the Aegean"
+    },
+    {
+      "id": "prompt-cand2-minoan-thera",
+      "title": "Thera volcano devastates the Aegean"
+    },
+    {
+      "id": null,
+      "title": "Thermopylae"
+    },
+    {
+      "id": "cand2-abolition-slavery-us",
+      "title": "Thirteenth Amendment abolishes slavery"
+    },
+    {
+      "id": "prompt-cand2-abolition-slavery-us",
+      "title": "Thirteenth Amendment abolishes slavery"
+    },
+    {
+      "id": "prompt-cand3-tiktaalik",
+      "title": "Tiktaalik bridges fish and tetrapods"
+    },
+    {
+      "id": "e2_tetrapod_tiktaalik",
+      "title": "Tiktaalik-era fish walk toward land"
+    },
+    {
+      "id": null,
+      "title": "Tiktaalik-era fish walk toward land"
+    },
+    {
+      "id": "prompt-cand3-timbuktu-sankore",
+      "title": "Timbuktu’s learning culture flourishes"
+    },
+    {
+      "id": "cand2-timur-sack-delhi",
+      "title": "Timur sacks Delhi"
+    },
+    {
+      "id": "prompt-cand2-timur-sack-delhi",
+      "title": "Timur sacks Delhi"
+    },
+    {
+      "id": "evt-timur-sack-delhi",
+      "title": "Timur sacks Delhi, devastating the Delhi Sultanate and showing steppe conquerors still remaking Asia."
+    },
+    {
+      "id": "prompt-cand3-titanic-sinking",
+      "title": "Titanic sinks"
+    },
+    {
+      "id": "toba_dated",
+      "title": "Toba"
+    },
+    {
+      "id": null,
+      "title": "Toba"
+    },
+    {
+      "id": "toba_bottleneck",
+      "title": "Toba eruption nearly extinguishes humans"
+    },
+    {
+      "id": null,
+      "title": "Toba eruption nearly extinguishes humans"
+    },
+    {
+      "id": null,
+      "title": "Toba supervolcano"
+    },
+    {
+      "id": "cand2-tokugawa-begins",
+      "title": "Tokugawa shogunate begins"
+    },
+    {
+      "id": "prompt-cand2-tokugawa-begins",
+      "title": "Tokugawa shogunate begins"
+    },
+    {
+      "id": "tomato",
+      "title": "Tomato domesticated in Andes / Mesoamerica"
+    },
+    {
+      "id": null,
+      "title": "Tomato domesticated in Andes / Mesoamerica"
+    },
+    {
+      "id": "n18_tomato_andes",
+      "title": "Tomato domestication"
+    },
+    {
+      "id": null,
+      "title": "Tomato domestication"
+    },
+    {
+      "id": null,
+      "title": "Tours 732"
+    },
+    {
+      "id": "buddha-parinirvana",
+      "title": "Traditional dating places the death of Siddhartha Gautama, the Buddha, near Kushinagar in northern India"
+    },
+    {
+      "id": "prompt-cand3-troy-traditional",
+      "title": "Traditional fall of Troy"
+    },
+    {
+      "id": "prompt-cand3-rome-founding",
+      "title": "Traditional founding of Rome"
+    },
+    {
+      "id": null,
+      "title": "Trafalgar"
+    },
+    {
+      "id": null,
+      "title": "transistor"
+    },
+    {
+      "id": "transistor_bell",
+      "title": "Transistor at Bell Labs"
+    },
+    {
+      "id": null,
+      "title": "Transistor at Bell Labs"
+    },
+    {
+      "id": "cand2-transistor-invented",
+      "title": "Transistor is invented"
+    },
+    {
+      "id": "prompt-cand2-transistor-invented",
+      "title": "Transistor is invented"
+    },
+    {
+      "id": null,
+      "title": "Treaty of Nanking 1842"
+    },
+    {
+      "id": null,
+      "title": "Treaty of Tordesillas"
+    },
+    {
+      "id": null,
+      "title": "Treaty of Verdun 843"
+    },
+    {
+      "id": "cand2-treaty-of-versailles",
+      "title": "Treaty of Versailles"
+    },
+    {
+      "id": "prompt-cand2-treaty-of-versailles",
+      "title": "Treaty of Versailles"
+    },
+    {
+      "id": null,
+      "title": "Triassic–Jurassic extinction"
+    },
+    {
+      "id": null,
+      "title": "Trinity"
+    },
+    {
+      "id": null,
+      "title": "Tsar Bomba"
+    },
+    {
+      "id": null,
+      "title": "tulip mania"
+    },
+    {
+      "id": "n11_twelve_tables",
+      "title": "Twelve Tables"
+    },
+    {
+      "id": null,
+      "title": "Twelve Tables"
+    },
+    {
+      "id": "f50_twelve_tables",
+      "title": "Twelve Tables published in Rome"
+    },
+    {
+      "id": null,
+      "title": "UK abolishes slave trade 1807"
+    },
+    {
+      "id": "evt-roman-empire-peak-or-augustus",
+      "title": "Under Augustus, the Roman Empire brings the Mediterranean under one imperial system with a lasting legal and infrastructure legacy."
+    },
+    {
+      "id": "cand-egyptian-state",
+      "title": "Unified Egyptian state / Old Kingdom power"
+    },
+    {
+      "id": "cand2-un-charter",
+      "title": "United Nations Charter signed"
+    },
+    {
+      "id": "prompt-cand2-un-charter",
+      "title": "United Nations Charter signed"
+    },
+    {
+      "id": "prompt-cand3-un-founded",
+      "title": "United Nations is founded"
+    },
+    {
+      "id": null,
+      "title": "Universal Declaration of Human Rights"
+    },
+    {
+      "id": "p6_egypt",
+      "title": "Upper and Lower Egypt first united into one kingdom along the Nile"
+    },
+    {
+      "id": "cand2-civil-rights-act",
+      "title": "US Civil Rights Act passes"
+    },
+    {
+      "id": "prompt-cand2-civil-rights-act",
+      "title": "US Civil Rights Act passes"
+    },
+    {
+      "id": null,
+      "title": "US Constitution"
+    },
+    {
+      "id": "p2_us_indep",
+      "title": "US Declaration of Independence"
+    },
+    {
+      "id": "prompt-cand3-women-suffrage-us",
+      "title": "US women’s suffrage amendment"
+    },
+    {
+      "id": "cand2-vasco-da-gama",
+      "title": "Vasco da Gama reaches India"
+    },
+    {
+      "id": "prompt-cand2-vasco-da-gama",
+      "title": "Vasco da Gama reaches India"
+    },
+    {
+      "id": "evt-vasco-da-gama",
+      "title": "Vasco da Gama reaches India by sea, opening a direct Atlantic route to Asian spice wealth."
+    },
+    {
+      "id": null,
+      "title": "Versailles 1919"
+    },
+    {
+      "id": "cand-tetrapods",
+      "title": "Vertebrates move onto land"
+    },
+    {
+      "id": "prompt-cand-tetrapods",
+      "title": "Vertebrates move onto land"
+    },
+    {
+      "id": "prompt-cand3-pompeii",
+      "title": "Vesuvius buries Pompeii"
+    },
+    {
+      "id": "vesuvius_79",
+      "title": "Vesuvius destroys Pompeii and Herculaneum"
+    },
+    {
+      "id": null,
+      "title": "Vesuvius destroys Pompeii and Herculaneum"
+    },
+    {
+      "id": "cand2-viking-age-begins",
+      "title": "Viking Age raids begin"
+    },
+    {
+      "id": "prompt-cand2-viking-age-begins",
+      "title": "Viking Age raids begin"
+    },
+    {
+      "id": "evt-viking-age-begins",
+      "title": "Viking Age raids begin as Norse seafarers strike coasts and link North Atlantic worlds by violence and settlement."
+    },
+    {
+      "id": "lindisfarne-raid",
+      "title": "Viking raiders sack the monastery on Lindisfarne off the Northumbrian coast"
+    },
+    {
+      "id": "prompt-cand3-viking-lindisfarne",
+      "title": "Vikings raid Lindisfarne"
+    },
+    {
+      "id": "prompt-cand3-rome-sack-410",
+      "title": "Visigoths sack Rome"
+    },
+    {
+      "id": null,
+      "title": "Visigoths sack Rome 410"
+    },
+    {
+      "id": "laetoli-footprints",
+      "title": "Volcanic ash in East Africa preserves the oldest clear footprints proving early hominins already walked upright on two legs"
+    },
+    {
+      "id": "n15_volta_battery",
+      "title": "Volta battery"
+    },
+    {
+      "id": null,
+      "title": "Volta battery"
+    },
+    {
+      "id": "f50_volta",
+      "title": "Volta invents the battery"
+    },
+    {
+      "id": "battery_volta",
+      "title": "Volta invents the battery"
+    },
+    {
+      "id": null,
+      "title": "Volta invents the battery"
+    },
+    {
+      "id": null,
+      "title": "Walk to Canossa"
+    },
+    {
+      "id": "prompt-cand3-stock-market-1929",
+      "title": "Wall Street Crash of 1929"
+    },
+    {
+      "id": "ac_current_war",
+      "title": "War of the Currents"
+    },
+    {
+      "id": null,
+      "title": "War of the Currents"
+    },
+    {
+      "id": "prompt-cand3-dna-structure",
+      "title": "Watson and Crick publish DNA’s structure"
+    },
+    {
+      "id": "p6_watt",
+      "title": "Watt patent his improved steam engine, a key machine of the Industrial Revolution"
+    },
+    {
+      "id": "f50_watt",
+      "title": "Watt patents improved steam engine"
+    },
+    {
+      "id": "prompt-cand3-watt-steam-engine",
+      "title": "Watt’s improved steam engine spreads"
+    },
+    {
+      "id": "p2_industrial_steam",
+      "title": "Watt steam engine patented"
+    },
+    {
+      "id": "wegener",
+      "title": "Wegener proposes continental drift"
+    },
+    {
+      "id": null,
+      "title": "Wegener proposes continental drift"
+    },
+    {
+      "id": "p2_fall_west_rome",
+      "title": "Western Roman Empire falls"
+    },
+    {
+      "id": "p2_whales_land",
+      "title": "Whales evolve from land mammals"
+    },
+    {
+      "id": "whales_return",
+      "title": "Whales return to the ocean"
+    },
+    {
+      "id": null,
+      "title": "Whales return to the ocean"
+    },
+    {
+      "id": "f50_wheat_dom",
+      "title": "Wheat domesticated"
+    },
+    {
+      "id": "n12_wheat_dom",
+      "title": "Wheat domestication"
+    },
+    {
+      "id": null,
+      "title": "Wheat domestication"
+    },
+    {
+      "id": "cand2-wheat-domestication",
+      "title": "Wheat is domesticated"
+    },
+    {
+      "id": "prompt-cand2-wheat-domestication",
+      "title": "Wheat is domesticated"
+    },
+    {
+      "id": "evt-wheat-domestication",
+      "title": "Wheat is domesticated in the Fertile Crescent, anchoring early farming that later feeds states."
+    },
+    {
+      "id": null,
+      "title": "wheel"
+    },
+    {
+      "id": null,
+      "title": "Wheel and wagon appear"
+    },
+    {
+      "id": "hobbit_lived",
+      "title": "When Homo floresiensis lived"
+    },
+    {
+      "id": null,
+      "title": "When Homo floresiensis lived"
+    },
+    {
+      "id": "lucy_lived",
+      "title": "When Lucy lived"
+    },
+    {
+      "id": null,
+      "title": "When Lucy lived"
+    },
+    {
+      "id": "battle-hastings",
+      "title": "William of Normandy defeats King Harold Godwinson at the Battle of Hastings on a ridge in Sussex"
+    },
+    {
+      "id": "p6_wine",
+      "title": "wine invented in the Caucasus region"
+    },
+    {
+      "id": "cand-ww1",
+      "title": "World War I begins"
+    },
+    {
+      "id": "prompt-cand-ww1",
+      "title": "World War I begins"
+    },
+    {
+      "id": "evt-ww1",
+      "title": "World War I begins, destroying empires and birthing mass industrial war and the short twentieth century."
+    },
+    {
+      "id": "evt-ww2-end-un",
+      "title": "World War II ends and the UN order begins as fascism is defeated and the nuclear US-Soviet age frames the late century."
+    },
+    {
+      "id": "prompt-cand3-wwweb",
+      "title": "World Wide Web goes public"
+    },
+    {
+      "id": "p2_www",
+      "title": "World Wide Web publicly launched"
+    },
+    {
+      "id": "f50_wright",
+      "title": "Wright brothers first flight"
+    },
+    {
+      "id": "n19_airplane_wright",
+      "title": "Wright brothers first flight"
+    },
+    {
+      "id": null,
+      "title": "Wright brothers first flight"
+    },
+    {
+      "id": "prompt-cand3-wright-flight",
+      "title": "Wright brothers’ first powered flight"
+    },
+    {
+      "id": "p6_writing_sumer",
+      "title": "writing invented in Sumer, the first durable record of spoken language"
+    },
+    {
+      "id": "cand-writing",
+      "title": "Writing is invented"
+    },
+    {
+      "id": "prompt-cand-writing",
+      "title": "Writing is invented"
+    },
+    {
+      "id": "evt-writing",
+      "title": "Writing is invented, making records, law, literature, and lasting administration possible."
+    },
+    {
+      "id": null,
+      "title": "Xinhai Revolution 1911"
+    },
+    {
+      "id": null,
+      "title": "Yalta"
+    },
+    {
+      "id": "n14_yam_africa",
+      "title": "Yam domestication"
+    },
+    {
+      "id": null,
+      "title": "Yam domestication"
+    },
+    {
+      "id": null,
+      "title": "Younger Dryas"
+    },
+    {
+      "id": "cand2-younger-dryas",
+      "title": "Younger Dryas cold snap"
+    },
+    {
+      "id": "prompt-cand2-younger-dryas",
+      "title": "Younger Dryas cold snap"
+    },
+    {
+      "id": "dryas_onset",
+      "title": "Younger Dryas onset"
+    },
+    {
+      "id": null,
+      "title": "Younger Dryas onset"
+    },
+    {
+      "id": "yucatan_map",
+      "title": "Yucatán impact crater mapped"
+    },
+    {
+      "id": null,
+      "title": "Yucatán impact crater mapped"
+    },
+    {
+      "id": "n18_zero_india",
+      "title": "Zero as a number"
+    },
+    {
+      "id": null,
+      "title": "Zero as a number"
+    },
+    {
+      "id": "zero_india",
+      "title": "Zero as a number in use"
+    },
+    {
+      "id": null,
+      "title": "Zero as a number in use"
+    },
+    {
+      "id": "p6_zero",
+      "title": "zero first treated as a number in India, enabling place-value arithmetic"
+    },
+    {
+      "id": null,
+      "title": "zero in India"
+    },
+    {
+      "id": "p2_zero",
+      "title": "Zero used as a number in India"
+    },
+    {
+      "id": null,
+      "title": "Zhang Qian"
+    },
+    {
+      "id": "cand2-zheng-he-voyages",
+      "title": "Zheng He’s treasure fleets sail"
+    },
+    {
+      "id": "prompt-cand2-zheng-he-voyages",
+      "title": "Zheng He’s treasure fleets sail"
+    },
+    {
+      "id": "evt-zheng-he-voyages",
+      "title": "Zheng He's treasure fleets project Ming power across the Indian Ocean before China later turns inward."
+    }
+  ]
+}
