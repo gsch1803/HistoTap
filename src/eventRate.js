@@ -1,10 +1,12 @@
 /**
  * Phone-friendly event + prompt rater.
- * Persists ratings in localStorage; Copy results for Cursor paste.
+ * Local ratings in localStorage; Good also upserts to D1 (ADMIN_SECRET).
  */
 
 const STORAGE_KEY = "histotap:v1:event-prompt-ratings";
+const SECRET_KEY = "histotap:adminSecret";
 const DATA_URL = "./data/event-prompt-rate-batch.json";
+const VETTED_STATUS = "awaiting approved anecdote";
 
 const root = document.getElementById("app");
 
@@ -18,6 +20,8 @@ let draftNote = "";
 let statusMsg = "";
 /** @type {boolean} */
 let statusOk = false;
+/** @type {boolean} */
+let busy = false;
 
 boot().catch((err) => {
   console.error(err);
@@ -52,6 +56,29 @@ async function boot() {
   index = firstOpenIndex();
   draftNote = noteForCurrent();
   render();
+}
+
+function getSecret() {
+  return sessionStorage.getItem(SECRET_KEY) || "";
+}
+
+function setSecret(value) {
+  const v = String(value || "").trim();
+  if (v) sessionStorage.setItem(SECRET_KEY, v);
+  else sessionStorage.removeItem(SECRET_KEY);
+}
+
+function ensureSecret() {
+  let secret = getSecret();
+  if (secret) return secret;
+  const entered = window.prompt(
+    "Enter ADMIN_SECRET to save Good ratings to the vetted pipeline (same secret as stats.html)."
+  );
+  if (entered == null) return "";
+  secret = String(entered).trim();
+  if (!secret) return "";
+  setSecret(secret);
+  return secret;
 }
 
 function firstOpenIndex() {
@@ -110,34 +137,116 @@ function allRated() {
 /**
  * @param {'good'|'bad_event'|'bad_prompt'} choice
  */
-function saveChoice(choice) {
+async function saveChoice(choice) {
+  if (busy) return;
   const ev = batch.events[index];
   if (!ev) return;
 
+  const prevChoice = choiceForCurrent();
   const note = String(draftNote || "").trim().slice(0, 280);
-  const rating = {
-    eventId: ev.eventId,
-    title: ev.title,
-    prompt: ev.prompt,
-    choice,
-    note: note || null,
-    ratedAt: new Date().toISOString(),
-    batchId: batch.batchId,
-  };
 
-  const state = readState();
-  state.ratings[ev.eventId] = rating;
-  state.batchId = batch.batchId;
-  state.updatedAt = rating.ratedAt;
-  writeState(state);
+  busy = true;
+  render();
+  try {
+    if (choice === "good") {
+      const secret = ensureSecret();
+      if (!secret) {
+        setStatus("Good needs ADMIN_SECRET to write the vetted pipeline.", false);
+        return;
+      }
+      await upsertVetted(ev, note, secret);
+    } else if (prevChoice === "good") {
+      const secret = getSecret() || ensureSecret();
+      if (!secret) {
+        setStatus("Leaving Good needs ADMIN_SECRET to un-vet on the server.", false);
+        return;
+      }
+      await unvetEvent(ev.eventId, secret);
+    }
 
-  const labels = {
-    good: "Good (event + prompt)",
-    bad_event: "Bad event",
-    bad_prompt: "Bad prompt",
-  };
-  setStatus(`Saved: ${labels[choice] || choice}.`, true);
-  advanceAfterSave();
+    const rating = {
+      eventId: ev.eventId,
+      title: ev.title,
+      prompt: ev.prompt,
+      choice,
+      note: note || null,
+      ratedAt: new Date().toISOString(),
+      batchId: batch.batchId,
+      vetted: choice === "good",
+    };
+
+    const state = readState();
+    state.ratings[ev.eventId] = rating;
+    state.batchId = batch.batchId;
+    state.updatedAt = rating.ratedAt;
+    writeState(state);
+
+    const labels = {
+      good: "Good — vetted (awaiting approved anecdote)",
+      bad_event: "Bad event (feedback only)",
+      bad_prompt: "Bad prompt (feedback only)",
+    };
+    setStatus(`Saved: ${labels[choice] || choice}.`, true);
+    advanceAfterSave();
+  } catch (err) {
+    console.error(err);
+    setStatus(String(err.message || err), false);
+  } finally {
+    busy = false;
+    render();
+  }
+}
+
+async function upsertVetted(ev, note, secret) {
+  const res = await fetch("/api/vetted", {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "x-admin-secret": secret,
+    },
+    body: JSON.stringify({
+      secret,
+      eventId: ev.eventId,
+      batchId: batch.batchId,
+      title: ev.title,
+      prompt: ev.prompt,
+      era: ev.era || null,
+      yearLabel: ev.yearLabel || null,
+      yearRangeLabel: ev.yearRangeLabel || null,
+      theme: ev.theme || null,
+      why: ev.why || null,
+      note: note || null,
+      status: VETTED_STATUS,
+      year: ev.year || null,
+      yearRange: ev.yearRange || null,
+    }),
+  });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    if (data.error === "unauthorized") {
+      setSecret("");
+      throw new Error("Wrong ADMIN_SECRET — try again.");
+    }
+    if (data.error === "admin_secret_unset") {
+      throw new Error("ADMIN_SECRET is not set on the Worker yet.");
+    }
+    throw new Error(data.message || data.error || `Vet failed (${res.status})`);
+  }
+}
+
+async function unvetEvent(eventId, secret) {
+  const url = new URL("/api/vetted", location.origin);
+  url.searchParams.set("secret", secret);
+  url.searchParams.set("eventId", eventId);
+  const res = await fetch(url, { method: "DELETE", cache: "no-store" });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    if (data.error === "unauthorized") {
+      setSecret("");
+      throw new Error("Wrong ADMIN_SECRET — could not un-vet.");
+    }
+    throw new Error(data.message || data.error || `Un-vet failed (${res.status})`);
+  }
 }
 
 function advanceAfterSave() {
@@ -150,10 +259,10 @@ function advanceAfterSave() {
     index = Math.min(index + 1, batch.events.length - 1);
   }
   draftNote = noteForCurrent();
-  render();
 }
 
 function go(delta) {
+  if (busy) return;
   const next = index + delta;
   if (next < 0 || next >= batch.events.length) return;
   index = next;
@@ -185,6 +294,7 @@ function formatExport() {
       continue;
     }
     lines.push(`choice: ${r.choice}`);
+    if (r.choice === "good") lines.push(`vettedStatus: ${VETTED_STATUS}`);
     if (r.note) lines.push(`note: ${r.note}`);
     lines.push(`ratedAt: ${r.ratedAt}`);
     lines.push("");
@@ -226,7 +336,10 @@ async function copyResults() {
 }
 
 function clearProgress() {
-  if (!confirm("Clear all event + prompt ratings on this phone?")) return;
+  if (busy) return;
+  if (!confirm("Clear all event + prompt ratings on this phone? (Does not delete server vetted rows.)")) {
+    return;
+  }
   writeState({
     batchId: batch.batchId,
     ratings: {},
@@ -234,7 +347,7 @@ function clearProgress() {
   });
   index = 0;
   draftNote = "";
-  setStatus("Cleared.", true);
+  setStatus("Cleared local progress.", true);
   render();
 }
 
@@ -253,6 +366,7 @@ function render() {
   const pct = Math.round((done / total) * 100);
   const existing = choiceForCurrent();
   const yearBits = [ev.yearLabel, ev.yearRangeLabel].filter(Boolean).join(" · ");
+  const unlocked = !!getSecret();
 
   root.innerHTML = `
     <div class="progress-row">
@@ -281,33 +395,34 @@ function render() {
     }
 
     <p class="hint">
-      <strong>Good</strong> = keep event and prompt.
-      <strong>Bad event</strong> = weak/wrong event.
-      <strong>Bad prompt</strong> = keep the event idea, rewrite the prompt.
+      <strong>Good</strong> saves to the vetted pipeline (status: awaiting approved anecdote) — needs ADMIN_SECRET.
+      <strong>Bad event</strong> / <strong>Bad prompt</strong> are local feedback only.
       ${existing ? `Saved: <strong>${escapeHtml(existing)}</strong>.` : ""}
+      ${unlocked ? " Secret unlocked." : ""}
     </p>
 
     <div class="actions">
-      <button type="button" class="btn-good ${existing === "good" ? "is-active" : ""}" data-act="good">Good</button>
-      <button type="button" class="btn-bad-event ${existing === "bad_event" ? "is-active" : ""}" data-act="bad-event">Bad event</button>
-      <button type="button" class="btn-bad-prompt ${existing === "bad_prompt" ? "is-active" : ""}" data-act="bad-prompt">Bad prompt</button>
+      <button type="button" class="btn-good ${existing === "good" ? "is-active" : ""}" data-act="good" ${busy ? "disabled" : ""}>Good</button>
+      <button type="button" class="btn-bad-event ${existing === "bad_event" ? "is-active" : ""}" data-act="bad-event" ${busy ? "disabled" : ""}>Bad event</button>
+      <button type="button" class="btn-bad-prompt ${existing === "bad_prompt" ? "is-active" : ""}" data-act="bad-prompt" ${busy ? "disabled" : ""}>Bad prompt</button>
     </div>
 
     <label class="note-label" for="note">Optional feedback</label>
-    <textarea id="note" maxlength="280" placeholder="Optional — why this rating">${escapeHtml(draftNote)}</textarea>
+    <textarea id="note" maxlength="280" placeholder="Optional — why this rating" ${busy ? "disabled" : ""}>${escapeHtml(draftNote)}</textarea>
 
     <div class="nav">
-      <button type="button" data-act="prev" ${index === 0 ? "disabled" : ""}>Back</button>
-      <button type="button" data-act="next">${index === total - 1 ? "Finish" : "Next"}</button>
+      <button type="button" data-act="prev" ${index === 0 || busy ? "disabled" : ""}>Back</button>
+      <button type="button" data-act="next" ${busy ? "disabled" : ""}>${index === total - 1 ? "Finish" : "Next"}</button>
     </div>
 
-    <p class="status ${statusOk ? "is-ok" : ""}">${escapeHtml(statusMsg)}</p>
+    <p class="status ${statusOk ? "is-ok" : ""}">${escapeHtml(busy ? "Saving…" : statusMsg)}</p>
 
     <div class="toolbar">
-      <button type="button" data-act="copy">Copy results</button>
-      <button type="button" data-act="done-view">Review / export</button>
-      <button type="button" data-act="clear">Clear progress</button>
-      <p class="links"><a href="./">← HistoTap</a> · <a href="./anecdote-rate.html">Anecdote A/B</a></p>
+      <button type="button" data-act="copy" ${busy ? "disabled" : ""}>Copy results</button>
+      <button type="button" data-act="done-view" ${busy ? "disabled" : ""}>Review / export</button>
+      <button type="button" data-act="secret" ${busy ? "disabled" : ""}>${unlocked ? "Change secret" : "Unlock secret"}</button>
+      <button type="button" data-act="clear" ${busy ? "disabled" : ""}>Clear progress</button>
+      <p class="links"><a href="./">← HistoTap</a> · <a href="./vetted.html">Vetted list</a> · <a href="./anecdote-rate.html">Anecdote A/B</a></p>
     </div>
   `;
 
@@ -329,7 +444,7 @@ function renderDone() {
     <div class="done">
       <h2>${heading}</h2>
       <p>${done} / ${total} rated · batch <code>${escapeHtml(batch.batchId)}</code></p>
-      <p class="hint">Copy the block below into Cursor chat. Progress stays in localStorage on this phone.</p>
+      <p class="hint">Copy local ratings below, or open the <a href="./vetted.html">vetted list</a> for pipeline items awaiting an anecdote.</p>
       <button type="button" data-act="copy">Copy results</button>
       <pre class="export" id="export-pre">${escapeHtml(text)}</pre>
       <p class="status ${statusOk ? "is-ok" : ""}">${escapeHtml(statusMsg)}</p>
@@ -337,7 +452,7 @@ function renderDone() {
         <button type="button" data-act="restart">Back to first</button>
         <button type="button" data-act="clear">Clear progress</button>
       </div>
-      <p class="links"><a href="./">← HistoTap</a> · <a href="./anecdote-rate.html">Anecdote A/B</a></p>
+      <p class="links"><a href="./">← HistoTap</a> · <a href="./vetted.html">Vetted list</a> · <a href="./anecdote-rate.html">Anecdote A/B</a></p>
     </div>
   `;
 }
@@ -371,6 +486,12 @@ function onAction(ev) {
     index = 0;
     draftNote = noteForCurrent();
     setStatus("", false);
+    render();
+  } else if (act === "secret") {
+    const entered = window.prompt("ADMIN_SECRET (same as stats.html)", getSecret());
+    if (entered == null) return;
+    setSecret(entered);
+    setStatus(getSecret() ? "Secret saved in this browser session." : "Secret cleared.", true);
     render();
   } else if (act === "clear") clearProgress();
 }

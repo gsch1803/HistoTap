@@ -97,7 +97,7 @@ After generation (API or `--apply`), candidates are dropped if their id/title/al
 
 ## Phone rating UI
 
-Rate a committed generator batch on a phone: [`event-prompt-rater.md`](./event-prompt-rater.md) (`/event-rate.html`).
+Rate a committed generator batch on a phone: [`event-prompt-rater.md`](./event-prompt-rater.md) (`/event-rate.html`). **Good** upserts into D1 as `awaiting approved anecdote` (see `/vetted.html` and `npm run fetch:vetted`).
 
 ```bash
 npm run generate:events -- --n 10 --md --batch-id rate-seed-v2

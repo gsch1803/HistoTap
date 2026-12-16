@@ -9,7 +9,8 @@
     "generate:events": "node scripts/generate-events.mjs",
     "generate:events:seen": "node scripts/build-seen-events.mjs",
     "refresh:taste-pack": "node scripts/refresh-taste-pack.mjs",
-    "prepare:event-prompt-rate": "node scripts/prepare-event-prompt-rate-batch.mjs"
+    "prepare:event-prompt-rate": "node scripts/prepare-event-prompt-rate-batch.mjs",
+    "fetch:vetted": "node scripts/fetch-vetted-awaiting-anecdote.mjs"
   },
   "devDependencies": {
     "wrangler": "4.172.1"

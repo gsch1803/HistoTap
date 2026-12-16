@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
+    <title>HistoTap — Vetted events</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --ink: #1a1a1a;
+        --muted: #5c5c5c;
+        --line: #e4e4e4;
+        --soft: #f6f6f6;
+        --panel: #ffffff;
+        --prefer: #1f4f8a;
+        --ok: #1f5c3a;
+        --warn: #8a3b2a;
+        --focus: #2a6fdb;
+        --radius: 0.75rem;
+        --font: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+        --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121212;
+          --ink: #f2f2f2;
+          --muted: #a8a8a8;
+          --line: #333333;
+          --soft: #1c1c1c;
+          --panel: #1a1a1a;
+          --prefer: #6ea0e0;
+          --ok: #6fcf97;
+          --warn: #e08a76;
+          --focus: #7eb0ff;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font);
+        line-height: 1.45;
+        -webkit-text-size-adjust: 100%;
+      }
+      body {
+        padding:
+          max(0.75rem, env(safe-area-inset-top))
+          max(0.85rem, env(safe-area-inset-right))
+          max(1.25rem, env(safe-area-inset-bottom))
+          max(0.85rem, env(safe-area-inset-left));
+      }
+      .wrap { max-width: 34rem; margin: 0 auto; }
+      header {
+        display: grid;
+        gap: 0.35rem;
+        padding-bottom: 0.85rem;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 1rem;
+      }
+      h1 { margin: 0; font-size: 1.35rem; font-weight: 700; letter-spacing: -0.02em; }
+      .sub { margin: 0; color: var(--muted); font-size: 0.9rem; }
+      .auth {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 0.55rem;
+        margin-bottom: 0.85rem;
+      }
+      input, select, button, textarea {
+        font: inherit;
+        border-radius: 0.65rem;
+        border: 1px solid var(--line);
+        background: var(--soft);
+        color: var(--ink);
+      }
+      input, select {
+        width: 100%;
+        min-height: 2.85rem;
+        padding: 0.65rem 0.7rem;
+      }
+      button {
+        appearance: none;
+        font-weight: 650;
+        padding: 0.75rem 0.9rem;
+        min-height: 2.85rem;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+      button:focus-visible, input:focus-visible, select:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+      .btn-primary {
+        background: var(--prefer);
+        border-color: var(--prefer);
+        color: #fff;
+      }
+      @media (prefers-color-scheme: dark) {
+        .btn-primary { color: #0b1220; }
+      }
+      .toolbar {
+        display: grid;
+        gap: 0.55rem;
+        margin-bottom: 1rem;
+      }
+      .filters {
+        display: grid;
+        gap: 0.55rem;
+      }
+      .status { margin: 0 0 0.85rem; min-height: 1.2rem; font-size: 0.85rem; color: var(--muted); }
+      .status.is-ok { color: var(--ok); }
+      .status.is-err { color: var(--warn); }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--panel);
+        padding: 0.9rem 0.95rem;
+        margin-bottom: 0.75rem;
+      }
+      .card h2 { margin: 0 0 0.35rem; font-size: 1.05rem; }
+      .meta { margin: 0 0 0.55rem; color: var(--muted); font-size: 0.82rem; }
+      .prompt {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 1.02rem;
+        line-height: 1.55;
+      }
+      .badge {
+        display: inline-block;
+        margin: 0 0 0.45rem;
+        padding: 0.2rem 0.45rem;
+        border-radius: 0.4rem;
+        background: var(--soft);
+        color: var(--prefer);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+      pre.export {
+        margin: 0 0 1rem;
+        padding: 0.85rem;
+        background: var(--soft);
+        color: var(--ink);
+        border-radius: var(--radius);
+        border: 1px solid var(--line);
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 0.78rem;
+        line-height: 1.4;
+        max-height: 40vh;
+        overflow: auto;
+      }
+      .links { margin: 0; font-size: 0.85rem; }
+      .links a { color: var(--prefer); }
+      .empty { color: var(--muted); }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Vetted events</h1>
+        <p class="sub">
+          Pipeline queue for Good-rated event+prompt pairs. Default filter:
+          awaiting approved anecdote.
+        </p>
+      </header>
+
+      <form class="auth" id="auth-form">
+        <input id="secret" type="password" autocomplete="current-password" placeholder="ADMIN_SECRET" required />
+        <button class="btn-primary" type="submit">Unlock</button>
+      </form>
+
+      <div class="toolbar" id="controls" hidden>
+        <div class="filters">
+          <label class="sub" for="status">Status filter</label>
+          <select id="status">
+            <option value="awaiting approved anecdote">awaiting approved anecdote</option>
+            <option value="">all statuses</option>
+          </select>
+        </div>
+        <button type="button" id="refresh">Refresh</button>
+        <button type="button" id="copy">Copy JSON</button>
+        <a class="sub" id="download" href="#">Download export.json</a>
+      </div>
+
+      <p class="status" id="status-msg" role="status"></p>
+      <pre class="export" id="export-pre" hidden></pre>
+      <main id="list"><p class="empty">Unlock with ADMIN_SECRET to load vetted events.</p></main>
+      <p class="links"><a href="./event-rate.html">← Event rater</a> · <a href="./stats.html">Stats</a> · <a href="./">HistoTap</a></p>
+    </div>
+    <script type="module">
+      const SECRET_KEY = "histotap:adminSecret";
+      const DEFAULT_STATUS = "awaiting approved anecdote";
+      const secretInput = document.getElementById("secret");
+      const statusSelect = document.getElementById("status");
+      const controls = document.getElementById("controls");
+      const statusMsg = document.getElementById("status-msg");
+      const listEl = document.getElementById("list");
+      const exportPre = document.getElementById("export-pre");
+      const downloadLink = document.getElementById("download");
+
+      /** @type {{ count: number, events: any[] } | null} */
+      let payload = null;
+
+      secretInput.value = sessionStorage.getItem(SECRET_KEY) || "";
+
+      document.getElementById("auth-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        sessionStorage.setItem(SECRET_KEY, secretInput.value.trim());
+        load();
+      });
+      document.getElementById("refresh").addEventListener("click", () => load());
+      statusSelect.addEventListener("change", () => load());
+      document.getElementById("copy").addEventListener("click", async () => {
+        if (!payload) return;
+        const text = JSON.stringify(payload, null, 2);
+        try {
+          await navigator.clipboard.writeText(text);
+          setStatus(`Copied ${payload.count} events.`, true);
+        } catch {
+          exportPre.hidden = false;
+          exportPre.textContent = text;
+          setStatus("Clipboard blocked — copy from the box below.", false);
+        }
+      });
+
+      function secret() {
+        return sessionStorage.getItem(SECRET_KEY) || "";
+      }
+
+      function setStatus(msg, ok) {
+        statusMsg.textContent = msg || "";
+        statusMsg.className = `status ${ok === true ? "is-ok" : ok === false ? "is-err" : ""}`;
+      }
+
+      async function load() {
+        if (!secret()) {
+          setStatus("Enter ADMIN_SECRET to unlock.", false);
+          return;
+        }
+        const status = statusSelect.value;
+        const url = new URL("/api/vetted", location.origin);
+        url.searchParams.set("secret", secret());
+        if (status) url.searchParams.set("status", status);
+        const exportUrl = new URL("/api/vetted/export.json", location.origin);
+        exportUrl.searchParams.set("secret", secret());
+        if (status) exportUrl.searchParams.set("status", status);
+        else exportUrl.searchParams.set("status", DEFAULT_STATUS);
+        downloadLink.href = exportUrl.toString();
+
+        setStatus("Loading…");
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            if (data.error === "unauthorized") {
+              sessionStorage.removeItem(SECRET_KEY);
+              throw new Error("Wrong secret.");
+            }
+            if (data.error === "admin_secret_unset") {
+              throw new Error("ADMIN_SECRET is not set on the Worker yet.");
+            }
+            throw new Error(data.message || data.error || res.statusText);
+          }
+          payload = data;
+          controls.hidden = false;
+          renderList(data.events || []);
+          setStatus(`${data.count} vetted event${data.count === 1 ? "" : "s"}.`, true);
+        } catch (err) {
+          payload = null;
+          listEl.innerHTML = `<p class="empty">${escapeHtml(String(err.message || err))}</p>`;
+          setStatus(String(err.message || err), false);
+        }
+      }
+
+      function renderList(events) {
+        if (!events.length) {
+          listEl.innerHTML = `<p class="empty">No vetted events for this filter.</p>`;
+          return;
+        }
+        listEl.innerHTML = events
+          .map(
+            (ev) => `
+          <article class="card">
+            <span class="badge">${escapeHtml(ev.status || "")}</span>
+            <h2>${escapeHtml(ev.title || ev.eventId)}</h2>
+            <p class="meta">${escapeHtml(
+              [ev.era, ev.yearLabel, ev.eventId, ev.batchId].filter(Boolean).join(" · ")
+            )}</p>
+            <p class="prompt">${escapeHtml(ev.prompt || "")}</p>
+            ${ev.note ? `<p class="meta">note: ${escapeHtml(ev.note)}</p>` : ""}
+          </article>`
+          )
+          .join("");
+      }
+
+      function escapeHtml(s) {
+        return String(s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      if (secret()) load();
+    </script>
+  </body>
+</html>

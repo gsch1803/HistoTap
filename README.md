@@ -41,13 +41,15 @@ Rate contrasting reveal anecdotes on a phone (Prefer A / Prefer B / Both bad / G
 
 ### Event + prompt phone rater
 
-Rate taste-fit **generated events and prompts** on a phone (Good / Bad event / Bad prompt + optional note), with localStorage progress and **Copy results**.
+Rate taste-fit **generated events and prompts** on a phone (Good / Bad event / Bad prompt + optional note). **Good** writes a durable D1 vetted row (`awaiting approved anecdote`, gated by `ADMIN_SECRET`); Bad stays local feedback. Leaving Good un-vets.
 
 - **Live:** https://histotap.gschueller10.workers.dev/event-rate.html
+- **Vetted list:** https://histotap.gschueller10.workers.dev/vetted.html
 - **Local:** `http://localhost:8080/event-rate.html`
 - **Doc:** [`docs/event-prompt-rater.md`](./docs/event-prompt-rater.md)
 - **Seed batch:** [`data/event-prompt-rate-batch.json`](./data/event-prompt-rate-batch.json)
 - **Regen batch:** `npm run generate:events -- --n 10 --md` then `node scripts/prepare-event-prompt-rate-batch.mjs data/generator/out/<batch>.json`
+- **Pipeline pickup:** `HISTOTAP_ADMIN_SECRET=… npm run fetch:vetted`
 
 ### Author studio (refine future games)
 
@@ -210,6 +212,10 @@ API sketch:
 - `GET /api/admin/summary?secret=…&puzzle=N`
 - `GET /api/admin/guesses?secret=…`
 - `GET /api/admin/export.csv?secret=…`
+- `POST /api/vetted` — admin-gated upsert of a Good-rated event+prompt (`status` defaults to `awaiting approved anecdote`)
+- `DELETE /api/vetted?secret=…&eventId=…` — un-vet when leaving Good
+- `GET /api/vetted?secret=…&status=awaiting%20approved%20anecdote` — list vetted rows
+- `GET /api/vetted/export.json?secret=…&status=…` — downloadable pipeline export
 
 `?nostats=1` disables network stats; `?mockstats=1` fakes the results histogram.
 
