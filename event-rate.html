@@ -4,18 +4,374 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="robots" content="noindex" />
-    <title>HistoTap — Rate events</title>
-    <link rel="stylesheet" href="./styles.css" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
+    <title>HistoTap — Event + prompt rate</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --ink: #1a1a1a;
+        --muted: #5c5c5c;
+        --line: #e4e4e4;
+        --soft: #f6f6f6;
+        --panel: #ffffff;
+        --prefer: #1f4f8a;
+        --prefer-ink: #ffffff;
+        --warn: #8a3b2a;
+        --ok: #1f5c3a;
+        --focus: #2a6fdb;
+        --sticky-fade: #ffffff;
+        --radius: 0.75rem;
+        --font: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+        --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121212;
+          --ink: #f2f2f2;
+          --muted: #a8a8a8;
+          --line: #333333;
+          --soft: #1c1c1c;
+          --panel: #1a1a1a;
+          --prefer: #6ea0e0;
+          --prefer-ink: #0b1220;
+          --warn: #e08a76;
+          --ok: #6fcf97;
+          --focus: #7eb0ff;
+          --sticky-fade: #121212;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font);
+        line-height: 1.45;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        padding:
+          max(0.75rem, env(safe-area-inset-top))
+          max(0.85rem, env(safe-area-inset-right))
+          max(1.25rem, env(safe-area-inset-bottom))
+          max(0.85rem, env(safe-area-inset-left));
+      }
+
+      .wrap {
+        max-width: 34rem;
+        margin: 0 auto;
+      }
+
+      header {
+        display: grid;
+        gap: 0.35rem;
+        padding-bottom: 0.85rem;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.35rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .sub {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .progress-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        margin-bottom: 0.85rem;
+      }
+
+      .progress {
+        margin: 0;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+
+      .bar {
+        flex: 1;
+        height: 0.4rem;
+        background: var(--soft);
+        border-radius: 999px;
+        overflow: hidden;
+      }
+
+      .bar > span {
+        display: block;
+        height: 100%;
+        width: 0%;
+        background: var(--prefer);
+        transition: width 160ms ease;
+      }
+
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 0.55rem;
+        margin: 0 0 0.45rem;
+        font-size: 0.78rem;
+        font-weight: 650;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .event-title {
+        margin: 0 0 0.35rem;
+        font-size: 1.15rem;
+        font-weight: 700;
+      }
+
+      .year {
+        margin: 0 0 0.85rem;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 0.9rem 0.95rem;
+        margin-bottom: 0.75rem;
+        background: var(--panel);
+      }
+
+      .panel-label {
+        margin: 0 0 0.4rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--prefer);
+      }
+
+      .prompt-text {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 1.08rem;
+        line-height: 1.55;
+      }
+
+      .why-text {
+        margin: 0;
+        font-size: 0.95rem;
+        color: var(--ink);
+      }
+
+      .hint {
+        margin: 0.35rem 0 0.85rem;
+        font-size: 0.82rem;
+        color: var(--muted);
+      }
+
+      .actions {
+        position: sticky;
+        bottom: 0;
+        z-index: 5;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.55rem;
+        margin: 0 -0.15rem 0.85rem;
+        padding: 0.55rem 0.15rem calc(0.55rem + env(safe-area-inset-bottom));
+        background: linear-gradient(
+          to top,
+          var(--sticky-fade) 72%,
+          color-mix(in srgb, var(--sticky-fade) 88%, transparent)
+        );
+      }
+
+      @media (min-width: 420px) {
+        .actions {
+          grid-template-columns: 1fr 1fr 1fr;
+        }
+      }
+
+      button {
+        appearance: none;
+        border: 1px solid var(--line);
+        border-radius: 0.65rem;
+        background: var(--soft);
+        color: var(--ink);
+        font: inherit;
+        font-weight: 650;
+        font-size: 0.95rem;
+        padding: 0.85rem 0.7rem;
+        min-height: 3rem;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+
+      .btn-good {
+        background: var(--ok);
+        border-color: var(--ok);
+        color: #fff;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .btn-good {
+          color: #0b1a12;
+        }
+      }
+
+      .btn-good.is-active,
+      .btn-bad-event.is-active,
+      .btn-bad-prompt.is-active {
+        box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--bg) 85%, transparent);
+      }
+
+      .btn-bad-event,
+      .btn-bad-prompt {
+        color: var(--warn);
+        border-color: color-mix(in srgb, var(--warn) 40%, var(--line));
+        background: var(--soft);
+      }
+
+      label.note-label {
+        display: block;
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin-bottom: 0.35rem;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 3.2rem;
+        resize: vertical;
+        border: 1px solid var(--line);
+        border-radius: 0.55rem;
+        padding: 0.65rem 0.7rem;
+        font: inherit;
+        font-size: 0.95rem;
+        margin-bottom: 0.85rem;
+        background: var(--panel);
+        color: var(--ink);
+      }
+
+      textarea::placeholder {
+        color: var(--muted);
+      }
+
+      .nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.55rem;
+        margin-bottom: 1rem;
+      }
+
+      .toolbar {
+        display: grid;
+        gap: 0.55rem;
+        padding-top: 0.25rem;
+        border-top: 1px solid var(--line);
+      }
+
+      .toolbar button {
+        width: 100%;
+      }
+
+      .status {
+        margin: 0;
+        min-height: 1.2rem;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .status.is-ok {
+        color: var(--ok);
+      }
+
+      .done {
+        display: grid;
+        gap: 0.75rem;
+      }
+
+      .done h2 {
+        margin: 0;
+        font-size: 1.2rem;
+      }
+
+      .done p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      pre.export {
+        margin: 0;
+        padding: 0.85rem;
+        background: var(--soft);
+        color: var(--ink);
+        border-radius: var(--radius);
+        border: 1px solid var(--line);
+        white-space: pre-wrap;
+        word-break: break-word;
+        font-size: 0.78rem;
+        line-height: 1.4;
+        max-height: 40vh;
+        overflow: auto;
+      }
+
+      .links {
+        margin: 0;
+        font-size: 0.85rem;
+      }
+
+      .links a {
+        color: var(--prefer);
+      }
+
+      .error {
+        padding: 1rem;
+        border: 1px solid color-mix(in srgb, var(--warn) 40%, var(--line));
+        border-radius: var(--radius);
+        color: var(--warn);
+        background: var(--soft);
+      }
+
+      code {
+        font-size: 0.9em;
+      }
+    </style>
   </head>
-  <body class="taste-body">
-    <header class="site-header taste-header">
-      <div>
-        <h1 class="brand">Rate events</h1>
-        <p class="brand-tag">↑ like · ↓ dislike · ← undo · → skip · E export</p>
-      </div>
-      <p class="author-back"><a href="./taste.html">Prompt taste</a> · <a href="./?dev=1">Play</a></p>
-    </header>
-    <main id="app" class="taste-app"><p class="muted">Loading…</p></main>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Event + prompt</h1>
+        <p class="sub">
+          Good saves a vetted event+prompt (needs ADMIN_SECRET). Bad ratings stay on this phone as feedback.
+        </p>
+      </header>
+      <main id="app"><p class="sub">Loading…</p></main>
+    </div>
     <script type="module" src="./src/eventRate.js"></script>
   </body>
 </html>

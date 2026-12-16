@@ -1,5 +1,6 @@
 /**
- * HistoTap API worker: store guesses, score distribution, admin export.
+ * HistoTap API worker: store guesses, score distribution, admin export,
+ * and vetted event+prompt pipeline rows.
  * Static assets are served by the ASSETS binding for non-/api routes
  * (see wrangler.jsonc run_worker_first).
  */
@@ -7,6 +8,9 @@
 const HISTOGRAM_BUCKET_SIZE = 50;
 const SCORE_MAX_TOTAL = 1000;
 const MAX_BODY_BYTES = 8_192;
+const MAX_VETTED_BODY_BYTES = 32_768;
+/** Pipeline status after a Good rating in the event+prompt rater. */
+const VETTED_STATUS_AWAITING_ANECDOTE = "awaiting approved anecdote";
 
 export default {
   /**
@@ -47,6 +51,18 @@ export default {
       }
       if (url.pathname === "/api/admin/export.csv" && request.method === "GET") {
         return await adminExportCsv(url, env);
+      }
+      if (url.pathname === "/api/vetted" && request.method === "GET") {
+        return await listVetted(url, env);
+      }
+      if (url.pathname === "/api/vetted/export.json" && request.method === "GET") {
+        return await exportVettedJson(url, env);
+      }
+      if (url.pathname === "/api/vetted" && request.method === "POST") {
+        return await upsertVetted(request, url, env);
+      }
+      if (url.pathname === "/api/vetted" && request.method === "DELETE") {
+        return await deleteVetted(url, env);
       }
       if (url.pathname === "/api/health" && request.method === "GET") {
         return json({ ok: true });
@@ -421,9 +437,242 @@ async function adminExportCsv(url, env) {
 
 /**
  * @param {URL} url
- * @param {{ ADMIN_SECRET?: string }} env
+ * @param {{ DB: D1Database, ADMIN_SECRET?: string }} env
  */
-function requireAdmin(url, env) {
+async function listVetted(url, env) {
+  const denied = requireAdmin(url, env);
+  if (denied) return denied;
+  const rows = await queryVetted(url, env);
+  return json({
+    count: rows.length,
+    status: url.searchParams.get("status") || null,
+    events: rows.map(rowToVettedEvent),
+  });
+}
+
+/**
+ * @param {URL} url
+ * @param {{ DB: D1Database, ADMIN_SECRET?: string }} env
+ */
+async function exportVettedJson(url, env) {
+  const denied = requireAdmin(url, env);
+  if (denied) return denied;
+  const status =
+    url.searchParams.get("status") || VETTED_STATUS_AWAITING_ANECDOTE;
+  const rows = await queryVetted(url, env, status);
+  const body = {
+    exportedAt: new Date().toISOString(),
+    status,
+    count: rows.length,
+    events: rows.map(rowToVettedEvent),
+  };
+  const slug = String(status)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 48);
+  return new Response(JSON.stringify(body, null, 2) + "\n", {
+    status: 200,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "content-disposition": `attachment; filename="histotap-vetted-${slug || "all"}.json"`,
+      "cache-control": "no-store",
+    },
+  });
+}
+
+/**
+ * Upsert a Good rating into the vetted pipeline table.
+ * @param {Request} request
+ * @param {URL} url
+ * @param {{ DB: D1Database, ADMIN_SECRET?: string }} env
+ */
+async function upsertVetted(request, url, env) {
+  const text = await request.text();
+  if (text.length > MAX_VETTED_BODY_BYTES) {
+    return json({ error: "payload_too_large" }, 413);
+  }
+  let body;
+  try {
+    body = JSON.parse(text || "{}");
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+
+  const denied = requireAdmin(url, env, {
+    headerSecret: request.headers.get("x-admin-secret"),
+    bodySecret: body?.secret,
+  });
+  if (denied) return denied;
+
+  const eventId = String(body.eventId || body.id || "").trim().slice(0, 120);
+  const title = String(body.title || "").trim().slice(0, 300);
+  const prompt = String(body.prompt || "").trim().slice(0, 1200);
+  if (!eventId || !title || !prompt) {
+    return json({ error: "invalid_fields", message: "eventId, title, prompt required" }, 400);
+  }
+
+  const status = String(body.status || VETTED_STATUS_AWAITING_ANECDOTE).slice(0, 80);
+  const now = new Date().toISOString();
+  const vettedAt =
+    typeof body.vettedAt === "string" && body.vettedAt
+      ? body.vettedAt.slice(0, 40)
+      : now;
+
+  const payload = {
+    eventId,
+    batchId: body.batchId == null ? null : String(body.batchId).slice(0, 120),
+    title,
+    prompt,
+    era: body.era == null ? null : String(body.era).slice(0, 64),
+    yearLabel: body.yearLabel == null ? null : String(body.yearLabel).slice(0, 80),
+    yearRangeLabel:
+      body.yearRangeLabel == null ? null : String(body.yearRangeLabel).slice(0, 80),
+    theme: body.theme == null ? null : String(body.theme).slice(0, 80),
+    why: body.why == null ? null : String(body.why).slice(0, 600),
+    note: body.note == null ? null : String(body.note).slice(0, 280),
+    status,
+    vettedAt,
+    year: body.year || null,
+    yearRange: body.yearRange || null,
+  };
+
+  await env.DB.prepare(
+    `INSERT INTO vetted_events (
+      event_id, batch_id, title, prompt, era, year_label, year_range_label,
+      theme, why, note, status, vetted_at, updated_at, payload_json
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(event_id) DO UPDATE SET
+      batch_id = excluded.batch_id,
+      title = excluded.title,
+      prompt = excluded.prompt,
+      era = excluded.era,
+      year_label = excluded.year_label,
+      year_range_label = excluded.year_range_label,
+      theme = excluded.theme,
+      why = excluded.why,
+      note = excluded.note,
+      status = excluded.status,
+      vetted_at = vetted_events.vetted_at,
+      updated_at = excluded.updated_at,
+      payload_json = excluded.payload_json`
+  )
+    .bind(
+      eventId,
+      payload.batchId,
+      title,
+      prompt,
+      payload.era,
+      payload.yearLabel,
+      payload.yearRangeLabel,
+      payload.theme,
+      payload.why,
+      payload.note,
+      status,
+      vettedAt,
+      now,
+      JSON.stringify(payload)
+    )
+    .run();
+
+  return json({
+    ok: true,
+    eventId,
+    status,
+    vettedAt,
+    updatedAt: now,
+  });
+}
+
+/**
+ * Remove a vetted row when the rater leaves Good.
+ * @param {URL} url
+ * @param {{ DB: D1Database, ADMIN_SECRET?: string }} env
+ */
+async function deleteVetted(url, env) {
+  const denied = requireAdmin(url, env);
+  if (denied) return denied;
+  const eventId = String(url.searchParams.get("eventId") || "").trim().slice(0, 120);
+  if (!eventId) {
+    return json({ error: "eventId_required" }, 400);
+  }
+  const result = await env.DB.prepare(`DELETE FROM vetted_events WHERE event_id = ?`)
+    .bind(eventId)
+    .run();
+  return json({
+    ok: true,
+    eventId,
+    deleted: Number(result?.meta?.changes || 0),
+  });
+}
+
+/**
+ * @param {URL} url
+ * @param {{ DB: D1Database }} env
+ * @param {string | null} [forceStatus]
+ */
+async function queryVetted(url, env, forceStatus = null) {
+  const status =
+    forceStatus != null
+      ? forceStatus
+      : url.searchParams.get("status") != null && url.searchParams.get("status") !== ""
+        ? url.searchParams.get("status")
+        : null;
+  const limit = Math.min(
+    2000,
+    Math.max(1, Math.floor(Number(url.searchParams.get("limit") || 500)))
+  );
+  if (status) {
+    const { results } = await env.DB.prepare(
+      `SELECT * FROM vetted_events WHERE status = ? ORDER BY updated_at DESC LIMIT ?`
+    )
+      .bind(String(status).slice(0, 80), limit)
+      .all();
+    return results || [];
+  }
+  const { results } = await env.DB.prepare(
+    `SELECT * FROM vetted_events ORDER BY updated_at DESC LIMIT ?`
+  )
+    .bind(limit)
+    .all();
+  return results || [];
+}
+
+/** @param {Record<string, unknown>} row */
+function rowToVettedEvent(row) {
+  let payload = null;
+  if (typeof row.payload_json === "string" && row.payload_json) {
+    try {
+      payload = JSON.parse(row.payload_json);
+    } catch {
+      payload = null;
+    }
+  }
+  return {
+    eventId: row.event_id,
+    batchId: row.batch_id,
+    title: row.title,
+    prompt: row.prompt,
+    era: row.era,
+    yearLabel: row.year_label,
+    yearRangeLabel: row.year_range_label,
+    theme: row.theme,
+    why: row.why,
+    note: row.note,
+    status: row.status,
+    vettedAt: row.vetted_at,
+    updatedAt: row.updated_at,
+    year: payload?.year || null,
+    yearRange: payload?.yearRange || null,
+  };
+}
+
+/**
+ * @param {URL} url
+ * @param {{ ADMIN_SECRET?: string }} env
+ * @param {{ headerSecret?: string | null, bodySecret?: unknown }} [extras]
+ */
+function requireAdmin(url, env, extras = {}) {
   const secret = env.ADMIN_SECRET;
   if (!secret) {
     return json(
@@ -435,7 +684,11 @@ function requireAdmin(url, env) {
       503
     );
   }
-  const provided = url.searchParams.get("secret") || "";
+  const provided =
+    url.searchParams.get("secret") ||
+    (extras.headerSecret ? String(extras.headerSecret) : "") ||
+    (extras.bodySecret != null ? String(extras.bodySecret) : "") ||
+    "";
   if (provided !== secret) {
     return json({ error: "unauthorized" }, 401);
   }
