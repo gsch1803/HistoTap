@@ -42,7 +42,10 @@ export function getState(puzzleNumber) {
  * Persist puzzle play state.
  * Shape: {
  *   puzzleNumber, currentRound (0-4 or 5 if done),
- *   guesses: [{ itemId, guessYearsAgo, score } | null, ...],
+ *   guesses: [{
+ *     itemId, guessYearsAgo, score,
+ *     anecdoteDwellMs?, wikipediaClicked?
+ *   } | null, ...],
  *   completed: boolean,
  *   totalScore?: number
  * }
@@ -62,7 +65,9 @@ export function saveState(puzzleNumber, state) {
  *   guessYearsAgo: number,
  *   score: number,
  *   scoreVersion: number,
- *   timestamp: string
+ *   timestamp: string,
+ *   anecdoteDwellMs?: number,
+ *   wikipediaClicked?: boolean
  * }} record
  */
 export function saveResult(record) {

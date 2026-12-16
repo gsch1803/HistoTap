@@ -177,6 +177,8 @@
                 <th>answer ya</th>
                 <th>base</th>
                 <th>score</th>
+                <th>dwell ms</th>
+                <th>wiki</th>
                 <th>player</th>
               </tr>
             </thead>
@@ -337,6 +339,8 @@
                 <td>${escapeHtml(r.answer_years_ago)}</td>
                 <td>${escapeHtml(r.base_score)}</td>
                 <td>${escapeHtml(r.score)}</td>
+                <td>${escapeHtml(r.anecdote_dwell_ms ?? "")}</td>
+                <td>${escapeHtml(r.wikipedia_clicked == null ? "" : r.wikipedia_clicked ? "1" : "0")}</td>
                 <td title="${escapeHtml(r.player_id)}">${escapeHtml(shortId(r.player_id))}</td>
               </tr>`
               )

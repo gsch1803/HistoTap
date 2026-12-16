@@ -122,11 +122,16 @@ async function postResult(request, env) {
       ? body.timestamp.slice(0, 40)
       : new Date().toISOString();
 
+  // Optional silent reveal engagement (omitted on first lock-in POST).
+  const anecdoteDwellMs = parseOptionalNonNegInt(body.anecdoteDwellMs);
+  const wikipediaClicked = parseOptionalBool01(body.wikipediaClicked);
+
   await env.DB.prepare(
     `INSERT INTO guesses (
       player_id, puzzle_number, item_id, guess_years_ago, answer_years_ago,
-      base_score, multiplier, score, score_version, difficulty, mode, created_at
-    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+      base_score, multiplier, score, score_version, difficulty, mode, created_at,
+      anecdote_dwell_ms, wikipedia_clicked
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ON CONFLICT(player_id, puzzle_number, item_id) DO UPDATE SET
       guess_years_ago = excluded.guess_years_ago,
       answer_years_ago = excluded.answer_years_ago,
@@ -136,7 +141,15 @@ async function postResult(request, env) {
       score_version = excluded.score_version,
       difficulty = excluded.difficulty,
       mode = excluded.mode,
-      created_at = excluded.created_at`
+      created_at = excluded.created_at,
+      anecdote_dwell_ms = CASE
+        WHEN excluded.anecdote_dwell_ms IS NULL THEN guesses.anecdote_dwell_ms
+        ELSE MAX(COALESCE(guesses.anecdote_dwell_ms, 0), excluded.anecdote_dwell_ms)
+      END,
+      wikipedia_clicked = CASE
+        WHEN excluded.wikipedia_clicked IS NULL THEN guesses.wikipedia_clicked
+        ELSE MAX(COALESCE(guesses.wikipedia_clicked, 0), excluded.wikipedia_clicked)
+      END`
   )
     .bind(
       playerId,
@@ -150,7 +163,9 @@ async function postResult(request, env) {
       Number.isFinite(scoreVersion) ? scoreVersion : null,
       difficulty,
       mode,
-      createdAt
+      createdAt,
+      anecdoteDwellMs,
+      wikipediaClicked
     )
     .run();
 
@@ -312,7 +327,8 @@ async function adminGuesses(url, env) {
   }
   const sql = `SELECT
       id, player_id, puzzle_number, item_id, guess_years_ago, answer_years_ago,
-      base_score, multiplier, score, score_version, difficulty, mode, created_at
+      base_score, multiplier, score, score_version, difficulty, mode, created_at,
+      anecdote_dwell_ms, wikipedia_clicked
     FROM guesses
     ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
     ORDER BY created_at DESC, id DESC
@@ -344,7 +360,8 @@ async function adminExportCsv(url, env) {
   const { results } = await env.DB.prepare(
     `SELECT
       id, player_id, puzzle_number, item_id, guess_years_ago, answer_years_ago,
-      base_score, multiplier, score, score_version, difficulty, mode, created_at
+      base_score, multiplier, score, score_version, difficulty, mode, created_at,
+      anecdote_dwell_ms, wikipedia_clicked
      FROM guesses
      ${where.length ? `WHERE ${where.join(" AND ")}` : ""}
      ORDER BY puzzle_number ASC, created_at ASC, id ASC
@@ -367,6 +384,8 @@ async function adminExportCsv(url, env) {
     "difficulty",
     "mode",
     "created_at",
+    "anecdote_dwell_ms",
+    "wikipedia_clicked",
   ];
   const lines = [header.join(",")];
   for (const row of results || []) {
@@ -418,6 +437,23 @@ function csvCell(v) {
   const s = String(v);
   if (/[",\n\r]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
   return s;
+}
+
+/** @param {unknown} v @returns {number | null} */
+function parseOptionalNonNegInt(v) {
+  if (v == null || v === "") return null;
+  const n = Math.round(Number(v));
+  if (!Number.isFinite(n) || n < 0) return null;
+  // Cap at 24h so a stuck tab cannot blow the column.
+  return Math.min(n, 86_400_000);
+}
+
+/** @param {unknown} v @returns {0 | 1 | null} */
+function parseOptionalBool01(v) {
+  if (v == null || v === "") return null;
+  if (v === true || v === 1 || v === "1") return 1;
+  if (v === false || v === 0 || v === "0") return 0;
+  return null;
 }
 
 /** @param {unknown} data @param {number} [status] */

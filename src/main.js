@@ -634,10 +634,54 @@ function showReveal(items, state, puzzleNumber, presentYear, playerId) {
   applyEraTheme(item.era);
   const range = getRange(item, puzzleNumber, presentYear);
   const g = state.guesses[roundIndex];
-  const answerYearsAgo = canonicalAnswerYearsAgo(item, presentYear);
+  const answerYearsAgo =
+    g.answerYearsAgo ?? canonicalAnswerYearsAgo(item, presentYear);
   const isLast = roundIndex >= 4;
   // Reveal backdrop follows the correct answer, not the guess.
   setBackgroundForYearsAgo(answerYearsAgo, presentYear);
+
+  /** Last engagement payload posted (avoid identical re-POSTs). */
+  let lastPostedKey = "";
+
+  /**
+   * Persist silent anecdote engagement onto the existing guess row (local + D1).
+   * @param {{ anecdoteDwellMs: number, wikipediaClicked: boolean }} data
+   */
+  function persistEngagement(data) {
+    const dwell = Math.max(0, Math.round(Number(data.anecdoteDwellMs) || 0));
+    const wiki = Boolean(data.wikipediaClicked);
+    const prev = state.guesses[roundIndex] || g;
+    state.guesses[roundIndex] = {
+      ...prev,
+      anecdoteDwellMs: dwell,
+      wikipediaClicked: wiki,
+    };
+    saveState(puzzleNumber, state);
+
+    const record = {
+      playerId,
+      puzzleNumber,
+      itemId: item.id,
+      guessYearsAgo: prev.guessYearsAgo,
+      answerYearsAgo,
+      baseScore: prev.baseScore ?? prev.score,
+      multiplier:
+        prev.multiplier ?? multiplierForDifficulty(item.difficulty),
+      difficulty: prev.difficulty ?? item.difficulty,
+      score: prev.score,
+      scoreVersion: SCORE_VERSION,
+      mode: puzzleNumber >= 900000 ? "random" : "daily",
+      timestamp: new Date().toISOString(),
+      anecdoteDwellMs: dwell,
+      wikipediaClicked: wiki,
+    };
+    saveResult(record);
+
+    const key = `${dwell}:${wiki ? 1 : 0}`;
+    if (key === lastPostedKey) return;
+    lastPostedKey = key;
+    Promise.resolve(stats.submitResult(record)).catch(() => {});
+  }
 
   view = renderReveal(app, {
     roundIndex,
@@ -650,6 +694,9 @@ function showReveal(items, state, puzzleNumber, presentYear, playerId) {
     span: range.span,
     presentYear,
     isLast,
+    baselineDwellMs: g.anecdoteDwellMs || 0,
+    baselineWikipediaClicked: Boolean(g.wikipediaClicked),
+    onEngagement: persistEngagement,
     onNext() {
       if (isLast) {
         state.currentRound = 5;

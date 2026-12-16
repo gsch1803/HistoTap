@@ -155,7 +155,7 @@ Live play POSTs each lock-in to `/api/results` (same Worker as the static site).
 
 API sketch:
 
-- `POST /api/results` — `{ playerId, puzzleNumber, itemId, guessYearsAgo, answerYearsAgo, score, … }`
+- `POST /api/results` — `{ playerId, puzzleNumber, itemId, guessYearsAgo, answerYearsAgo, score, anecdoteDwellMs?, wikipediaClicked?, … }` (engagement fields upsert onto the same guess row; not shown in play UI)
 - `GET /api/distribution?puzzle=N` — histogram for completed daily runs
 - `GET /api/admin/summary?secret=…&puzzle=N`
 - `GET /api/admin/guesses?secret=…`

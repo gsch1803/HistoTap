@@ -1,7 +1,8 @@
 /**
  * Stats provider interface for score distribution + guess logging.
  *
- *   POST /api/results  — body: result record
+ *   POST /api/results  — body: result record (may include anecdoteDwellMs,
+ *                        wikipediaClicked for silent reveal engagement upserts)
  *   GET  /api/distribution?puzzle=N  — { buckets: number[], count: number } | null
  *
  * Production uses the same-origin HTTP provider.
