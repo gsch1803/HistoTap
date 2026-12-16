@@ -7,7 +7,8 @@
     "preview": "wrangler preview",
     "test": "node --test",
     "generate:events": "node scripts/generate-events.mjs",
-    "generate:events:seen": "node scripts/build-seen-events.mjs"
+    "generate:events:seen": "node scripts/build-seen-events.mjs",
+    "generate:events:feedback": "node scripts/ingest-event-feedback.mjs"
   },
   "devDependencies": {
     "wrangler": "4.172.1"

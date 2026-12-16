@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-16T19:43:23.708Z",
+  "updatedAt": "2026-12-16T19:47:41.348Z",
   "docsDir": "/cursor/stores/bc-a5295525-63ed-4ccc-a2fb-381b854267f9/docs",
-  "sourceCount": 34,
+  "sourceCount": 36,
   "sources": [
     "candidate-batch-1-rankings.json",
     "candidate-batch-50-era-balanced.json",
@@ -37,11 +37,13 @@
     "taste-checklist-round1.json",
     "taste-checklist-round3.json",
     "taste-checklist-round4.json",
-    "taste-questionnaire.json"
+    "taste-questionnaire.json",
+    "feedback-log.json",
+    "taste-pack.json"
   ],
-  "count": 1779,
+  "count": 1780,
   "uniqueIds": 1357,
-  "uniqueTitles": 1295,
+  "uniqueTitles": 1296,
   "events": [
     {
       "id": "cand-spanish-flu",
@@ -710,6 +712,10 @@
     {
       "id": null,
       "title": "Battle of Talas 751"
+    },
+    {
+      "id": null,
+      "title": "Battle of the Granicus"
     },
     {
       "id": "cand2-teutoburg-forest",

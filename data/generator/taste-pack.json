@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "updatedAt": "2026-12-16",
   "source": "Distilled from docs/event-taste-profile.md + docs/taste-summary.md (Project store). Keep this pack small; do not paste full checklist dumps into model calls.",
   "northStar": "Pick events with the most impact and significance in forming the world as we know it today.",
@@ -58,7 +58,8 @@
     "Thera/Santorini/Minoan; too-modern disasters (Haiti 2010); late biotech (CRISPR)",
     "Bureaucracy declarations; niche admin (Domesday, double-entry)",
     "Multi-century/decade-vague turns; Columbian Exchange-as-start (prefer Columbus discovery); Pax Romana-as-start (prefer Roman Empire peak territorial control)",
-    "Niche domestication (reindeer); Chinese woodblock; Korean metal type; nylon stockings debut; daguerreotype announcement; origin of life; sewing needle (prefer clothes); exploration-framed Polynesia expansion"
+    "Niche domestication (reindeer); Chinese woodblock; Korean metal type; nylon stockings debut; daguerreotype announcement; origin of life; sewing needle (prefer clothes); exploration-framed Polynesia expansion",
+    "Skip obscure / specialist events without clear canonical status for a well-read player (not niche battles, minor admin, or specialist-only science)."
   ],
   "weakFraming": [
     "Ancient law/edict/creed needs real structural significance; never literacy-only; never assume Nicene Creed known",
@@ -117,7 +118,11 @@
     "id": "kebab-or-snake short id",
     "era": "Deep time | Prehistory | Ancient | More recent",
     "title": "short event title",
-    "year": { "amount": 0, "unit": "CE|BCE|kya|mya|bya", "label": "human-readable" },
+    "year": {
+      "amount": 0,
+      "unit": "CE|BCE|kya|mya|bya",
+      "label": "human-readable"
+    },
     "yearRange": {
       "optional": true,
       "minAmount": 0,
@@ -128,5 +133,77 @@
     "prompt": "player-facing When…? question following promptRules",
     "theme": "short theme tag",
     "why": "one-line structural significance"
-  }
+  },
+  "bans": [
+    {
+      "id": "obscure",
+      "tags": [
+        "obscure",
+        "too_obscure",
+        "specialist",
+        "niche_specialist"
+      ],
+      "rule": "Skip obscure / specialist events without clear canonical status for a well-read player (not niche battles, minor admin, or specialist-only science)."
+    },
+    {
+      "id": "discovery_theater",
+      "tags": [
+        "discovery_theater",
+        "naming_theater",
+        "find"
+      ],
+      "rule": "Skip discovery/naming/fraud theater (fossil finds as finds, crater mapped, taxon naming) — prefer the world-shaping moment itself."
+    },
+    {
+      "id": "near_dupe",
+      "tags": [
+        "near_dupe",
+        "duplicate",
+        "repeat"
+      ],
+      "rule": "Skip near-duplicates of liked or already-seen events; next batch must be new."
+    },
+    {
+      "id": "soft_curiosity",
+      "tags": [
+        "soft",
+        "etymology",
+        "folk",
+        "trivia"
+      ],
+      "rule": "Skip anecdote-only etymology, soft folk ironies, and curiosities without structural weight."
+    },
+    {
+      "id": "too_modern",
+      "tags": [
+        "too_modern",
+        "modern_disaster",
+        "crispr"
+      ],
+      "rule": "Skip too-modern disasters and late biotech (e.g. CRISPR)."
+    },
+    {
+      "id": "shock_satellite",
+      "tags": [
+        "satellite",
+        "same_date",
+        "overlap"
+      ],
+      "rule": "Skip same-date shock satellites (one datable world-event per shock)."
+    }
+  ],
+  "bannedEvents": [
+    {
+      "title": "Battle of the Granicus",
+      "reason": "obscure",
+      "note": "obscure",
+      "at": "2026-12-16T19:47:36.669Z",
+      "source": "cli"
+    }
+  ],
+  "feedback": {
+    "log": "data/generator/feedback-log.json",
+    "note": "Quick feedback (e.g. too obscure) lands here via npm run generate:events:feedback and updates bans + seen index for the next generate:events run."
+  },
+  "feedbackUpdatedAt": "2026-12-16T19:47:36.669Z"
 }

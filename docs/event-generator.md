@@ -6,11 +6,35 @@ Token-efficient system for drafting **novel** HistoTap candidate events with pro
 
 | Artifact | Path | Role |
 | --- | --- | --- |
-| Compact taste pack | [`data/generator/taste-pack.json`](../data/generator/taste-pack.json) | Distilled rubric, hard yes/no, prompt rules, locked exemplars, era quotas |
-| Seen-events index | [`data/generator/seen-events.json`](../data/generator/seen-events.json) | Ids / titles / aliases from checklist rounds + repo pools |
+| Compact taste pack | [`data/generator/taste-pack.json`](../data/generator/taste-pack.json) | Distilled rubric, hard yes/no, **structured bans**, `bannedEvents`, prompt rules, era quotas |
+| Seen-events index | [`data/generator/seen-events.json`](../data/generator/seen-events.json) | Ids / titles / aliases from checklist rounds + repo pools + feedback |
+| Feedback log | [`data/generator/feedback-log.json`](../data/generator/feedback-log.json) | Append-only quick feedback (“too obscure”, etc.) |
 | Output batches | `data/generator/out/` | JSON (+ optional markdown), plus the compact prompt files used for the call |
 
-Full profiles stay in the Project store (`docs/event-taste-profile.md`, checklist JSONs). Refresh the pack/index when those change; do not paste them into the model each time.
+Shares `data/generator/` with the prompt CLI ([PR #26](https://github.com/gsch1803/HistoTap/pull/26) / `prompt-taste-pack.json`). Full profiles stay in the Project store; refresh the pack/index when those change — do not paste them into the model each time.
+
+## Quick feedback → next generate
+
+When Garrett says an event is **too obscure** (or similar), ingest it so the next run bans that title and reinforces the pack filter:
+
+```bash
+npm run generate:events:feedback -- --title "Battle of the Granicus" --tag obscure
+# shorthand:
+npm run generate:events:feedback -- "too obscure: Battle of the Granicus"
+# batch JSON array / { "entries": [...] }:
+npm run generate:events:feedback -- --from path/to/feedback.json
+
+# immediately usable — no extra rebuild required
+npm run generate:events -- --n 10 --md
+```
+
+What that updates:
+
+1. `taste-pack.json` — ensures the matching **ban** rule is in `hardNo`, appends to `bannedEvents`
+2. `seen-events.json` — novelty block so the same title/id cannot return
+3. `feedback-log.json` — durable append-only record (also re-merged on `generate:events:seen`)
+
+Useful tags: `obscure`, `discovery_theater`, `near_dupe`, `soft`, `too_modern`, `shock_satellite` (aliases like `too obscure` / `specialist` resolve automatically).
 
 ## Era quotas
 
@@ -94,9 +118,9 @@ Default docs resolution order:
 3. Cloud Project store docs path (when present)
 4. Repo `./docs`
 
-The builder also ingests repo pools (`data/events.json`, production/approved pools, event/prompt candidate files) unless you pass `--no-repo`.
+The builder also ingests repo pools (`data/events.json`, production/approved pools, event/prompt candidate files) unless you pass `--no-repo`, and **re-merges** `feedback-log.json` + `taste-pack.bannedEvents` so a full rebuild does not wipe quick bans.
 
-Commit an updated `data/generator/seen-events.json` when checklist rounds land so everyone shares the same novelty filter.
+Commit updated `seen-events.json` / `taste-pack.json` / `feedback-log.json` when checklist rounds or feedback land so everyone shares the same novelty filter.
 
 ## Novelty filter
 

@@ -80,9 +80,11 @@ Token-efficient generator: compact taste pack + seen-events novelty index (not t
 npm run generate:events:seen          # refresh seen index from checklists + pools
 npm run generate:events -- --n 10 --md
 # no API key: npm run generate:events -- --n 10 --emit-prompt
+# quick ban → next generate:
+npm run generate:events:feedback -- --title "Event" --tag obscure
 ```
 
-Details: [`docs/event-generator.md`](./docs/event-generator.md).
+Details: [`docs/event-generator.md`](./docs/event-generator.md). Packs live under [`data/generator/`](./data/generator/).
 
 ## Add events & schedule puzzles
 
