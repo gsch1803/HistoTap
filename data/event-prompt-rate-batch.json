@@ -1,14 +1,14 @@
 {
-  "batchId": "event-prompt-rate-v1",
-  "title": "Event + prompt rating — event-prompt-rate-v1",
+  "batchId": "event-prompt-rate-v2",
+  "title": "Event + prompt rating — event-prompt-rate-v2",
   "version": 1,
   "createdAt": "2026-12-16",
   "source": {
     "generator": "npm run generate:events",
-    "generatorBatchId": "rate-seed-v1",
+    "generatorBatchId": "rate-round2",
     "tastePackVersion": 3,
-    "generatedAt": "2026-12-16T19:55:51.393Z",
-    "inputPath": "data/generator/out/rate-seed-v1.json"
+    "generatedAt": "2026-12-16T20:42:23.232Z",
+    "inputPath": "data/generator/out/rate-round2.json"
   },
   "schema": {
     "rating": {
@@ -26,104 +26,104 @@
   },
   "events": [
     {
-      "eventId": "gen_carboniferous_coal_forests",
+      "eventId": "gen_fern_forest_canopies",
       "era": "Deep time",
-      "title": "Carboniferous forests bury the coal that later powers industry",
-      "yearLabel": "~310 mya",
-      "yearRangeLabel": "~359–299 mya",
-      "prompt": "When did Carboniferous swamp forests bury the coal seams that later fueled the Industrial Revolution?",
+      "title": "Ferns evolve and spread forest canopies",
+      "yearLabel": "~360 mya",
+      "yearRangeLabel": "~390–340 mya",
+      "prompt": "When did ferns first evolve and spread forest canopies on land?",
       "theme": "natural_history_disasters_extinctions",
-      "why": "Sets the fossil-fuel stockpile that remade energy, cities, and climate after steam."
+      "why": "A recognizable plant milestone that greened continents with lasting ecosystems."
     },
     {
-      "eventId": "gen_land_plant_spores",
+      "eventId": "gen_mitochondria_endosymbiosis",
       "era": "Deep time",
-      "title": "Land plants leave the first spore fossils on continents",
-      "yearLabel": "~470 mya",
-      "yearRangeLabel": "~480–450 mya",
-      "prompt": "When did land plants leave the first spore fossils, beginning the greening of continents?",
+      "title": "Eukaryotic cells engulf mitochondria",
+      "yearLabel": "~1.5 bya",
+      "yearRangeLabel": "~1.8–1.2 bya",
+      "prompt": "When did eukaryotic cells first engulf the bacteria that became mitochondria?",
       "theme": "ancient_deep_time_foundations",
-      "why": "Starts terrestrial plant cover that remakes soils, rivers, and later animal habitats."
+      "why": "Sets the energy baseline for complex life."
     },
     {
-      "eventId": "gen_dog_domestication",
+      "eventId": "gen_wheat_fertile_crescent",
       "era": "Prehistory",
-      "title": "Dogs are first domesticated from wolves",
-      "yearLabel": "~15 kya",
-      "yearRangeLabel": "~20–12 kya",
-      "prompt": "When were dogs first domesticated from wolves, creating the earliest lasting human–animal partnership?",
-      "theme": "ancient_deep_time_foundations",
-      "why": "First major domestication; hunting, guarding, and later herding companion species."
+      "title": "Wheat is first domesticated in the Fertile Crescent",
+      "yearLabel": "~10000 BCE",
+      "yearRangeLabel": "~10500–9000 BCE",
+      "prompt": "When was wheat first domesticated in the Fertile Crescent?",
+      "theme": "everyday_firsts_infrastructure",
+      "why": "A staple crop that underwrote farming villages and early states."
     },
     {
-      "eventId": "gen_potato_andes",
+      "eventId": "gen_wheel_mesopotamia",
       "era": "Prehistory",
-      "title": "Potato is first domesticated in the Andes",
-      "yearLabel": "~8 kya",
-      "yearRangeLabel": "~10–7 kya",
-      "prompt": "When was the potato first domesticated in the Andes, creating a staple that later fed empires and global populations?",
-      "theme": "exploration_exchange_trade",
-      "why": "Andean calorie staple that later remade Eurasian demography after Columbian exchange."
+      "title": "Wheel appears in Mesopotamian transport",
+      "yearLabel": "~3500 BCE",
+      "yearRangeLabel": "~3700–3300 BCE",
+      "prompt": "When did the wheel first appear in Mesopotamian transport?",
+      "theme": "tech_materials_energy",
+      "why": "A dated transport first that remade haulage and later machinery."
     },
     {
-      "eventId": "gen_cleisthenes_democracy",
+      "eventId": "gen_hammurabi_code",
       "era": "Ancient",
-      "title": "Cleisthenes reorganizes Athens into a democratic citizen state",
-      "yearLabel": "508 BCE",
-      "yearRangeLabel": null,
-      "prompt": "When did Cleisthenes reorganize Athens into a democratic citizen state, founding classical democracy?",
+      "title": "Hammurabi issues a written law code",
+      "yearLabel": "~1755 BCE",
+      "yearRangeLabel": "~1792–1750 BCE",
+      "prompt": "When did Hammurabi issue his written law code in Babylon?",
       "theme": "religion_law_philosophy",
-      "why": "Creates the classical model of citizen self-rule that later political thought keeps returning to."
+      "why": "A canonical written law landmark with lasting statecraft influence."
     },
     {
-      "eventId": "gen_augustus_principate",
+      "eventId": "gen_ashoka_buddhism",
       "era": "Ancient",
-      "title": "Augustus founds the Roman principate after civil war",
-      "yearLabel": "27 BCE",
-      "yearRangeLabel": null,
-      "prompt": "When did Augustus found the Roman principate, turning the Republic into a lasting imperial monarchy?",
-      "theme": "wars_power_borders",
-      "why": "Ends the Republic’s civil wars and locks Mediterranean governance into empire for centuries."
+      "title": "Ashoka spreads Buddhism across Mauryan India",
+      "yearLabel": "~250 BCE",
+      "yearRangeLabel": "~268–232 BCE",
+      "prompt": "When did Ashoka spread Buddhism across Mauryan India?",
+      "theme": "religion_law_philosophy",
+      "why": "Turns a regional teaching into a state-backed world religion."
     },
     {
-      "eventId": "gen_magellan_circumnavigation",
+      "eventId": "gen_newcomen_steam",
       "era": "More recent",
-      "title": "Magellan expedition completes the first circumnavigation",
-      "yearLabel": "1522 CE",
+      "title": "Newcomen atmospheric steam engine",
+      "yearLabel": "1712 CE",
       "yearRangeLabel": null,
-      "prompt": "When did Magellan’s expedition complete the first circumnavigation, proving Earth could be sailed around?",
-      "theme": "exploration_exchange_trade",
-      "why": "Makes global oceanic scale concrete and accelerates Iberian world-empire logistics."
-    },
-    {
-      "eventId": "gen_faraday_induction",
-      "era": "More recent",
-      "title": "Faraday demonstrates electromagnetic induction",
-      "yearLabel": "1831 CE",
-      "yearRangeLabel": null,
-      "prompt": "When did Faraday demonstrate electromagnetic induction, the principle behind electric generators and transformers?",
+      "prompt": "When did Newcomen first demonstrate a practical atmospheric steam engine?",
       "theme": "tech_materials_energy",
-      "why": "Core physics of dynamos/transformers that make electric grids possible."
+      "why": "Early industrial steam that pumped mines and opened powered industry."
     },
     {
-      "eventId": "gen_container_shipping",
+      "eventId": "gen_jenner_smallpox_vaccine",
       "era": "More recent",
-      "title": "Container shipping standardizes global trade logistics",
-      "yearLabel": "1956 CE",
+      "title": "Smallpox vaccine introduced by Jenner",
+      "yearLabel": "1796 CE",
       "yearRangeLabel": null,
-      "prompt": "When did container shipping standardize cargo handling, collapsing the cost of moving goods worldwide?",
-      "theme": "exploration_exchange_trade",
-      "why": "Logistics baseline for modern globalization and just-in-time supply chains."
+      "prompt": "When did Jenner first introduce vaccination against smallpox?",
+      "theme": "science_medicine",
+      "why": "Founding act of vaccination that later erased a major killer."
     },
     {
-      "eventId": "gen_gps_civilian",
+      "eventId": "gen_haber_bosch",
       "era": "More recent",
-      "title": "GPS becomes available for civilian navigation",
-      "yearLabel": "2000 CE",
+      "title": "Haber-Bosch process fixes nitrogen for fertilizer",
+      "yearLabel": "1913 CE",
       "yearRangeLabel": null,
-      "prompt": "When did precise GPS become available for civilian use, making satellite navigation an everyday baseline?",
+      "prompt": "When did the Haber-Bosch process first fix nitrogen for industrial fertilizer?",
       "theme": "tech_materials_energy",
-      "why": "Turns global positioning into consumer infrastructure for transport, phones, and logistics."
+      "why": "Industrial ammonia that scaled modern food production."
+    },
+    {
+      "eventId": "gen_apollo_11",
+      "era": "More recent",
+      "title": "Apollo 11 lands humans on the Moon",
+      "yearLabel": "1969 CE",
+      "yearRangeLabel": null,
+      "prompt": "When did Apollo 11 first land humans on the Moon?",
+      "theme": "science_medicine",
+      "why": "Canonical spaceflight milestone and Cold War tech peak."
     }
   ]
 }

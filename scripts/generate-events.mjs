@@ -20,17 +20,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  ERA_KEYS,
   allocateEraCounts,
   buildModelMessages,
   buildSeenLookup,
   candidatesToMarkdown,
-  eraKeyFromLabel,
-  lintPrompt,
-  normalizeKey,
-  noveltyHit,
+  parseCandidatesJson,
   readJson,
   sampleAvoidList,
+  selectCandidates,
   stampIso,
   writeJson,
   writeText,
@@ -111,18 +108,6 @@ async function callOpenAI({ system, user, model, n }) {
   return parseCandidatesJson(content);
 }
 
-function parseCandidatesJson(content) {
-  let raw = String(content || "").trim();
-  if (raw.startsWith("```")) {
-    raw = raw.replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/, "");
-  }
-  const parsed = JSON.parse(raw);
-  if (Array.isArray(parsed)) return parsed;
-  if (Array.isArray(parsed.candidates)) return parsed.candidates;
-  if (Array.isArray(parsed.events)) return parsed.events;
-  throw new Error("Model JSON missing candidates array");
-}
-
 function loadApplyFile(filePath) {
   const data = readJson(filePath);
   if (Array.isArray(data)) return data;
@@ -130,150 +115,6 @@ function loadApplyFile(filePath) {
   if (Array.isArray(data.events)) return data.events;
   if (typeof data.content === "string") return parseCandidatesJson(data.content);
   throw new Error(`Cannot find candidates in ${filePath}`);
-}
-
-function normalizeCandidate(c, i) {
-  const eraLabel = c.era || c.eraLabel || "";
-  const year = c.year || c.when || {};
-  const yearRange = c.yearRange || c.range || null;
-  const id =
-    c.id ||
-    `gen_${String(c.title || "event")
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, "_")
-      .replace(/^_|_$/g, "")
-      .slice(0, 48)}`;
-  const out = {
-    id,
-    era: eraLabel,
-    title: c.title || c.event || `Candidate ${i + 1}`,
-    year: {
-      amount: year.amount ?? year.value ?? null,
-      unit: year.unit || "CE",
-      label: year.label || null,
-    },
-    prompt: c.prompt || c.question || "",
-    theme: c.theme || c.type || null,
-    why: c.why || c.significance || null,
-  };
-  if (!out.year.label && out.year.amount != null) {
-    out.year.label = `${out.year.amount} ${out.year.unit}`;
-  }
-  if (
-    yearRange &&
-    (yearRange.minAmount != null || yearRange.from != null)
-  ) {
-    const minAmount = yearRange.minAmount ?? yearRange.from?.amount;
-    const maxAmount = yearRange.maxAmount ?? yearRange.to?.amount;
-    const unit = yearRange.unit || yearRange.from?.unit || out.year.unit;
-    out.yearRange = {
-      minAmount,
-      maxAmount,
-      unit,
-      label:
-        yearRange.label ||
-        (minAmount != null && maxAmount != null
-          ? `${minAmount}–${maxAmount} ${unit}`
-          : null),
-    };
-  }
-  return out;
-}
-
-function selectCandidates({ raw, n, eraCounts, lookup, tastePack, allowLint }) {
-  const rejected = [];
-  const buckets = Object.fromEntries(ERA_KEYS.map((k) => [k, []]));
-  const overflow = [];
-  const batchTitles = new Set();
-  const batchIds = new Set();
-  // Clone lookup sets so we can add batch accepts
-  const live = {
-    ids: new Set(lookup.ids),
-    titles: new Set(lookup.titles),
-    aliases: new Set(lookup.aliases),
-  };
-
-  for (const [i, item] of raw.entries()) {
-    const c = normalizeCandidate(item, i);
-    const eraKey = eraKeyFromLabel(c.era);
-    if (!eraKey) {
-      rejected.push({ id: c.id, title: c.title, reason: "bad_era", era: c.era });
-      continue;
-    }
-    c.era = tastePack.eraLabels?.[eraKey] || c.era;
-    c.eraKey = eraKey;
-
-    if (!c.prompt || !c.title) {
-      rejected.push({ id: c.id, title: c.title, reason: "missing_fields" });
-      continue;
-    }
-
-    const lint = lintPrompt(c.prompt);
-    c.lint = lint;
-    if (lint.length && !allowLint) {
-      rejected.push({ id: c.id, title: c.title, reason: "lint", lint });
-      continue;
-    }
-
-    const hit = noveltyHit(c, live);
-    if (hit.hit) {
-      rejected.push({ id: c.id, title: c.title, reason: "seen", detail: hit });
-      continue;
-    }
-
-    const tKey = normalizeKey(c.title);
-    const iKey = normalizeKey(c.id);
-    if ((tKey && batchTitles.has(tKey)) || (iKey && batchIds.has(iKey))) {
-      rejected.push({ id: c.id, title: c.title, reason: "batch_dupe" });
-      continue;
-    }
-
-    if (tKey) batchTitles.add(tKey);
-    if (iKey) batchIds.add(iKey);
-    if (tKey) live.titles.add(tKey);
-    if (iKey) live.ids.add(iKey);
-
-    if (buckets[eraKey].length < (eraCounts[eraKey] || 0)) {
-      buckets[eraKey].push(c);
-    } else {
-      overflow.push(c);
-    }
-  }
-
-  const accepted = [];
-  for (const k of ERA_KEYS) {
-    accepted.push(...buckets[k]);
-  }
-  // Fill shortfall from overflow (any era) then stop at n
-  for (const c of overflow) {
-    if (accepted.length >= n) {
-      rejected.push({ id: c.id, title: c.title, reason: "over_n" });
-      continue;
-    }
-    // Prefer filling eras still short
-    const short = ERA_KEYS.find(
-      (k) =>
-        accepted.filter((x) => x.eraKey === k).length < (eraCounts[k] || 0)
-    );
-    if (short && c.eraKey !== short) {
-      // keep as overflow filler only if we still need count
-    }
-    accepted.push(c);
-  }
-
-  // Truncate if somehow over
-  while (accepted.length > n) {
-    const c = accepted.pop();
-    rejected.push({ id: c.id, title: c.title, reason: "trim" });
-  }
-
-  const perEra = Object.fromEntries(ERA_KEYS.map((k) => [k, 0]));
-  for (const c of accepted) perEra[c.eraKey] = (perEra[c.eraKey] || 0) + 1;
-
-  // Strip internal eraKey from output
-  const cleaned = accepted.map(({ eraKey, ...rest }) => rest);
-
-  return { accepted: cleaned, rejected, perEra };
 }
 
 function estimateTokens(text) {

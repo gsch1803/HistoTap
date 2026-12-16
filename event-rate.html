@@ -231,10 +231,17 @@
         outline-offset: 2px;
       }
 
-      .btn-good {
+      .btn-good,
+      .btn-generate {
         background: var(--ok);
         border-color: var(--ok);
         color: #fff;
+      }
+
+      .btn-generate {
+        background: var(--prefer);
+        border-color: var(--prefer);
+        color: var(--prefer-ink);
       }
 
       @media (prefers-color-scheme: dark) {
@@ -367,7 +374,7 @@
       <header>
         <h1>Event + prompt</h1>
         <p class="sub">
-          Good saves a vetted event+prompt (needs ADMIN_SECRET). Bad ratings stay on this phone as feedback.
+          Good saves a vetted event+prompt. Use <strong>Save feedback</strong> on the review screen to sync all ratings + notes (ADMIN_SECRET). Generate new examples needs OPENAI_API_KEY on the Worker.
         </p>
       </header>
       <main id="app"><p class="sub">Loading…</p></main>

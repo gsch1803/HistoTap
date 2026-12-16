@@ -1,10 +1,12 @@
 /**
  * Phone-friendly event + prompt rater.
  * Local ratings in localStorage; Good also upserts to D1 (ADMIN_SECRET).
+ * Save feedback syncs all ratings to D1; Generate new examples calls the Worker generator.
  */
 
 const STORAGE_KEY = "histotap:v1:event-prompt-ratings";
 const SECRET_KEY = "histotap:adminSecret";
+const LIVE_BATCH_KEY = "histotap:v1:event-prompt-live-batch";
 /** Resolve from this module URL so the document path (/event-rate vs /event-rate.html) cannot break the fetch. */
 const DATA_URL = new URL("../data/event-prompt-rate-batch.json", import.meta.url).href;
 const VETTED_STATUS = "awaiting approved anecdote";
@@ -34,10 +36,24 @@ boot().catch((err) => {
 });
 
 async function boot() {
-  const res = await fetch(DATA_URL, { cache: "no-cache" });
-  if (!res.ok) throw new Error(`${DATA_URL} ${res.status}`);
-  batch = await res.json();
+  const live = readLiveBatch();
+  if (live?.events?.length) {
+    batch = live;
+  } else {
+    const res = await fetch(DATA_URL, { cache: "no-cache" });
+    if (!res.ok) throw new Error(`${DATA_URL} ${res.status}`);
+    batch = await res.json();
+  }
   if (!batch?.events?.length) throw new Error("No events in batch");
+
+  // Drop already-vetted items when secret is known (id + normalized title).
+  await filterOutVettedQuietly();
+
+  if (!batch.events.length) {
+    throw new Error(
+      "Every event in this batch is already vetted. Use Generate new examples on the review screen."
+    );
+  }
 
   const state = readState();
   if (state.batchId && state.batchId !== batch.batchId) {
@@ -64,6 +80,72 @@ async function boot() {
   render();
 }
 
+function normalizeKey(s) {
+  return String(s || "")
+    .toLowerCase()
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[—–−]/g, "-")
+    .replace(/[''`]/g, "")
+    .replace(/&/g, " and ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .replace(/\s+/g, " ");
+}
+
+function readLiveBatch() {
+  try {
+    const raw = sessionStorage.getItem(LIVE_BATCH_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+}
+
+function writeLiveBatch(next) {
+  try {
+    if (next) sessionStorage.setItem(LIVE_BATCH_KEY, JSON.stringify(next));
+    else sessionStorage.removeItem(LIVE_BATCH_KEY);
+  } catch (err) {
+    console.warn("sessionStorage live batch write failed", err);
+  }
+}
+
+/** When unlocked, hide events already in vetted_events (never re-rate Goods). */
+async function filterOutVettedQuietly() {
+  const secret = getSecret();
+  if (!secret || !batch?.events?.length) return;
+  try {
+    const url = new URL("/api/vetted", location.origin);
+    url.searchParams.set("secret", secret);
+    url.searchParams.set("limit", "5000");
+    const res = await fetch(url, { cache: "no-store" });
+    if (!res.ok) return;
+    const data = await res.json().catch(() => ({}));
+    const events = Array.isArray(data.events) ? data.events : [];
+    const ids = new Set();
+    const titles = new Set();
+    for (const row of events) {
+      if (row.eventId) ids.add(normalizeKey(row.eventId));
+      if (row.title) titles.add(normalizeKey(row.title));
+    }
+    const before = batch.events.length;
+    batch.events = batch.events.filter((ev) => {
+      const idKey = normalizeKey(ev.eventId);
+      const titleKey = normalizeKey(ev.title);
+      if (idKey && ids.has(idKey)) return false;
+      if (titleKey && titles.has(titleKey)) return false;
+      return true;
+    });
+    if (batch.events.length !== before) {
+      writeLiveBatch(batch);
+    }
+  } catch (err) {
+    console.warn("vetted filter skipped", err);
+  }
+}
+
 function getSecret() {
   try {
     return sessionStorage.getItem(SECRET_KEY) || "";
@@ -86,7 +168,7 @@ function ensureSecret() {
   let secret = getSecret();
   if (secret) return secret;
   const entered = window.prompt(
-    "Enter ADMIN_SECRET to save Good ratings to the vetted pipeline (same secret as stats.html)."
+    "Enter ADMIN_SECRET (same secret as stats.html) for vetted saves, Save feedback, and Generate new examples."
   );
   if (entered == null) return "";
   secret = String(entered).trim();
@@ -414,7 +496,7 @@ function render() {
 
     <p class="hint">
       <strong>Good</strong> saves to the vetted pipeline (status: awaiting approved anecdote) — needs ADMIN_SECRET.
-      <strong>Bad event</strong> / <strong>Bad prompt</strong> are local feedback only.
+      Use <strong>Save feedback</strong> on the review screen to sync all ratings + notes to the server.
       ${existing ? `Saved: <strong>${escapeHtml(existing)}</strong>.` : ""}
       ${unlocked ? " Secret unlocked." : ""}
     </p>
@@ -458,17 +540,26 @@ function renderDone() {
   const done = ratedCount();
   const total = batch.events.length;
   const heading = done >= total ? "Batch complete" : "Review / export";
+  const unlocked = !!getSecret();
   return `
     <div class="done">
       <h2>${heading}</h2>
       <p>${done} / ${total} rated · batch <code>${escapeHtml(batch.batchId)}</code></p>
-      <p class="hint">Copy local ratings below, or open the <a href="./vetted.html">vetted list</a> for pipeline items awaiting an anecdote.</p>
-      <button type="button" data-act="copy">Copy results</button>
+      <p class="hint">
+        <strong>Save feedback</strong> writes every rating + note to the server (ADMIN_SECRET).
+        <strong>Generate new examples</strong> runs the taste-fit generator for 10 fresh events (needs OPENAI_API_KEY on the Worker) and skips anything already vetted.
+      </p>
+      <div class="actions">
+        <button type="button" class="btn-good" data-act="save-feedback" ${busy ? "disabled" : ""}>Save feedback</button>
+        <button type="button" class="btn-generate" data-act="generate" ${busy ? "disabled" : ""}>Generate new examples</button>
+      </div>
+      <button type="button" data-act="copy" ${busy ? "disabled" : ""}>Copy results</button>
+      <button type="button" data-act="secret" ${busy ? "disabled" : ""}>${unlocked ? "Change secret" : "Unlock secret"}</button>
       <pre class="export" id="export-pre">${escapeHtml(text)}</pre>
-      <p class="status ${statusOk ? "is-ok" : ""}">${escapeHtml(statusMsg)}</p>
+      <p class="status ${statusOk ? "is-ok" : ""}">${escapeHtml(busy ? "Working…" : statusMsg)}</p>
       <div class="nav">
-        <button type="button" data-act="restart">Back to first</button>
-        <button type="button" data-act="clear">Clear progress</button>
+        <button type="button" data-act="restart" ${busy ? "disabled" : ""}>Back to first</button>
+        <button type="button" data-act="clear" ${busy ? "disabled" : ""}>Clear progress</button>
       </div>
       <p class="links"><a href="./">← HistoTap</a> · <a href="./vetted.html">Vetted list</a> · <a href="./anecdote-rate.html">Anecdote A/B</a></p>
     </div>
@@ -510,8 +601,137 @@ function onAction(ev) {
     if (entered == null) return;
     setSecret(entered);
     setStatus(getSecret() ? "Secret saved in this browser session." : "Secret cleared.", true);
-    render();
+    filterOutVettedQuietly().then(() => render());
   } else if (act === "clear") clearProgress();
+  else if (act === "save-feedback") saveFeedbackToServer();
+  else if (act === "generate") generateNewExamples();
+}
+
+async function saveFeedbackToServer() {
+  if (busy || !batch) return;
+  const secret = ensureSecret();
+  if (!secret) {
+    setStatus("Save feedback needs ADMIN_SECRET.", false);
+    render();
+    return;
+  }
+  const state = readState();
+  const ratings = batch.events
+    .map((ev) => {
+      const r = state.ratings[ev.eventId];
+      if (!r) return null;
+      return {
+        eventId: ev.eventId,
+        batchId: batch.batchId,
+        title: ev.title,
+        prompt: ev.prompt,
+        choice: r.choice,
+        note: r.note || null,
+        era: ev.era || null,
+        theme: ev.theme || null,
+        why: ev.why || null,
+        ratedAt: r.ratedAt,
+        year: ev.year || null,
+        yearRange: ev.yearRange || null,
+      };
+    })
+    .filter(Boolean);
+
+  if (!ratings.length) {
+    setStatus("No ratings to save yet.", false);
+    render();
+    return;
+  }
+
+  busy = true;
+  render();
+  try {
+    const res = await fetch("/api/feedback", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-admin-secret": secret,
+      },
+      body: JSON.stringify({ secret, ratings }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      if (data.error === "unauthorized") {
+        setSecret("");
+        throw new Error("Wrong ADMIN_SECRET — try again.");
+      }
+      throw new Error(data.message || data.error || `Save failed (${res.status})`);
+    }
+    setStatus(`Saved ${data.saved} rating(s) to the server.`, true);
+  } catch (err) {
+    console.error(err);
+    setStatus(String(err.message || err), false);
+  } finally {
+    busy = false;
+    render();
+  }
+}
+
+async function generateNewExamples() {
+  if (busy) return;
+  const secret = ensureSecret();
+  if (!secret) {
+    setStatus("Generate needs ADMIN_SECRET.", false);
+    render();
+    return;
+  }
+
+  busy = true;
+  setStatus("Generating 10 fresh events…", true);
+  render();
+  try {
+    const res = await fetch("/api/rater/generate", {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-admin-secret": secret,
+      },
+      body: JSON.stringify({ secret, n: 10 }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      if (data.error === "unauthorized") {
+        setSecret("");
+        throw new Error("Wrong ADMIN_SECRET — try again.");
+      }
+      if (data.error === "openai_key_unset") {
+        throw new Error(
+          data.message ||
+            "OPENAI_API_KEY is not set on the Worker. Add it in Cloudflare → Worker secrets."
+        );
+      }
+      throw new Error(data.message || data.error || `Generate failed (${res.status})`);
+    }
+    if (!data.batch?.events?.length) {
+      throw new Error("Generator returned an empty batch.");
+    }
+
+    batch = data.batch;
+    writeLiveBatch(batch);
+    writeState({
+      batchId: batch.batchId,
+      ratings: {},
+      updatedAt: new Date().toISOString(),
+    });
+    index = 0;
+    draftNote = "";
+    const meta = data.meta || {};
+    setStatus(
+      `Loaded ${batch.events.length} new events (blocked ${meta.vettedBlocked || 0} vetted).`,
+      true
+    );
+  } catch (err) {
+    console.error(err);
+    setStatus(String(err.message || err), false);
+  } finally {
+    busy = false;
+    render();
+  }
 }
 
 function formatTheme(theme) {
