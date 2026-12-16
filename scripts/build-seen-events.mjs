@@ -21,12 +21,8 @@ import {
   stampIso,
   writeJson,
 } from "./lib/eventGeneratorShared.mjs";
-import { ingestFeedbackIntoSeenMap } from "./lib/eventFeedback.mjs";
-
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "data/generator/seen-events.json");
-const TASTE_PACK = path.join(ROOT, "data/generator/taste-pack.json");
-const FEEDBACK_LOG = path.join(ROOT, "data/generator/feedback-log.json");
 
 const STORE_DOCS =
   "/cursor/stores/bc-a5295525-63ed-4ccc-a2fb-381b854267f9/docs";
@@ -234,15 +230,6 @@ Writes: data/generator/seen-events.json
   }
 
   if (args.alsoRepo) ingestRepoPools(map);
-
-  // Preserve quick-feedback bans across full rebuilds.
-  ingestFeedbackIntoSeenMap(map, {
-    logPath: FEEDBACK_LOG,
-    packPath: TASTE_PACK,
-    addEvent,
-  });
-  if (fs.existsSync(FEEDBACK_LOG)) sourcesUsed.push(path.relative(ROOT, FEEDBACK_LOG));
-  if (fs.existsSync(TASTE_PACK)) sourcesUsed.push(path.relative(ROOT, TASTE_PACK));
 
   const events = [...map.values()]
     .sort((a, b) => normalizeKey(a.title).localeCompare(normalizeKey(b.title)))

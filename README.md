@@ -77,11 +77,11 @@ The validator checks unique ids, required fields, units/eras/difficulties/types,
 Token-efficient generator: compact taste pack + seen-events novelty index (not the full chat/profile dump). Era mix ~20% deep time / 20% prehistory / 20% ancient / 40% more recent.
 
 ```bash
-npm run generate:events:seen          # refresh seen index from checklists + pools
+# Edit taste profile docs → distill into data/generator/taste-pack.json →
+npm run refresh:taste-pack -- --check
+npm run generate:events:seen
 npm run generate:events -- --n 10 --md
 # no API key: npm run generate:events -- --n 10 --emit-prompt
-# quick ban → next generate:
-npm run generate:events:feedback -- --title "Event" --tag obscure
 ```
 
 Details: [`docs/event-generator.md`](./docs/event-generator.md). Packs live under [`data/generator/`](./data/generator/).

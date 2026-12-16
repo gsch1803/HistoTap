@@ -1,7 +1,7 @@
 {
-  "version": 2,
+  "version": 3,
   "updatedAt": "2026-12-16",
-  "source": "Distilled from docs/event-taste-profile.md + docs/taste-summary.md (Project store). Keep this pack small; do not paste full checklist dumps into model calls.",
+  "source": "Distilled from Project store docs/event-taste-profile.md + docs/taste-summary.md. Edit those docs, sync this pack, then generate:events reads the pack.",
   "northStar": "Pick events with the most impact and significance in forming the world as we know it today.",
   "rubric": [
     "Scale — many lives, polities, daily systems, or biosphere/climate/species set that still shapes today",
@@ -191,19 +191,5 @@
       ],
       "rule": "Skip same-date shock satellites (one datable world-event per shock)."
     }
-  ],
-  "bannedEvents": [
-    {
-      "title": "Battle of the Granicus",
-      "reason": "obscure",
-      "note": "obscure",
-      "at": "2026-12-16T19:47:36.669Z",
-      "source": "cli"
-    }
-  ],
-  "feedback": {
-    "log": "data/generator/feedback-log.json",
-    "note": "Quick feedback (e.g. too obscure) lands here via npm run generate:events:feedback and updates bans + seen index for the next generate:events run."
-  },
-  "feedbackUpdatedAt": "2026-12-16T19:47:36.669Z"
+  ]
 }

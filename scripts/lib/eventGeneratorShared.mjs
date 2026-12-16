@@ -204,9 +204,6 @@ export function buildModelMessages({ tastePack, eraCounts, avoidTitles, n }) {
   const banRules = (tastePack.bans || []).map(
     (b) => `- [${b.id}] ${b.rule || b.id}`
   );
-  const recentBanned = (tastePack.bannedEvents || [])
-    .slice(-40)
-    .map((b) => `- ${b.title}${b.reason ? ` (${b.reason})` : ""}`);
 
   const system = [
     "You generate novel HistoTap history-game event candidates.",
@@ -225,7 +222,7 @@ export function buildModelMessages({ tastePack, eraCounts, avoidTitles, n }) {
     ...(tastePack.hardNo || []).map((r) => `- ${r}`),
     "",
     ...(banRules.length
-      ? ["Structured bans (from taste + quick feedback):", ...banRules, ""]
+      ? ["Structured bans (from taste pack):", ...banRules, ""]
       : []),
     "Locked prompt molds (imitate style for NEW events; do not near-dupe):",
     ...(tastePack.lockedPromptExemplars || []).map((r) => `- ${r}`),
@@ -246,13 +243,6 @@ export function buildModelMessages({ tastePack, eraCounts, avoidTitles, n }) {
     "Avoid near-duplicates of these already-seen titles/ids (not exhaustive; still invent new events):",
     ...avoidTitles.map((t) => `- ${t}`),
     "",
-    ...(recentBanned.length
-      ? [
-          "Recently banned by feedback (do not propose these or near-similar obscure/specialist cards):",
-          ...recentBanned,
-          "",
-        ]
-      : []),
     "Great exemplars to imitate (mold only):",
     ...((tastePack.exemplars && tastePack.exemplars.great) || []).map((t) => `- ${t}`),
   ].join("\n");

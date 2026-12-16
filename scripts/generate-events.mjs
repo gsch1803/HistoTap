@@ -35,10 +35,6 @@ import {
   writeJson,
   writeText,
 } from "./lib/eventGeneratorShared.mjs";
-import {
-  banLookupFromPack,
-  isBannedCandidate,
-} from "./lib/eventFeedback.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const TASTE_PACK = path.join(ROOT, "data/generator/taste-pack.json");
@@ -190,8 +186,6 @@ function selectCandidates({ raw, n, eraCounts, lookup, tastePack, allowLint }) {
   const overflow = [];
   const batchTitles = new Set();
   const batchIds = new Set();
-  const banLookup = banLookupFromPack(tastePack);
-
   // Clone lookup sets so we can add batch accepts
   const live = {
     ids: new Set(lookup.ids),
@@ -218,12 +212,6 @@ function selectCandidates({ raw, n, eraCounts, lookup, tastePack, allowLint }) {
     c.lint = lint;
     if (lint.length && !allowLint) {
       rejected.push({ id: c.id, title: c.title, reason: "lint", lint });
-      continue;
-    }
-
-    const banned = isBannedCandidate(c, banLookup);
-    if (banned.hit) {
-      rejected.push({ id: c.id, title: c.title, reason: "banned", detail: banned });
       continue;
     }
 
