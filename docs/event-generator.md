@@ -95,6 +95,15 @@ Default docs resolution: `--docs-dir` → `$HISTOTAP_TASTE_DOCS` → Project sto
 
 After generation (API or `--apply`), candidates are dropped if their id/title/aliases match the seen index (normalized), including light title containment for longer strings. Within-batch duplicates are removed. Era buckets fill first.
 
+## Phone rating UI
+
+Rate a committed generator batch on a phone: [`event-prompt-rater.md`](./event-prompt-rater.md) (`/event-rate.html`).
+
+```bash
+npm run generate:events -- --n 10 --md --batch-id rate-seed-v2
+node scripts/prepare-event-prompt-rate-batch.mjs data/generator/out/rate-seed-v2.json
+```
+
 ## Out of scope
 
 Anecdote A/B rating (see [`anecdote-ab-rater.md`](./anecdote-ab-rater.md)). This tool only drafts event + prompt candidates.

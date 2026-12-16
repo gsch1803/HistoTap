@@ -39,6 +39,16 @@ Rate contrasting reveal anecdotes on a phone (Prefer A / Prefer B / Both bad / G
 - **Doc:** [`docs/anecdote-ab-rater.md`](./docs/anecdote-ab-rater.md)
 - **Seed pairs:** [`data/anecdote-ab-pairs.json`](./data/anecdote-ab-pairs.json)
 
+### Event + prompt phone rater
+
+Rate taste-fit **generated events and prompts** on a phone (Good / Bad event / Bad prompt + optional note), with localStorage progress and **Copy results**.
+
+- **Live:** https://histotap.gschueller10.workers.dev/event-rate.html
+- **Local:** `http://localhost:8080/event-rate.html`
+- **Doc:** [`docs/event-prompt-rater.md`](./docs/event-prompt-rater.md)
+- **Seed batch:** [`data/event-prompt-rate-batch.json`](./data/event-prompt-rate-batch.json)
+- **Regen batch:** `npm run generate:events -- --n 10 --md` then `node scripts/prepare-event-prompt-rate-batch.mjs data/generator/out/<batch>.json`
+
 ### Author studio (refine future games)
 
 Open **`/author.html`** while the static server is running:

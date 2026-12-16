@@ -1,0 +1,129 @@
+{
+  "batchId": "event-prompt-rate-v1",
+  "title": "Event + prompt rating — event-prompt-rate-v1",
+  "version": 1,
+  "createdAt": "2026-12-16",
+  "source": {
+    "generator": "npm run generate:events",
+    "generatorBatchId": "rate-seed-v1",
+    "tastePackVersion": 3,
+    "generatedAt": "2026-12-16T19:55:51.393Z",
+    "inputPath": "data/generator/out/rate-seed-v1.json"
+  },
+  "schema": {
+    "rating": {
+      "eventId": "string",
+      "choice": "good | bad_event | bad_prompt",
+      "note": "optional one-line string",
+      "ratedAt": "ISO-8601 timestamp",
+      "batchId": "string"
+    }
+  },
+  "ux": {
+    "good": "Event and prompt are both keepable.",
+    "bad_event": "Wrong or weak event (prompt may be fine).",
+    "bad_prompt": "Event idea is fine; rewrite the prompt."
+  },
+  "events": [
+    {
+      "eventId": "gen_carboniferous_coal_forests",
+      "era": "Deep time",
+      "title": "Carboniferous forests bury the coal that later powers industry",
+      "yearLabel": "~310 mya",
+      "yearRangeLabel": "~359–299 mya",
+      "prompt": "When did Carboniferous swamp forests bury the coal seams that later fueled the Industrial Revolution?",
+      "theme": "natural_history_disasters_extinctions",
+      "why": "Sets the fossil-fuel stockpile that remade energy, cities, and climate after steam."
+    },
+    {
+      "eventId": "gen_land_plant_spores",
+      "era": "Deep time",
+      "title": "Land plants leave the first spore fossils on continents",
+      "yearLabel": "~470 mya",
+      "yearRangeLabel": "~480–450 mya",
+      "prompt": "When did land plants leave the first spore fossils, beginning the greening of continents?",
+      "theme": "ancient_deep_time_foundations",
+      "why": "Starts terrestrial plant cover that remakes soils, rivers, and later animal habitats."
+    },
+    {
+      "eventId": "gen_dog_domestication",
+      "era": "Prehistory",
+      "title": "Dogs are first domesticated from wolves",
+      "yearLabel": "~15 kya",
+      "yearRangeLabel": "~20–12 kya",
+      "prompt": "When were dogs first domesticated from wolves, creating the earliest lasting human–animal partnership?",
+      "theme": "ancient_deep_time_foundations",
+      "why": "First major domestication; hunting, guarding, and later herding companion species."
+    },
+    {
+      "eventId": "gen_potato_andes",
+      "era": "Prehistory",
+      "title": "Potato is first domesticated in the Andes",
+      "yearLabel": "~8 kya",
+      "yearRangeLabel": "~10–7 kya",
+      "prompt": "When was the potato first domesticated in the Andes, creating a staple that later fed empires and global populations?",
+      "theme": "exploration_exchange_trade",
+      "why": "Andean calorie staple that later remade Eurasian demography after Columbian exchange."
+    },
+    {
+      "eventId": "gen_cleisthenes_democracy",
+      "era": "Ancient",
+      "title": "Cleisthenes reorganizes Athens into a democratic citizen state",
+      "yearLabel": "508 BCE",
+      "yearRangeLabel": null,
+      "prompt": "When did Cleisthenes reorganize Athens into a democratic citizen state, founding classical democracy?",
+      "theme": "religion_law_philosophy",
+      "why": "Creates the classical model of citizen self-rule that later political thought keeps returning to."
+    },
+    {
+      "eventId": "gen_augustus_principate",
+      "era": "Ancient",
+      "title": "Augustus founds the Roman principate after civil war",
+      "yearLabel": "27 BCE",
+      "yearRangeLabel": null,
+      "prompt": "When did Augustus found the Roman principate, turning the Republic into a lasting imperial monarchy?",
+      "theme": "wars_power_borders",
+      "why": "Ends the Republic’s civil wars and locks Mediterranean governance into empire for centuries."
+    },
+    {
+      "eventId": "gen_magellan_circumnavigation",
+      "era": "More recent",
+      "title": "Magellan expedition completes the first circumnavigation",
+      "yearLabel": "1522 CE",
+      "yearRangeLabel": null,
+      "prompt": "When did Magellan’s expedition complete the first circumnavigation, proving Earth could be sailed around?",
+      "theme": "exploration_exchange_trade",
+      "why": "Makes global oceanic scale concrete and accelerates Iberian world-empire logistics."
+    },
+    {
+      "eventId": "gen_faraday_induction",
+      "era": "More recent",
+      "title": "Faraday demonstrates electromagnetic induction",
+      "yearLabel": "1831 CE",
+      "yearRangeLabel": null,
+      "prompt": "When did Faraday demonstrate electromagnetic induction, the principle behind electric generators and transformers?",
+      "theme": "tech_materials_energy",
+      "why": "Core physics of dynamos/transformers that make electric grids possible."
+    },
+    {
+      "eventId": "gen_container_shipping",
+      "era": "More recent",
+      "title": "Container shipping standardizes global trade logistics",
+      "yearLabel": "1956 CE",
+      "yearRangeLabel": null,
+      "prompt": "When did container shipping standardize cargo handling, collapsing the cost of moving goods worldwide?",
+      "theme": "exploration_exchange_trade",
+      "why": "Logistics baseline for modern globalization and just-in-time supply chains."
+    },
+    {
+      "eventId": "gen_gps_civilian",
+      "era": "More recent",
+      "title": "GPS becomes available for civilian navigation",
+      "yearLabel": "2000 CE",
+      "yearRangeLabel": null,
+      "prompt": "When did precise GPS become available for civilian use, making satellite navigation an everyday baseline?",
+      "theme": "tech_materials_energy",
+      "why": "Turns global positioning into consumer infrastructure for transport, phones, and logistics."
+    }
+  ]
+}
