@@ -4,11 +4,12 @@ Phone-friendly tool for rating contrasting reveal anecdotes (sticky story vs wik
 
 ## Live URL
 
-**https://histotap.gschueller10.workers.dev/anecdote-rate.html**
+**Production (after merge to `main`):**  
+https://histotap.gschueller10.workers.dev/anecdote-rate.html
 
-(Served as a static asset by the existing Cloudflare Worker. Updates when this file ships on `main`.)
+Served as a static asset by the existing Cloudflare Worker. Updates when this file ships on `main`.
 
-Local: `python -m http.server 8080` then open `http://localhost:8080/anecdote-rate.html`.
+Local: `python3 -m http.server 8080` then open `http://localhost:8080/anecdote-rate.html`.
 
 ## How to use
 
