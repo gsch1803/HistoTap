@@ -9,13 +9,32 @@ Companion to the taste-fit **event** generator ([PR #25](https://github.com/gsch
 | `data/generator/prompt-taste-pack.json` | Prompt-only rules + locked exemplars + lint (this tool) |
 | `data/generator/taste-pack.json` | Event rubric + era quotas + shared prompt rules (event tool) |
 
+## Efficient path (canonical)
+
+**Update taste profile docs → refresh prompt-taste-pack → generate.** There is **no** freeform feedback-inject CLI (unlike the event generator’s `generate:events:feedback`). Fold prompt-taste changes into the durable profile/summary first, distill into the pack, then generate.
+
+```bash
+# 1) Edit Project-store taste docs (source of truth):
+#    docs/event-taste-profile.md  (Question prompt taste)
+#    docs/taste-summary.md        (Prompt taste)
+#    (+ locked exemplars from checklist rounds when wording locks)
+
+# 2) Distill deltas by hand into data/generator/prompt-taste-pack.json
+#    (hard bans, styleRules, framing, lockedExemplars, compactSystemBrief).
+#    Keep the JSON small — do not paste checklist dumps or chat history.
+
+# 3) Validate / stamp the pack
+npm run refresh:prompt-taste-pack -- --check
+npm run refresh:prompt-taste-pack
+
+# 4) Generate
+npm run generate:prompt -- --event "TITLE" --year YEAR --notes "..."
+# optional: --meta · --stdin · --batch file.json · --brief · --llm
+```
+
 ## Why a pack?
 
-Checklist chat history and full taste docs are too large to reload on every generation. This CLI loads a **compact** prompt pack (hard bans, style rules, framing notes, locked exemplars, lint patterns, and a short system brief) distilled from:
-
-- Project store `docs/event-taste-profile.md` (Question prompt taste)
-- Project store `docs/taste-summary.md` (Prompt taste)
-- Locked / liked exemplars from Prompt Taste checklists (chicken / Marconi / oldest photograph, plus molds)
+Checklist chat history and full taste docs are too large to reload on every generation. This CLI loads a **compact** prompt pack (hard bans, style rules, framing notes, locked exemplars, lint patterns, and a short system brief) distilled from those docs — not from ad-hoc feedback strings.
 
 ## Run
 
@@ -56,23 +75,21 @@ Local mode drafts from title/notes + framing heuristics, then runs pack lint (st
 
 ## Refresh the pack
 
+`refresh:prompt-taste-pack` only **validates / stamps** the committed pack (and can merge a structured exemplar JSON via `--from`). It does **not** parse freeform feedback into rules.
+
 ```bash
 # Validate only
 npm run refresh:prompt-taste-pack -- --check
 
-# Bump updatedAt after hand-edits
+# Bump updatedAt after hand-edits to the pack
 npm run refresh:prompt-taste-pack
 
-# Merge extra locked/mold exemplars from a JSON file
+# Optional: merge structured locked/mold exemplars from a JSON file
+# ({ "lockedExemplars": [...], "moldExemplars": [...] }) — not freeform notes
 npm run refresh:prompt-taste-pack -- --from path/to/extra-exemplars.json
 ```
 
-When Project store taste docs change:
-
-1. Distill new hard bans / framing / locked wording into `data/generator/prompt-taste-pack.json` (keep the JSON small; target ≪ full checklist dumps).
-2. Optionally mirror durable prompt-rule deltas into the companion `taste-pack.json` `promptRules` array.
-3. Run `npm run refresh:prompt-taste-pack -- --check`.
-4. Commit the pack. Do **not** vendor chat transcripts into the repo.
+When Project store taste docs change, follow the [Efficient path](#efficient-path-canonical). Optionally mirror durable prompt-rule deltas into the companion `taste-pack.json` `promptRules` array. Commit the pack; do **not** vendor chat transcripts into the repo.
 
 ## Tests
 

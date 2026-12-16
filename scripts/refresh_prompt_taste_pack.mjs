@@ -1,16 +1,19 @@
 #!/usr/bin/env node
 /**
- * Refresh / validate data/taste-packs/prompt-taste-pack.json.
+ * Refresh / validate data/generator/prompt-taste-pack.json.
  *
- * The committed pack is the source of truth for the CLI (token-efficient).
+ * Canonical loop (no freeform feedback CLI):
+ *   update Project-store taste profile docs → distill into this pack →
+ *   refresh:prompt-taste-pack → generate:prompt
+ *
  * This script:
  *   1. Validates required keys and locked exemplars
  *   2. Bumps updatedAt
- *   3. Optionally merges extra locked exemplars from --from JSON
+ *   3. Optionally merges structured locked/mold exemplars from --from JSON
+ *      (not freeform feedback strings)
  *
  * Durable prose rules live in the Project store docs (event-taste-profile /
- * taste-summary). When those change, distill deltas into the pack by hand or
- * via --from, then re-run this script.
+ * taste-summary). Distill deltas into the pack by hand, then re-run this script.
  *
  * Usage:
  *   npm run refresh:prompt-taste-pack

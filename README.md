@@ -74,12 +74,12 @@ The validator checks unique ids, required fields, units/eras/difficulties/types,
 
 ## Prompt generator (event → prompt)
 
-Taste-fit CLI that turns an event into a player-facing prompt using a compact pack (not chat history):
+Taste-fit CLI that turns an event into a player-facing prompt using a compact pack (not chat history). Canonical loop: **update taste profile docs → refresh pack → generate** (no freeform feedback-inject CLI).
 
 ```bash
+npm run refresh:prompt-taste-pack -- --check
 npm run generate:prompt -- --event "Jenner publishes smallpox vaccine" --year 1798 --notes "Edward Jenner; vaccine publication"
 npm run generate:prompt -- --batch events.json --meta
-npm run refresh:prompt-taste-pack -- --check
 ```
 
 See [docs/prompt-generator.md](docs/prompt-generator.md) and `data/generator/prompt-taste-pack.json` (shares `data/generator/` with the event generator).
