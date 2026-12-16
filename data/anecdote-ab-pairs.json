@@ -1,0 +1,129 @@
+{
+  "batchId": "anecdote-ab-v1",
+  "title": "Anecdote A/B batch 1",
+  "version": 1,
+  "createdAt": "2026-12-16",
+  "schema": {
+    "rating": {
+      "eventId": "string",
+      "choice": "A | B | both_bad | good_as_is",
+      "preferredSide": "A | B | null (set when choice is A, B, or good_as_is)",
+      "note": "optional one-line string",
+      "ratedAt": "ISO-8601 timestamp",
+      "batchId": "string"
+    }
+  },
+  "ux": {
+    "goodAsIs": "Prefer A or Prefer B first, then tap Good as-is to mark that preferred draft as keepable without rewrite. Good as-is stays disabled until you prefer."
+  },
+  "pairs": [
+    {
+      "eventId": "gutenberg_poverty_irony",
+      "title": "Gutenberg movable type",
+      "prompt": "Date Gutenberg's movable-type printing in Europe, which enabled mass-produced books.",
+      "contrast": "Liked poverty-irony sticky beat vs encyclopedia/skim importance blurb",
+      "a": {
+        "label": "A",
+        "kind": "strong_sticky",
+        "source": "liked poverty-irony draft (lab reference; not gold exemplar)",
+        "text": "Johannes Gutenberg's workshop in Mainz proved that movable metal type could print books at scale, but the business side failed him. His creditor Johann Fust took control of the press and the stock after a lawsuit over the loans that had funded the work. Gutenberg lived out his later years without owning the machine that remade European literacy, and he died far from rich while printed books began to multiply without him."
+      },
+      "b": {
+        "label": "B",
+        "kind": "weak_wiki",
+        "source": "encyclopedia / importance skim",
+        "text": "Gutenberg's movable metal type made books cheap enough to multiply. Pamphlets fueled the Reformation, scientific tables spread faster, and literacy stopped being a scribal monopoly."
+      }
+    },
+    {
+      "eventId": "haber_scarcity_synthetic",
+      "title": "Haber–Bosch process",
+      "prompt": "Date the first industrial Haber–Bosch plant, which made synthetic fertilizer from air.",
+      "contrast": "Scarcity→synthetic + tangible stats + dual-use edge vs bland importance summary",
+      "a": {
+        "label": "A",
+        "kind": "strong_sticky",
+        "source": "Haber scarcity→synthetic direction with tangible importance stats",
+        "text": "Before Haber and Bosch, farms leaned on dwindling Chilean nitrate and guano shipped halfway around the world. Their process pulled nitrogen from air into ammonia at industrial scale, and today synthetic fertilizer feeds nearly half of humanity. About half the nitrogen in a human body likely passed through that chemistry. The same ammonia path also makes explosives, so one plant line fed fields and wars."
+      },
+      "b": {
+        "label": "B",
+        "kind": "weak_wiki",
+        "source": "encyclopedia / importance skim",
+        "text": "The Haber–Bosch process industrializes ammonia production from atmospheric nitrogen. Synthetic fertilizer multiplied crop yields and remade modern agriculture, supporting massive population growth in the twentieth century."
+      }
+    },
+    {
+      "eventId": "jenner_cowpox",
+      "title": "Jenner vaccination",
+      "prompt": "Date Jenner's first smallpox vaccination using cowpox, which founded modern vaccination.",
+      "contrast": "Plainspoken human trial scene vs elevated/wiki-ish retell",
+      "a": {
+        "label": "A",
+        "kind": "strong_sticky",
+        "source": "liked Jenner cowpox / plainspoken voice lock",
+        "text": "Edward Jenner saw that milkmaids who got cowpox almost never got smallpox. He put cowpox into James Phipps, then tried to give him smallpox. Phipps did not get sick. That cow link is why we call it vaccination."
+      },
+      "b": {
+        "label": "B",
+        "kind": "weak_wiki",
+        "source": "elevated / encyclopedia skim of the same facts",
+        "text": "Edward Jenner noticed that milkmaids scarred by cowpox rarely fell to smallpox. He transferred cowpox matter into James Phipps, then challenged the boy with smallpox itself. Phipps stayed well. From the Latin for cow, vacca, the practice took the name vaccination and later transformed public health worldwide."
+      }
+    },
+    {
+      "eventId": "pasteur_rabies",
+      "title": "Pasteur rabies vaccine",
+      "prompt": "Date Pasteur's work establishing germ theory / early vaccines, including the rabies human trial.",
+      "contrast": "Sticky human first-vaccine episode vs germ-theory encyclopedia collage",
+      "a": {
+        "label": "A",
+        "kind": "strong_sticky",
+        "source": "Pasteur human / first-vaccine episode (rewrite-target direction)",
+        "text": "In 1885 a rabid dog bit nine-year-old Joseph Meister. Pasteur's team gave the boy a course of weakened rabies vaccine over the next days, watching for the disease that usually meant certain death. Meister lived. A chemist's animal shots had crossed into a human life-or-death trial, and the boy later became a caretaker at the institute built on that work."
+      },
+      "b": {
+        "label": "B",
+        "kind": "weak_wiki",
+        "source": "encyclopedia / multi-beat skim",
+        "text": "Pasteur, Koch, and others proved microbes cause disease. Antisepsis, vaccines, and clean water followed, collapsing death rates that had seemed like fate. Pasteur's swan-neck flasks also helped defeat spontaneous generation and inspired antiseptic surgery."
+      }
+    },
+    {
+      "eventId": "berlin_wall_opening",
+      "title": "Fall of the Berlin Wall",
+      "prompt": "Date the fall of the Berlin Wall, which signaled the end of the Cold War in Europe.",
+      "contrast": "Sticky mistaken-announcement night vs short importance skim",
+      "a": {
+        "label": "A",
+        "kind": "strong_sticky",
+        "source": "Berlin sticky night / mistaken announcement (voice-lab direction)",
+        "text": "In November 1989, an East German spokesman said new travel rules took effect immediately. That night crowds hit the Berlin Wall checkpoints, packing streets that had been sealed for decades. Border guards phoned for orders and got nothing clear enough to justify opening fire, so they opened the gates instead. A barrier that had split the city gave way in a single night."
+      },
+      "b": {
+        "label": "B",
+        "kind": "weak_wiki",
+        "source": "encyclopedia / importance skim",
+        "text": "The Berlin Wall fell in 1989, symbolizing and accelerating the end of the Cold War in Europe. East Germans crossed into the West as the concrete divide that had stood for decades finally opened."
+      }
+    },
+    {
+      "eventId": "venice_quarantine",
+      "title": "Venice quarantine",
+      "prompt": "Date the Black Death's arrival in Europe / early quarantine practice in port cities.",
+      "contrast": "Full sticky civic episode + naming twist vs trivia-only etymology",
+      "a": {
+        "label": "A",
+        "kind": "strong_sticky",
+        "source": "liked Venice quarantine episode (civic practice + naming)",
+        "text": "When plague ships threatened Venice, the city forced arriving crews to wait offshore before they could land. The hold lasted about forty days. From the Italian for those forty days, quaranta giorni, the practice kept the name quarantine, and a port's fear of infection became a word still used for isolation rules centuries later."
+      },
+      "b": {
+        "label": "B",
+        "kind": "weak_wiki",
+        "source": "trivia-only etymology / skim",
+        "text": "The word quarantine comes from the Italian for forty days. During the Black Death, European ports used isolation rules, and Venice helped pioneer practices that later spread elsewhere."
+      }
+    }
+  ]
+}
