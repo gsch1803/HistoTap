@@ -10,6 +10,7 @@ Desktop.ini
 .env
 .env.*
 !.env.example
+.dev.vars
 
 # Logs & caches
 *.log

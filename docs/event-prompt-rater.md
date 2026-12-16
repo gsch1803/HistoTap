@@ -103,7 +103,7 @@ Generator details: [`docs/event-generator.md`](./event-generator.md).
 | D1 `vetted_events` | Good → durable pipeline rows (admin-gated) |
 | Copy results | Markdown + JSON for chat paste |
 
-Migration: [`migrations/0004_vetted_events.sql`](../migrations/0004_vetted_events.sql). Apply with Workers Builds / `wrangler d1 migrations apply histotap-results --remote`.
+Migration: [`migrations/0004_vetted_events.sql`](../migrations/0004_vetted_events.sql). Prefer applying with `wrangler d1 migrations apply histotap-results --remote`. The Worker also runs an idempotent `CREATE TABLE IF NOT EXISTS` / index bootstrap (once per isolate) before vetted list/export/save/delete, so a missing remote migration self-heals on the first authenticated `/api/vetted` call.
 
 ## Out of scope
 
