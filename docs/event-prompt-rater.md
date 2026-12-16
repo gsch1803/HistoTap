@@ -12,6 +12,8 @@ Served as a static asset by the existing Cloudflare Worker. Updates when this fi
 Local: `python3 -m http.server 8080` then open `http://localhost:8080/event-rate.html`  
 (API writes need the Worker + D1 + `ADMIN_SECRET`; local static-only mode still stores Bad ratings in localStorage.)
 
+The page loads its module and batch JSON via **root-absolute / `import.meta.url` paths**, so Cloudflare’s `/event-rate.html` → `/event-rate` redirect cannot break asset resolution. Viewing the batch does **not** require a secret; the secret is prompted only when you tap **Good**.
+
 ## How to use
 
 1. Unlock with **ADMIN_SECRET** (same secret as [`stats.html`](../stats.html)) when you tap **Good**, or via **Unlock secret**.

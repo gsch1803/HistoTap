@@ -5,7 +5,8 @@
 
 const STORAGE_KEY = "histotap:v1:event-prompt-ratings";
 const SECRET_KEY = "histotap:adminSecret";
-const DATA_URL = "./data/event-prompt-rate-batch.json";
+/** Resolve from this module URL so the document path (/event-rate vs /event-rate.html) cannot break the fetch. */
+const DATA_URL = new URL("../data/event-prompt-rate-batch.json", import.meta.url).href;
 const VETTED_STATUS = "awaiting approved anecdote";
 
 const root = document.getElementById("app");
@@ -55,17 +56,30 @@ async function boot() {
 
   index = firstOpenIndex();
   draftNote = noteForCurrent();
+  if (root) root.setAttribute("data-booted", "1");
+  if (typeof window !== "undefined" && window.__histotapEventRateLoadTimer) {
+    clearTimeout(window.__histotapEventRateLoadTimer);
+    window.__histotapEventRateLoadTimer = 0;
+  }
   render();
 }
 
 function getSecret() {
-  return sessionStorage.getItem(SECRET_KEY) || "";
+  try {
+    return sessionStorage.getItem(SECRET_KEY) || "";
+  } catch {
+    return "";
+  }
 }
 
 function setSecret(value) {
-  const v = String(value || "").trim();
-  if (v) sessionStorage.setItem(SECRET_KEY, v);
-  else sessionStorage.removeItem(SECRET_KEY);
+  try {
+    const v = String(value || "").trim();
+    if (v) sessionStorage.setItem(SECRET_KEY, v);
+    else sessionStorage.removeItem(SECRET_KEY);
+  } catch (err) {
+    console.warn("sessionStorage write failed", err);
+  }
 }
 
 function ensureSecret() {
@@ -115,14 +129,18 @@ function readState() {
 }
 
 function writeState(next) {
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify({
-      batchId: next.batchId,
-      ratings: next.ratings || {},
-      updatedAt: next.updatedAt || new Date().toISOString(),
-    })
-  );
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        batchId: next.batchId,
+        ratings: next.ratings || {},
+        updatedAt: next.updatedAt || new Date().toISOString(),
+      })
+    );
+  } catch (err) {
+    console.warn("localStorage write failed", err);
+  }
 }
 
 function ratedCount() {

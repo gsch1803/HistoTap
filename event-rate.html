@@ -372,6 +372,22 @@
       </header>
       <main id="app"><p class="sub">Loading…</p></main>
     </div>
-    <script type="module" src="./src/eventRate.js"></script>
+    <!-- Root-absolute module URL: survives Cloudflare's /event-rate.html → /event-rate redirect
+         and any trailing-slash base URL (relative ./src/... would 404 under /event-rate/). -->
+    <script>
+      window.__histotapEventRateLoadTimer = window.setTimeout(function () {
+        var app = document.getElementById("app");
+        if (!app) return;
+        if (app.getAttribute("data-booted") === "1") return;
+        if (!/Loading/.test(app.textContent || "")) return;
+        app.innerHTML =
+          '<div class="error">Still loading after a few seconds. Hard-refresh, or open <a href="/event-rate.html">/event-rate.html</a>. If this keeps happening, the script failed to run.</div>';
+      }, 6000);
+    </script>
+    <script
+      type="module"
+      src="/src/eventRate.js"
+      onerror="var a=document.getElementById('app'); if(a){ a.innerHTML='<div class=error>Couldn’t load /src/eventRate.js. Check network and try again.</div>'; }"
+    ></script>
   </body>
 </html>
