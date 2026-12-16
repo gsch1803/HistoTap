@@ -41,7 +41,13 @@ data/prompt-taste-profile.json
 .gitignore
 .assetsignore
 wrangler.jsonc
+package.json
+package-lock.json
 README.md
+
+# Authoring / pipeline scratch (not needed at runtime)
+timeline_pipeline
+timeline_pipeline/**
 
 # Compress scratch files
 **/*.tmp.jpeg
