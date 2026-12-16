@@ -7,8 +7,13 @@ import assert from "node:assert/strict";
 
 import { modernScoreTune } from "../src/config.js";
 import {
+  answerHasRange,
   answerToYearsAgo,
+  answerYearsAgoBounds,
   displayFormatForYearsAgo,
+  errorYearsFromBounds,
+  formatAnswerLabel,
+  formatErrorDistanceBounds,
   precisionFromAnswer,
   snapYearsAgo,
   yearsAgoToCalendar,
@@ -26,6 +31,7 @@ import {
   stepForSpan,
   weightedScore,
 } from "../src/scoring.js";
+import { compactRevealAnswerLabel } from "../src/ui/answerReveal37.js";
 
 describe("BCE / CE conversions", () => {
   it("753 BCE with presentYear 2026 gives yearsAgo 2778", () => {
@@ -64,6 +70,126 @@ describe("Today guess scores 0", () => {
     assert.equal(
       scoreGuessBounds(0, { lo: 0, hi: 10 }, { ...ctx, answerYearsAgo: 5 }),
       0
+    );
+  });
+});
+
+describe("inclusive year-range scoring (crucifixion 30–33 CE)", () => {
+  const presentYear = 2026;
+  const answer = {
+    amount: 30,
+    unit: "CE",
+    minAmount: 30,
+    maxAmount: 33,
+    label: "30–33AD",
+    range: {
+      from: { amount: 30, unit: "CE" },
+      to: { amount: 33, unit: "CE" },
+    },
+  };
+  const bounds = answerYearsAgoBounds(answer, presentYear);
+  const ctx = {
+    presentYear,
+    unit: "CE",
+    era: "postclassical_early",
+    span: 5_000,
+    leftYearsAgo: 5_000,
+    step: 1,
+  };
+  const ya = (ceYear) => presentYear - ceYear;
+
+  it("parses an inclusive CE window and keeps a midpoint for analytics", () => {
+    assert.equal(answerHasRange(answer), true);
+    // 33 CE is newer (smaller yearsAgo) than 30 CE.
+    assert.deepEqual(bounds, { lo: ya(33), hi: ya(30) });
+    assert.equal(answerToYearsAgo(answer, presentYear), (ya(30) + ya(33)) / 2);
+  });
+
+  it("scores 100 for every year inside the inclusive window", () => {
+    for (const year of [30, 31, 32, 33]) {
+      assert.equal(scoreGuessBounds(ya(year), bounds, ctx), 100, `CE ${year}`);
+      assert.equal(errorYearsFromBounds(ya(year), bounds), 0);
+      assert.equal(formatErrorDistanceBounds(ya(year), bounds), "exact");
+    }
+  });
+
+  it("falls off from the nearest edge just outside each end", () => {
+    // 29 CE is 1y outside the older edge (30); 34 CE is 1y outside 33.
+    assert.equal(errorYearsFromBounds(ya(29), bounds), 1);
+    assert.equal(errorYearsFromBounds(ya(34), bounds), 1);
+    const outsideOld = scoreGuessBounds(ya(29), bounds, ctx);
+    const outsideNew = scoreGuessBounds(ya(34), bounds, ctx);
+    assert.equal(outsideOld, scoreGuess(ya(29), ya(30), ctx));
+    assert.equal(outsideNew, scoreGuess(ya(34), ya(33), ctx));
+    assert.ok(outsideOld < 100);
+    assert.ok(outsideNew < 100);
+  });
+
+  it("matches single-year scoring when lo === hi", () => {
+    const point = answerYearsAgoBounds({ amount: 1969, unit: "CE" }, presentYear);
+    assert.equal(point.lo, point.hi);
+    const answerYa = point.lo;
+    assert.equal(scoreGuessBounds(answerYa, point, ctx), 100);
+    assert.equal(
+      scoreGuessBounds(answerYa + 10, point, ctx),
+      scoreGuess(answerYa + 10, answerYa, ctx)
+    );
+  });
+
+  it("formats the reveal/results range label without collapsing to midpoint", () => {
+    assert.match(formatAnswerLabel(answer), /30\s*[–-]\s*33/i);
+    const mid = answerToYearsAgo(answer, presentYear);
+    const label = compactRevealAnswerLabel(answer, mid, presentYear);
+    assert.match(label, /30/);
+    assert.match(label, /33/);
+    assert.ok(!/^~?3[012]AD$/i.test(label), `collapsed label: ${label}`);
+  });
+});
+
+describe("BCE range nearest-edge scoring", () => {
+  const presentYear = 2026;
+  // Late Bronze Age collapse style window: 1200–1150 BCE inclusive.
+  const answer = {
+    amount: 1175,
+    unit: "BCE",
+    minAmount: 1150,
+    maxAmount: 1200,
+    label: "~1200–1150BC",
+    range: {
+      from: { amount: 1150, unit: "BCE" },
+      to: { amount: 1200, unit: "BCE" },
+    },
+  };
+  const bounds = answerYearsAgoBounds(answer, presentYear);
+  const ctx = {
+    presentYear,
+    unit: "BCE",
+    era: "ancient_late",
+    span: 20_000,
+    leftYearsAgo: 20_000,
+    step: 1,
+  };
+  const yaBce = (bceYear) => presentYear + bceYear - 1;
+
+  it("treats the BCE window as inclusive with no year 0 quirks", () => {
+    assert.equal(answerHasRange(answer), true);
+    assert.equal(bounds.lo, yaBce(1150));
+    assert.equal(bounds.hi, yaBce(1200));
+    assert.equal(scoreGuessBounds(yaBce(1150), bounds, ctx), 100);
+    assert.equal(scoreGuessBounds(yaBce(1200), bounds, ctx), 100);
+    assert.equal(scoreGuessBounds(yaBce(1175), bounds, ctx), 100);
+  });
+
+  it("uses the nearer BCE edge for falloff (1y outside each end)", () => {
+    assert.equal(errorYearsFromBounds(yaBce(1149), bounds), 1);
+    assert.equal(errorYearsFromBounds(yaBce(1201), bounds), 1);
+    assert.equal(
+      scoreGuessBounds(yaBce(1149), bounds, ctx),
+      scoreGuess(yaBce(1149), yaBce(1150), ctx)
+    );
+    assert.equal(
+      scoreGuessBounds(yaBce(1201), bounds, ctx),
+      scoreGuess(yaBce(1201), yaBce(1200), ctx)
     );
   });
 });

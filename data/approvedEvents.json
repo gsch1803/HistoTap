@@ -479,7 +479,19 @@
       "date": {
         "amount": 30,
         "unit": "AD",
-        "label": "30AD"
+        "minAmount": 30,
+        "maxAmount": 33,
+        "label": "30–33AD",
+        "range": {
+          "from": {
+            "amount": 30,
+            "unit": "AD"
+          },
+          "to": {
+            "amount": 33,
+            "unit": "AD"
+          }
+        }
       },
       "timelineResolutionYears": 1,
       "promptsFile": "data/NewProductionPoolPrompts.txt",

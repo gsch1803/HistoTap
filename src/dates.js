@@ -23,7 +23,9 @@ import {
 
 /**
  * Convert an answer { amount, unit } to yearsAgo relative to presentYear.
- * For ranged answers, returns the midpoint (use answerYearsAgoBounds for scoring).
+ * For ranged answers, returns the midpoint of the inclusive window.
+ * Scoring uses answerYearsAgoBounds (nearest-edge distance); analytics /
+ * histogram / reveal mark placement key off this midpoint as the “true year.”
  * @param {{ amount: number, unit: string, range?: object, minAmount?: number, maxAmount?: number }} answer
  * @param {number} presentYear
  * @returns {number}
@@ -407,17 +409,26 @@ export function yearsAgoToInputValue(yearsAgo, format, presentYear = ERA_REFEREN
 }
 
 /**
- * Human-friendly error distance between guess and answer.
+ * Absolute years of error from an inclusive yearsAgo window (0 if inside).
+ * Distance is to the nearest edge — same rule as scoreGuessBounds.
  * @param {number} guessYearsAgo
- * @param {number} answerYearsAgo
- * @param {number} spanContext
- * @param {number} [presentYear]
+ * @param {{ lo: number, hi: number }} bounds
+ * @returns {number}
+ */
+export function errorYearsFromBounds(guessYearsAgo, bounds) {
+  const lo = Math.min(bounds.lo, bounds.hi);
+  const hi = Math.max(bounds.lo, bounds.hi);
+  if (guessYearsAgo >= lo && guessYearsAgo <= hi) return 0;
+  return guessYearsAgo < lo ? lo - guessYearsAgo : guessYearsAgo - hi;
+}
+
+/**
+ * Human-friendly label for an absolute error in years.
+ * @param {number} err
  * @returns {string}
  */
-export function formatErrorDistance(guessYearsAgo, answerYearsAgo, spanContext, presentYear = ERA_REFERENCE_YEAR) {
-  const err = Math.abs(guessYearsAgo - answerYearsAgo);
-  if (err < 0.5) return "exact";
-  // Prefer a readable unit based on magnitude of the error, not just span
+export function formatAbsoluteErrorDistance(err) {
+  if (!(err >= 0.5)) return "exact";
   if (err < DISPLAY_CALENDAR_MAX) {
     const years = Math.round(err);
     return `${years.toLocaleString("en-US")} year${years === 1 ? "" : "s"}`;
@@ -432,6 +443,33 @@ export function formatErrorDistance(guessYearsAgo, answerYearsAgo, spanContext, 
   }
   const b = roundNice(err / 1e9);
   return `${formatNumber(b)} billion years`;
+}
+
+/**
+ * Human-friendly error distance between guess and a point answer.
+ * @param {number} guessYearsAgo
+ * @param {number} answerYearsAgo
+ * @param {number} [_spanContext]
+ * @param {number} [_presentYear]
+ * @returns {string}
+ */
+export function formatErrorDistance(
+  guessYearsAgo,
+  answerYearsAgo,
+  _spanContext,
+  _presentYear = ERA_REFERENCE_YEAR
+) {
+  return formatAbsoluteErrorDistance(Math.abs(guessYearsAgo - answerYearsAgo));
+}
+
+/**
+ * Human-friendly error from an inclusive answer window (nearest edge).
+ * @param {number} guessYearsAgo
+ * @param {{ lo: number, hi: number }} bounds
+ * @returns {string}
+ */
+export function formatErrorDistanceBounds(guessYearsAgo, bounds) {
+  return formatAbsoluteErrorDistance(errorYearsFromBounds(guessYearsAgo, bounds));
 }
 
 /**

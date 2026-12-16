@@ -106,7 +106,9 @@ export function scoreGuess(guessYearsAgo, answerYearsAgo, ctxOrSpan = {}) {
 
 /**
  * Score a guess against a point or inclusive yearsAgo window.
- * Any guess inside [lo, hi] is exact (100).
+ * Any guess inside [lo, hi] is exact (100). Outside, distance is to the
+ * nearest edge (not the midpoint); the existing band falloff applies from
+ * that distance. Band selection still uses the window midpoint as answer age.
  * @param {number} guessYearsAgo
  * @param {{ lo: number, hi: number }} bounds
  * @param {{
@@ -127,6 +129,7 @@ export function scoreGuessBounds(guessYearsAgo, bounds, ctx = {}) {
   const hi = Math.max(bounds.lo, bounds.hi);
   if (guessYearsAgo >= lo && guessYearsAgo <= hi) return 100;
   const error = guessYearsAgo < lo ? lo - guessYearsAgo : guessYearsAgo - hi;
+  // Midpoint only picks the age band; falloff uses nearest-edge error above.
   const answerYearsAgo = (lo + hi) / 2;
   const scale = scaleForContext({ ...ctx, answerYearsAgo });
   return scoreAbsoluteError(error, scale);
