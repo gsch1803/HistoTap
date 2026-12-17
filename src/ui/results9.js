@@ -18,7 +18,6 @@ import {
 } from "../puzzle2.js";
 import {
   animalForScore,
-  animalForTotalScore,
   difficultyLabel,
   multiplierForDifficulty,
   snapStepForGuess,
@@ -225,16 +224,14 @@ export function renderResults(root, opts) {
 }
 
 export function buildShareText(puzzleNumber, total, items, guesses) {
-  // Share: numbers + animal faces only (no colored tiles / topic emojis).
-  const lines = [
-    `${GAME_NAME} #${puzzleNumber} \u00b7 ${animalForTotalScore(total)} ${total}/${SCORE_MAX_TOTAL}`,
-  ];
+  // Share: total is numbers only; rounds match in-game animal + colored tile.
+  const lines = [`${GAME_NAME} #${puzzleNumber} \u00b7 ${total}/${SCORE_MAX_TOTAL}`];
   items.forEach((item, i) => {
     const g = guesses[i];
     const mult = g?.multiplier ?? multiplierForDifficulty(item.difficulty);
     const base = resolveBaseScore(g, mult);
     const label = mult > 1 ? `${base} (×${mult})` : String(base);
-    lines.push(`${animalForScore(base)} ${label}`);
+    lines.push(`${animalForScore(base)}${tileForScore(base)} ${label}`);
   });
   lines.push(GAME_URL);
   return lines.join("\n");
