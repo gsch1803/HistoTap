@@ -37,7 +37,11 @@ export function renderHistogram(root, opts) {
   root.innerHTML = "";
   root.classList.add("histogram");
 
-  if (!distribution || !distribution.buckets?.length || !distribution.count) {
+  if (
+    !distribution ||
+    !distribution.buckets?.length ||
+    !(Number(distribution.count) > 0)
+  ) {
     const note = document.createElement("p");
     note.className = "histogram-note";
     note.textContent = "Global stats coming soon";
@@ -46,6 +50,7 @@ export function renderHistogram(root, opts) {
   }
 
   const { buckets, count } = distribution;
+  // Floor at 1 so a lone filled bucket (n=1) still reaches full chart height.
   const max = Math.max(...buckets, 1);
   const yourBucket = Math.min(
     buckets.length - 1,
@@ -66,14 +71,20 @@ export function renderHistogram(root, opts) {
 
   const sub = document.createElement("p");
   sub.className = "histogram-sub";
-  sub.textContent = `You · ${yourTotal}/${SCORE_MAX_TOTAL} · ~${percentileLabel} percentile · n=${count.toLocaleString("en-US")}`;
+  // Percentile is noisy with one sample — call out the lone score instead.
+  sub.textContent =
+    count === 1
+      ? `You · ${yourTotal}/${SCORE_MAX_TOTAL} · First score today · n=1`
+      : `You · ${yourTotal}/${SCORE_MAX_TOTAL} · ~${percentileLabel} percentile · n=${count.toLocaleString("en-US")}`;
 
   const chart = document.createElement("div");
   chart.className = "histogram-chart";
   chart.setAttribute("role", "img");
   chart.setAttribute(
     "aria-label",
-    `Score distribution histogram, you scored ${yourTotal} out of ${SCORE_MAX_TOTAL}, about the ${percentileLabel} percentile`
+    count === 1
+      ? `Score distribution histogram, you scored ${yourTotal} out of ${SCORE_MAX_TOTAL}, first score today`
+      : `Score distribution histogram, you scored ${yourTotal} out of ${SCORE_MAX_TOTAL}, about the ${percentileLabel} percentile`
   );
 
   buckets.forEach((n, i) => {
@@ -82,6 +93,8 @@ export function renderHistogram(root, opts) {
     const bar = document.createElement("div");
     bar.className = "histogram-bar";
     bar.style.height = `${(n / max) * 100}%`;
+    // Empty buckets stay flat so a single filled bar reads clearly (n=1).
+    if (n === 0) bar.style.minHeight = "0";
     bar.title = `${i * HISTOGRAM_BUCKET_SIZE}–${i * HISTOGRAM_BUCKET_SIZE + HISTOGRAM_BUCKET_SIZE - 1}: ${n}`;
     col.append(bar);
     if (i === yourBucket) {

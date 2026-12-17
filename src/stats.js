@@ -25,6 +25,55 @@ import { hashString, mulberry32 } from "./range.js";
  * }} StatsProvider
  */
 
+/**
+ * Bucket completed daily totals into a score histogram (0–SCORE_MAX_TOTAL).
+ * Empty input → null (same contract as GET /api/distribution).
+ * @param {Iterable<number>} totals
+ * @returns {Distribution | null}
+ */
+export function buildDistributionFromTotals(totals) {
+  const bucketCount = Math.ceil(SCORE_MAX_TOTAL / HISTOGRAM_BUCKET_SIZE);
+  const buckets = new Array(bucketCount).fill(0);
+  let count = 0;
+  for (const raw of totals) {
+    let total = Math.round(Number(raw) || 0);
+    total = Math.max(0, Math.min(SCORE_MAX_TOTAL, total));
+    const idx = Math.min(
+      bucketCount - 1,
+      Math.floor(total / HISTOGRAM_BUCKET_SIZE)
+    );
+    buckets[idx]++;
+    count++;
+  }
+  if (!(count > 0)) return null;
+  return { buckets, count };
+}
+
+/**
+ * Prefer the API histogram; if it is empty, still show a one-player chart
+ * from the local total so the first completer of the day sees a plot.
+ * @param {{
+ *   apiDistribution: Distribution | null | undefined,
+ *   yourTotal: number,
+ *   isRandomRun?: boolean
+ * }} opts
+ * @returns {Distribution | null}
+ */
+export function resolveResultsDistribution(opts) {
+  const { apiDistribution, yourTotal, isRandomRun = false } = opts;
+  if (isRandomRun) return null;
+  if (
+    apiDistribution &&
+    Array.isArray(apiDistribution.buckets) &&
+    apiDistribution.buckets.length > 0 &&
+    Number(apiDistribution.count) > 0
+  ) {
+    return apiDistribution;
+  }
+  if (!Number.isFinite(yourTotal)) return null;
+  return buildDistributionFromTotals([yourTotal]);
+}
+
 /** No-op provider — chart hidden with "Global stats coming soon". */
 export const noopProvider = Object.freeze({
   submitResult() {},
@@ -42,24 +91,17 @@ export function createMockProvider() {
   return {
     submitResult() {},
     getDistribution(puzzleNumber) {
-      const bucketCount = Math.ceil(SCORE_MAX_TOTAL / HISTOGRAM_BUCKET_SIZE);
-      const buckets = new Array(bucketCount).fill(0);
       const rng = mulberry32(hashString(`mockstats:${puzzleNumber}`));
       const count = 800 + Math.floor(rng() * 400); // ~800–1200
       // Centered ~640/1000 with sd ~160 (same relative shape as old /500 mock)
+      const totals = [];
       for (let i = 0; i < count; i++) {
         const u1 = Math.max(1e-9, rng());
         const u2 = rng();
         const z = Math.sqrt(-2 * Math.log(u1)) * Math.cos(2 * Math.PI * u2);
-        let total = Math.round(640 + z * 160);
-        total = Math.max(0, Math.min(SCORE_MAX_TOTAL, total));
-        const idx = Math.min(
-          bucketCount - 1,
-          Math.floor(total / HISTOGRAM_BUCKET_SIZE)
-        );
-        buckets[idx]++;
+        totals.push(Math.round(640 + z * 160));
       }
-      return { buckets, count };
+      return buildDistributionFromTotals(totals);
     },
   };
 }
@@ -92,7 +134,14 @@ export function createHttpProvider(baseUrl = "") {
       if (res.status === 204) return null;
       if (!res.ok) return null;
       const data = await res.json();
-      if (!data || !Array.isArray(data.buckets) || !data.count) return null;
+      if (
+        !data ||
+        !Array.isArray(data.buckets) ||
+        !(data.buckets.length > 0) ||
+        !(Number(data.count) > 0)
+      ) {
+        return null;
+      }
       return data;
     },
   };
