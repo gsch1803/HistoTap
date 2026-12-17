@@ -37,7 +37,7 @@ import {
   weightedScore,
 } from "./scoring.js";
 import { assignAnecdoteVariant } from "./anecdoteVariants.js";
-import { selectProvider } from "./stats.js";
+import { resolveResultsDistribution, selectProvider } from "./stats.js";
 import {
   clearAll,
   getPlayerId,
@@ -75,6 +75,28 @@ const onlyNewPrompts = params.get("new") === "1";
 const useAuthorDrafts =
   params.get("author") === "1" || params.get("studio") === "1";
 const stats = selectProvider(params);
+
+/** In-flight result POSTs — results waits so the first completer is counted. */
+/** @type {Set<Promise<unknown>>} */
+const pendingResultSubmits = new Set();
+
+/**
+ * Fire-and-forget submit, still tracked so showResults can await it.
+ * @param {object} record
+ */
+function enqueueResultSubmit(record) {
+  const pending = Promise.resolve(stats.submitResult(record)).catch(() => {});
+  pendingResultSubmits.add(pending);
+  pending.finally(() => {
+    pendingResultSubmits.delete(pending);
+  });
+}
+
+async function flushPendingResultSubmits() {
+  while (pendingResultSubmits.size > 0) {
+    await Promise.all([...pendingResultSubmits]);
+  }
+}
 
 const app = document.getElementById("app");
 const titleEl = document.querySelector("[data-game-name]");
@@ -626,7 +648,7 @@ function showRound(items, state, puzzleNumber, presentYear, playerId) {
         anecdoteExperiment: anecdote.experiment,
       };
       saveResult(record);
-      Promise.resolve(stats.submitResult(record)).catch(() => {});
+      enqueueResultSubmit(record);
 
       showReveal(items, state, puzzleNumber, presentYear, playerId);
     },
@@ -708,7 +730,7 @@ function showReveal(items, state, puzzleNumber, presentYear, playerId) {
     const key = `${anecdote.variantId}:${dwell}:${wiki ? 1 : 0}`;
     if (key === lastPostedKey) return;
     lastPostedKey = key;
-    Promise.resolve(stats.submitResult(record)).catch(() => {});
+    enqueueResultSubmit(record);
   }
 
   view = renderReveal(app, {
@@ -747,13 +769,32 @@ function showReveal(items, state, puzzleNumber, presentYear, playerId) {
 async function showResults(items, state, puzzleNumber, presentYear, playerId) {
   teardown();
   applyEraTheme(null);
-  let distribution = null;
-  try {
-    distribution = await stats.getDistribution(puzzleNumber);
-  } catch {
-    distribution = null;
-  }
   const isRandomRun = puzzleNumber >= 900000;
+  const yourTotal =
+    state.totalScore ??
+    state.guesses.reduce((s, x) => s + (x?.score ?? 0), 0);
+
+  // Wait for locked-in rounds to land so the first completer is in D1.
+  if (!isRandomRun) {
+    await flushPendingResultSubmits();
+  }
+
+  let apiDistribution = null;
+  if (!isRandomRun) {
+    try {
+      apiDistribution = await stats.getDistribution(puzzleNumber);
+    } catch {
+      apiDistribution = null;
+    }
+  }
+
+  // API null (race / empty day) → still plot this player's score as n=1.
+  const distribution = resolveResultsDistribution({
+    apiDistribution,
+    yourTotal,
+    isRandomRun,
+  });
+
   // Keep the same anecdote variant the player saw on reveal (sticky id).
   const anecdoteTexts = items.map((item, i) => {
     const g = state.guesses[i];
@@ -767,7 +808,7 @@ async function showResults(items, state, puzzleNumber, presentYear, playerId) {
     items,
     guesses: state.guesses,
     anecdoteTexts,
-    distribution: isRandomRun ? null : distribution,
+    distribution,
     presentYear: presentYear ?? new Date().getFullYear(),
     showShare: !isRandomRun,
     showPuzzleNumber: !isRandomRun,
