@@ -1551,6 +1551,12 @@ body.is-start .site-header {
   white-space: nowrap;
 }
 
+.reveal-zoom__callout-animal {
+  font-size: 0.72em;
+  line-height: 1;
+  transform: translateY(0.02em);
+}
+
 .reveal-zoom__callout-tile {
   font-size: 0.55em;
   line-height: 1;
@@ -1842,6 +1848,14 @@ body.is-start .site-header {
   line-height: 1;
   text-align: center;
   width: 100%;
+}
+
+.results-total-animal {
+  display: inline-block;
+  margin-right: 0.12em;
+  font-size: 0.72em;
+  line-height: 1;
+  vertical-align: 0.08em;
 }
 
 .results-total-num {

@@ -11,6 +11,7 @@
 import {
   DIFFICULTY_MULTIPLIER,
   MODERN_RANGE_START_YEAR,
+  SCORE_MAX_TOTAL,
   STEP_EXPONENT_OFFSET,
   STEP_YEAR_CUTOFF,
   TILE_GREEN,
@@ -446,6 +447,39 @@ export function tileForScore(baseScore) {
   if (baseScore >= TILE_YELLOW) return "🟨";
   if (baseScore >= TILE_ORANGE) return "🟧";
   return "🟥";
+}
+
+/**
+ * Animal face from a 0–100 score (upper-inclusive tier thresholds).
+ * 100 → 🦖, 90–99 → 🦣, 80–89 → 🦬, 60–79 → 🦌,
+ * 40–59 → 🦝, 20–39 → 🐔, 10–19 → 🐣, 0–9 → 🥚.
+ * @param {number} score
+ * @returns {string}
+ */
+export function animalForScore(score) {
+  const n = Number(score);
+  if (!Number.isFinite(n) || n < 10) return "🥚";
+  if (n >= 100) return "🦖";
+  if (n >= 90) return "🦣";
+  if (n >= 80) return "🦬";
+  if (n >= 60) return "🦌";
+  if (n >= 40) return "🦝";
+  if (n >= 20) return "🐔";
+  return "🐣";
+}
+
+/**
+ * Animal face for a day total out of `max` (default SCORE_MAX_TOTAL).
+ * Maps via percentage onto the same 0–100 animal scale.
+ * @param {number} total
+ * @param {number} [max=SCORE_MAX_TOTAL]
+ * @returns {string}
+ */
+export function animalForTotalScore(total, max = SCORE_MAX_TOTAL) {
+  const t = Number(total);
+  const m = Number(max);
+  if (!Number.isFinite(t) || !Number.isFinite(m) || m <= 0) return "🥚";
+  return animalForScore((t / m) * 100);
 }
 
 /**
