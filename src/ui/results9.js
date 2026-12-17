@@ -12,7 +12,6 @@ import {
   precisionForItem,
   snapYearsAgo,
 } from "../dates.js";
-import { displayEmoji } from "../emoji.js";
 import {
   formatHoursMinutesUntil,
   msUntilNextLocalMidnight,
@@ -81,11 +80,10 @@ export function renderResults(root, opts) {
   const nextQuestHtml = showPuzzleNumber
     ? `<p class="results-next-quest" aria-live="polite"></p>`
     : "";
-  const totalAnimal = animalForTotalScore(total);
   scorecard.innerHTML = `
     ${puzzleLabel}
     ${nextQuestHtml}
-    <h1 class="results-total"><span class="results-total-animal" aria-hidden="true">${totalAnimal}</span><span class="results-total-num">${total}</span><span class="results-total-max">/${SCORE_MAX_TOTAL}</span></h1>
+    <h1 class="results-total"><span class="results-total-num">${total}</span><span class="results-total-max">/${SCORE_MAX_TOTAL}</span></h1>
   `;
 
   /** @type {ReturnType<typeof setInterval> | null} */
@@ -142,9 +140,6 @@ export function renderResults(root, opts) {
     li.innerHTML = `
       <div class="results-row-top">
         <div class="results-row-lead">
-          <span class="results-emoji" aria-hidden="true">${escapeHtml(
-            displayEmoji(item)
-          )}</span>
           <span class="results-diff muted">${escapeHtml(
             difficultyLabel(item.difficulty)
           )}</span>
