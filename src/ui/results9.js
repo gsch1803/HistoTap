@@ -18,6 +18,8 @@ import {
   msUntilNextLocalMidnight,
 } from "../puzzle2.js";
 import {
+  animalForScore,
+  animalForTotalScore,
   difficultyLabel,
   multiplierForDifficulty,
   snapStepForGuess,
@@ -79,10 +81,11 @@ export function renderResults(root, opts) {
   const nextQuestHtml = showPuzzleNumber
     ? `<p class="results-next-quest" aria-live="polite"></p>`
     : "";
+  const totalAnimal = animalForTotalScore(total);
   scorecard.innerHTML = `
     ${puzzleLabel}
     ${nextQuestHtml}
-    <h1 class="results-total"><span class="results-total-num">${total}</span><span class="results-total-max">/${SCORE_MAX_TOTAL}</span></h1>
+    <h1 class="results-total"><span class="results-total-animal" aria-hidden="true">${totalAnimal}</span><span class="results-total-num">${total}</span><span class="results-total-max">/${SCORE_MAX_TOTAL}</span></h1>
   `;
 
   /** @type {ReturnType<typeof setInterval> | null} */
@@ -105,9 +108,10 @@ export function renderResults(root, opts) {
     li.className = "results-row";
     const mult = g?.multiplier ?? multiplierForDifficulty(item.difficulty);
     const base = resolveBaseScore(g, mult);
+    const animal = animalForScore(base);
     const tile = tileForScore(base);
-    // Multiplier already shown via difficulty on the left — score is points only.
-    const scoreLabel = `${tile} ${base}`;
+    // In-game: animal + colored tile; multiplier already on the left via difficulty.
+    const scoreLabel = `${animal}${tile} ${base}`;
     const answerLabel = formatItemAnswer(item, presentYear, g);
     const guessLabel = formatYearsLabel(g?.guessYearsAgo, presentYear);
     const sourceUrl = item.source?.url || "";
@@ -226,13 +230,16 @@ export function renderResults(root, opts) {
 }
 
 export function buildShareText(puzzleNumber, total, items, guesses) {
-  const lines = [`${GAME_NAME} #${puzzleNumber} \u00b7 ${total}/${SCORE_MAX_TOTAL}`];
+  // Share: numbers + animal faces only (no colored tiles / topic emojis).
+  const lines = [
+    `${GAME_NAME} #${puzzleNumber} \u00b7 ${animalForTotalScore(total)} ${total}/${SCORE_MAX_TOTAL}`,
+  ];
   items.forEach((item, i) => {
     const g = guesses[i];
     const mult = g?.multiplier ?? multiplierForDifficulty(item.difficulty);
     const base = resolveBaseScore(g, mult);
     const label = mult > 1 ? `${base} (×${mult})` : String(base);
-    lines.push(`${displayEmoji(item)}${tileForScore(base)} ${label}`);
+    lines.push(`${animalForScore(base)} ${label}`);
   });
   lines.push(GAME_URL);
   return lines.join("\n");

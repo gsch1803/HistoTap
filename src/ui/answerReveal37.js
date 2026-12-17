@@ -21,7 +21,7 @@ import {
   MYA_AXIS_MIN,
   yearsAgoToCalendar,
 } from "../dates.js";
-import { difficultyParts, tileForScore } from "../scoring.js";
+import { animalForScore, difficultyParts, tileForScore } from "../scoring.js";
 
 /** No space between number and unit: 5000BC, 622AD, 5000ya, 2mya. */
 function compactRevealUnitLabel(label) {
@@ -306,13 +306,14 @@ export function renderReveal(root, opts) {
     : todayGuess
       ? ""
       : `${errorDistance} off`;
+  const animal = animalForScore(baseScore);
   const tile = tileForScore(baseScore);
   const tileColor = exactHit ? "#22c55e" : tileCssColor(baseScore);
   const multHtml =
     multiplier > 1
       ? ` <span class="reveal-zoom__callout-mult">(x${multiplier})</span>`
       : "";
-  const scoreHtml = `<span class="reveal-zoom__callout-score"><span class="reveal-zoom__callout-tile" aria-hidden="true">${tile}</span><span class="reveal-zoom__callout-points">${baseScore}${multHtml}</span></span>`;
+  const scoreHtml = `<span class="reveal-zoom__callout-score"><span class="reveal-zoom__callout-animal" aria-hidden="true">${animal}</span><span class="reveal-zoom__callout-tile" aria-hidden="true">${tile}</span><span class="reveal-zoom__callout-points">${baseScore}${multHtml}</span></span>`;
   const comparisonQuip = todayGuess
     ? TODAY_GUESS_SNARK
     : exactHit

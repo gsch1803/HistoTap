@@ -20,6 +20,8 @@ import {
 } from "../src/dates.js";
 import { getRange, hashString, mulberry32 } from "../src/range.js";
 import {
+  animalForScore,
+  animalForTotalScore,
   difficultyLabel,
   multiplierForDifficulty,
   niceNum,
@@ -373,6 +375,44 @@ describe("difficulty multipliers (day max 1000)", () => {
     const mults = [1, 1, 2, 3, 3];
     const total = mults.reduce((s, m) => s + 100 * m, 0);
     assert.equal(total, 1000);
+  });
+});
+
+describe("animalForScore (8-tier animal scale)", () => {
+  const cases = [
+    [0, "🥚"],
+    [9, "🥚"],
+    [10, "🐣"],
+    [19, "🐣"],
+    [20, "🐔"],
+    [39, "🐔"],
+    [40, "🦝"],
+    [59, "🦝"],
+    [60, "🦌"],
+    [79, "🦌"],
+    [80, "🦬"],
+    [89, "🦬"],
+    [90, "🦣"],
+    [99, "🦣"],
+    [100, "🦖"],
+  ];
+
+  for (const [score, emoji] of cases) {
+    it(`${score} → ${emoji}`, () => {
+      assert.equal(animalForScore(score), emoji);
+    });
+  }
+
+  it("maps day totals via percentage onto the same scale", () => {
+    assert.equal(animalForTotalScore(0), "🥚");
+    assert.equal(animalForTotalScore(90), "🥚"); // 9%
+    assert.equal(animalForTotalScore(100), "🐣"); // 10%
+    assert.equal(animalForTotalScore(200), "🐔"); // 20%
+    assert.equal(animalForTotalScore(400), "🦝"); // 40%
+    assert.equal(animalForTotalScore(600), "🦌"); // 60%
+    assert.equal(animalForTotalScore(800), "🦬"); // 80%
+    assert.equal(animalForTotalScore(900), "🦣"); // 90%
+    assert.equal(animalForTotalScore(1000), "🦖"); // 100%
   });
 });
 
