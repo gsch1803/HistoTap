@@ -1850,14 +1850,6 @@ body.is-start .site-header {
   width: 100%;
 }
 
-.results-total-animal {
-  display: inline-block;
-  margin-right: 0.12em;
-  font-size: 0.72em;
-  line-height: 1;
-  vertical-align: 0.08em;
-}
-
 .results-total-num {
   font-weight: 800;
 }
