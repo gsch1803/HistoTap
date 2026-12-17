@@ -774,8 +774,31 @@ async function showResults(items, state, puzzleNumber, presentYear, playerId) {
     state.totalScore ??
     state.guesses.reduce((s, x) => s + (x?.score ?? 0), 0);
 
-  // Wait for locked-in rounds to land so the first completer is in D1.
   if (!isRandomRun) {
+    // Re-POST local rounds so a prior D1 schema miss (failed inserts) can
+    // self-heal once the Worker adds missing columns, and so the histogram
+    // includes this completer even if earlier fire-and-forget POSTs died.
+    for (const g of state.guesses) {
+      if (!g?.itemId || !Number.isFinite(g.score)) continue;
+      enqueueResultSubmit({
+        playerId,
+        puzzleNumber,
+        itemId: g.itemId,
+        guessYearsAgo: g.guessYearsAgo,
+        answerYearsAgo: g.answerYearsAgo,
+        baseScore: g.baseScore ?? g.score,
+        multiplier: g.multiplier ?? multiplierForDifficulty(g.difficulty),
+        difficulty: g.difficulty,
+        score: g.score,
+        scoreVersion: SCORE_VERSION,
+        mode: "daily",
+        timestamp: new Date().toISOString(),
+        anecdoteVariantId: g.anecdoteVariantId,
+        anecdoteExperiment: g.anecdoteExperiment,
+        anecdoteDwellMs: g.anecdoteDwellMs,
+        wikipediaClicked: g.wikipediaClicked,
+      });
+    }
     await flushPendingResultSubmits();
   }
 

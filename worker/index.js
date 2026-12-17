@@ -16,6 +16,79 @@ const MAX_FEEDBACK_BODY_BYTES = 262_144;
 const VETTED_STATUS_AWAITING_ANECDOTE = "awaiting approved anecdote";
 
 /**
+ * Per-isolate cache keyed by the D1 binding: guesses table + engagement
+ * columns (migrations 0001–0003). Retries on the next request if bootstrap failed.
+ * @type {WeakMap<object, Promise<void>>}
+ */
+const guessesSchemaByDb = new WeakMap();
+
+/**
+ * Idempotent guesses schema: CREATE TABLE/INDEX + ADD COLUMN for engagement
+ * fields. Production D1 sometimes lags Wrangler migrations; without this,
+ * POST /api/results fails with "no column named anecdote_dwell_ms" and the
+ * daily histogram stays empty (client falls back to local n=1).
+ * @param {{ DB: D1Database }} env
+ */
+async function ensureGuessesSchema(env) {
+  let ready = guessesSchemaByDb.get(env.DB);
+  if (!ready) {
+    ready = (async () => {
+      await env.DB.batch([
+        env.DB.prepare(`CREATE TABLE IF NOT EXISTS guesses (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  player_id TEXT NOT NULL,
+  puzzle_number INTEGER NOT NULL,
+  item_id TEXT NOT NULL,
+  guess_years_ago REAL NOT NULL,
+  answer_years_ago REAL,
+  base_score INTEGER,
+  multiplier REAL,
+  score INTEGER NOT NULL,
+  score_version INTEGER,
+  difficulty TEXT,
+  mode TEXT NOT NULL DEFAULT 'daily',
+  created_at TEXT NOT NULL,
+  UNIQUE (player_id, puzzle_number, item_id)
+)`),
+        env.DB.prepare(
+          `CREATE INDEX IF NOT EXISTS idx_guesses_puzzle ON guesses (puzzle_number)`
+        ),
+        env.DB.prepare(
+          `CREATE INDEX IF NOT EXISTS idx_guesses_item ON guesses (item_id)`
+        ),
+        env.DB.prepare(
+          `CREATE INDEX IF NOT EXISTS idx_guesses_created ON guesses (created_at)`
+        ),
+        env.DB.prepare(
+          `CREATE INDEX IF NOT EXISTS idx_guesses_mode_puzzle ON guesses (mode, puzzle_number)`
+        ),
+      ]);
+
+      // SQLite rejects duplicate ADD COLUMN; ignore those so re-runs are safe.
+      const engagementColumns = [
+        "anecdote_dwell_ms INTEGER",
+        "wikipedia_clicked INTEGER",
+        "anecdote_variant_id TEXT",
+        "anecdote_experiment TEXT",
+      ];
+      for (const col of engagementColumns) {
+        try {
+          await env.DB.prepare(`ALTER TABLE guesses ADD COLUMN ${col}`).run();
+        } catch (err) {
+          const msg = String(err?.message || err);
+          if (!/duplicate column name/i.test(msg)) throw err;
+        }
+      }
+    })().catch((err) => {
+      guessesSchemaByDb.delete(env.DB);
+      throw err;
+    });
+    guessesSchemaByDb.set(env.DB, ready);
+  }
+  await ready;
+}
+
+/**
  * Per-isolate cache keyed by the D1 binding: CREATE TABLE / INDEX for
  * vetted_events runs once per DB. Retries on the next request if bootstrap failed.
  * @type {WeakMap<object, Promise<void>>}
@@ -232,6 +305,8 @@ async function postResult(request, env) {
     return json({ ok: true, skipped: "tutorial" });
   }
 
+  await ensureGuessesSchema(env);
+
   const answerYearsAgo =
     body.answerYearsAgo == null ? null : Number(body.answerYearsAgo);
   const baseScore =
@@ -321,6 +396,8 @@ async function getDistribution(url, env) {
   if (!Number.isFinite(puzzleNumber)) {
     return json({ error: "puzzle_required" }, 400);
   }
+
+  await ensureGuessesSchema(env);
 
   // Completed daily runs only: 5 locked rounds → sum weighted scores.
   const { results } = await env.DB.prepare(
