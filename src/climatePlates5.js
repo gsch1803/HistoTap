@@ -507,7 +507,7 @@ export function lockViewportScroll() {
   document.body.style.width = "100%";
   document.body.style.height = "100%";
   document.body.style.overscrollBehavior = "none";
-  document.body.style.touchAction = "manipulation";
+  document.body.style.touchAction = "none";
 
   if (!window.__histotapScrollLock) {
     window.__histotapScrollLock = true;

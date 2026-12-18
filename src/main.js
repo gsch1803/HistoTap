@@ -110,47 +110,17 @@ function lockIntendedScale() {
   const block = (e) => {
     e.preventDefault();
   };
-  document.addEventListener("gesturestart", block, { passive: false });
-  document.addEventListener("gesturechange", block, { passive: false });
-  document.addEventListener("gestureend", block, { passive: false });
-  document.addEventListener(
-    "touchmove",
-    (e) => {
-      if (e.touches && e.touches.length > 1) e.preventDefault();
-    },
-    { passive: false }
-  );
+  // iOS Safari gesture events + multi-touch must be capture + non-passive so a
+  // pinch cannot start before bubble-phase handlers run.
+  const captureOpt = { passive: false, capture: true };
+  document.addEventListener("gesturestart", block, captureOpt);
+  document.addEventListener("gesturechange", block, captureOpt);
+  document.addEventListener("gestureend", block, captureOpt);
 
   /**
-   * Only true UI controls are exempt. Scrubber / reveal timeline stay covered —
-   * exempting `.slider-main-wrap` re-enabled Safari zoom on the reveal track
-   * and the tick area above Today.
    * @param {EventTarget | null} target
+   * @returns {Element | null}
    */
-  function isZoomExemptControl(target) {
-    const el =
-      target instanceof Element
-        ? target
-        : target && /** @type {{ parentElement?: Element | null }} */ (target)
-            .parentElement;
-    if (!(el instanceof Element)) return false;
-    return Boolean(
-      el.closest(
-        ".btn, button, a, input, textarea, select, label, [role='button'], [role='link']"
-      )
-    );
-  }
-
-  // Keep this tight: a long window + preventDefault on touchstart was freezing
-  // scroll (each retry re-armed the double-tap timer).
-  const DOUBLE_TAP_MS = 280;
-  /** Safari's double-tap zoom window on large text is longer than 280ms. */
-  const LIVE_DIGIT_DOUBLE_TAP_MS = 450;
-  let lastTouchEndAt = 0;
-  /** True after we cancel a 2nd-tap touchstart; cleared on its touchend. */
-  let zoomBlockArmed = false;
-
-  /** @param {EventTarget | null} target */
   function eventElement(target) {
     if (target instanceof Element) return target;
     return target &&
@@ -159,19 +129,68 @@ function lockIntendedScale() {
       : null;
   }
 
-  /** @param {EventTarget | null} target */
-  function isLiveDigitReadout(target) {
+  /**
+   * Scrollable game surfaces — never freeze these with an eager touchstart
+   * preventDefault; only block a stationary second tap on touchend.
+   * @param {EventTarget | null} target
+   */
+  function isScrollableSurface(target) {
     const el = eventElement(target);
-    return Boolean(el instanceof Element && el.closest(".slider-live"));
+    return Boolean(
+      el instanceof Element &&
+        el.closest(
+          ".screen-reveal, .screen-results, .screen-empty, .results-scroll"
+        )
+    );
   }
 
+  /**
+   * Scrubber / timeline — allow the gesture to begin so tap-to-nudge and drag
+   * keep working; block zoom on a stationary second tap via touchend.
+   * @param {EventTarget | null} target
+   */
+  function isScrubberSurface(target) {
+    const el = eventElement(target);
+    return Boolean(
+      el instanceof Element &&
+        el.closest(
+          ".slider-main-wrap, .slider-track, .slider-handle, .slider-live"
+        )
+    );
+  }
+
+  /**
+   * Form fields still need native multi-tap behavior; brand / buttons / links
+   * must NOT be exempt — rapid taps on `.brand` or Lock-in cooldown used to
+   * slip through and trigger Safari double-tap zoom.
+   * @param {EventTarget | null} target
+   */
+  function isZoomExemptControl(target) {
+    const el = eventElement(target);
+    if (!(el instanceof Element)) return false;
+    return Boolean(el.closest("input, textarea, select, label"));
+  }
+
+  // Cover iOS Safari's ~350–450ms double-tap zoom window. Scroll is protected by
+  // only arming after a stationary tap and deferring preventDefault on
+  // scrollable / scrubber surfaces until touchend.
+  const DOUBLE_TAP_MS = 480;
+  const TAP_MOVE_MAX_PX = 12;
+  const TAP_MAX_MS = 450;
+  let lastTapAt = 0;
+  /** True after we cancel a 2nd-tap touchstart; cleared on its touchend. */
+  let zoomBlockArmed = false;
+  /** Second tap on scroll/scrubber — decide at touchend if it stayed a tap. */
+  let pendingDoubleTap = false;
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchStartAt = 0;
+  let touchMoved = false;
+
   /** @param {EventTarget | null} target */
-  function shouldBlockDoubleTap(target) {
-    const elapsed = Date.now() - lastTouchEndAt;
-    const windowMs = isLiveDigitReadout(target)
-      ? LIVE_DIGIT_DOUBLE_TAP_MS
-      : DOUBLE_TAP_MS;
-    if (elapsed <= 0 || elapsed > windowMs) return false;
+  function withinDoubleTapWindow(target) {
+    const elapsed = Date.now() - lastTapAt;
+    if (elapsed <= 0 || elapsed > DOUBLE_TAP_MS) return false;
     if (isZoomExemptControl(target)) return false;
     return true;
   }
@@ -179,33 +198,126 @@ function lockIntendedScale() {
   document.addEventListener(
     "touchstart",
     (e) => {
-      if (e.touches && e.touches.length > 1) return;
-      if (!shouldBlockDoubleTap(e.target)) return;
+      if (e.touches && e.touches.length > 1) {
+        e.preventDefault();
+        pendingDoubleTap = false;
+        zoomBlockArmed = false;
+        lastTapAt = 0;
+        return;
+      }
+      const t = e.touches && e.touches[0];
+      touchStartX = t ? t.clientX : 0;
+      touchStartY = t ? t.clientY : 0;
+      touchStartAt = Date.now();
+      touchMoved = false;
+      pendingDoubleTap = false;
+
+      if (!withinDoubleTapWindow(e.target)) return;
+
+      // Eager block on non-scrolling chrome (header, round, start, etc.).
+      // Defer on scrollable / scrubber so pan + drag still begin.
+      if (isScrollableSurface(e.target) || isScrubberSurface(e.target)) {
+        pendingDoubleTap = true;
+        return;
+      }
       e.preventDefault();
-      // Stop the cascade: otherwise the next scroll touchstart is also blocked.
       zoomBlockArmed = true;
-      lastTouchEndAt = 0;
+      lastTapAt = 0;
     },
-    { passive: false, capture: true }
+    captureOpt
   );
+
+  document.addEventListener(
+    "touchmove",
+    (e) => {
+      if (e.touches && e.touches.length > 1) {
+        e.preventDefault();
+        return;
+      }
+      const t = e.touches && e.touches[0];
+      if (!t) return;
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+      if (dx * dx + dy * dy > TAP_MOVE_MAX_PX * TAP_MOVE_MAX_PX) {
+        touchMoved = true;
+        // A pan/drag is not a double-tap — clear so we don't freeze the next scroll.
+        pendingDoubleTap = false;
+        lastTapAt = 0;
+      }
+    },
+    captureOpt
+  );
+
   document.addEventListener(
     "touchend",
     (e) => {
       if (zoomBlockArmed) {
         e.preventDefault();
         zoomBlockArmed = false;
-        lastTouchEndAt = 0;
+        lastTapAt = 0;
+        pendingDoubleTap = false;
         return;
       }
-      if (shouldBlockDoubleTap(e.target)) {
+      const duration = Date.now() - touchStartAt;
+      const wasTap = !touchMoved && duration > 0 && duration <= TAP_MAX_MS;
+
+      if (pendingDoubleTap) {
+        pendingDoubleTap = false;
+        if (wasTap) {
+          e.preventDefault();
+          lastTapAt = 0;
+          return;
+        }
+        // Moved (scroll/drag) — let the gesture finish; do not arm another tap.
+        lastTapAt = 0;
+        return;
+      }
+
+      if (withinDoubleTapWindow(e.target) && wasTap) {
         e.preventDefault();
-        lastTouchEndAt = 0;
+        lastTapAt = 0;
         return;
       }
-      lastTouchEndAt = Date.now();
+
+      // Only stationary short touches arm the double-tap guard (not scroll ends).
+      lastTapAt = wasTap ? Date.now() : 0;
     },
-    { passive: false, capture: true }
+    captureOpt
   );
+
+  // If the browser still zooms (iOS can ignore max-scale), snap back.
+  const VIEWPORT_CONTENT =
+    "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover";
+  let viewportResetTimer = 0;
+  function resetViewportScale() {
+    const vv = window.visualViewport;
+    if (!vv || vv.scale <= 1.01) return;
+    const meta = document.querySelector('meta[name="viewport"]');
+    if (meta) {
+      // Toggle content so WebKit re-applies the intended scale.
+      meta.setAttribute(
+        "content",
+        "width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1, user-scalable=0, viewport-fit=cover"
+      );
+      requestAnimationFrame(() => {
+        meta.setAttribute("content", VIEWPORT_CONTENT);
+        window.scrollTo(0, 0);
+      });
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }
+  function scheduleViewportReset() {
+    if (viewportResetTimer) return;
+    viewportResetTimer = window.setTimeout(() => {
+      viewportResetTimer = 0;
+      resetViewportScale();
+    }, 120);
+  }
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener("resize", scheduleViewportReset);
+    window.visualViewport.addEventListener("scroll", scheduleViewportReset);
+  }
 }
 lockIntendedScale();
 
