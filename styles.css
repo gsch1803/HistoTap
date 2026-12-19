@@ -906,8 +906,8 @@ body.is-start .site-header {
 .reveal-zoom__slider.slider-main-wrap {
   /* Same overhang room for guess/answer squares on the result timeline. */
   padding: 0 1.05rem;
-  /* Keep scrubber surfaces on none — pinch blocked; JS blocks double-tap zoom. */
-  touch-action: none;
+  /* Display-only: allow vertical page scroll; pinch still blocked (no pan-x/pinch). */
+  touch-action: pan-y;
   cursor: default;
 }
 
@@ -1448,7 +1448,8 @@ body.is-start .site-header {
 .reveal-zoom__track.slider-track {
   height: clamp(3.4rem, 9vh, 4.5rem);
   cursor: default;
-  touch-action: none;
+  /* Display-only reveal bar — vertical scroll must work from this hit target. */
+  touch-action: pan-y;
   /* Focus Guess/Answer labels hang below the bar; must not clip. */
   overflow: visible;
 }
@@ -1485,7 +1486,7 @@ body.is-start .site-header {
 .reveal-zoom__handle {
   pointer-events: none;
   cursor: default;
-  touch-action: none;
+  touch-action: pan-y;
   /* Above focus stems so lines run under the markers, not over them. */
   z-index: 5;
 }

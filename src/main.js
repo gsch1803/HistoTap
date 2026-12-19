@@ -145,17 +145,19 @@ function lockIntendedScale() {
   }
 
   /**
-   * Scrubber / timeline — allow the gesture to begin so tap-to-nudge and drag
-   * keep working; block zoom on a stationary second tap via touchend.
+   * Play-round scrubber only — allow the gesture to begin so tap-to-nudge and
+   * drag keep working; block zoom on a stationary second tap via touchend.
+   * Reveal reuses slider class names but is display-only (scroll via pan-y).
    * @param {EventTarget | null} target
    */
   function isScrubberSurface(target) {
     const el = eventElement(target);
+    if (!(el instanceof Element)) return false;
+    if (el.closest(".reveal-zoom, .screen-reveal")) return false;
     return Boolean(
-      el instanceof Element &&
-        el.closest(
-          ".slider-main-wrap, .slider-track, .slider-handle, .slider-live"
-        )
+      el.closest(
+        ".slider-main-wrap, .slider-track, .slider-handle, .slider-live"
+      )
     );
   }
 
