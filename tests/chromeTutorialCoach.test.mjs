@@ -78,6 +78,12 @@ describe("chrome tutorial lock + prompt frame", () => {
     );
   });
 
+  it("drops tutorial callouts further on desktop only", () => {
+    assert.match(coach, /min-width:\s*640px/);
+    assert.match(coach, /bottom \+ \(desktop \? 16 : 6\)/);
+    assert.match(coach, /const gap = desktop \? 4 : 6/);
+  });
+
   it("has phone-only Safari vs Chromium tutorial tweaks", () => {
     assert.match(
       phone,
