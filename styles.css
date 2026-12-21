@@ -2786,6 +2786,8 @@ html[data-browser="chromium"] .tutorial-prompt-outline {
     /* Side air for long edge year labels against #app overflow clip. */
     padding-left: clamp(1.1rem, 2.8vw, 2.6rem);
     padding-right: clamp(1.1rem, 2.8vw, 2.6rem);
+    /* Higher under the corner brand than the default play pad; keep year clear. */
+    padding-top: clamp(4.55rem, 8vh, 5.75rem);
   }
 
   /* Taller timeline bar; handle layer matches so the knob stays centered. */
@@ -2822,23 +2824,29 @@ html[data-browser="chromium"] .tutorial-prompt-outline {
     margin-bottom: -1.35rem;
   }
 
-  /* Larger live year, lifted higher in the window above the track. */
+  /*
+   * Live year parks nearer the track (not lifted into the prompt). Short
+   * laptop heights + multi-line prompts must keep clear air above the digits.
+   * No top margin — with flex-end, top margin grows the pack upward into the prompt.
+   */
   .slider-live {
-    font-size: clamp(5rem, 12.5vh, 7.6rem);
-    margin: -0.85rem 0 2.35rem;
+    font-size: clamp(3.9rem, 8.4vh, 6.1rem);
+    margin: 0 0 0.95rem;
   }
 
   .slider-host {
-    margin-top: 0.15rem;
+    /* Extra top margin shrinks the flex-end pack so the year sits lower. */
+    margin-top: 0.85rem;
     /* Park the scrubber block higher above Lock in. */
-    margin-bottom: 2.35rem;
+    margin-bottom: 2.05rem;
   }
 
   /* Prompt / meta: center and size for wide columns (phone already centers). */
   .screen-round .round-label,
   .screen-reveal .round-label {
     font-size: clamp(1.22rem, 1.55vw, 1.55rem);
-    margin-top: 0.25rem;
+    /* Sit higher under the brand for breathing room above the timeline. */
+    margin-top: 0;
   }
 
   .screen-round .round-event,
@@ -2856,9 +2864,10 @@ html[data-browser="chromium"] .tutorial-prompt-outline {
 
   .screen-round .round-event,
   .screen-reveal .reveal-event {
-    font-size: clamp(2.25rem, 3.15vw, 3.45rem);
+    font-size: clamp(2.15rem, 3vw, 3.3rem);
     line-height: 1.1;
-    margin-top: -0.15rem;
+    /* Pull prompt up with the round line so callouts/year stay clear below. */
+    margin-top: -0.7rem;
     max-width: min(48rem, 100%);
   }
 
