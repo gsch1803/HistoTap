@@ -108,11 +108,15 @@ export function attachRoundTutorialCoach(screen, opts) {
     promptOutline.style.height = `${height}px`;
 
     // Snug to copy: size to content, center under the prompt text.
+    // Desktop: drop further so tips clear multi-line prompts on short windows.
+    const desktop =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(min-width: 640px)")?.matches;
     const center = left + width / 2;
     promptCallout.style.left = `${center}px`;
     promptCallout.style.width = "max-content";
     promptCallout.style.maxWidth = `${Math.min(width + 8, sr.width - 24)}px`;
-    promptCallout.style.top = `${bottom + 6}px`;
+    promptCallout.style.top = `${bottom + (desktop ? 16 : 6)}px`;
     promptCallout.style.transform = "translateX(-50%)";
   }
 
@@ -146,10 +150,16 @@ export function attachRoundTutorialCoach(screen, opts) {
     if (!live) return;
     const r = live.getBoundingClientRect();
     const sr = screen.getBoundingClientRect();
+    // Desktop: nest closer to the year (lower on the page) so the tip never
+    // climbs into the prompt on short laptop viewports.
+    const desktop =
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(min-width: 640px)")?.matches;
+    const gap = desktop ? 4 : 6;
     lockCallout.style.left = "50%";
     lockCallout.style.width = "max-content";
     lockCallout.style.maxWidth = `${Math.min(sr.width - 28, 18 * 16)}px`;
-    lockCallout.style.top = `${r.top - sr.top - 6}px`;
+    lockCallout.style.top = `${r.top - sr.top - gap}px`;
     lockCallout.style.transform = "translate(-50%, -100%)";
   }
 

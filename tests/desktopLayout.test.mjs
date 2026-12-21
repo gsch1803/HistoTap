@@ -56,6 +56,29 @@ describe("desktop play layout", () => {
     assert.match(desktop, /\.slider-ticks[^{]*\{[^}]*font-size:\s*clamp\(1\.75rem/s);
   });
 
+  it("keeps desktop year below the prompt and lifts prompt/round meta", () => {
+    const desktop = playDesktopBlock();
+    // Year must not use a negative top margin that lifts digits into the prompt.
+    assert.match(
+      desktop,
+      /\.slider-live\s*\{[^}]*margin:\s*0 0 0\.95rem/s
+    );
+    assert.match(
+      desktop,
+      /#app:has\(\.screen-round\)[\s\S]*?padding-top:\s*clamp\(4\.55rem/
+    );
+    assert.match(
+      desktop,
+      /\.screen-round \.round-label[\s\S]*?margin-top:\s*0/
+    );
+    assert.match(
+      desktop,
+      /\.screen-round \.round-event[\s\S]*?margin-top:\s*-0\.7rem/
+    );
+    // Phone stylesheet must stay free of these desktop play spacings.
+    assert.ok(!/\.slider-live\s*\{[^}]*margin:\s*0 0 0\.95rem/s.test(phone));
+  });
+
   it("clamps play edge labels against #app as well as the viewport", () => {
     assert.match(scrubber, /getElementById\("app"\)/);
     assert.match(scrubber, /leftBound/);
