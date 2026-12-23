@@ -61,6 +61,14 @@ Review the fixed **candidate-batch-dual-reveal-100** deck (93 cards) on a phone:
 - **Batch:** [`data/candidate-batch-dual-reveal-100.json`](./data/candidate-batch-dual-reveal-100.json)
 - **API:** `GET|PUT|DELETE /api/dual-reveal-review`, `GET /api/dual-reveal-review/export.txt`
 
+### Official prompt queue (event bank + 2-week forecast)
+
+Phone review of the same 93 dual-reveal cards, **reordered** to roughly match era quotas (20% deep time / 20% prehistory / 20% ancient / 40% more recent). On each card: pick modern significance vs traditional anecdote, approve or disapprove with feedback, and rate difficulty (`easy` / `medium` / `hard` — the official scheduled-event scale). Approvals land in the D1 **event bank**, which builds a **14-day × 5-event** planning forecast (does **not** write `data/schedule.json`). Live schedule days stay as-is; bank fills only unscheduled days. If the bank cannot fill that window, the page shows a shortage notice by era. Progress saves to D1 (URL token — no admin secret).
+
+- **Page:** `/prompt-queue.html?t=<queue-token>`
+- **Batch:** [`data/prompt-queue-batch.json`](./data/prompt-queue-batch.json)
+- **API:** `GET|PUT /api/prompt-queue`, `GET /api/prompt-queue/forecast`
+
 ### Author studio (refine future games)
 
 Open **`/author.html`** while the static server is running:
