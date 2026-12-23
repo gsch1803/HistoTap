@@ -53,6 +53,14 @@ Rate taste-fit **generated events and prompts** on a phone (Good / Bad event / B
 - **Feedback export:** `HISTOTAP_ADMIN_SECRET=… npm run fetch:feedback` → `data/rater-feedback.json`
 - **Distill taste:** `npm run distill:feedback`
 
+### Dual-reveal phone review (server-persisted)
+
+Review the fixed **candidate-batch-dual-reveal-100** deck (93 cards) on a phone: event / prompt / significance / anecdote Yes·No + notes, preferred reveal pick, Copy/Download text export. Progress auto-saves to D1 after each vote, note, pick, or page change (token in the URL — no admin secret typing).
+
+- **Page:** `/dual-reveal-rate.html?t=<review-token>` (token is unguessable; use the full link from the PR / deploy notes)
+- **Batch:** [`data/candidate-batch-dual-reveal-100.json`](./data/candidate-batch-dual-reveal-100.json)
+- **API:** `GET|PUT|DELETE /api/dual-reveal-review`, `GET /api/dual-reveal-review/export.txt`
+
 ### Author studio (refine future games)
 
 Open **`/author.html`** while the static server is running:

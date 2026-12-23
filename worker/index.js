@@ -1,6 +1,7 @@
 /**
  * HistoTap API worker: store guesses, score distribution, admin export,
- * vetted event+prompt pipeline rows, rater feedback, and live batch generation.
+ * vetted event+prompt pipeline rows, rater feedback, live batch generation,
+ * and dual-reveal phone-review progress.
  * Static assets are served by the ASSETS binding for non-/api routes
  * (see wrangler.jsonc run_worker_first).
  */
@@ -12,6 +13,11 @@ const SCORE_MAX_TOTAL = 1000;
 const MAX_BODY_BYTES = 8_192;
 const MAX_VETTED_BODY_BYTES = 32_768;
 const MAX_FEEDBACK_BODY_BYTES = 262_144;
+const MAX_DUAL_REVEAL_BODY_BYTES = 524_288;
+/** Unguessable URL token for the dual-reveal phone review (not ADMIN_SECRET). */
+const DUAL_REVEAL_REVIEW_TOKEN =
+  "0aee8534a6867a29501cb4ecd6dde6c5c650fff8616ce770";
+const DUAL_REVEAL_DEFAULT_BATCH = "candidate-batch-dual-reveal-100";
 /** Pipeline status after a Good rating in the event+prompt rater. */
 const VETTED_STATUS_AWAITING_ANECDOTE = "awaiting approved anecdote";
 
@@ -182,6 +188,43 @@ async function ensureFeedbackSchema(env) {
   await ready;
 }
 
+/**
+ * Per-isolate cache for dual_reveal_review schema bootstrap.
+ * @type {WeakMap<object, Promise<void>>}
+ */
+const dualRevealSchemaByDb = new WeakMap();
+
+/**
+ * Idempotent schema matching migrations/0006_dual_reveal_review.sql.
+ * @param {{ DB: D1Database }} env
+ */
+async function ensureDualRevealSchema(env) {
+  let ready = dualRevealSchemaByDb.get(env.DB);
+  if (!ready) {
+    ready = (async () => {
+      await env.DB.batch([
+        env.DB.prepare(`CREATE TABLE IF NOT EXISTS dual_reveal_review (
+  batch_id TEXT PRIMARY KEY,
+  current_index INTEGER NOT NULL DEFAULT 0,
+  votes_json TEXT NOT NULL DEFAULT '{}',
+  notes_json TEXT NOT NULL DEFAULT '{}',
+  picks_json TEXT NOT NULL DEFAULT '{}',
+  progress_text TEXT NOT NULL DEFAULT '',
+  updated_at TEXT NOT NULL
+)`),
+        env.DB.prepare(
+          `CREATE INDEX IF NOT EXISTS idx_dual_reveal_review_updated ON dual_reveal_review (updated_at)`
+        ),
+      ]);
+    })().catch((err) => {
+      dualRevealSchemaByDb.delete(env.DB);
+      throw err;
+    });
+    dualRevealSchemaByDb.set(env.DB, ready);
+  }
+  await ready;
+}
+
 export default {
   /**
    * @param {Request} request
@@ -251,6 +294,21 @@ export default {
       }
       if (url.pathname === "/api/rater/generate" && request.method === "POST") {
         return await generateRaterBatchHandler(request, url, env);
+      }
+      if (url.pathname === "/api/dual-reveal-review" && request.method === "GET") {
+        return await getDualRevealReview(url, env);
+      }
+      if (url.pathname === "/api/dual-reveal-review" && request.method === "PUT") {
+        return await putDualRevealReview(request, url, env);
+      }
+      if (url.pathname === "/api/dual-reveal-review" && request.method === "DELETE") {
+        return await deleteDualRevealReview(url, env);
+      }
+      if (
+        url.pathname === "/api/dual-reveal-review/export.txt" &&
+        request.method === "GET"
+      ) {
+        return await exportDualRevealReviewText(url, env);
       }
       if (url.pathname === "/api/health" && request.method === "GET") {
         return json({ ok: true });
@@ -1202,6 +1260,214 @@ function rowToVettedEvent(row) {
     year: payload?.year || null,
     yearRange: payload?.yearRange || null,
   };
+}
+
+/**
+ * Dual-reveal phone review: load votes, notes, picks, and current card index.
+ * Auth is the unguessable URL token (not ADMIN_SECRET).
+ * @param {URL} url
+ * @param {{ DB: D1Database }} env
+ */
+async function getDualRevealReview(url, env) {
+  const denied = requireDualRevealToken(url);
+  if (denied) return denied;
+  await ensureDualRevealSchema(env);
+
+  const batchId = dualRevealBatchId(url);
+  const row = await env.DB.prepare(
+    `SELECT batch_id, current_index, votes_json, notes_json, picks_json,
+            progress_text, updated_at
+     FROM dual_reveal_review WHERE batch_id = ?`
+  )
+    .bind(batchId)
+    .first();
+
+  if (!row) {
+    return json({
+      ok: true,
+      batchId,
+      index: 0,
+      votes: {},
+      notes: {},
+      picks: {},
+      progressText: "",
+      updatedAt: null,
+    });
+  }
+
+  return json({
+    ok: true,
+    batchId: row.batch_id,
+    index: Number(row.current_index) || 0,
+    votes: parseJsonObject(row.votes_json),
+    notes: parseJsonObject(row.notes_json),
+    picks: parseJsonObject(row.picks_json),
+    progressText: String(row.progress_text || ""),
+    updatedAt: row.updated_at || null,
+  });
+}
+
+/**
+ * Dual-reveal phone review: upsert progress after each vote / note / pick / page.
+ * @param {Request} request
+ * @param {URL} url
+ * @param {{ DB: D1Database }} env
+ */
+async function putDualRevealReview(request, url, env) {
+  const text = await request.text();
+  if (text.length > MAX_DUAL_REVEAL_BODY_BYTES) {
+    return json({ error: "payload_too_large" }, 413);
+  }
+  let body;
+  try {
+    body = JSON.parse(text || "{}");
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+
+  const denied = requireDualRevealToken(url, {
+    headerToken: request.headers.get("x-dual-reveal-token"),
+    bodyToken: body?.token,
+  });
+  if (denied) return denied;
+  await ensureDualRevealSchema(env);
+
+  const batchId = String(body.batchId || dualRevealBatchId(url))
+    .trim()
+    .slice(0, 120);
+  if (!batchId) {
+    return json({ error: "batch_required" }, 400);
+  }
+
+  const index = Math.max(0, Math.min(10_000, Math.round(Number(body.index) || 0)));
+  const votes = body.votes && typeof body.votes === "object" ? body.votes : {};
+  const notes = body.notes && typeof body.notes === "object" ? body.notes : {};
+  const picks = body.picks && typeof body.picks === "object" ? body.picks : {};
+  const progressText =
+    body.progressText == null ? "" : String(body.progressText).slice(0, 400_000);
+  const now = new Date().toISOString();
+
+  await env.DB.prepare(
+    `INSERT INTO dual_reveal_review (
+      batch_id, current_index, votes_json, notes_json, picks_json,
+      progress_text, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?)
+    ON CONFLICT(batch_id) DO UPDATE SET
+      current_index = excluded.current_index,
+      votes_json = excluded.votes_json,
+      notes_json = excluded.notes_json,
+      picks_json = excluded.picks_json,
+      progress_text = excluded.progress_text,
+      updated_at = excluded.updated_at`
+  )
+    .bind(
+      batchId,
+      index,
+      JSON.stringify(votes),
+      JSON.stringify(notes),
+      JSON.stringify(picks),
+      progressText,
+      now
+    )
+    .run();
+
+  return json({ ok: true, batchId, index, updatedAt: now });
+}
+
+/**
+ * Clear dual-reveal review progress for a batch (token-gated).
+ * @param {URL} url
+ * @param {{ DB: D1Database }} env
+ */
+async function deleteDualRevealReview(url, env) {
+  const denied = requireDualRevealToken(url);
+  if (denied) return denied;
+  await ensureDualRevealSchema(env);
+
+  const batchId = dualRevealBatchId(url);
+  const result = await env.DB.prepare(
+    `DELETE FROM dual_reveal_review WHERE batch_id = ?`
+  )
+    .bind(batchId)
+    .run();
+
+  return json({
+    ok: true,
+    batchId,
+    deleted: Number(result?.meta?.changes || 0),
+  });
+}
+
+/**
+ * Text export of dual-reveal review progress stored on the server.
+ * @param {URL} url
+ * @param {{ DB: D1Database }} env
+ */
+async function exportDualRevealReviewText(url, env) {
+  const denied = requireDualRevealToken(url);
+  if (denied) return denied;
+  await ensureDualRevealSchema(env);
+
+  const batchId = dualRevealBatchId(url);
+  const row = await env.DB.prepare(
+    `SELECT progress_text, updated_at FROM dual_reveal_review WHERE batch_id = ?`
+  )
+    .bind(batchId)
+    .first();
+
+  const body =
+    row && String(row.progress_text || "").trim()
+      ? String(row.progress_text)
+      : `batch: ${batchId}\n(no progress saved yet)\n`;
+
+  return new Response(body, {
+    status: 200,
+    headers: {
+      "content-type": "text/plain; charset=utf-8",
+      "cache-control": "no-store",
+      "content-disposition": `attachment; filename="histotap-${batchId}-progress.txt"`,
+    },
+  });
+}
+
+/**
+ * @param {URL} url
+ * @param {{ headerToken?: string | null, bodyToken?: unknown }} [extras]
+ */
+function requireDualRevealToken(url, extras = {}) {
+  const provided =
+    url.searchParams.get("t") ||
+    url.searchParams.get("token") ||
+    (extras.headerToken ? String(extras.headerToken) : "") ||
+    (extras.bodyToken != null ? String(extras.bodyToken) : "") ||
+    "";
+  if (provided !== DUAL_REVEAL_REVIEW_TOKEN) {
+    return json({ error: "unauthorized" }, 401);
+  }
+  return null;
+}
+
+/** @param {URL} url */
+function dualRevealBatchId(url) {
+  const fromQuery =
+    url.searchParams.get("batch") || url.searchParams.get("batchId") || "";
+  const id = String(fromQuery || DUAL_REVEAL_DEFAULT_BATCH)
+    .trim()
+    .slice(0, 120);
+  return id || DUAL_REVEAL_DEFAULT_BATCH;
+}
+
+/** @param {unknown} raw */
+function parseJsonObject(raw) {
+  if (raw == null || raw === "") return {};
+  try {
+    const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? parsed
+      : {};
+  } catch {
+    return {};
+  }
 }
 
 /**
