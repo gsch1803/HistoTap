@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
+    <title>HistoTap — Prompt queue</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #ffffff;
+        --ink: #1a1a1a;
+        --muted: #5c5c5c;
+        --line: #e4e4e4;
+        --soft: #f6f6f6;
+        --panel: #ffffff;
+        --prefer: #1f4f8a;
+        --prefer-ink: #ffffff;
+        --warn: #8a3b2a;
+        --warn-bg: #f8ebe7;
+        --ok: #1f5c3a;
+        --focus: #2a6fdb;
+        --sticky-fade: #ffffff;
+        --radius: 0.75rem;
+        --font: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+        --serif: "Source Serif 4", "Iowan Old Style", Georgia, serif;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #121212;
+          --ink: #f2f2f2;
+          --muted: #a8a8a8;
+          --line: #333333;
+          --soft: #1c1c1c;
+          --panel: #1a1a1a;
+          --prefer: #6ea0e0;
+          --prefer-ink: #0b1220;
+          --warn: #e08a76;
+          --warn-bg: #2a1a16;
+          --ok: #6fcf97;
+          --focus: #7eb0ff;
+          --sticky-fade: #121212;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font);
+        line-height: 1.45;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        padding:
+          max(0.75rem, env(safe-area-inset-top))
+          max(0.85rem, env(safe-area-inset-right))
+          max(1.25rem, env(safe-area-inset-bottom))
+          max(0.85rem, env(safe-area-inset-left));
+      }
+
+      .wrap {
+        max-width: 34rem;
+        margin: 0 auto;
+      }
+
+      header {
+        display: grid;
+        gap: 0.35rem;
+        padding-bottom: 0.85rem;
+        border-bottom: 1px solid var(--line);
+        margin-bottom: 1rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.35rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      h2 {
+        margin: 0 0 0.55rem;
+        font-size: 1.05rem;
+      }
+
+      .sub,
+      .hint,
+      .status {
+        margin: 0;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .status.is-ok {
+        color: var(--ok);
+      }
+
+      .status.is-err {
+        color: var(--warn);
+      }
+
+      .counts {
+        margin: 0.35rem 0 0;
+        font-size: 0.88rem;
+        font-weight: 650;
+      }
+
+      .shortage {
+        margin: 0.75rem 0 0;
+        padding: 0.75rem 0.85rem;
+        border-radius: var(--radius);
+        border: 1px solid var(--warn);
+        background: var(--warn-bg);
+        color: var(--warn);
+        font-size: 0.92rem;
+        font-weight: 650;
+      }
+
+      .nav-row {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        flex-wrap: wrap;
+        margin: 0.85rem 0;
+      }
+
+      .nav-row select {
+        flex: 1 1 12rem;
+        min-width: 0;
+      }
+
+      select,
+      textarea,
+      input {
+        width: 100%;
+        border: 1px solid var(--line);
+        border-radius: 0.55rem;
+        padding: 0.7rem 0.75rem;
+        font: inherit;
+        font-size: 0.95rem;
+        background: var(--panel);
+        color: var(--ink);
+      }
+
+      select:focus-visible,
+      textarea:focus-visible,
+      button:focus-visible {
+        outline: 2px solid var(--focus);
+        outline-offset: 2px;
+      }
+
+      .card,
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 0.95rem;
+        background: var(--panel);
+        margin-bottom: 0.85rem;
+      }
+
+      .card-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.75rem;
+        align-items: baseline;
+        margin-bottom: 0.35rem;
+      }
+
+      .event-title {
+        margin: 0;
+        font-size: 1.12rem;
+        font-weight: 700;
+      }
+
+      .card-id {
+        margin: 0;
+        font-size: 0.78rem;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+
+      .meta {
+        margin: 0 0 0.85rem;
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      .panel-label {
+        margin: 0.75rem 0 0.35rem;
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--prefer);
+      }
+
+      .panel-label:first-of-type {
+        margin-top: 0;
+      }
+
+      .body-text {
+        margin: 0;
+        font-size: 0.98rem;
+      }
+
+      .prompt-text {
+        margin: 0;
+        font-family: var(--serif);
+        font-size: 1.05rem;
+        line-height: 1.55;
+      }
+
+      .choice-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        margin: 0.35rem 0 0.55rem;
+      }
+
+      button {
+        appearance: none;
+        border: 1px solid var(--line);
+        border-radius: 0.65rem;
+        background: var(--soft);
+        color: var(--ink);
+        font: inherit;
+        font-weight: 650;
+        font-size: 0.95rem;
+        padding: 0.7rem 0.85rem;
+        min-height: 2.75rem;
+        cursor: pointer;
+        touch-action: manipulation;
+      }
+
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
+
+      button.is-active {
+        background: var(--prefer);
+        border-color: var(--prefer);
+        color: var(--prefer-ink);
+      }
+
+      button.primary {
+        background: var(--prefer);
+        border-color: var(--prefer);
+        color: var(--prefer-ink);
+      }
+
+      button.warn {
+        border-color: var(--warn);
+        color: var(--warn);
+      }
+
+      .actions {
+        display: grid;
+        gap: 0.55rem;
+        margin: 0.85rem 0 0.35rem;
+      }
+
+      textarea {
+        min-height: 4rem;
+        resize: vertical;
+      }
+
+      textarea::placeholder {
+        color: var(--muted);
+      }
+
+      .gate {
+        display: grid;
+        gap: 0.65rem;
+        padding: 1rem 0;
+      }
+
+      .forecast-day {
+        border-top: 1px solid var(--line);
+        padding: 0.55rem 0;
+        font-size: 0.88rem;
+      }
+
+      .forecast-day:first-of-type {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .forecast-day strong {
+        display: block;
+        margin-bottom: 0.2rem;
+      }
+
+      .tag {
+        display: inline-block;
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin-left: 0.35rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap" id="app">
+      <p class="sub">Loading…</p>
+    </div>
+    <script type="module" src="./src/promptQueue.js"></script>
+  </body>
+</html>

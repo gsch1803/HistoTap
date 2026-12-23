@@ -1,12 +1,20 @@
 /**
  * HistoTap API worker: store guesses, score distribution, admin export,
  * vetted event+prompt pipeline rows, rater feedback, live batch generation,
- * and dual-reveal phone-review progress.
+ * dual-reveal phone-review progress, and the official prompt-queue / event bank.
  * Static assets are served by the ASSETS binding for non-/api routes
  * (see wrangler.jsonc run_worker_first).
  */
 
 import { generateRaterBatch } from "./raterGenerate.js";
+import {
+  QUEUE_DIFFICULTIES,
+  FORECAST_DAYS,
+  EVENTS_PER_DAY,
+  buildScheduleForecast,
+  forecastStartPuzzle,
+  puzzleNumberForNow,
+} from "./promptQueueCore.js";
 
 const HISTOGRAM_BUCKET_SIZE = 50;
 const SCORE_MAX_TOTAL = 1000;
@@ -14,10 +22,15 @@ const MAX_BODY_BYTES = 8_192;
 const MAX_VETTED_BODY_BYTES = 32_768;
 const MAX_FEEDBACK_BODY_BYTES = 262_144;
 const MAX_DUAL_REVEAL_BODY_BYTES = 524_288;
+const MAX_PROMPT_QUEUE_BODY_BYTES = 524_288;
 /** Unguessable URL token for the dual-reveal phone review (not ADMIN_SECRET). */
 const DUAL_REVEAL_REVIEW_TOKEN =
   "0aee8534a6867a29501cb4ecd6dde6c5c650fff8616ce770";
 const DUAL_REVEAL_DEFAULT_BATCH = "candidate-batch-dual-reveal-100";
+/** Unguessable URL token for the official prompt-queue phone review. */
+const PROMPT_QUEUE_TOKEN =
+  "080e82cb6d70a2115deba9e2f794e88ed3520691a59efe7e";
+const PROMPT_QUEUE_DEFAULT_BATCH = "prompt-queue-official-v1";
 /** Pipeline status after a Good rating in the event+prompt rater. */
 const VETTED_STATUS_AWAITING_ANECDOTE = "awaiting approved anecdote";
 
@@ -225,6 +238,82 @@ async function ensureDualRevealSchema(env) {
   await ready;
 }
 
+/**
+ * Per-isolate cache for prompt-queue / event-bank / forecast schema bootstrap.
+ * @type {WeakMap<object, Promise<void>>}
+ */
+const promptQueueSchemaByDb = new WeakMap();
+
+/**
+ * Idempotent schema matching migrations/0007_prompt_queue.sql.
+ * Does not alter dual_reveal_review.
+ * @param {{ DB: D1Database }} env
+ */
+async function ensurePromptQueueSchema(env) {
+  let ready = promptQueueSchemaByDb.get(env.DB);
+  if (!ready) {
+    ready = (async () => {
+      await env.DB.batch([
+        env.DB.prepare(`CREATE TABLE IF NOT EXISTS prompt_queue_review (
+  batch_id TEXT PRIMARY KEY,
+  current_index INTEGER NOT NULL DEFAULT 0,
+  decisions_json TEXT NOT NULL DEFAULT '{}',
+  updated_at TEXT NOT NULL
+)`),
+        env.DB.prepare(
+          `CREATE INDEX IF NOT EXISTS idx_prompt_queue_review_updated ON prompt_queue_review (updated_at)`
+        ),
+        env.DB.prepare(`CREATE TABLE IF NOT EXISTS event_bank (
+  event_id TEXT PRIMARY KEY,
+  batch_id TEXT,
+  era TEXT NOT NULL,
+  title TEXT NOT NULL,
+  prompt TEXT,
+  anecdote_pick TEXT NOT NULL,
+  anecdote_text TEXT NOT NULL,
+  difficulty TEXT NOT NULL,
+  feedback TEXT,
+  theme TEXT,
+  date_label TEXT,
+  payload_json TEXT,
+  approved_at TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+)`),
+        env.DB.prepare(
+          `CREATE INDEX IF NOT EXISTS idx_event_bank_era ON event_bank (era)`
+        ),
+        env.DB.prepare(
+          `CREATE INDEX IF NOT EXISTS idx_event_bank_updated ON event_bank (updated_at)`
+        ),
+        env.DB.prepare(`CREATE TABLE IF NOT EXISTS schedule_forecast (
+  puzzle_number INTEGER PRIMARY KEY,
+  source TEXT NOT NULL,
+  event_ids_json TEXT NOT NULL,
+  eras_json TEXT NOT NULL DEFAULT '[]',
+  titles_json TEXT NOT NULL DEFAULT '[]',
+  difficulties_json TEXT NOT NULL DEFAULT '[]',
+  updated_at TEXT NOT NULL
+)`),
+        env.DB.prepare(
+          `CREATE INDEX IF NOT EXISTS idx_schedule_forecast_updated ON schedule_forecast (updated_at)`
+        ),
+        env.DB.prepare(`CREATE TABLE IF NOT EXISTS schedule_forecast_meta (
+  id INTEGER PRIMARY KEY CHECK (id = 1),
+  start_puzzle INTEGER NOT NULL DEFAULT 0,
+  forecast_days INTEGER NOT NULL DEFAULT 14,
+  shortage_json TEXT NOT NULL DEFAULT '{}',
+  updated_at TEXT NOT NULL
+)`),
+      ]);
+    })().catch((err) => {
+      promptQueueSchemaByDb.delete(env.DB);
+      throw err;
+    });
+    promptQueueSchemaByDb.set(env.DB, ready);
+  }
+  await ready;
+}
+
 export default {
   /**
    * @param {Request} request
@@ -309,6 +398,15 @@ export default {
         request.method === "GET"
       ) {
         return await exportDualRevealReviewText(url, env);
+      }
+      if (url.pathname === "/api/prompt-queue" && request.method === "GET") {
+        return await getPromptQueue(url, env, request);
+      }
+      if (url.pathname === "/api/prompt-queue" && request.method === "PUT") {
+        return await putPromptQueue(request, url, env);
+      }
+      if (url.pathname === "/api/prompt-queue/forecast" && request.method === "GET") {
+        return await getPromptQueueForecast(url, env, request);
       }
       if (url.pathname === "/api/health" && request.method === "GET") {
         return json({ ok: true });
@@ -1468,6 +1566,416 @@ function parseJsonObject(raw) {
   } catch {
     return {};
   }
+}
+
+/**
+ * Official prompt queue: load decisions, bank, and 2-week D1 forecast.
+ * Auth is the unguessable URL token (not ADMIN_SECRET). Leaves dual_reveal_review alone.
+ * @param {URL} url
+ * @param {{ DB: D1Database, ASSETS?: { fetch: typeof fetch } }} env
+ * @param {Request} request
+ */
+async function getPromptQueue(url, env, request) {
+  const denied = requirePromptQueueToken(url);
+  if (denied) return denied;
+  await ensurePromptQueueSchema(env);
+
+  const batchId = promptQueueBatchId(url);
+  const row = await env.DB.prepare(
+    `SELECT batch_id, current_index, decisions_json, updated_at
+     FROM prompt_queue_review WHERE batch_id = ?`
+  )
+    .bind(batchId)
+    .first();
+
+  const bank = await listEventBank(env);
+  const forecastBundle = await rebuildAndPersistForecast(env, request);
+
+  return json({
+    ok: true,
+    batchId,
+    index: row ? Number(row.current_index) || 0 : 0,
+    decisions: row ? parseJsonObject(row.decisions_json) : {},
+    updatedAt: row?.updated_at || null,
+    difficulties: QUEUE_DIFFICULTIES,
+    bank,
+    forecast: forecastBundle.forecast,
+    shortage: forecastBundle.shortage,
+  });
+}
+
+/**
+ * @param {URL} url
+ * @param {{ DB: D1Database, ASSETS?: { fetch: typeof fetch } }} env
+ * @param {Request} request
+ */
+async function getPromptQueueForecast(url, env, request) {
+  const denied = requirePromptQueueToken(url);
+  if (denied) return denied;
+  await ensurePromptQueueSchema(env);
+  const forecastBundle = await rebuildAndPersistForecast(env, request);
+  return json({
+    ok: true,
+    forecast: forecastBundle.forecast,
+    shortage: forecastBundle.shortage,
+    bankCount: forecastBundle.bankCount,
+  });
+}
+
+/**
+ * Save queue progress; approve upserts event_bank and refreshes the D1 forecast.
+ * Disapprove keeps feedback in decisions only (no bank row).
+ * @param {Request} request
+ * @param {URL} url
+ * @param {{ DB: D1Database, ASSETS?: { fetch: typeof fetch } }} env
+ */
+async function putPromptQueue(request, url, env) {
+  const text = await request.text();
+  if (text.length > MAX_PROMPT_QUEUE_BODY_BYTES) {
+    return json({ error: "payload_too_large" }, 413);
+  }
+  let body;
+  try {
+    body = JSON.parse(text || "{}");
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+
+  const denied = requirePromptQueueToken(url, {
+    headerToken: request.headers.get("x-prompt-queue-token"),
+    bodyToken: body?.token,
+  });
+  if (denied) return denied;
+  await ensurePromptQueueSchema(env);
+
+  const batchId = String(body.batchId || promptQueueBatchId(url))
+    .trim()
+    .slice(0, 120);
+  if (!batchId) {
+    return json({ error: "batch_required" }, 400);
+  }
+
+  const index = Math.max(
+    0,
+    Math.min(10_000, Math.round(Number(body.index) || 0))
+  );
+  let decisions =
+    body.decisions && typeof body.decisions === "object" ? body.decisions : {};
+
+  const decision = body.decision && typeof body.decision === "object"
+    ? body.decision
+    : null;
+  const now = new Date().toISOString();
+
+  if (decision) {
+    const eventId = String(decision.eventId || decision.id || "")
+      .trim()
+      .slice(0, 160);
+    if (!eventId) {
+      return json({ error: "event_id_required" }, 400);
+    }
+    const choice = String(decision.choice || "").trim().toLowerCase();
+    if (choice !== "approve" && choice !== "disapprove") {
+      return json({ error: "choice_required" }, 400);
+    }
+    const anecdotePick = String(decision.anecdotePick || "")
+      .trim()
+      .toLowerCase();
+    if (
+      choice === "approve" &&
+      anecdotePick !== "significance" &&
+      anecdotePick !== "anecdote"
+    ) {
+      return json({ error: "anecdote_pick_required" }, 400);
+    }
+    const difficulty = String(decision.difficulty || "")
+      .trim()
+      .toLowerCase();
+    if (
+      choice === "approve" &&
+      !QUEUE_DIFFICULTIES.includes(/** @type {'easy'|'medium'|'hard'} */ (difficulty))
+    ) {
+      return json(
+        {
+          error: "difficulty_required",
+          message: `Difficulty must be one of: ${QUEUE_DIFFICULTIES.join(", ")}`,
+        },
+        400
+      );
+    }
+
+    const feedback =
+      decision.feedback == null ? "" : String(decision.feedback).slice(0, 4000);
+    const card = decision.card && typeof decision.card === "object"
+      ? decision.card
+      : {};
+    const era = String(card.era || decision.era || "").trim();
+    const title = String(card.event || card.title || decision.title || eventId)
+      .trim()
+      .slice(0, 300);
+    const prompt = String(card.prompt || decision.prompt || "").slice(0, 2000);
+    const theme = String(card.theme || "").slice(0, 200);
+    const dateLabel = String(card.date || "").slice(0, 120);
+    const modern = String(card.modern_significance || "");
+    const traditional = String(card.traditional_anecdote || "");
+    const anecdoteText =
+      anecdotePick === "significance"
+        ? modern
+        : anecdotePick === "anecdote"
+          ? traditional
+          : "";
+
+    decisions = {
+      ...decisions,
+      [eventId]: {
+        choice,
+        anecdotePick: anecdotePick || null,
+        difficulty: difficulty || null,
+        feedback,
+        updatedAt: now,
+      },
+    };
+
+    if (choice === "approve") {
+      if (!era) {
+        return json({ error: "era_required" }, 400);
+      }
+      await env.DB.prepare(
+        `INSERT INTO event_bank (
+          event_id, batch_id, era, title, prompt, anecdote_pick, anecdote_text,
+          difficulty, feedback, theme, date_label, payload_json, approved_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(event_id) DO UPDATE SET
+          batch_id = excluded.batch_id,
+          era = excluded.era,
+          title = excluded.title,
+          prompt = excluded.prompt,
+          anecdote_pick = excluded.anecdote_pick,
+          anecdote_text = excluded.anecdote_text,
+          difficulty = excluded.difficulty,
+          feedback = excluded.feedback,
+          theme = excluded.theme,
+          date_label = excluded.date_label,
+          payload_json = excluded.payload_json,
+          updated_at = excluded.updated_at`
+      )
+        .bind(
+          eventId,
+          batchId,
+          era,
+          title,
+          prompt,
+          anecdotePick,
+          anecdoteText.slice(0, 8000),
+          difficulty,
+          feedback,
+          theme,
+          dateLabel,
+          JSON.stringify({
+            modern_significance: modern,
+            traditional_anecdote: traditional,
+            card,
+          }).slice(0, 100_000),
+          now,
+          now
+        )
+        .run();
+    } else {
+      // Disapprove: keep feedback in decisions; remove from bank if previously approved.
+      await env.DB.prepare(`DELETE FROM event_bank WHERE event_id = ?`)
+        .bind(eventId)
+        .run();
+    }
+  } else if (body.decisions && typeof body.decisions === "object") {
+    decisions = body.decisions;
+  }
+
+  await env.DB.prepare(
+    `INSERT INTO prompt_queue_review (
+      batch_id, current_index, decisions_json, updated_at
+    ) VALUES (?, ?, ?, ?)
+    ON CONFLICT(batch_id) DO UPDATE SET
+      current_index = excluded.current_index,
+      decisions_json = excluded.decisions_json,
+      updated_at = excluded.updated_at`
+  )
+    .bind(batchId, index, JSON.stringify(decisions), now)
+    .run();
+
+  const forecastBundle = await rebuildAndPersistForecast(env, request);
+  const bank = await listEventBank(env);
+
+  return json({
+    ok: true,
+    batchId,
+    index,
+    decisions,
+    updatedAt: now,
+    bank,
+    forecast: forecastBundle.forecast,
+    shortage: forecastBundle.shortage,
+  });
+}
+
+/**
+ * @param {{ DB: D1Database }} env
+ */
+async function listEventBank(env) {
+  const res = await env.DB.prepare(
+    `SELECT event_id, batch_id, era, title, prompt, anecdote_pick, anecdote_text,
+            difficulty, feedback, theme, date_label, approved_at, updated_at
+     FROM event_bank
+     ORDER BY approved_at ASC`
+  ).all();
+  return (res?.results || []).map((row) => ({
+    event_id: row.event_id,
+    batch_id: row.batch_id,
+    era: row.era,
+    title: row.title,
+    prompt: row.prompt,
+    anecdote_pick: row.anecdote_pick,
+    anecdote_text: row.anecdote_text,
+    difficulty: row.difficulty,
+    feedback: row.feedback,
+    theme: row.theme,
+    date_label: row.date_label,
+    approved_at: row.approved_at,
+    updated_at: row.updated_at,
+  }));
+}
+
+/**
+ * Rebuild the 14-day D1 forecast from live schedule.json + event bank.
+ * Does not write data/schedule.json.
+ * @param {{ DB: D1Database, ASSETS?: { fetch: typeof fetch } }} env
+ * @param {Request} request
+ */
+async function rebuildAndPersistForecast(env, request) {
+  const liveSchedule = await loadLiveSchedule(env, request);
+  const bank = await listEventBank(env);
+  const currentPuzzle = puzzleNumberForNow(new Date());
+  const startPuzzleNumber = forecastStartPuzzle(currentPuzzle);
+  const built = buildScheduleForecast({
+    startPuzzleNumber,
+    liveSchedule,
+    bank,
+    eventsPerDay: EVENTS_PER_DAY,
+    forecastDays: FORECAST_DAYS,
+  });
+  const now = new Date().toISOString();
+
+  // Replace forecast rows for this window only; leave unrelated puzzle rows alone.
+  const stmts = [];
+  for (const day of built.days) {
+    stmts.push(
+      env.DB.prepare(
+        `INSERT INTO schedule_forecast (
+          puzzle_number, source, event_ids_json, eras_json, titles_json,
+          difficulties_json, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?)
+        ON CONFLICT(puzzle_number) DO UPDATE SET
+          source = excluded.source,
+          event_ids_json = excluded.event_ids_json,
+          eras_json = excluded.eras_json,
+          titles_json = excluded.titles_json,
+          difficulties_json = excluded.difficulties_json,
+          updated_at = excluded.updated_at`
+      ).bind(
+        day.puzzleNumber,
+        day.source,
+        JSON.stringify(day.eventIds),
+        JSON.stringify(day.eras),
+        JSON.stringify(day.titles),
+        JSON.stringify(day.difficulties),
+        now
+      )
+    );
+  }
+  stmts.push(
+    env.DB.prepare(
+      `INSERT INTO schedule_forecast_meta (
+        id, start_puzzle, forecast_days, shortage_json, updated_at
+      ) VALUES (1, ?, ?, ?, ?)
+      ON CONFLICT(id) DO UPDATE SET
+        start_puzzle = excluded.start_puzzle,
+        forecast_days = excluded.forecast_days,
+        shortage_json = excluded.shortage_json,
+        updated_at = excluded.updated_at`
+    ).bind(
+      startPuzzleNumber,
+      FORECAST_DAYS,
+      JSON.stringify(built.shortage),
+      now
+    )
+  );
+  if (stmts.length) await env.DB.batch(stmts);
+
+  return {
+    forecast: {
+      startPuzzleNumber: built.startPuzzleNumber,
+      currentPuzzleNumber: currentPuzzle,
+      forecastDays: built.forecastDays,
+      eventsPerDay: built.eventsPerDay,
+      days: built.days,
+      bankSlotsTarget: built.bankSlotsTarget,
+      bankSlotsFilled: built.bankSlotsFilled,
+      writesLiveSchedule: false,
+      updatedAt: now,
+    },
+    shortage: built.shortage,
+    bankCount: bank.length,
+  };
+}
+
+/**
+ * Load production schedule.json via ASSETS (read-only). Never mutated.
+ * @param {{ ASSETS?: { fetch: typeof fetch } }} env
+ * @param {Request} request
+ */
+async function loadLiveSchedule(env, request) {
+  try {
+    const origin = new URL(request.url).origin;
+    const assetUrl = new URL("/data/schedule.json", origin);
+    let res = null;
+    if (env.ASSETS?.fetch) {
+      res = await env.ASSETS.fetch(new Request(assetUrl.toString()));
+    } else {
+      res = await fetch(assetUrl.toString());
+    }
+    if (!res?.ok) return {};
+    const data = await res.json();
+    return data && typeof data === "object" && !Array.isArray(data) ? data : {};
+  } catch (err) {
+    console.warn("loadLiveSchedule failed", err);
+    return {};
+  }
+}
+
+/**
+ * @param {URL} url
+ * @param {{ headerToken?: string | null, bodyToken?: unknown }} [extras]
+ */
+function requirePromptQueueToken(url, extras = {}) {
+  const provided =
+    url.searchParams.get("t") ||
+    url.searchParams.get("token") ||
+    (extras.headerToken ? String(extras.headerToken) : "") ||
+    (extras.bodyToken != null ? String(extras.bodyToken) : "") ||
+    "";
+  if (provided !== PROMPT_QUEUE_TOKEN) {
+    return json({ error: "unauthorized" }, 401);
+  }
+  return null;
+}
+
+/** @param {URL} url */
+function promptQueueBatchId(url) {
+  const fromQuery =
+    url.searchParams.get("batch") || url.searchParams.get("batchId") || "";
+  const id = String(fromQuery || PROMPT_QUEUE_DEFAULT_BATCH)
+    .trim()
+    .slice(0, 120);
+  return id || PROMPT_QUEUE_DEFAULT_BATCH;
 }
 
 /**
