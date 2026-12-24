@@ -297,11 +297,50 @@ function renderGate(message) {
 }
 
 function renderShortage() {
-  const s = /** @type {{ needsBackfill?: boolean, message?: string } | null} */ (
-    shortage
-  );
+  const s = /** @type {{
+    needsBackfill?: boolean,
+    message?: string,
+    shortByEra?: Record<string, number>,
+    shortByDifficulty?: Record<string, number>,
+    shapeMismatch?: boolean,
+    remainingUnusedCount?: number,
+  } | null} */ (shortage);
   if (!s?.needsBackfill || !s.message) return "";
-  return `<p class="shortage" role="status">${escapeHtml(s.message)}</p>`;
+  const eraBits = Object.entries(s.shortByEra || {})
+    .filter(([, n]) => Number(n) > 0)
+    .map(([era, n]) => `${ERA_LABELS[era] || era}: ${n}`);
+  const diffBits = Object.entries(s.shortByDifficulty || {})
+    .filter(([, n]) => Number(n) > 0)
+    .map(([d, n]) => `${d}: ${n}`);
+  const detail =
+    eraBits.length || diffBits.length
+      ? `<ul class="shortage-list">
+          ${
+            eraBits.length
+              ? `<li><span class="shortage-label">Era shortfalls</span> ${escapeHtml(
+                  eraBits.join(" · ")
+                )}</li>`
+              : ""
+          }
+          ${
+            diffBits.length
+              ? `<li><span class="shortage-label">Difficulty shortfalls</span> ${escapeHtml(
+                  diffBits.join(" · ")
+                )}</li>`
+              : ""
+          }
+          ${
+            s.shapeMismatch
+              ? `<li><span class="shortage-label">Mix mismatch</span> ${escapeHtml(
+                  String(s.remainingUnusedCount || 0)
+                )} unused bank card(s) cannot finish dual-quota days (2 more recent / 1 each other era + 2 easy / 1 medium / 2 hard).</li>`
+              : ""
+          }
+        </ul>`
+      : "";
+  return `<div class="shortage" role="status"><p>${escapeHtml(
+    s.message
+  )}</p>${detail}</div>`;
 }
 
 function renderForecast() {
@@ -314,6 +353,7 @@ function renderForecast() {
       eventIds: string[],
       titles?: string[],
       eras?: string[],
+      difficulties?: string[],
     }>,
     writesLiveSchedule?: boolean,
   } | null} */ (forecast);
@@ -336,9 +376,13 @@ function renderForecast() {
               .map((id, i) => {
                 const title = day.titles?.[i];
                 const era = day.eras?.[i];
+                const diff = day.difficulties?.[i];
                 const show = title || id;
                 const eraBit = era ? ` · ${ERA_LABELS[era] || era}` : "";
-                return `<div>${escapeHtml(show)}${escapeHtml(eraBit)}</div>`;
+                const diffBit = diff ? ` · ${diff}` : "";
+                return `<div>${escapeHtml(show)}${escapeHtml(
+                  eraBit
+                )}${escapeHtml(diffBit)}</div>`;
               })
               .join("")
           : `<div class="hint">Empty — approve more cards</div>`;
@@ -361,7 +405,9 @@ function renderForecast() {
           f.startPuzzleNumber
         ) || "?"}
         (today is #${Number(f.currentPuzzleNumber) || "?"}).
-        Live schedule days stay as-is; bank fills only unscheduled days.
+        Live schedule days stay as-is; bank fills unscheduled days with
+        2 more recent / 1 deep time / 1 prehistory / 1 ancient and
+        2 easy / 1 medium / 2 hard.
         This forecast is stored in D1 and does <em>not</em> write data/schedule.json.
       </p>
       ${days}
@@ -398,7 +444,7 @@ function render() {
   app.innerHTML = `
     <header>
       <h1>HistoTap prompt queue</h1>
-      <p class="sub">Cards are interleaved ~20% deep time / 20% prehistory / 20% ancient / 40% more recent. Pick an anecdote, rate difficulty, approve into the event bank (or disapprove with feedback). Progress saves to the server.</p>
+      <p class="sub">Cards are interleaved ~20% deep time / 20% prehistory / 20% ancient / 40% more recent. Pick an anecdote, rate difficulty, approve into the event bank (or disapprove with feedback). Each bank-filled day needs 2 more recent + 1 of each other era, and 2 easy + 1 medium + 2 hard. Progress saves to the server.</p>
       <p class="counts">Done ${done}/${items.length} · Bank ${bank.length} · Approved ${approved} · Disapproved ${disapproved}</p>
       <p class="status ${saveOk ? "is-ok" : "is-err"}">${escapeHtml(
         saveStatus || "Ready"
