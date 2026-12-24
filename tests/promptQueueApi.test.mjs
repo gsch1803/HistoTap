@@ -33,6 +33,9 @@ function makeMockDb() {
       tables.add("event_bank");
       return { meta: { changes: 0 } };
     }
+    if (/^ALTER TABLE event_bank ADD COLUMN difficulties_json/i.test(normalized)) {
+      return { meta: { changes: 0 } };
+    }
     if (/^CREATE TABLE IF NOT EXISTS schedule_forecast_meta/i.test(normalized)) {
       tables.add("schedule_forecast_meta");
       return { meta: { changes: 0 } };
@@ -68,6 +71,8 @@ function makeMockDb() {
 
     if (/^INSERT INTO event_bank/i.test(normalized)) {
       if (!tables.has("event_bank")) throw new Error("no such table: event_bank");
+      // Supports both legacy 14-bind and multi-diff 15-bind inserts.
+      const hasDiffJson = args.length >= 15;
       bankRows.set(args[0], {
         event_id: args[0],
         batch_id: args[1],
@@ -77,12 +82,13 @@ function makeMockDb() {
         anecdote_pick: args[5],
         anecdote_text: args[6],
         difficulty: args[7],
-        feedback: args[8],
-        theme: args[9],
-        date_label: args[10],
-        payload_json: args[11],
-        approved_at: args[12],
-        updated_at: args[13],
+        difficulties_json: hasDiffJson ? args[8] : null,
+        feedback: hasDiffJson ? args[9] : args[8],
+        theme: hasDiffJson ? args[10] : args[9],
+        date_label: hasDiffJson ? args[11] : args[10],
+        payload_json: hasDiffJson ? args[12] : args[11],
+        approved_at: hasDiffJson ? args[13] : args[12],
+        updated_at: hasDiffJson ? args[14] : args[13],
       });
       return { meta: { changes: 1 } };
     }
@@ -276,7 +282,88 @@ describe("prompt-queue API", () => {
     assert.equal(bankRow.anecdote_pick, "significance");
     assert.equal(bankRow.anecdote_text, "Modern text");
     assert.equal(bankRow.difficulty, "medium");
+    assert.deepEqual(JSON.parse(String(bankRow.difficulties_json)), ["medium"]);
+    assert.deepEqual(data.decisions[card.id].difficulties, ["medium"]);
     assert.ok(data.forecast);
+  });
+
+  it("approve accepts multiple difficulties and keeps legacy difficulty", async () => {
+    const card = {
+      id: "dual100a_02",
+      event: "Flexible event",
+      date: "1900",
+      era: "more_recent",
+      theme: "Politics",
+      prompt: "When…?",
+      modern_significance: "Modern",
+      traditional_anecdote: "Old",
+    };
+    const res = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}`, {
+        method: "PUT",
+        headers: {
+          "content-type": "application/json",
+          "x-prompt-queue-token": TOKEN,
+        },
+        body: JSON.stringify({
+          batchId: BATCH,
+          index: 1,
+          decision: {
+            eventId: card.id,
+            choice: "approve",
+            anecdotePick: "anecdote",
+            difficulties: ["hard", "easy"],
+            card,
+          },
+        }),
+      }),
+      env
+    );
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.deepEqual(data.decisions[card.id].difficulties, ["easy", "hard"]);
+    assert.equal(data.decisions[card.id].difficulty, "easy");
+    const bankRow = db.getBank(card.id);
+    assert.equal(bankRow.difficulty, "easy");
+    assert.deepEqual(JSON.parse(String(bankRow.difficulties_json)), [
+      "easy",
+      "hard",
+    ]);
+    const listed = data.bank.find((b) => b.event_id === card.id);
+    assert.deepEqual(listed.difficulties, ["easy", "hard"]);
+  });
+
+  it("GET normalizes legacy single-difficulty decisions", async () => {
+    await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}`, {
+        method: "PUT",
+        headers: {
+          "content-type": "application/json",
+          "x-prompt-queue-token": TOKEN,
+        },
+        body: JSON.stringify({
+          batchId: BATCH,
+          index: 3,
+          decisions: {
+            legacy_1: {
+              choice: "approve",
+              anecdotePick: "significance",
+              difficulty: "hard",
+              feedback: "",
+            },
+          },
+        }),
+      }),
+      env
+    );
+
+    const res = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    const data = await res.json();
+    assert.equal(data.decisions.legacy_1.difficulty, "hard");
+    assert.deepEqual(data.decisions.legacy_1.difficulties, ["hard"]);
   });
 
   it("disapprove keeps feedback and does not enter bank", async () => {

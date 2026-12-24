@@ -13,6 +13,9 @@ import {
   forecastStartPuzzle,
   naiveGreedyPickDay,
   maxCompleteDaysFromCounts,
+  normalizeDifficulties,
+  normalizeBankEvent,
+  primaryDifficulty,
   DAY_ERA_QUOTA,
   DAY_DIFFICULTY_QUOTA,
   ERA_KEYS,
@@ -434,5 +437,140 @@ describe("promptQueueCore dual-quota forecast", () => {
     });
     assert.ok(built.days[0].source !== "bank");
     assert.ok(built.days[0].eventIds.length < 5);
+  });
+
+  it("normalizes legacy single difficulty and multi-difficulty inputs", () => {
+    assert.deepEqual(normalizeDifficulties("hard"), ["hard"]);
+    assert.deepEqual(normalizeDifficulties(["hard", "easy"]), ["easy", "hard"]);
+    assert.deepEqual(normalizeDifficulties("easy,medium"), ["easy", "medium"]);
+    assert.deepEqual(
+      normalizeDifficulties({ difficulty: "medium" }),
+      ["medium"]
+    );
+    assert.equal(primaryDifficulty(["medium", "hard"]), "medium");
+    const legacy = normalizeBankEvent({
+      event_id: "x",
+      era: "ancient",
+      difficulty: "hard",
+      title: "X",
+    });
+    assert.deepEqual(legacy?.difficulties, ["hard"]);
+    const multi = normalizeBankEvent({
+      event_id: "y",
+      era: "ancient",
+      difficulties: ["hard", "easy"],
+      title: "Y",
+    });
+    assert.deepEqual(multi?.difficulties, ["easy", "hard"]);
+    assert.equal(multi?.difficulty, "easy");
+  });
+
+  it("lets a multi-difficulty card flex into the needed day slot", () => {
+    // Only complete day is DT hard, PH hard, AN medium, MR easy, MR easy.
+    // If AN were easy-only, the day would be 3 easy / 0 medium / 2 hard — invalid.
+    const bank = [
+      {
+        event_id: "dt_h",
+        era: "deep_time",
+        difficulty: "hard",
+        title: "DT",
+      },
+      {
+        event_id: "ph_h",
+        era: "prehistory",
+        difficulty: "hard",
+        title: "PH",
+      },
+      {
+        event_id: "an_em",
+        era: "ancient",
+        difficulties: ["easy", "medium"],
+        title: "AN flex",
+      },
+      {
+        event_id: "mr_e1",
+        era: "more_recent",
+        difficulty: "easy",
+        title: "MR e1",
+      },
+      {
+        event_id: "mr_e2",
+        era: "more_recent",
+        difficulty: "easy",
+        title: "MR e2",
+      },
+    ];
+
+    const built = buildScheduleForecast({
+      startPuzzleNumber: 60,
+      liveSchedule: {},
+      bank,
+      forecastDays: 1,
+      eventsPerDay: EVENTS_PER_DAY,
+    });
+
+    assertDayQuotas(built.days[0]);
+    const anIdx = built.days[0].eventIds.indexOf("an_em");
+    assert.ok(anIdx >= 0);
+    assert.equal(built.days[0].difficulties[anIdx], "medium");
+    assert.deepEqual(built.days[0].allowedDifficulties[anIdx], [
+      "easy",
+      "medium",
+    ]);
+  });
+
+  it("does not double-count multi-difficulty cards in shortage fills", () => {
+    const bank = [
+      {
+        event_id: "dt_h",
+        era: "deep_time",
+        difficulties: ["easy", "medium", "hard"],
+        title: "DT",
+      },
+      {
+        event_id: "ph_h",
+        era: "prehistory",
+        difficulties: ["easy", "medium", "hard"],
+        title: "PH",
+      },
+      {
+        event_id: "an_h",
+        era: "ancient",
+        difficulties: ["easy", "medium", "hard"],
+        title: "AN",
+      },
+      {
+        event_id: "mr_a",
+        era: "more_recent",
+        difficulties: ["easy", "medium", "hard"],
+        title: "MR a",
+      },
+      {
+        event_id: "mr_b",
+        era: "more_recent",
+        difficulties: ["easy", "medium", "hard"],
+        title: "MR b",
+      },
+    ];
+
+    const built = buildScheduleForecast({
+      startPuzzleNumber: 70,
+      liveSchedule: {},
+      bank,
+      forecastDays: 2,
+      eventsPerDay: EVENTS_PER_DAY,
+    });
+
+    assertDayQuotas(built.days[0]);
+    assert.equal(built.shortage.completeDaysFilled, 1);
+    // One card fills exactly one assigned difficulty slot.
+    assert.equal(
+      QUEUE_DIFFICULTIES.reduce(
+        (s, d) => s + (built.shortage.shortByDifficulty[d] || 0),
+        0
+      ),
+      5
+    );
+    assert.equal(built.shortage.shortSlots, 5);
   });
 });
