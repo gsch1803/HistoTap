@@ -1,6 +1,10 @@
 /**
  * Pure helpers for the official prompt-queue / event-bank / 2-week forecast.
  * Worker-safe (no Node fs). Also imported by unit tests.
+ *
+ * Bank-filled days must satisfy BOTH quotas simultaneously:
+ *   eras:        2 more_recent, 1 deep_time, 1 prehistory, 1 ancient
+ *   difficulties: 2 easy, 1 medium, 2 hard
  */
 
 export const ERA_KEYS = ["deep_time", "prehistory", "ancient", "more_recent"];
@@ -22,6 +26,39 @@ export const ERA_LABELS = Object.freeze({
 /** Official scheduled-event difficulty scale (src/config.js). */
 export const QUEUE_DIFFICULTIES = Object.freeze(["easy", "medium", "hard"]);
 
+export const DIFFICULTY_LABELS = Object.freeze({
+  easy: "Easy",
+  medium: "Medium",
+  hard: "Hard",
+});
+
+/** Per-day era caps / targets for bank-filled puzzles. */
+export const DAY_ERA_QUOTA = Object.freeze({
+  deep_time: 1,
+  prehistory: 1,
+  ancient: 1,
+  more_recent: 2,
+});
+
+/** Per-day difficulty caps / targets for bank-filled puzzles. */
+export const DAY_DIFFICULTY_QUOTA = Object.freeze({
+  easy: 2,
+  medium: 1,
+  hard: 2,
+});
+
+/**
+ * Ordered era slots for one complete bank day (matches DAY_ERA_QUOTA).
+ * Deterministic presentation / assignment order.
+ */
+export const ERA_DAY_SLOTS = Object.freeze([
+  "deep_time",
+  "prehistory",
+  "ancient",
+  "more_recent",
+  "more_recent",
+]);
+
 export const EVENTS_PER_DAY = 5;
 export const FORECAST_DAYS = 14;
 
@@ -33,6 +70,42 @@ export const ERA_INTERLEAVE_PATTERN = Object.freeze([
   "more_recent",
   "more_recent",
 ]);
+
+/** All distinct difficulty assignments aligned to ERA_DAY_SLOTS (lexicographic). */
+export const DAY_DIFFICULTY_ASSIGNMENTS = Object.freeze(
+  uniquePermutations(["easy", "easy", "medium", "hard", "hard"])
+);
+
+/**
+ * @param {string[]} items
+ * @returns {string[][]}
+ */
+function uniquePermutations(items) {
+  const sorted = [...items].sort();
+  /** @type {string[][]} */
+  const out = [];
+  /** @type {boolean[]} */
+  const used = sorted.map(() => false);
+  /** @type {string[]} */
+  const path = [];
+  function dfs() {
+    if (path.length === sorted.length) {
+      out.push(path.slice());
+      return;
+    }
+    for (let i = 0; i < sorted.length; i++) {
+      if (used[i]) continue;
+      if (i > 0 && sorted[i] === sorted[i - 1] && !used[i - 1]) continue;
+      used[i] = true;
+      path.push(sorted[i]);
+      dfs();
+      path.pop();
+      used[i] = false;
+    }
+  }
+  dfs();
+  return out;
+}
 
 /**
  * Largest-remainder allocation so counts sum to n and respect ~quotas.
@@ -58,6 +131,19 @@ export function allocateEraCounts(n, quotas = DEFAULT_ERA_QUOTAS) {
   const out = Object.fromEntries(ERA_KEYS.map((k) => [k, 0]));
   for (const r of floors) out[r.key] = r.count;
   return out;
+}
+
+/**
+ * @param {number} days
+ * @returns {Record<string, number>}
+ */
+export function allocateDifficultyCounts(days) {
+  const n = Math.max(0, Math.floor(Number(days) || 0));
+  return {
+    easy: n * DAY_DIFFICULTY_QUOTA.easy,
+    medium: n * DAY_DIFFICULTY_QUOTA.medium,
+    hard: n * DAY_DIFFICULTY_QUOTA.hard,
+  };
 }
 
 /**
@@ -113,15 +199,310 @@ export function countByEra(items) {
 }
 
 /**
+ * @param {Iterable<{ difficulty?: string }>} items
+ * @returns {Record<string, number>}
+ */
+export function countByDifficulty(items) {
+  const out = Object.fromEntries(QUEUE_DIFFICULTIES.map((k) => [k, 0]));
+  for (const item of items) {
+    const d = String(item?.difficulty || "");
+    if (out[d] != null) out[d] += 1;
+  }
+  return out;
+}
+
+/**
+ * @typedef {{ event_id: string, era: string, title?: string, difficulty?: string }} BankEvent
+ */
+
+/**
+ * @returns {Record<string, Record<string, BankEvent[]>>}
+ */
+function emptyBuckets() {
+  return Object.fromEntries(
+    ERA_KEYS.map((era) => [
+      era,
+      Object.fromEntries(QUEUE_DIFFICULTIES.map((d) => [d, []])),
+    ])
+  );
+}
+
+/**
+ * @param {BankEvent[]} bank
+ * @param {Set<string>} usedIds
+ * @returns {Record<string, Record<string, BankEvent[]>>}
+ */
+function bucketBank(bank, usedIds) {
+  const buckets = emptyBuckets();
+  for (const row of bank) {
+    const id = String(row.event_id || "");
+    const era = String(row.era || "");
+    const difficulty = String(row.difficulty || "");
+    if (!id || usedIds.has(id)) continue;
+    if (!buckets[era]) continue;
+    if (!buckets[era][difficulty]) continue;
+    buckets[era][difficulty].push(row);
+  }
+  return buckets;
+}
+
+/**
+ * @param {Record<string, Record<string, BankEvent[]>>} buckets
+ * @returns {Record<string, Record<string, number>>}
+ */
+function bucketCounts(buckets) {
+  return Object.fromEntries(
+    ERA_KEYS.map((era) => [
+      era,
+      Object.fromEntries(
+        QUEUE_DIFFICULTIES.map((d) => [
+          d,
+          Array.isArray(buckets[era]?.[d]) ? buckets[era][d].length : 0,
+        ])
+      ),
+    ])
+  );
+}
+
+/**
+ * @param {Record<string, Record<string, number>>} counts
+ */
+function serializeCounts(counts) {
+  return ERA_KEYS.map((era) =>
+    QUEUE_DIFFICULTIES.map((d) => counts[era][d]).join(",")
+  ).join("|");
+}
+
+/**
+ * @param {Record<string, Record<string, number>>} counts
+ * @param {readonly string[]} assignment diffs aligned to ERA_DAY_SLOTS
+ */
+function canTakeCounts(counts, assignment) {
+  /** @type {Record<string, Record<string, number>>} */
+  const need = Object.fromEntries(
+    ERA_KEYS.map((era) => [
+      era,
+      Object.fromEntries(QUEUE_DIFFICULTIES.map((d) => [d, 0])),
+    ])
+  );
+  for (let i = 0; i < ERA_DAY_SLOTS.length; i++) {
+    const era = ERA_DAY_SLOTS[i];
+    const diff = assignment[i];
+    need[era][diff] += 1;
+  }
+  for (const era of ERA_KEYS) {
+    for (const d of QUEUE_DIFFICULTIES) {
+      if ((counts[era][d] || 0) < need[era][d]) return false;
+    }
+  }
+  return true;
+}
+
+/**
+ * @param {Record<string, Record<string, number>>} counts
+ * @param {readonly string[]} assignment
+ * @returns {Record<string, Record<string, number>>}
+ */
+function takeCounts(counts, assignment) {
+  const next = Object.fromEntries(
+    ERA_KEYS.map((era) => [
+      era,
+      Object.fromEntries(
+        QUEUE_DIFFICULTIES.map((d) => [d, counts[era][d]])
+      ),
+    ])
+  );
+  for (let i = 0; i < ERA_DAY_SLOTS.length; i++) {
+    next[ERA_DAY_SLOTS[i]][assignment[i]] -= 1;
+  }
+  return next;
+}
+
+/**
+ * Max number of complete dual-quota days formable from inventory counts.
+ * @param {Record<string, Record<string, number>>} counts
+ * @param {Map<string, number>} [memo]
+ */
+export function maxCompleteDaysFromCounts(counts, memo = new Map()) {
+  const key = serializeCounts(counts);
+  if (memo.has(key)) return /** @type {number} */ (memo.get(key));
+  let best = 0;
+  for (const assignment of DAY_DIFFICULTY_ASSIGNMENTS) {
+    if (!canTakeCounts(counts, assignment)) continue;
+    const next = takeCounts(counts, assignment);
+    best = Math.max(best, 1 + maxCompleteDaysFromCounts(next, memo));
+    // Upper bound: cannot exceed scarcest era/difficulty quota unit.
+    if (best >= upperBoundCompleteDays(counts)) break;
+  }
+  memo.set(key, best);
+  return best;
+}
+
+/**
+ * @param {Record<string, Record<string, number>>} counts
+ */
+function upperBoundCompleteDays(counts) {
+  let eraMr = 0;
+  let eraOther = Infinity;
+  for (const era of ERA_KEYS) {
+    let n = 0;
+    for (const d of QUEUE_DIFFICULTIES) n += counts[era][d] || 0;
+    if (era === "more_recent") eraMr = Math.floor(n / 2);
+    else eraOther = Math.min(eraOther, n);
+  }
+  let easy = 0;
+  let medium = 0;
+  let hard = 0;
+  for (const era of ERA_KEYS) {
+    easy += counts[era].easy || 0;
+    medium += counts[era].medium || 0;
+    hard += counts[era].hard || 0;
+  }
+  return Math.min(
+    eraMr,
+    eraOther === Infinity ? 0 : eraOther,
+    Math.floor(easy / 2),
+    medium,
+    Math.floor(hard / 2)
+  );
+}
+
+/**
+ * Peek+consume one event for (era, difficulty). Mutates buckets.
+ * @param {Record<string, Record<string, BankEvent[]>>} buckets
+ * @param {string} era
+ * @param {string} difficulty
+ * @returns {BankEvent | null}
+ */
+function takeEvent(buckets, era, difficulty) {
+  const list = buckets[era]?.[difficulty];
+  if (!list || !list.length) return null;
+  return list.shift() || null;
+}
+
+/**
+ * Put an event back at the front (undo).
+ * @param {Record<string, Record<string, BankEvent[]>>} buckets
+ * @param {BankEvent} row
+ */
+function untakeEvent(buckets, row) {
+  const era = String(row.era || "");
+  const difficulty = String(row.difficulty || "");
+  buckets[era][difficulty].unshift(row);
+}
+
+/**
+ * Select one complete dual-quota day, preferring assignments that leave
+ * `remainingTarget - 1` further complete days possible. Deterministic.
+ * @param {Record<string, Record<string, BankEvent[]>>} buckets
+ * @param {number} remainingTarget including this day
+ * @returns {BankEvent[] | null}
+ */
+function selectCompleteDay(buckets, remainingTarget) {
+  const memo = new Map();
+  for (const assignment of DAY_DIFFICULTY_ASSIGNMENTS) {
+    /** @type {BankEvent[]} */
+    const taken = [];
+    let ok = true;
+    for (let i = 0; i < ERA_DAY_SLOTS.length; i++) {
+      const row = takeEvent(buckets, ERA_DAY_SLOTS[i], assignment[i]);
+      if (!row) {
+        ok = false;
+        break;
+      }
+      taken.push(row);
+    }
+    if (!ok) {
+      for (let i = taken.length - 1; i >= 0; i--) untakeEvent(buckets, taken[i]);
+      continue;
+    }
+    const left = maxCompleteDaysFromCounts(bucketCounts(buckets), memo);
+    if (left >= remainingTarget - 1) {
+      return orderDayEvents(taken);
+    }
+    for (let i = taken.length - 1; i >= 0; i--) untakeEvent(buckets, taken[i]);
+  }
+  return null;
+}
+
+/**
+ * Order selected events in ERA_DAY_SLOTS order (already), stable by pick order.
+ * @param {BankEvent[]} events
+ */
+function orderDayEvents(events) {
+  return events.slice();
+}
+
+/**
+ * Maximal partial fill under both per-day quotas (never exceeds either).
+ * Deterministic: prefers more slots, then lexicographically earlier pick paths.
+ * @param {Record<string, Record<string, BankEvent[]>>} buckets
+ * @returns {BankEvent[]}
+ */
+function selectPartialDay(buckets) {
+  /** @type {BankEvent[]} */
+  let best = [];
+  /** @type {BankEvent[]} */
+  const chosen = [];
+
+  /**
+   * @param {number} slotIdx
+   * @param {Record<string, number>} diffHave
+   */
+  function dfs(slotIdx, diffHave) {
+    if (chosen.length > best.length) best = chosen.slice();
+    if (slotIdx >= ERA_DAY_SLOTS.length) return;
+    // Bound: even filling every remaining slot cannot beat best → still explore
+    // picks before skips so shorter equal-length paths prefer earlier fills.
+    const era = ERA_DAY_SLOTS[slotIdx];
+
+    for (const diff of QUEUE_DIFFICULTIES) {
+      if ((diffHave[diff] || 0) >= DAY_DIFFICULTY_QUOTA[diff]) continue;
+      const row = takeEvent(buckets, era, diff);
+      if (!row) continue;
+      chosen.push(row);
+      diffHave[diff] = (diffHave[diff] || 0) + 1;
+      dfs(slotIdx + 1, diffHave);
+      diffHave[diff] -= 1;
+      chosen.pop();
+      untakeEvent(buckets, row);
+      // After exploring this pick branch, if we already have a full day, stop.
+      if (best.length >= EVENTS_PER_DAY) return;
+    }
+    // Skip this era slot (partial day).
+    dfs(slotIdx + 1, diffHave);
+  }
+
+  dfs(0, Object.fromEntries(QUEUE_DIFFICULTIES.map((d) => [d, 0])));
+
+  // Commit the best selection by taking those exact events from buckets.
+  // Re-find via ids since dfs restored buckets.
+  if (!best.length) return [];
+  const want = new Set(best.map((r) => r.event_id));
+  /** @type {BankEvent[]} */
+  const committed = [];
+  for (const row of best) {
+    const list = buckets[row.era]?.[String(row.difficulty || "")];
+    if (!list) continue;
+    const idx = list.findIndex((r) => r.event_id === row.event_id);
+    if (idx < 0) continue;
+    const [got] = list.splice(idx, 1);
+    committed.push(got);
+    want.delete(row.event_id);
+  }
+  return orderDayEvents(committed);
+}
+
+/**
  * Build a 14-day planning forecast.
  * Days already present in the live schedule keep those event ids (source=live).
- * Empty days are filled from the event bank using era quotas.
+ * Empty days are filled from the event bank using era + difficulty quotas.
  * Never mutates schedule.json — this is a D1/planning view only.
  *
  * @param {{
  *   startPuzzleNumber: number,
  *   liveSchedule: Record<string, string[]>,
- *   bank: Array<{ event_id: string, era: string, title?: string, difficulty?: string }>,
+ *   bank: Array<BankEvent>,
  *   eventsPerDay?: number,
  *   forecastDays?: number,
  *   quotas?: Record<string, number>,
@@ -146,15 +527,7 @@ export function buildScheduleForecast(opts) {
     }
   }
 
-  /** @type {Record<string, Array<{ event_id: string, era: string, title?: string, difficulty?: string }>>} */
-  const bankByEra = Object.fromEntries(ERA_KEYS.map((k) => [k, []]));
-  for (const row of bank) {
-    const id = String(row.event_id || "");
-    const era = String(row.era || "");
-    if (!id || usedIds.has(id)) continue;
-    if (!bankByEra[era]) continue;
-    bankByEra[era].push(row);
-  }
+  const buckets = bucketBank(bank, usedIds);
 
   /** @type {Array<{
    *   puzzleNumber: number,
@@ -165,8 +538,8 @@ export function buildScheduleForecast(opts) {
    *   difficulties: string[],
    * }>} */
   const days = [];
-  let bankSlotsTarget = 0;
-  let bankSlotsFilled = 0;
+  /** @type {number[]} */
+  const bankDayIndexes = [];
 
   for (let i = 0; i < forecastDays; i++) {
     const puzzleNumber = start + i;
@@ -184,46 +557,84 @@ export function buildScheduleForecast(opts) {
       });
       continue;
     }
+    bankDayIndexes.push(days.length);
+    days.push({
+      puzzleNumber,
+      source: "empty",
+      eventIds: [],
+      eras: [],
+      titles: [],
+      difficulties: [],
+    });
+  }
 
-    bankSlotsTarget += eventsPerDay;
-    const eventIds = [];
-    const eras = [];
-    const titles = [];
-    const difficulties = [];
-    const dayTargets = allocateEraCounts(eventsPerDay, quotas);
-    /** @type {Record<string, number>} */
-    const dayHave = Object.fromEntries(ERA_KEYS.map((k) => [k, 0]));
+  const bankDaysTarget = bankDayIndexes.length;
+  const bankSlotsTarget = bankDaysTarget * eventsPerDay;
+  const maxComplete = Math.min(
+    bankDaysTarget,
+    maxCompleteDaysFromCounts(bucketCounts(buckets))
+  );
 
-    for (let slot = 0; slot < eventsPerDay; slot++) {
-      const pick = pickBankEvent(bankByEra, dayTargets, dayHave, usedIds);
-      if (!pick) break;
-      eventIds.push(pick.event_id);
-      eras.push(pick.era);
-      titles.push(String(pick.title || ""));
-      difficulties.push(String(pick.difficulty || ""));
-      dayHave[pick.era] = (dayHave[pick.era] || 0) + 1;
-      usedIds.add(pick.event_id);
-      bankSlotsFilled += 1;
+  /** @type {BankEvent[]} */
+  const filledEvents = [];
+
+  for (let bi = 0; bi < bankDayIndexes.length; bi++) {
+    const dayIdx = bankDayIndexes[bi];
+    /** @type {BankEvent[] | null} */
+    let picked = null;
+    if (bi < maxComplete) {
+      picked = selectCompleteDay(buckets, maxComplete - bi);
     }
+    if (!picked || picked.length < eventsPerDay) {
+      picked = selectPartialDay(buckets);
+    }
+
+    const eventIds = picked.map((r) => r.event_id);
+    const eras = picked.map((r) => r.era);
+    const titles = picked.map((r) => String(r.title || ""));
+    const difficulties = picked.map((r) => String(r.difficulty || ""));
+    for (const id of eventIds) usedIds.add(id);
+    filledEvents.push(...picked);
 
     let source = "bank";
     if (eventIds.length === 0) source = "empty";
     else if (eventIds.length < eventsPerDay) source = "partial";
 
-    days.push({
-      puzzleNumber,
+    days[dayIdx] = {
+      puzzleNumber: days[dayIdx].puzzleNumber,
       source,
       eventIds,
       eras,
       titles,
       difficulties,
-    });
+    };
   }
 
+  const bankSlotsFilled = filledEvents.length;
+  const filledByEra = countByEra(filledEvents);
+  const filledByDifficulty = countByDifficulty(filledEvents);
+  const remainingByEra = countRemainingByEra(buckets);
+  const remainingByDifficulty = countRemainingByDifficulty(buckets);
+  const remainingUnusedCount = ERA_KEYS.reduce(
+    (s, era) =>
+      s +
+      QUEUE_DIFFICULTIES.reduce(
+        (t, d) => t + (buckets[era]?.[d]?.length || 0),
+        0
+      ),
+    0
+  );
+
   const shortage = computeShortage({
-    bankByEra,
     bankSlotsTarget,
     bankSlotsFilled,
+    bankDaysTarget,
+    filledByEra,
+    filledByDifficulty,
+    remainingByEra,
+    remainingByDifficulty,
+    remainingUnusedCount,
+    completeDaysFilled: maxComplete,
     quotas,
   });
 
@@ -233,71 +644,103 @@ export function buildScheduleForecast(opts) {
     eventsPerDay,
     days,
     shortage,
-    bankCounts: countBankRemaining(bankByEra),
+    bankCounts: remainingByEra,
+    bankDifficultyCounts: remainingByDifficulty,
     bankSlotsTarget,
     bankSlotsFilled,
   };
 }
 
 /**
- * Prefer eras still under their day quota; fall back to any remaining bank era.
- * @param {Record<string, Array<{ event_id: string, era: string, title?: string, difficulty?: string }>>} bankByEra
- * @param {Record<string, number>} dayTargets
- * @param {Record<string, number>} dayHave
- * @param {Set<string>} usedIds
+ * @param {Record<string, Record<string, BankEvent[]>>} buckets
  */
-function pickBankEvent(bankByEra, dayTargets, dayHave, usedIds) {
-  const under = ERA_KEYS.filter(
-    (era) =>
-      (dayHave[era] || 0) < (dayTargets[era] || 0) &&
-      bankByEra[era].some((row) => !usedIds.has(row.event_id))
+function countRemainingByEra(buckets) {
+  return Object.fromEntries(
+    ERA_KEYS.map((era) => [
+      era,
+      QUEUE_DIFFICULTIES.reduce(
+        (s, d) => s + (buckets[era]?.[d]?.length || 0),
+        0
+      ),
+    ])
   );
-  const order = under.length ? under : ERA_KEYS;
-  for (const era of order) {
-    const list = bankByEra[era];
-    while (list.length) {
-      const row = list.shift();
-      if (!row || usedIds.has(row.event_id)) continue;
-      return row;
-    }
-  }
-  return null;
 }
 
 /**
- * @param {Record<string, Array<unknown>>} bankByEra
+ * @param {Record<string, Record<string, BankEvent[]>>} buckets
  */
-function countBankRemaining(bankByEra) {
+function countRemainingByDifficulty(buckets) {
   return Object.fromEntries(
-    ERA_KEYS.map((k) => [k, Array.isArray(bankByEra[k]) ? bankByEra[k].length : 0])
+    QUEUE_DIFFICULTIES.map((d) => [
+      d,
+      ERA_KEYS.reduce((s, era) => s + (buckets[era]?.[d]?.length || 0), 0),
+    ])
   );
 }
 
 /**
  * Shortage vs the bank-fill portion of the 2-week forecast (live days excluded).
+ * Reports both era and difficulty shortfalls, plus shape-mismatch when unused
+ * bank cards remain but cannot complete more dual-quota days.
+ *
  * @param {{
- *   bankByEra: Record<string, Array<unknown>>,
  *   bankSlotsTarget: number,
  *   bankSlotsFilled: number,
- *   quotas: Record<string, number>,
+ *   bankDaysTarget: number,
+ *   filledByEra: Record<string, number>,
+ *   filledByDifficulty: Record<string, number>,
+ *   remainingByEra: Record<string, number>,
+ *   remainingByDifficulty: Record<string, number>,
+ *   remainingUnusedCount: number,
+ *   completeDaysFilled: number,
+ *   quotas?: Record<string, number>,
  * }} args
  */
 export function computeShortage({
-  bankByEra,
   bankSlotsTarget,
   bankSlotsFilled,
-  quotas,
+  bankDaysTarget,
+  filledByEra,
+  filledByDifficulty,
+  remainingByEra,
+  remainingByDifficulty,
+  remainingUnusedCount,
+  completeDaysFilled,
 }) {
-  const remaining = countBankRemaining(bankByEra);
   const shortSlots = Math.max(0, bankSlotsTarget - bankSlotsFilled);
-  const neededByEra = allocateEraCounts(bankSlotsTarget, quotas);
-  /** How many of each era we still lack relative to the fill plan. */
+  const neededByEra = {
+    deep_time: bankDaysTarget * DAY_ERA_QUOTA.deep_time,
+    prehistory: bankDaysTarget * DAY_ERA_QUOTA.prehistory,
+    ancient: bankDaysTarget * DAY_ERA_QUOTA.ancient,
+    more_recent: bankDaysTarget * DAY_ERA_QUOTA.more_recent,
+  };
+  const neededByDifficulty = allocateDifficultyCounts(bankDaysTarget);
+
+  /** @type {Record<string, number>} */
   const shortByEra = Object.fromEntries(ERA_KEYS.map((k) => [k, 0]));
-  // Approximate: remaining bank after fill attempt is what's left unused;
-  // shortfall per era = max(0, needed - (needed that we could have taken)).
-  // Simpler clean message: distribute shortSlots by quota.
-  const shortAlloc = allocateEraCounts(shortSlots, quotas);
-  for (const era of ERA_KEYS) shortByEra[era] = shortAlloc[era] || 0;
+  for (const era of ERA_KEYS) {
+    shortByEra[era] = Math.max(
+      0,
+      (neededByEra[era] || 0) - (filledByEra[era] || 0)
+    );
+  }
+
+  /** @type {Record<string, number>} */
+  const shortByDifficulty = Object.fromEntries(
+    QUEUE_DIFFICULTIES.map((k) => [k, 0])
+  );
+  for (const d of QUEUE_DIFFICULTIES) {
+    shortByDifficulty[d] = Math.max(
+      0,
+      (neededByDifficulty[d] || 0) - (filledByDifficulty[d] || 0)
+    );
+  }
+
+  const incompleteDays = Math.max(0, bankDaysTarget - completeDaysFilled);
+  const shapeMismatch =
+    shortSlots > 0 &&
+    remainingUnusedCount > 0 &&
+    incompleteDays > 0;
 
   const needsBackfill = shortSlots > 0;
   const lines = [];
@@ -305,20 +748,42 @@ export function computeShortage({
     lines.push(
       `Event bank needs ${shortSlots} more approved card${
         shortSlots === 1 ? "" : "s"
-      } to fill the 2-week planning forecast (${bankSlotsFilled}/${bankSlotsTarget} bank slots filled).`
+      } to fill the 2-week planning forecast (${bankSlotsFilled}/${bankSlotsTarget} bank slots filled; ${completeDaysFilled}/${bankDaysTarget} complete dual-quota days).`
     );
-    const parts = ERA_KEYS.filter((e) => shortByEra[e] > 0).map(
+    const eraParts = ERA_KEYS.filter((e) => shortByEra[e] > 0).map(
       (e) => `${ERA_LABELS[e]} short by ${shortByEra[e]}`
     );
-    if (parts.length) lines.push(`By era: ${parts.join("; ")}.`);
+    if (eraParts.length) lines.push(`By era: ${eraParts.join("; ")}.`);
+    const diffParts = QUEUE_DIFFICULTIES.filter(
+      (d) => shortByDifficulty[d] > 0
+    ).map((d) => `${DIFFICULTY_LABELS[d]} short by ${shortByDifficulty[d]}`);
+    if (diffParts.length) {
+      lines.push(`By difficulty: ${diffParts.join("; ")}.`);
+    }
+    if (shapeMismatch) {
+      lines.push(
+        `Bank still has ${remainingUnusedCount} unused card${
+          remainingUnusedCount === 1 ? "" : "s"
+        }, but the era×difficulty mix cannot complete the remaining dual-quota day${
+          incompleteDays === 1 ? "" : "s"
+        } (need 2 more recent + 1 deep time + 1 prehistory + 1 ancient, and 2 easy + 1 medium + 2 hard each day).`
+      );
+    }
   }
 
   return {
     needsBackfill,
     shortSlots,
     shortByEra,
+    shortByDifficulty,
     neededByEra,
-    remainingByEra: remaining,
+    neededByDifficulty,
+    remainingByEra,
+    remainingByDifficulty,
+    remainingUnusedCount,
+    completeDaysFilled,
+    bankDaysTarget,
+    shapeMismatch,
     message: lines.join(" "),
   };
 }
@@ -367,4 +832,46 @@ export function puzzleNumberForNow(
  */
 export function forecastStartPuzzle(currentPuzzleNumber) {
   return Math.max(0, Math.floor(Number(currentPuzzleNumber) || 0) + 1);
+}
+
+/**
+ * Naive greedy fill used only in tests: era-slot order, first bank-order
+ * event in that era whose difficulty still fits the day difficulty quota.
+ * Can strand a valid day when scarce difficulties are taken too early.
+ * @param {BankEvent[]} bank
+ * @returns {BankEvent[] | null} null if cannot fill 5 under both quotas greedily
+ */
+export function naiveGreedyPickDay(bank) {
+  /** @type {Record<string, BankEvent[]>} */
+  const byEra = Object.fromEntries(ERA_KEYS.map((k) => [k, []]));
+  for (const row of bank) {
+    const era = String(row.era || "");
+    const difficulty = String(row.difficulty || "");
+    if (!byEra[era]) continue;
+    if (!QUEUE_DIFFICULTIES.includes(/** @type {'easy'|'medium'|'hard'} */ (difficulty))) {
+      continue;
+    }
+    byEra[era].push(row);
+  }
+  /** @type {Record<string, number>} */
+  const diffHave = Object.fromEntries(QUEUE_DIFFICULTIES.map((d) => [d, 0]));
+  /** @type {Set<string>} */
+  const used = new Set();
+  /** @type {BankEvent[]} */
+  const picked = [];
+  for (const era of ERA_DAY_SLOTS) {
+    let got = null;
+    for (const row of byEra[era]) {
+      if (used.has(row.event_id)) continue;
+      const diff = String(row.difficulty || "");
+      if ((diffHave[diff] || 0) >= DAY_DIFFICULTY_QUOTA[diff]) continue;
+      got = row;
+      used.add(row.event_id);
+      diffHave[diff] = (diffHave[diff] || 0) + 1;
+      break;
+    }
+    if (!got) return null;
+    picked.push(got);
+  }
+  return picked;
 }

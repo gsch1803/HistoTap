@@ -1,26 +1,138 @@
 /**
- * Prompt-queue interleave + 2-week forecast helpers.
+ * Prompt-queue interleave + 2-week forecast helpers (era + difficulty quotas).
  */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
   interleaveByEraRatio,
   allocateEraCounts,
+  allocateDifficultyCounts,
   buildScheduleForecast,
   countByEra,
+  countByDifficulty,
   forecastStartPuzzle,
+  naiveGreedyPickDay,
+  maxCompleteDaysFromCounts,
+  DAY_ERA_QUOTA,
+  DAY_DIFFICULTY_QUOTA,
   ERA_KEYS,
+  QUEUE_DIFFICULTIES,
   EVENTS_PER_DAY,
   FORECAST_DAYS,
 } from "../worker/promptQueueCore.js";
 
+/**
+ * One valid dual-quota day pattern:
+ * DT hard, PH hard, AN medium, MR easy, MR easy → eras 1/1/1/2, diffs 2E/1M/2H
+ * @param {number} day
+ * @param {string} [suffix]
+ */
+function balancedDayBank(day, suffix = "") {
+  const tag = `${day}${suffix}`;
+  return [
+    {
+      event_id: `dt${tag}`,
+      era: "deep_time",
+      difficulty: "hard",
+      title: `DT ${tag}`,
+    },
+    {
+      event_id: `ph${tag}`,
+      era: "prehistory",
+      difficulty: "hard",
+      title: `PH ${tag}`,
+    },
+    {
+      event_id: `an${tag}`,
+      era: "ancient",
+      difficulty: "medium",
+      title: `AN ${tag}`,
+    },
+    {
+      event_id: `mr${tag}a`,
+      era: "more_recent",
+      difficulty: "easy",
+      title: `MR ${tag}a`,
+    },
+    {
+      event_id: `mr${tag}b`,
+      era: "more_recent",
+      difficulty: "easy",
+      title: `MR ${tag}b`,
+    },
+  ];
+}
+
+/**
+ * Bank where era-slot order + first-fit difficulty strands a valid day:
+ * DT lists hard before easy; taking hard first exhausts hard quota before
+ * AN/PH hard slots are filled. Valid day still exists if DT takes easy.
+ */
+function greedyTrapBank() {
+  return [
+    {
+      event_id: "dt_hard",
+      era: "deep_time",
+      difficulty: "hard",
+      title: "DT hard",
+    },
+    {
+      event_id: "dt_easy",
+      era: "deep_time",
+      difficulty: "easy",
+      title: "DT easy",
+    },
+    {
+      event_id: "ph_medium",
+      era: "prehistory",
+      difficulty: "medium",
+      title: "PH medium",
+    },
+    {
+      event_id: "an_hard",
+      era: "ancient",
+      difficulty: "hard",
+      title: "AN hard",
+    },
+    {
+      event_id: "mr_easy",
+      era: "more_recent",
+      difficulty: "easy",
+      title: "MR easy",
+    },
+    {
+      event_id: "mr_hard",
+      era: "more_recent",
+      difficulty: "hard",
+      title: "MR hard",
+    },
+  ];
+}
+
+function assertDayQuotas(day) {
+  assert.equal(day.eventIds.length, EVENTS_PER_DAY);
+  assert.equal(day.source, "bank");
+  const eraCounts = countByEra(
+    day.eras.map((era, i) => ({ era, difficulty: day.difficulties[i] }))
+  );
+  assert.deepEqual(eraCounts, { ...DAY_ERA_QUOTA });
+  const diffCounts = countByDifficulty(
+    day.difficulties.map((difficulty) => ({ difficulty }))
+  );
+  assert.deepEqual(diffCounts, { ...DAY_DIFFICULTY_QUOTA });
+}
+
 describe("promptQueueCore interleave", () => {
   it("interleaves ~20/20/20/40 without changing card text", () => {
     const items = [];
-    for (let i = 0; i < 18; i++) items.push({ id: `dt${i}`, era: "deep_time", event: `DT ${i}` });
-    for (let i = 0; i < 19; i++) items.push({ id: `ph${i}`, era: "prehistory", event: `PH ${i}` });
-    for (let i = 0; i < 19; i++) items.push({ id: `an${i}`, era: "ancient", event: `AN ${i}` });
-    for (let i = 0; i < 37; i++) items.push({ id: `mr${i}`, era: "more_recent", event: `MR ${i}` });
+    for (let i = 0; i < 18; i++)
+      items.push({ id: `dt${i}`, era: "deep_time", event: `DT ${i}` });
+    for (let i = 0; i < 19; i++)
+      items.push({ id: `ph${i}`, era: "prehistory", event: `PH ${i}` });
+    for (let i = 0; i < 19; i++)
+      items.push({ id: `an${i}`, era: "ancient", event: `AN ${i}` });
+    for (let i = 0; i < 37; i++)
+      items.push({ id: `mr${i}`, era: "more_recent", event: `MR ${i}` });
 
     const out = interleaveByEraRatio(items);
     assert.equal(out.length, 93);
@@ -34,7 +146,6 @@ describe("promptQueueCore interleave", () => {
       ancient: 19,
       more_recent: 37,
     });
-    // First 10 should be the DT/PH/AN/MR/MR pattern twice.
     assert.deepEqual(
       out.slice(0, 10).map((x) => x.era),
       [
@@ -50,7 +161,6 @@ describe("promptQueueCore interleave", () => {
         "more_recent",
       ]
     );
-    // Text unchanged
     const byId = Object.fromEntries(items.map((x) => [x.id, x]));
     for (const card of out) {
       assert.equal(card.event, byId[card.id].event);
@@ -70,26 +180,27 @@ describe("promptQueueCore interleave", () => {
       more_recent: 28,
     });
   });
+
+  it("allocateDifficultyCounts matches per-day 2/1/2", () => {
+    assert.deepEqual(allocateDifficultyCounts(14), {
+      easy: 28,
+      medium: 14,
+      hard: 28,
+    });
+  });
 });
 
-describe("promptQueueCore forecast", () => {
-  it("keeps live schedule days and fills gaps from bank; reports shortage", () => {
-    const live = {
-      "14": ["a", "b", "c", "d", "e"],
-      "15": ["f", "g", "h", "i", "j"],
-    };
+describe("promptQueueCore dual-quota forecast", () => {
+  it("fills full days meeting both 2/1/1/1 eras and 2/1/2 difficulties", () => {
     const bank = [];
-    for (let i = 0; i < 10; i++) {
-      bank.push({ event_id: `dt${i}`, era: "deep_time", title: `DT ${i}` });
-      bank.push({ event_id: `ph${i}`, era: "prehistory", title: `PH ${i}` });
-      bank.push({ event_id: `an${i}`, era: "ancient", title: `AN ${i}` });
-      bank.push({ event_id: `mr${i}a`, era: "more_recent", title: `MR ${i}a` });
-      bank.push({ event_id: `mr${i}b`, era: "more_recent", title: `MR ${i}b` });
-    }
-    // 50 bank events — not enough for 12 unscheduled days (60 slots).
+    for (let d = 0; d < 12; d++) bank.push(...balancedDayBank(d));
+
     const built = buildScheduleForecast({
       startPuzzleNumber: 14,
-      liveSchedule: live,
+      liveSchedule: {
+        "14": ["a", "b", "c", "d", "e"],
+        "15": ["f", "g", "h", "i", "j"],
+      },
       bank,
       forecastDays: FORECAST_DAYS,
       eventsPerDay: EVENTS_PER_DAY,
@@ -97,16 +208,231 @@ describe("promptQueueCore forecast", () => {
 
     assert.equal(built.days.length, 14);
     assert.equal(built.days[0].source, "live");
-    assert.deepEqual(built.days[0].eventIds, ["a", "b", "c", "d", "e"]);
     assert.equal(built.days[1].source, "live");
+    const bankDays = built.days.filter((d) => d.source !== "live");
+    assert.equal(bankDays.length, 12);
+    for (const day of bankDays) assertDayQuotas(day);
+    assert.equal(built.bankSlotsFilled, 60);
+    assert.equal(built.shortage.needsBackfill, false);
+    assert.equal(built.shortage.completeDaysFilled, 12);
+  });
+
+  it("keeps live days and reports era + difficulty shortage when bank is short", () => {
+    const bank = [];
+    for (let d = 0; d < 10; d++) bank.push(...balancedDayBank(d));
+    // 50 events / 10 complete days — not enough for 12 unscheduled days (60).
+
+    const built = buildScheduleForecast({
+      startPuzzleNumber: 14,
+      liveSchedule: {
+        "14": ["a", "b", "c", "d", "e"],
+        "15": ["f", "g", "h", "i", "j"],
+      },
+      bank,
+      forecastDays: FORECAST_DAYS,
+      eventsPerDay: EVENTS_PER_DAY,
+    });
+
     assert.equal(built.bankSlotsTarget, 12 * 5);
     assert.equal(built.bankSlotsFilled, 50);
     assert.equal(built.shortage.needsBackfill, true);
     assert.equal(built.shortage.shortSlots, 10);
-    assert.match(built.shortage.message, /need/i);
+    assert.equal(built.shortage.completeDaysFilled, 10);
+    assert.equal(built.shortage.shortByEra.deep_time, 2);
+    assert.equal(built.shortage.shortByEra.more_recent, 4);
+    assert.equal(built.shortage.shortByDifficulty.easy, 4);
+    assert.equal(built.shortage.shortByDifficulty.medium, 2);
+    assert.equal(built.shortage.shortByDifficulty.hard, 4);
+    assert.match(built.shortage.message, /By era:/i);
+    assert.match(built.shortage.message, /By difficulty:/i);
+  });
+
+  it("finds a valid day when naive greedy era-by-era picking fails", () => {
+    const bank = greedyTrapBank();
+    assert.equal(
+      naiveGreedyPickDay(bank),
+      null,
+      "naive greedy should strand this inventory"
+    );
+
+    const built = buildScheduleForecast({
+      startPuzzleNumber: 20,
+      liveSchedule: {},
+      bank,
+      forecastDays: 1,
+      eventsPerDay: EVENTS_PER_DAY,
+    });
+
+    assert.equal(built.days.length, 1);
+    assertDayQuotas(built.days[0]);
+    assert.deepEqual(new Set(built.days[0].eventIds), new Set([
+      "dt_easy",
+      "ph_medium",
+      "an_hard",
+      "mr_easy",
+      "mr_hard",
+    ]));
+    assert.ok(!built.days[0].eventIds.includes("dt_hard"));
+  });
+
+  it("partial days never exceed era or difficulty quotas", () => {
+    // Only enough stock for a partial: 1 MR easy, 1 DT hard, 1 PH hard — no AN/medium.
+    const bank = [
+      {
+        event_id: "mr1",
+        era: "more_recent",
+        difficulty: "easy",
+        title: "MR1",
+      },
+      {
+        event_id: "mr2",
+        era: "more_recent",
+        difficulty: "easy",
+        title: "MR2",
+      },
+      {
+        event_id: "mr3",
+        era: "more_recent",
+        difficulty: "easy",
+        title: "MR3",
+      },
+      {
+        event_id: "dt1",
+        era: "deep_time",
+        difficulty: "hard",
+        title: "DT1",
+      },
+      {
+        event_id: "ph1",
+        era: "prehistory",
+        difficulty: "hard",
+        title: "PH1",
+      },
+      {
+        event_id: "ph2",
+        era: "prehistory",
+        difficulty: "hard",
+        title: "PH2",
+      },
+    ];
+
+    const built = buildScheduleForecast({
+      startPuzzleNumber: 30,
+      liveSchedule: {},
+      bank,
+      forecastDays: 2,
+      eventsPerDay: EVENTS_PER_DAY,
+    });
+
+    for (const day of built.days) {
+      assert.ok(day.source === "partial" || day.source === "empty");
+      assert.ok(day.eventIds.length < EVENTS_PER_DAY);
+      const eras = countByEra(day.eras.map((era) => ({ era })));
+      const diffs = countByDifficulty(
+        day.difficulties.map((difficulty) => ({ difficulty }))
+      );
+      for (const era of ERA_KEYS) {
+        assert.ok(
+          eras[era] <= DAY_ERA_QUOTA[era],
+          `${era} quota exceeded on day ${day.puzzleNumber}`
+        );
+      }
+      for (const d of QUEUE_DIFFICULTIES) {
+        assert.ok(
+          diffs[d] <= DAY_DIFFICULTY_QUOTA[d],
+          `${d} quota exceeded on day ${day.puzzleNumber}`
+        );
+      }
+    }
+
+    // Across both days, never schedule a 3rd more_recent on one day or 3rd easy, etc.
+    const first = built.days[0];
+    assert.ok(first.eventIds.length >= 3, "should fill several quota-legal slots");
+    assert.ok(first.eras.filter((e) => e === "more_recent").length <= 2);
+    assert.ok(first.eras.filter((e) => e === "prehistory").length <= 1);
+    assert.ok(first.difficulties.filter((d) => d === "easy").length <= 2);
+    assert.ok(first.difficulties.filter((d) => d === "hard").length <= 2);
+  });
+
+  it("reports shape mismatch when totals remain but era×difficulty blocks fills", () => {
+    // Plenty of easy more_recent left over, but missing the mix for another day.
+    const bank = [
+      ...balancedDayBank(0),
+      {
+        event_id: "extra_mr_easy_1",
+        era: "more_recent",
+        difficulty: "easy",
+        title: "extra",
+      },
+      {
+        event_id: "extra_mr_easy_2",
+        era: "more_recent",
+        difficulty: "easy",
+        title: "extra2",
+      },
+      {
+        event_id: "extra_mr_easy_3",
+        era: "more_recent",
+        difficulty: "easy",
+        title: "extra3",
+      },
+    ];
+
+    const built = buildScheduleForecast({
+      startPuzzleNumber: 40,
+      liveSchedule: {},
+      bank,
+      forecastDays: 2,
+      eventsPerDay: EVENTS_PER_DAY,
+    });
+
+    assert.equal(built.days[0].source, "bank");
+    assertDayQuotas(built.days[0]);
+    assert.ok(
+      built.days[1].source === "partial" || built.days[1].source === "empty"
+    );
+    assert.equal(built.shortage.needsBackfill, true);
+    assert.equal(built.shortage.shapeMismatch, true);
+    assert.ok(built.shortage.remainingUnusedCount > 0);
+    assert.match(built.shortage.message, /era×difficulty mix/i);
+    assert.ok(built.shortage.shortByDifficulty.hard > 0);
+    assert.ok(built.shortage.shortByEra.deep_time > 0);
+  });
+
+  it("maxCompleteDaysFromCounts matches dual-quota limits", () => {
+    const counts = {
+      deep_time: { easy: 0, medium: 0, hard: 2 },
+      prehistory: { easy: 0, medium: 0, hard: 2 },
+      ancient: { easy: 0, medium: 2, hard: 0 },
+      more_recent: { easy: 4, medium: 0, hard: 0 },
+    };
+    assert.equal(maxCompleteDaysFromCounts(counts), 2);
+
+    const trapped = {
+      deep_time: { easy: 1, medium: 0, hard: 1 },
+      prehistory: { easy: 0, medium: 1, hard: 0 },
+      ancient: { easy: 0, medium: 0, hard: 1 },
+      more_recent: { easy: 1, medium: 0, hard: 1 },
+    };
+    assert.equal(maxCompleteDaysFromCounts(trapped), 1);
   });
 
   it("forecastStartPuzzle is the day after current", () => {
     assert.equal(forecastStartPuzzle(13), 14);
+  });
+
+  it("ignores bank rows without a valid difficulty", () => {
+    const bank = balancedDayBank(0).map((row, i) =>
+      i === 0 ? { ...row, difficulty: "" } : row
+    );
+    const built = buildScheduleForecast({
+      startPuzzleNumber: 50,
+      liveSchedule: {},
+      bank,
+      forecastDays: 1,
+      eventsPerDay: EVENTS_PER_DAY,
+    });
+    assert.ok(built.days[0].source !== "bank");
+    assert.ok(built.days[0].eventIds.length < 5);
   });
 });
