@@ -3,8 +3,11 @@
  * Worker-safe (no Node fs). Also imported by unit tests.
  *
  * Bank-filled days must satisfy BOTH quotas simultaneously:
- *   eras:        2 more_recent, 1 deep_time, 1 prehistory, 1 ancient
+ *   eras:         2 more_recent, 1 deep_time, 1 prehistory, 1 ancient
  *   difficulties: 2 easy, 1 medium, 2 hard
+ *
+ * A bank card may allow multiple difficulties; the forecast assigns it to
+ * exactly one allowed difficulty slot for that day.
  */
 
 export const ERA_KEYS = ["deep_time", "prehistory", "ancient", "more_recent"];
@@ -71,6 +74,20 @@ export const ERA_INTERLEAVE_PATTERN = Object.freeze([
   "more_recent",
 ]);
 
+/**
+ * Canonical keys for allowed-difficulty sets (sorted by QUEUE_DIFFICULTIES).
+ * Used for inventory counting with multi-difficulty cards.
+ */
+export const DIFF_SET_KEYS = Object.freeze([
+  "easy",
+  "medium",
+  "hard",
+  "easy+medium",
+  "easy+hard",
+  "medium+hard",
+  "easy+medium+hard",
+]);
+
 /** All distinct difficulty assignments aligned to ERA_DAY_SLOTS (lexicographic). */
 export const DAY_DIFFICULTY_ASSIGNMENTS = Object.freeze(
   uniquePermutations(["easy", "easy", "medium", "hard", "hard"])
@@ -105,6 +122,93 @@ function uniquePermutations(items) {
   }
   dfs();
   return out;
+}
+
+/**
+ * Normalize any legacy/single/multi difficulty input to a sorted unique list.
+ * Accepts: "hard", "easy,medium", '["easy","medium"]', ["easy","medium"],
+ * or an object with `difficulties` / `difficulty`.
+ * @param {unknown} input
+ * @returns {string[]}
+ */
+export function normalizeDifficulties(input) {
+  /** @type {unknown[]} */
+  let raw = [];
+  if (input == null || input === "") {
+    raw = [];
+  } else if (Array.isArray(input)) {
+    raw = input;
+  } else if (typeof input === "string") {
+    const s = input.trim();
+    if (!s) raw = [];
+    else if (s.startsWith("[")) {
+      try {
+        const parsed = JSON.parse(s);
+        raw = Array.isArray(parsed) ? parsed : [s];
+      } catch {
+        raw = s.split(/[,+|/\s]+/).filter(Boolean);
+      }
+    } else if (/[,+|/]/.test(s)) {
+      raw = s.split(/[,+|/\s]+/).filter(Boolean);
+    } else {
+      raw = [s];
+    }
+  } else if (typeof input === "object") {
+    const obj = /** @type {Record<string, unknown>} */ (input);
+    if (Array.isArray(obj.difficulties)) raw = obj.difficulties;
+    else if (typeof obj.difficulties_json === "string") {
+      return normalizeDifficulties(obj.difficulties_json);
+    } else if (obj.difficulty != null) {
+      return normalizeDifficulties(obj.difficulty);
+    }
+  }
+
+  /** @type {Set<string>} */
+  const set = new Set();
+  for (const x of raw) {
+    const d = String(x || "")
+      .trim()
+      .toLowerCase();
+    if (
+      QUEUE_DIFFICULTIES.includes(/** @type {'easy'|'medium'|'hard'} */ (d))
+    ) {
+      set.add(d);
+    }
+  }
+  return QUEUE_DIFFICULTIES.filter((d) => set.has(d));
+}
+
+/**
+ * Primary difficulty for the legacy `difficulty` column / field.
+ * @param {string[]} difficulties
+ */
+export function primaryDifficulty(difficulties) {
+  const list = Array.isArray(difficulties) ? difficulties : [];
+  return list[0] || "";
+}
+
+/**
+ * @param {string[]} difficulties
+ */
+export function difficultySetKey(difficulties) {
+  const list = normalizeDifficulties(difficulties);
+  return list.length ? list.join("+") : "";
+}
+
+/**
+ * Set keys that can fill a required difficulty, tightest first.
+ * @param {string} diff
+ * @returns {string[]}
+ */
+export function setKeysCovering(diff) {
+  return DIFF_SET_KEYS.filter((k) => k.split("+").includes(diff)).sort(
+    (a, b) => {
+      const sa = a.split("+").length;
+      const sb = b.split("+").length;
+      if (sa !== sb) return sa - sb;
+      return a.localeCompare(b);
+    }
+  );
 }
 
 /**
@@ -199,251 +303,390 @@ export function countByEra(items) {
 }
 
 /**
- * @param {Iterable<{ difficulty?: string }>} items
+ * Count by assigned (or primary) difficulty — each event once.
+ * @param {Iterable<{ difficulty?: string, assignedDifficulty?: string }>} items
  * @returns {Record<string, number>}
  */
 export function countByDifficulty(items) {
   const out = Object.fromEntries(QUEUE_DIFFICULTIES.map((k) => [k, 0]));
   for (const item of items) {
-    const d = String(item?.difficulty || "");
+    const d = String(item?.assignedDifficulty || item?.difficulty || "");
     if (out[d] != null) out[d] += 1;
   }
   return out;
 }
 
 /**
- * @typedef {{ event_id: string, era: string, title?: string, difficulty?: string }} BankEvent
+ * @typedef {{
+ *   event_id: string,
+ *   era: string,
+ *   title?: string,
+ *   difficulty?: string,
+ *   difficulties?: string[],
+ *   assignedDifficulty?: string,
+ * }} BankEvent
  */
 
 /**
- * @returns {Record<string, Record<string, BankEvent[]>>}
+ * Normalize a bank row (or decision-like object) to include `difficulties`.
+ * @param {Record<string, unknown>} row
+ * @returns {BankEvent | null}
  */
-function emptyBuckets() {
-  return Object.fromEntries(
-    ERA_KEYS.map((era) => [
-      era,
-      Object.fromEntries(QUEUE_DIFFICULTIES.map((d) => [d, []])),
-    ])
+export function normalizeBankEvent(row) {
+  if (!row || typeof row !== "object") return null;
+  const event_id = String(row.event_id || row.id || "").trim();
+  const era = String(row.era || "").trim();
+  if (!event_id || !ERA_KEYS.includes(era)) return null;
+
+  let difficulties = normalizeDifficulties(row.difficulties);
+  if (!difficulties.length && row.difficulties_json != null) {
+    difficulties = normalizeDifficulties(row.difficulties_json);
+  }
+  if (!difficulties.length) {
+    difficulties = normalizeDifficulties(row.difficulty);
+  }
+  if (!difficulties.length) return null;
+
+  return {
+    event_id,
+    era,
+    title: row.title != null ? String(row.title) : undefined,
+    difficulty: primaryDifficulty(difficulties),
+    difficulties,
+  };
+}
+
+/**
+ * Normalize a saved decision blob (legacy single string → difficulties[]).
+ * @param {Record<string, unknown>} decision
+ */
+export function normalizeDecisionDifficulties(decision) {
+  if (!decision || typeof decision !== "object") return decision;
+  const difficulties = normalizeDifficulties(
+    decision.difficulties != null ? decision.difficulties : decision.difficulty
   );
+  return {
+    ...decision,
+    difficulties: difficulties.length ? difficulties : null,
+    difficulty: difficulties.length
+      ? primaryDifficulty(difficulties)
+      : decision.difficulty ?? null,
+  };
+}
+
+/**
+ * @param {Record<string, unknown>} decisions
+ */
+export function normalizeDecisionsMap(decisions) {
+  if (!decisions || typeof decisions !== "object") return {};
+  /** @type {Record<string, unknown>} */
+  const out = {};
+  for (const [id, raw] of Object.entries(decisions)) {
+    out[id] =
+      raw && typeof raw === "object"
+        ? normalizeDecisionDifficulties(/** @type {Record<string, unknown>} */ (raw))
+        : raw;
+  }
+  return out;
+}
+
+/**
+ * @returns {Record<string, BankEvent[]>}
+ */
+function emptyPool() {
+  return Object.fromEntries(ERA_KEYS.map((k) => [k, []]));
 }
 
 /**
  * @param {BankEvent[]} bank
  * @param {Set<string>} usedIds
- * @returns {Record<string, Record<string, BankEvent[]>>}
+ * @returns {Record<string, BankEvent[]>}
  */
-function bucketBank(bank, usedIds) {
-  const buckets = emptyBuckets();
-  for (const row of bank) {
-    const id = String(row.event_id || "");
-    const era = String(row.era || "");
-    const difficulty = String(row.difficulty || "");
-    if (!id || usedIds.has(id)) continue;
-    if (!buckets[era]) continue;
-    if (!buckets[era][difficulty]) continue;
-    buckets[era][difficulty].push(row);
+function buildPool(bank, usedIds) {
+  const pool = emptyPool();
+  for (const raw of bank) {
+    const row = normalizeBankEvent(/** @type {Record<string, unknown>} */ (raw));
+    if (!row || usedIds.has(row.event_id)) continue;
+    pool[row.era].push(row);
   }
-  return buckets;
+  return pool;
 }
 
 /**
- * @param {Record<string, Record<string, BankEvent[]>>} buckets
  * @returns {Record<string, Record<string, number>>}
  */
-function bucketCounts(buckets) {
+function emptySetCounts() {
   return Object.fromEntries(
     ERA_KEYS.map((era) => [
       era,
-      Object.fromEntries(
-        QUEUE_DIFFICULTIES.map((d) => [
-          d,
-          Array.isArray(buckets[era]?.[d]) ? buckets[era][d].length : 0,
-        ])
-      ),
+      Object.fromEntries(DIFF_SET_KEYS.map((k) => [k, 0])),
     ])
   );
 }
 
 /**
+ * @param {Record<string, BankEvent[]>} pool
+ */
+function setCountsFromPool(pool) {
+  const counts = emptySetCounts();
+  for (const era of ERA_KEYS) {
+    for (const row of pool[era] || []) {
+      const key = difficultySetKey(row.difficulties || []);
+      if (!key || counts[era][key] == null) continue;
+      counts[era][key] += 1;
+    }
+  }
+  return counts;
+}
+
+/**
  * @param {Record<string, Record<string, number>>} counts
  */
-function serializeCounts(counts) {
+function serializeSetCounts(counts) {
   return ERA_KEYS.map((era) =>
-    QUEUE_DIFFICULTIES.map((d) => counts[era][d]).join(",")
+    DIFF_SET_KEYS.map((k) => counts[era][k] || 0).join(",")
   ).join("|");
 }
 
 /**
  * @param {Record<string, Record<string, number>>} counts
- * @param {readonly string[]} assignment diffs aligned to ERA_DAY_SLOTS
  */
-function canTakeCounts(counts, assignment) {
-  /** @type {Record<string, Record<string, number>>} */
-  const need = Object.fromEntries(
+function cloneSetCounts(counts) {
+  return Object.fromEntries(
     ERA_KEYS.map((era) => [
       era,
-      Object.fromEntries(QUEUE_DIFFICULTIES.map((d) => [d, 0])),
+      Object.fromEntries(
+        DIFF_SET_KEYS.map((k) => [k, counts[era][k] || 0])
+      ),
     ])
   );
-  for (let i = 0; i < ERA_DAY_SLOTS.length; i++) {
-    const era = ERA_DAY_SLOTS[i];
-    const diff = assignment[i];
-    need[era][diff] += 1;
-  }
-  for (const era of ERA_KEYS) {
-    for (const d of QUEUE_DIFFICULTIES) {
-      if ((counts[era][d] || 0) < need[era][d]) return false;
-    }
-  }
-  return true;
 }
 
 /**
  * @param {Record<string, Record<string, number>>} counts
- * @param {readonly string[]} assignment
- * @returns {Record<string, Record<string, number>>}
  */
-function takeCounts(counts, assignment) {
-  const next = Object.fromEntries(
-    ERA_KEYS.map((era) => [
-      era,
-      Object.fromEntries(
-        QUEUE_DIFFICULTIES.map((d) => [d, counts[era][d]])
-      ),
-    ])
-  );
-  for (let i = 0; i < ERA_DAY_SLOTS.length; i++) {
-    next[ERA_DAY_SLOTS[i]][assignment[i]] -= 1;
+function upperBoundFromSetCounts(counts) {
+  let total = 0;
+  let eraMr = 0;
+  let eraOther = Infinity;
+  for (const era of ERA_KEYS) {
+    let n = 0;
+    for (const k of DIFF_SET_KEYS) n += counts[era][k] || 0;
+    total += n;
+    if (era === "more_recent") eraMr = Math.floor(n / 2);
+    else eraOther = Math.min(eraOther, n);
   }
-  return next;
+  return Math.min(
+    eraMr,
+    eraOther === Infinity ? 0 : eraOther,
+    Math.floor(total / EVENTS_PER_DAY)
+  );
 }
 
 /**
- * Max number of complete dual-quota days formable from inventory counts.
+ * Max complete dual-quota days from set-type inventory (multi-difficulty aware).
  * @param {Record<string, Record<string, number>>} counts
  * @param {Map<string, number>} [memo]
  */
 export function maxCompleteDaysFromCounts(counts, memo = new Map()) {
-  const key = serializeCounts(counts);
-  if (memo.has(key)) return /** @type {number} */ (memo.get(key));
-  let best = 0;
-  for (const assignment of DAY_DIFFICULTY_ASSIGNMENTS) {
-    if (!canTakeCounts(counts, assignment)) continue;
-    const next = takeCounts(counts, assignment);
-    best = Math.max(best, 1 + maxCompleteDaysFromCounts(next, memo));
-    // Upper bound: cannot exceed scarcest era/difficulty quota unit.
-    if (best >= upperBoundCompleteDays(counts)) break;
+  // Accept legacy (era → difficulty) counts by converting single-diff keys.
+  const normalized = looksLikeLegacyDiffCounts(counts)
+    ? legacyDiffCountsToSetCounts(counts)
+    : counts;
+  return maxCompleteDaysFromSetCounts(normalized, memo);
+}
+
+/**
+ * @param {Record<string, Record<string, number>>} counts
+ */
+function looksLikeLegacyDiffCounts(counts) {
+  if (!counts || typeof counts !== "object") return false;
+  const sample = counts.deep_time || counts[ERA_KEYS[0]];
+  if (!sample || typeof sample !== "object") return false;
+  return (
+    Object.prototype.hasOwnProperty.call(sample, "easy") &&
+    !Object.prototype.hasOwnProperty.call(sample, "easy+medium")
+  );
+}
+
+/**
+ * @param {Record<string, Record<string, number>>} counts
+ */
+function legacyDiffCountsToSetCounts(counts) {
+  const out = emptySetCounts();
+  for (const era of ERA_KEYS) {
+    for (const d of QUEUE_DIFFICULTIES) {
+      out[era][d] = counts[era]?.[d] || 0;
+    }
   }
+  return out;
+}
+
+/**
+ * @param {Record<string, Record<string, number>>} counts
+ * @param {Map<string, number>} [memo]
+ */
+function maxCompleteDaysFromSetCounts(counts, memo = new Map()) {
+  const key = serializeSetCounts(counts);
+  if (memo.has(key)) return /** @type {number} */ (memo.get(key));
+
+  let best = 0;
+  const ub = upperBoundFromSetCounts(counts);
+  if (ub <= 0) {
+    memo.set(key, 0);
+    return 0;
+  }
+
+  for (const assignment of DAY_DIFFICULTY_ASSIGNMENTS) {
+    /**
+     * @param {number} slotIdx
+     * @param {Record<string, Record<string, number>>} cur
+     */
+    function cover(slotIdx, cur) {
+      if (best >= ub) return;
+      if (slotIdx >= ERA_DAY_SLOTS.length) {
+        best = Math.max(best, 1 + maxCompleteDaysFromSetCounts(cur, memo));
+        return;
+      }
+      const era = ERA_DAY_SLOTS[slotIdx];
+      const need = assignment[slotIdx];
+      for (const sk of setKeysCovering(need)) {
+        if ((cur[era][sk] || 0) < 1) continue;
+        cur[era][sk] -= 1;
+        cover(slotIdx + 1, cur);
+        cur[era][sk] += 1;
+        if (best >= ub) return;
+      }
+    }
+    cover(0, cloneSetCounts(counts));
+    if (best >= ub) break;
+  }
+
   memo.set(key, best);
   return best;
 }
 
 /**
- * @param {Record<string, Record<string, number>>} counts
- */
-function upperBoundCompleteDays(counts) {
-  let eraMr = 0;
-  let eraOther = Infinity;
-  for (const era of ERA_KEYS) {
-    let n = 0;
-    for (const d of QUEUE_DIFFICULTIES) n += counts[era][d] || 0;
-    if (era === "more_recent") eraMr = Math.floor(n / 2);
-    else eraOther = Math.min(eraOther, n);
-  }
-  let easy = 0;
-  let medium = 0;
-  let hard = 0;
-  for (const era of ERA_KEYS) {
-    easy += counts[era].easy || 0;
-    medium += counts[era].medium || 0;
-    hard += counts[era].hard || 0;
-  }
-  return Math.min(
-    eraMr,
-    eraOther === Infinity ? 0 : eraOther,
-    Math.floor(easy / 2),
-    medium,
-    Math.floor(hard / 2)
-  );
-}
-
-/**
- * Peek+consume one event for (era, difficulty). Mutates buckets.
- * @param {Record<string, Record<string, BankEvent[]>>} buckets
+ * Eligible pool indexes for (era, requiredDiff), tightest sets first.
+ * @param {Record<string, BankEvent[]>} pool
  * @param {string} era
- * @param {string} difficulty
- * @returns {BankEvent | null}
+ * @param {string} requiredDiff
+ * @param {Set<string>} usedIds
+ * @returns {number[]}
  */
-function takeEvent(buckets, era, difficulty) {
-  const list = buckets[era]?.[difficulty];
-  if (!list || !list.length) return null;
-  return list.shift() || null;
+function eligibleIndexes(pool, era, requiredDiff, usedIds) {
+  const list = pool[era] || [];
+  /** @type {{ idx: number, size: number }[]} */
+  const scored = [];
+  for (let i = 0; i < list.length; i++) {
+    const row = list[i];
+    if (usedIds.has(row.event_id)) continue;
+    const diffs = row.difficulties || normalizeDifficulties(row.difficulty);
+    if (!diffs.includes(requiredDiff)) continue;
+    scored.push({ idx: i, size: diffs.length });
+  }
+  scored.sort((a, b) => {
+    if (a.size !== b.size) return a.size - b.size;
+    return a.idx - b.idx;
+  });
+  return scored.map((s) => s.idx);
 }
 
 /**
- * Put an event back at the front (undo).
- * @param {Record<string, Record<string, BankEvent[]>>} buckets
- * @param {BankEvent} row
+ * Match one difficulty assignment against the pool (backtracking).
+ * Returns copies with assignedDifficulty set; does not mutate pool until commit.
+ * @param {Record<string, BankEvent[]>} pool
+ * @param {readonly string[]} assignment
+ * @returns {BankEvent[] | null}
  */
-function untakeEvent(buckets, row) {
-  const era = String(row.era || "");
-  const difficulty = String(row.difficulty || "");
-  buckets[era][difficulty].unshift(row);
+function matchAssignment(pool, assignment) {
+  /** @type {BankEvent[]} */
+  const picked = [];
+  /** @type {Set<string>} */
+  const usedIds = new Set();
+
+  /**
+   * @param {number} slotIdx
+   * @returns {boolean}
+   */
+  function dfs(slotIdx) {
+    if (slotIdx >= ERA_DAY_SLOTS.length) return true;
+    const era = ERA_DAY_SLOTS[slotIdx];
+    const need = assignment[slotIdx];
+    for (const idx of eligibleIndexes(pool, era, need, usedIds)) {
+      const row = pool[era][idx];
+      usedIds.add(row.event_id);
+      picked.push({
+        ...row,
+        difficulties: [...(row.difficulties || [])],
+        assignedDifficulty: need,
+        difficulty: need,
+      });
+      if (dfs(slotIdx + 1)) return true;
+      picked.pop();
+      usedIds.delete(row.event_id);
+    }
+    return false;
+  }
+
+  return dfs(0) ? picked : null;
+}
+
+/**
+ * Remove matched events from the pool (by event_id).
+ * @param {Record<string, BankEvent[]>} pool
+ * @param {BankEvent[]} taken
+ */
+function commitTaken(pool, taken) {
+  const ids = new Set(taken.map((r) => r.event_id));
+  for (const era of ERA_KEYS) {
+    pool[era] = (pool[era] || []).filter((r) => !ids.has(r.event_id));
+  }
 }
 
 /**
  * Select one complete dual-quota day, preferring assignments that leave
  * `remainingTarget - 1` further complete days possible. Deterministic.
- * @param {Record<string, Record<string, BankEvent[]>>} buckets
+ * @param {Record<string, BankEvent[]>} pool
  * @param {number} remainingTarget including this day
  * @returns {BankEvent[] | null}
  */
-function selectCompleteDay(buckets, remainingTarget) {
+function selectCompleteDay(pool, remainingTarget) {
   const memo = new Map();
   for (const assignment of DAY_DIFFICULTY_ASSIGNMENTS) {
-    /** @type {BankEvent[]} */
-    const taken = [];
-    let ok = true;
-    for (let i = 0; i < ERA_DAY_SLOTS.length; i++) {
-      const row = takeEvent(buckets, ERA_DAY_SLOTS[i], assignment[i]);
-      if (!row) {
-        ok = false;
-        break;
-      }
-      taken.push(row);
-    }
-    if (!ok) {
-      for (let i = taken.length - 1; i >= 0; i--) untakeEvent(buckets, taken[i]);
-      continue;
-    }
-    const left = maxCompleteDaysFromCounts(bucketCounts(buckets), memo);
+    const matched = matchAssignment(pool, assignment);
+    if (!matched) continue;
+    commitTaken(pool, matched);
+    const left = maxCompleteDaysFromSetCounts(setCountsFromPool(pool), memo);
     if (left >= remainingTarget - 1) {
-      return orderDayEvents(taken);
+      return matched;
     }
-    for (let i = taken.length - 1; i >= 0; i--) untakeEvent(buckets, taken[i]);
+    // Restore: put events back at front in reverse order for stability.
+    for (let i = matched.length - 1; i >= 0; i--) {
+      const row = matched[i];
+      const { assignedDifficulty: _a, ...rest } = row;
+      pool[row.era].unshift({
+        ...rest,
+        difficulties: [...(rest.difficulties || [])],
+        difficulty: primaryDifficulty(rest.difficulties || []),
+      });
+    }
   }
   return null;
 }
 
 /**
- * Order selected events in ERA_DAY_SLOTS order (already), stable by pick order.
- * @param {BankEvent[]} events
- */
-function orderDayEvents(events) {
-  return events.slice();
-}
-
-/**
  * Maximal partial fill under both per-day quotas (never exceeds either).
- * Deterministic: prefers more slots, then lexicographically earlier pick paths.
- * @param {Record<string, Record<string, BankEvent[]>>} buckets
+ * @param {Record<string, BankEvent[]>} pool
  * @returns {BankEvent[]}
  */
-function selectPartialDay(buckets) {
+function selectPartialDay(pool) {
   /** @type {BankEvent[]} */
   let best = [];
   /** @type {BankEvent[]} */
   const chosen = [];
+  /** @type {Set<string>} */
+  const usedIds = new Set();
 
   /**
    * @param {number} slotIdx
@@ -452,45 +695,35 @@ function selectPartialDay(buckets) {
   function dfs(slotIdx, diffHave) {
     if (chosen.length > best.length) best = chosen.slice();
     if (slotIdx >= ERA_DAY_SLOTS.length) return;
-    // Bound: even filling every remaining slot cannot beat best → still explore
-    // picks before skips so shorter equal-length paths prefer earlier fills.
-    const era = ERA_DAY_SLOTS[slotIdx];
+    if (best.length >= EVENTS_PER_DAY) return;
 
+    const era = ERA_DAY_SLOTS[slotIdx];
     for (const diff of QUEUE_DIFFICULTIES) {
       if ((diffHave[diff] || 0) >= DAY_DIFFICULTY_QUOTA[diff]) continue;
-      const row = takeEvent(buckets, era, diff);
-      if (!row) continue;
-      chosen.push(row);
-      diffHave[diff] = (diffHave[diff] || 0) + 1;
-      dfs(slotIdx + 1, diffHave);
-      diffHave[diff] -= 1;
-      chosen.pop();
-      untakeEvent(buckets, row);
-      // After exploring this pick branch, if we already have a full day, stop.
-      if (best.length >= EVENTS_PER_DAY) return;
+      for (const idx of eligibleIndexes(pool, era, diff, usedIds)) {
+        const row = pool[era][idx];
+        usedIds.add(row.event_id);
+        chosen.push({
+          ...row,
+          difficulties: [...(row.difficulties || [])],
+          assignedDifficulty: diff,
+          difficulty: diff,
+        });
+        diffHave[diff] = (diffHave[diff] || 0) + 1;
+        dfs(slotIdx + 1, diffHave);
+        diffHave[diff] -= 1;
+        chosen.pop();
+        usedIds.delete(row.event_id);
+        if (best.length >= EVENTS_PER_DAY) return;
+      }
     }
-    // Skip this era slot (partial day).
     dfs(slotIdx + 1, diffHave);
   }
 
   dfs(0, Object.fromEntries(QUEUE_DIFFICULTIES.map((d) => [d, 0])));
-
-  // Commit the best selection by taking those exact events from buckets.
-  // Re-find via ids since dfs restored buckets.
   if (!best.length) return [];
-  const want = new Set(best.map((r) => r.event_id));
-  /** @type {BankEvent[]} */
-  const committed = [];
-  for (const row of best) {
-    const list = buckets[row.era]?.[String(row.difficulty || "")];
-    if (!list) continue;
-    const idx = list.findIndex((r) => r.event_id === row.event_id);
-    if (idx < 0) continue;
-    const [got] = list.splice(idx, 1);
-    committed.push(got);
-    want.delete(row.event_id);
-  }
-  return orderDayEvents(committed);
+  commitTaken(pool, best);
+  return best;
 }
 
 /**
@@ -502,7 +735,7 @@ function selectPartialDay(buckets) {
  * @param {{
  *   startPuzzleNumber: number,
  *   liveSchedule: Record<string, string[]>,
- *   bank: Array<BankEvent>,
+ *   bank: Array<BankEvent | Record<string, unknown>>,
  *   eventsPerDay?: number,
  *   forecastDays?: number,
  *   quotas?: Record<string, number>,
@@ -527,7 +760,7 @@ export function buildScheduleForecast(opts) {
     }
   }
 
-  const buckets = bucketBank(bank, usedIds);
+  const pool = buildPool(/** @type {BankEvent[]} */ (bank), usedIds);
 
   /** @type {Array<{
    *   puzzleNumber: number,
@@ -536,6 +769,7 @@ export function buildScheduleForecast(opts) {
    *   eras: string[],
    *   titles: string[],
    *   difficulties: string[],
+   *   allowedDifficulties: string[][],
    * }>} */
   const days = [];
   /** @type {number[]} */
@@ -554,6 +788,7 @@ export function buildScheduleForecast(opts) {
         eras: eventIds.map(() => ""),
         titles: eventIds.map(() => ""),
         difficulties: eventIds.map(() => ""),
+        allowedDifficulties: eventIds.map(() => []),
       });
       continue;
     }
@@ -565,6 +800,7 @@ export function buildScheduleForecast(opts) {
       eras: [],
       titles: [],
       difficulties: [],
+      allowedDifficulties: [],
     });
   }
 
@@ -572,7 +808,7 @@ export function buildScheduleForecast(opts) {
   const bankSlotsTarget = bankDaysTarget * eventsPerDay;
   const maxComplete = Math.min(
     bankDaysTarget,
-    maxCompleteDaysFromCounts(bucketCounts(buckets))
+    maxCompleteDaysFromSetCounts(setCountsFromPool(pool))
   );
 
   /** @type {BankEvent[]} */
@@ -583,16 +819,21 @@ export function buildScheduleForecast(opts) {
     /** @type {BankEvent[] | null} */
     let picked = null;
     if (bi < maxComplete) {
-      picked = selectCompleteDay(buckets, maxComplete - bi);
+      picked = selectCompleteDay(pool, maxComplete - bi);
     }
     if (!picked || picked.length < eventsPerDay) {
-      picked = selectPartialDay(buckets);
+      picked = selectPartialDay(pool);
     }
 
     const eventIds = picked.map((r) => r.event_id);
     const eras = picked.map((r) => r.era);
     const titles = picked.map((r) => String(r.title || ""));
-    const difficulties = picked.map((r) => String(r.difficulty || ""));
+    const difficulties = picked.map((r) =>
+      String(r.assignedDifficulty || r.difficulty || "")
+    );
+    const allowedDifficulties = picked.map((r) =>
+      normalizeDifficulties(r.difficulties || r.difficulty)
+    );
     for (const id of eventIds) usedIds.add(id);
     filledEvents.push(...picked);
 
@@ -607,21 +848,17 @@ export function buildScheduleForecast(opts) {
       eras,
       titles,
       difficulties,
+      allowedDifficulties,
     };
   }
 
   const bankSlotsFilled = filledEvents.length;
   const filledByEra = countByEra(filledEvents);
   const filledByDifficulty = countByDifficulty(filledEvents);
-  const remainingByEra = countRemainingByEra(buckets);
-  const remainingByDifficulty = countRemainingByDifficulty(buckets);
+  const remainingByEra = countRemainingByEra(pool);
+  const remainingByDifficulty = countRemainingCapableByDifficulty(pool);
   const remainingUnusedCount = ERA_KEYS.reduce(
-    (s, era) =>
-      s +
-      QUEUE_DIFFICULTIES.reduce(
-        (t, d) => t + (buckets[era]?.[d]?.length || 0),
-        0
-      ),
+    (s, era) => s + (pool[era]?.length || 0),
     0
   );
 
@@ -652,36 +889,40 @@ export function buildScheduleForecast(opts) {
 }
 
 /**
- * @param {Record<string, Record<string, BankEvent[]>>} buckets
+ * @param {Record<string, BankEvent[]>} pool
  */
-function countRemainingByEra(buckets) {
+function countRemainingByEra(pool) {
   return Object.fromEntries(
-    ERA_KEYS.map((era) => [
-      era,
-      QUEUE_DIFFICULTIES.reduce(
-        (s, d) => s + (buckets[era]?.[d]?.length || 0),
-        0
-      ),
-    ])
+    ERA_KEYS.map((era) => [era, Array.isArray(pool[era]) ? pool[era].length : 0])
   );
 }
 
 /**
- * @param {Record<string, Record<string, BankEvent[]>>} buckets
+ * How many remaining cards *can* fill each difficulty (a multi-diff card
+ * increments each allowed bucket). Used for UI hints only — shortage slots
+ * use assigned fills, not this, so flexible cards are not double-counted as
+ * filled.
+ * @param {Record<string, BankEvent[]>} pool
  */
-function countRemainingByDifficulty(buckets) {
-  return Object.fromEntries(
-    QUEUE_DIFFICULTIES.map((d) => [
-      d,
-      ERA_KEYS.reduce((s, era) => s + (buckets[era]?.[d]?.length || 0), 0),
-    ])
-  );
+function countRemainingCapableByDifficulty(pool) {
+  const out = Object.fromEntries(QUEUE_DIFFICULTIES.map((d) => [d, 0]));
+  for (const era of ERA_KEYS) {
+    for (const row of pool[era] || []) {
+      for (const d of row.difficulties || []) {
+        if (out[d] != null) out[d] += 1;
+      }
+    }
+  }
+  return out;
 }
 
 /**
  * Shortage vs the bank-fill portion of the 2-week forecast (live days excluded).
  * Reports both era and difficulty shortfalls, plus shape-mismatch when unused
  * bank cards remain but cannot complete more dual-quota days.
+ *
+ * Difficulty shortfalls use *assigned* fills only (each card counts once),
+ * so multi-difficulty flexibility does not inflate filled counts.
  *
  * @param {{
  *   bankSlotsTarget: number,
@@ -766,7 +1007,7 @@ export function computeShortage({
           remainingUnusedCount === 1 ? "" : "s"
         }, but the era×difficulty mix cannot complete the remaining dual-quota day${
           incompleteDays === 1 ? "" : "s"
-        } (need 2 more recent + 1 deep time + 1 prehistory + 1 ancient, and 2 easy + 1 medium + 2 hard each day).`
+        } (need 2 more recent + 1 deep time + 1 prehistory + 1 ancient, and 2 easy + 1 medium + 2 hard each day; multi-difficulty cards can fill any one of their allowed slots).`
       );
     }
   }
@@ -836,22 +1077,18 @@ export function forecastStartPuzzle(currentPuzzleNumber) {
 
 /**
  * Naive greedy fill used only in tests: era-slot order, first bank-order
- * event in that era whose difficulty still fits the day difficulty quota.
- * Can strand a valid day when scarce difficulties are taken too early.
- * @param {BankEvent[]} bank
- * @returns {BankEvent[] | null} null if cannot fill 5 under both quotas greedily
+ * event in that era whose *primary* difficulty still fits. Ignores multi-diff
+ * flexibility beyond the primary. Can strand a valid day.
+ * @param {Array<BankEvent | Record<string, unknown>>} bank
+ * @returns {BankEvent[] | null}
  */
 export function naiveGreedyPickDay(bank) {
   /** @type {Record<string, BankEvent[]>} */
   const byEra = Object.fromEntries(ERA_KEYS.map((k) => [k, []]));
-  for (const row of bank) {
-    const era = String(row.era || "");
-    const difficulty = String(row.difficulty || "");
-    if (!byEra[era]) continue;
-    if (!QUEUE_DIFFICULTIES.includes(/** @type {'easy'|'medium'|'hard'} */ (difficulty))) {
-      continue;
-    }
-    byEra[era].push(row);
+  for (const raw of bank) {
+    const row = normalizeBankEvent(/** @type {Record<string, unknown>} */ (raw));
+    if (!row) continue;
+    byEra[row.era].push(row);
   }
   /** @type {Record<string, number>} */
   const diffHave = Object.fromEntries(QUEUE_DIFFICULTIES.map((d) => [d, 0]));
@@ -863,9 +1100,11 @@ export function naiveGreedyPickDay(bank) {
     let got = null;
     for (const row of byEra[era]) {
       if (used.has(row.event_id)) continue;
-      const diff = String(row.difficulty || "");
+      // Naive: only consider primary difficulty (first allowed), in bank order.
+      const diff = primaryDifficulty(row.difficulties || []);
+      if (!diff) continue;
       if ((diffHave[diff] || 0) >= DAY_DIFFICULTY_QUOTA[diff]) continue;
-      got = row;
+      got = { ...row, assignedDifficulty: diff, difficulty: diff };
       used.add(row.event_id);
       diffHave[diff] = (diffHave[diff] || 0) + 1;
       break;

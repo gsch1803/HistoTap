@@ -14,6 +14,10 @@ import {
   buildScheduleForecast,
   forecastStartPuzzle,
   puzzleNumberForNow,
+  normalizeDifficulties,
+  primaryDifficulty,
+  normalizeDecisionsMap,
+  normalizeBankEvent,
 } from "./promptQueueCore.js";
 
 const HISTOGRAM_BUCKET_SIZE = 50;
@@ -272,6 +276,7 @@ async function ensurePromptQueueSchema(env) {
   anecdote_pick TEXT NOT NULL,
   anecdote_text TEXT NOT NULL,
   difficulty TEXT NOT NULL,
+  difficulties_json TEXT,
   feedback TEXT,
   theme TEXT,
   date_label TEXT,
@@ -305,6 +310,15 @@ async function ensurePromptQueueSchema(env) {
   updated_at TEXT NOT NULL
 )`),
       ]);
+      // Live D1 may predate multi-difficulty; ADD COLUMN is idempotent via catch.
+      try {
+        await env.DB.prepare(
+          `ALTER TABLE event_bank ADD COLUMN difficulties_json TEXT`
+        ).run();
+      } catch (err) {
+        const msg = String(err?.message || err);
+        if (!/duplicate column name/i.test(msg)) throw err;
+      }
     })().catch((err) => {
       promptQueueSchemaByDb.delete(env.DB);
       throw err;
@@ -1590,12 +1604,15 @@ async function getPromptQueue(url, env, request) {
 
   const bank = await listEventBank(env);
   const forecastBundle = await rebuildAndPersistForecast(env, request);
+  const decisions = row
+    ? normalizeDecisionsMap(parseJsonObject(row.decisions_json))
+    : {};
 
   return json({
     ok: true,
     batchId,
     index: row ? Number(row.current_index) || 0 : 0,
-    decisions: row ? parseJsonObject(row.decisions_json) : {},
+    decisions,
     updatedAt: row?.updated_at || null,
     difficulties: QUEUE_DIFFICULTIES,
     bank,
@@ -1688,21 +1705,19 @@ async function putPromptQueue(request, url, env) {
     ) {
       return json({ error: "anecdote_pick_required" }, 400);
     }
-    const difficulty = String(decision.difficulty || "")
-      .trim()
-      .toLowerCase();
-    if (
-      choice === "approve" &&
-      !QUEUE_DIFFICULTIES.includes(/** @type {'easy'|'medium'|'hard'} */ (difficulty))
-    ) {
+    const difficulties = normalizeDifficulties(
+      decision.difficulties != null ? decision.difficulties : decision.difficulty
+    );
+    if (choice === "approve" && !difficulties.length) {
       return json(
         {
           error: "difficulty_required",
-          message: `Difficulty must be one of: ${QUEUE_DIFFICULTIES.join(", ")}`,
+          message: `Select at least one difficulty: ${QUEUE_DIFFICULTIES.join(", ")}`,
         },
         400
       );
     }
+    const difficulty = primaryDifficulty(difficulties);
 
     const feedback =
       decision.feedback == null ? "" : String(decision.feedback).slice(0, 4000);
@@ -1731,6 +1746,7 @@ async function putPromptQueue(request, url, env) {
         choice,
         anecdotePick: anecdotePick || null,
         difficulty: difficulty || null,
+        difficulties: difficulties.length ? difficulties : null,
         feedback,
         updatedAt: now,
       },
@@ -1740,11 +1756,13 @@ async function putPromptQueue(request, url, env) {
       if (!era) {
         return json({ error: "era_required" }, 400);
       }
+      const difficultiesJson = JSON.stringify(difficulties);
       await env.DB.prepare(
         `INSERT INTO event_bank (
           event_id, batch_id, era, title, prompt, anecdote_pick, anecdote_text,
-          difficulty, feedback, theme, date_label, payload_json, approved_at, updated_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          difficulty, difficulties_json, feedback, theme, date_label, payload_json,
+          approved_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(event_id) DO UPDATE SET
           batch_id = excluded.batch_id,
           era = excluded.era,
@@ -1753,6 +1771,7 @@ async function putPromptQueue(request, url, env) {
           anecdote_pick = excluded.anecdote_pick,
           anecdote_text = excluded.anecdote_text,
           difficulty = excluded.difficulty,
+          difficulties_json = excluded.difficulties_json,
           feedback = excluded.feedback,
           theme = excluded.theme,
           date_label = excluded.date_label,
@@ -1768,12 +1787,14 @@ async function putPromptQueue(request, url, env) {
           anecdotePick,
           anecdoteText.slice(0, 8000),
           difficulty,
+          difficultiesJson,
           feedback,
           theme,
           dateLabel,
           JSON.stringify({
             modern_significance: modern,
             traditional_anecdote: traditional,
+            difficulties,
             card,
           }).slice(0, 100_000),
           now,
@@ -1787,8 +1808,10 @@ async function putPromptQueue(request, url, env) {
         .run();
     }
   } else if (body.decisions && typeof body.decisions === "object") {
-    decisions = body.decisions;
+    decisions = normalizeDecisionsMap(body.decisions);
   }
+
+  decisions = normalizeDecisionsMap(decisions);
 
   await env.DB.prepare(
     `INSERT INTO prompt_queue_review (
@@ -1823,25 +1846,35 @@ async function putPromptQueue(request, url, env) {
 async function listEventBank(env) {
   const res = await env.DB.prepare(
     `SELECT event_id, batch_id, era, title, prompt, anecdote_pick, anecdote_text,
-            difficulty, feedback, theme, date_label, approved_at, updated_at
+            difficulty, difficulties_json, feedback, theme, date_label,
+            approved_at, updated_at
      FROM event_bank
      ORDER BY approved_at ASC`
   ).all();
-  return (res?.results || []).map((row) => ({
-    event_id: row.event_id,
-    batch_id: row.batch_id,
-    era: row.era,
-    title: row.title,
-    prompt: row.prompt,
-    anecdote_pick: row.anecdote_pick,
-    anecdote_text: row.anecdote_text,
-    difficulty: row.difficulty,
-    feedback: row.feedback,
-    theme: row.theme,
-    date_label: row.date_label,
-    approved_at: row.approved_at,
-    updated_at: row.updated_at,
-  }));
+  return (res?.results || []).map((row) => {
+    const normalized = normalizeBankEvent(row) || {
+      event_id: String(row.event_id || ""),
+      era: String(row.era || ""),
+      difficulty: String(row.difficulty || ""),
+      difficulties: normalizeDifficulties(row.difficulty),
+    };
+    return {
+      event_id: row.event_id,
+      batch_id: row.batch_id,
+      era: row.era,
+      title: row.title,
+      prompt: row.prompt,
+      anecdote_pick: row.anecdote_pick,
+      anecdote_text: row.anecdote_text,
+      difficulty: normalized.difficulty || row.difficulty,
+      difficulties: normalized.difficulties || [],
+      feedback: row.feedback,
+      theme: row.theme,
+      date_label: row.date_label,
+      approved_at: row.approved_at,
+      updated_at: row.updated_at,
+    };
+  });
 }
 
 /**

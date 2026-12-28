@@ -24,6 +24,33 @@ const ERA_LABELS = {
 /** @typedef {"significance"|"anecdote"} AnecdotePick */
 /** @typedef {"easy"|"medium"|"hard"} Difficulty */
 
+/**
+ * @param {unknown} input
+ * @returns {Difficulty[]}
+ */
+function normalizeDifficulties(input) {
+  /** @type {unknown[]} */
+  let raw = [];
+  if (Array.isArray(input)) raw = input;
+  else if (typeof input === "string" && input.trim()) raw = [input.trim()];
+  else if (input && typeof input === "object") {
+    const obj = /** @type {Record<string, unknown>} */ (input);
+    if (Array.isArray(obj.difficulties)) raw = obj.difficulties;
+    else if (obj.difficulty != null) raw = [obj.difficulty];
+  }
+  /** @type {Set<string>} */
+  const set = new Set();
+  for (const x of raw) {
+    const d = String(x || "")
+      .trim()
+      .toLowerCase();
+    if (DIFFICULTIES.includes(/** @type {Difficulty} */ (d))) set.add(d);
+  }
+  return /** @type {Difficulty[]} */ (
+    DIFFICULTIES.filter((d) => set.has(d))
+  );
+}
+
 const app = document.getElementById("app");
 
 /** @type {Array<{
@@ -62,7 +89,8 @@ let saveSeq = 0;
 
 /** Draft fields for the current card before submit. */
 let draftPick = /** @type {AnecdotePick | ""} */ ("");
-let draftDifficulty = /** @type {Difficulty | ""} */ ("");
+/** @type {Difficulty[]} */
+let draftDifficulties = [];
 let draftFeedback = "";
 
 function readTokenFromUrl() {
@@ -127,8 +155,19 @@ function currentDecision() {
 function syncDraftFromDecision() {
   const d = currentDecision();
   draftPick = /** @type {AnecdotePick | ""} */ (d?.anecdotePick || "");
-  draftDifficulty = /** @type {Difficulty | ""} */ (d?.difficulty || "");
+  draftDifficulties = normalizeDifficulties(d || {});
   draftFeedback = d?.feedback || "";
+}
+
+/**
+ * @param {Difficulty} diff
+ */
+function toggleDraftDifficulty(diff) {
+  if (draftDifficulties.includes(diff)) {
+    draftDifficulties = draftDifficulties.filter((d) => d !== diff);
+  } else {
+    draftDifficulties = normalizeDifficulties([...draftDifficulties, diff]);
+  }
 }
 
 function counted() {
@@ -204,8 +243,11 @@ async function submitChoice(choice) {
       updateStatus("Pick which anecdote to keep before approving", false);
       return;
     }
-    if (!DIFFICULTIES.includes(draftDifficulty)) {
-      updateStatus("Pick easy / medium / hard before approving", false);
+    if (!draftDifficulties.length) {
+      updateStatus(
+        "Select at least one difficulty (easy / medium / hard) before approving",
+        false
+      );
       return;
     }
   }
@@ -227,7 +269,8 @@ async function submitChoice(choice) {
           eventId: item.id,
           choice,
           anecdotePick: draftPick || null,
-          difficulty: draftDifficulty || null,
+          difficulty: draftDifficulties[0] || null,
+          difficulties: draftDifficulties,
           feedback: draftFeedback,
           card: item,
         },
@@ -354,6 +397,7 @@ function renderForecast() {
       titles?: string[],
       eras?: string[],
       difficulties?: string[],
+      allowedDifficulties?: string[][],
     }>,
     writesLiveSchedule?: boolean,
   } | null} */ (forecast);
@@ -376,13 +420,22 @@ function renderForecast() {
               .map((id, i) => {
                 const title = day.titles?.[i];
                 const era = day.eras?.[i];
-                const diff = day.difficulties?.[i];
+                const assigned = day.difficulties?.[i];
+                const allowed = day.allowedDifficulties?.[i] || [];
                 const show = title || id;
                 const eraBit = era ? ` · ${ERA_LABELS[era] || era}` : "";
-                const diffBit = diff ? ` · ${diff}` : "";
+                const slotBit = assigned
+                  ? ` · slot ${assigned}`
+                  : "";
+                const allowBit =
+                  allowed.length > 1
+                    ? ` · allows ${allowed.join("/")}`
+                    : allowed.length === 1 && allowed[0] !== assigned
+                      ? ` · allows ${allowed[0]}`
+                      : "";
                 return `<div>${escapeHtml(show)}${escapeHtml(
                   eraBit
-                )}${escapeHtml(diffBit)}</div>`;
+                )}${escapeHtml(slotBit)}${escapeHtml(allowBit)}</div>`;
               })
               .join("")
           : `<div class="hint">Empty — approve more cards</div>`;
@@ -397,6 +450,23 @@ function renderForecast() {
     })
     .join("");
 
+  const bankLines =
+    bank.length > 0
+      ? `<details class="bank-details"><summary>Event bank (${
+          bank.length
+        })</summary>${bank
+          .map((raw) => {
+            const row = /** @type {Record<string, unknown>} */ (raw);
+            const title = String(row.title || row.event_id || "");
+            const era = String(row.era || "");
+            const diffs = normalizeDifficulties(row);
+            return `<div class="bank-row">${escapeHtml(title)} · ${escapeHtml(
+              ERA_LABELS[era] || era
+            )} · ${escapeHtml(diffs.join(" / ") || "?")}</div>`;
+          })
+          .join("")}</details>`
+      : "";
+
   return `
     <section class="panel">
       <h2>2-week forecast</h2>
@@ -407,9 +477,11 @@ function renderForecast() {
         (today is #${Number(f.currentPuzzleNumber) || "?"}).
         Live schedule days stay as-is; bank fills unscheduled days with
         2 more recent / 1 deep time / 1 prehistory / 1 ancient and
-        2 easy / 1 medium / 2 hard.
+        2 easy / 1 medium / 2 hard (a multi-difficulty card can fill any one
+        of its allowed slots).
         This forecast is stored in D1 and does <em>not</em> write data/schedule.json.
       </p>
+      ${bankLines}
       ${days}
     </section>
   `;
@@ -444,7 +516,7 @@ function render() {
   app.innerHTML = `
     <header>
       <h1>HistoTap prompt queue</h1>
-      <p class="sub">Cards are interleaved ~20% deep time / 20% prehistory / 20% ancient / 40% more recent. Pick an anecdote, rate difficulty, approve into the event bank (or disapprove with feedback). Each bank-filled day needs 2 more recent + 1 of each other era, and 2 easy + 1 medium + 2 hard. Progress saves to the server.</p>
+      <p class="sub">Cards are interleaved ~20% deep time / 20% prehistory / 20% ancient / 40% more recent. Pick an anecdote, select one or more difficulties (an event can fit any selected slot), approve into the event bank (or disapprove with feedback). Each bank-filled day needs 2 more recent + 1 of each other era, and 2 easy + 1 medium + 2 hard. Progress saves to the server.</p>
       <p class="counts">Done ${done}/${items.length} · Bank ${bank.length} · Approved ${approved} · Disapproved ${disapproved}</p>
       <p class="status ${saveOk ? "is-ok" : "is-err"}">${escapeHtml(
         saveStatus || "Ready"
@@ -488,16 +560,22 @@ function render() {
         }">Traditional anecdote</button>
       </div>
 
-      <p class="panel-label">Difficulty</p>
-      <div class="choice-row">
+      <p class="panel-label">Difficulty <span class="hint">(tap all that fit)</span></p>
+      <div class="choice-row" role="group" aria-label="Allowed difficulties">
         ${DIFFICULTIES.map(
           (d) => `
-          <button type="button" data-act="diff" data-diff="${d}" class="${
-            draftDifficulty === d ? "is-active" : ""
+          <button type="button" data-act="diff" data-diff="${d}" aria-pressed="${
+            draftDifficulties.includes(d) ? "true" : "false"
+          }" class="${
+            draftDifficulties.includes(d) ? "is-active" : ""
           }">${d}</button>`
         ).join("")}
       </div>
-      <p class="hint">Official game scale: easy / medium / hard (same as scheduled rounds).</p>
+      <p class="hint">Select every difficulty this event could run as. Forecast assigns it to one matching slot (2 easy / 1 medium / 2 hard per day). Selected: ${
+        draftDifficulties.length
+          ? escapeHtml(draftDifficulties.join(", "))
+          : "none"
+      }</p>
 
       <p class="panel-label">Feedback</p>
       <textarea data-act="feedback" placeholder="Optional note">${escapeHtml(
@@ -512,9 +590,14 @@ function render() {
         existing?.choice
           ? `<p class="hint">Saved as <strong>${escapeHtml(
               existing.choice
-            )}</strong>${
-              existing.difficulty ? ` · ${escapeHtml(existing.difficulty)}` : ""
-            }${
+            )}</strong>${(() => {
+              const diffs = normalizeDifficulties(existing);
+              return diffs.length
+                ? ` · ${escapeHtml(diffs.join(" / "))}`
+                : existing.difficulty
+                  ? ` · ${escapeHtml(String(existing.difficulty))}`
+                  : "";
+            })()}${
               existing.anecdotePick
                 ? ` · ${escapeHtml(existing.anecdotePick)}`
                 : ""
@@ -543,9 +626,8 @@ function bind() {
   }
   for (const btn of app.querySelectorAll('[data-act="diff"]')) {
     btn.addEventListener("click", () => {
-      draftDifficulty = /** @type {Difficulty} */ (
-        btn.getAttribute("data-diff")
-      );
+      const diff = /** @type {Difficulty} */ (btn.getAttribute("data-diff"));
+      if (DIFFICULTIES.includes(diff)) toggleDraftDifficulty(diff);
       render();
     });
   }
