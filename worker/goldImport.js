@@ -304,19 +304,29 @@ export async function ensureGoldDeclinedSchema(env) {
  *   force?: boolean,
  * }} [opts]
  */
+/**
+ * Cheap check — one row read. Call this before loading schedule/events for matching.
+ * @param {{ DB: D1Database }} env
+ */
+export async function peekGoldImportMeta(env) {
+  await ensureGoldDeclinedSchema(env);
+  const prior = await env.DB.prepare(
+    `SELECT imported_at, report_json FROM gold_import_meta WHERE id = 1`
+  ).first();
+  if (!prior?.imported_at) return null;
+  return {
+    ran: false,
+    reason: "already_imported",
+    report: safeJson(prior.report_json),
+    importedAt: String(prior.imported_at),
+  };
+}
+
 export async function ensureGoldBankImport(env, request, opts = {}) {
   await ensureGoldDeclinedSchema(env);
   if (!opts.force) {
-    const prior = await env.DB.prepare(
-      `SELECT imported_at, report_json FROM gold_import_meta WHERE id = 1`
-    ).first();
-    if (prior?.imported_at) {
-      return {
-        ran: false,
-        reason: "already_imported",
-        report: safeJson(prior.report_json),
-      };
-    }
+    const prior = await peekGoldImportMeta(env);
+    if (prior) return prior;
   }
 
   const catalog =
@@ -603,7 +613,66 @@ async function listExistingForGoldMatch(env) {
 }
 
 /**
+ * Shape a gold bank row as a normal queue card for the main review flow.
+ * @param {Record<string, unknown>} row
+ */
+export function goldNeedsRowToCard(row) {
+  let theme = "";
+  let modern = String(row.modern_significance || "");
+  let traditional = String(row.traditional_anecdote || "");
+  try {
+    const raw = row.payload_json;
+    const payload =
+      typeof raw === "string" && raw.trim()
+        ? JSON.parse(raw)
+        : raw && typeof raw === "object"
+          ? raw
+          : null;
+    if (payload && typeof payload === "object" && !Array.isArray(payload)) {
+      const p = /** @type {Record<string, unknown>} */ (payload);
+      if (!modern) modern = String(p.modern_significance || "");
+      if (!traditional) traditional = String(p.traditional_anecdote || "");
+      const nested =
+        p.card && typeof p.card === "object" && !Array.isArray(p.card)
+          ? /** @type {Record<string, unknown>} */ (p.card)
+          : null;
+      theme = String(p.theme || nested?.theme || "");
+      if (!modern && nested) modern = String(nested.modern_significance || "");
+      if (!traditional && nested) {
+        traditional = String(nested.traditional_anecdote || "");
+      }
+    }
+  } catch {
+    /* ignore bad payload */
+  }
+  const id = String(row.event_id || row.id || "");
+  const anecdotePick = String(row.anecdote_pick || "anecdote").toLowerCase();
+  return {
+    id,
+    event_id: id,
+    event: String(row.title || ""),
+    title: String(row.title || ""),
+    date: String(row.date_label || row.date || ""),
+    date_label: String(row.date_label || row.date || ""),
+    era: String(row.era || ""),
+    theme,
+    prompt: String(row.prompt || ""),
+    modern_significance: modern,
+    traditional_anecdote: traditional,
+    anecdote_pick:
+      anecdotePick === "significance" ? "significance" : "anecdote",
+    anecdote_text: String(row.anecdote_text || ""),
+    source: String(row.source || GOLD_SOURCE),
+    needs_difficulty: true,
+    goldCleanup: true,
+    difficulties: [],
+    status: "approved",
+  };
+}
+
+/**
  * Bank rows that still need a difficulty assignment (gold).
+ * Returned as normal review cards for the main queue flow.
  * @param {{ DB: D1Database }} env
  */
 export async function listGoldNeedsDifficulty(env) {
@@ -617,20 +686,7 @@ export async function listGoldNeedsDifficulty(env) {
      WHERE needs_difficulty = 1 OR (source = 'gold' AND (difficulties_json IS NULL OR difficulties_json = '' OR difficulties_json = '[]'))
      ORDER BY approved_at ASC`
   ).all();
-  return (res?.results || []).map((row) => ({
-    id: row.event_id,
-    event_id: row.event_id,
-    era: row.era,
-    title: row.title,
-    prompt: row.prompt,
-    anecdote_pick: row.anecdote_pick || "anecdote",
-    anecdote_text: row.anecdote_text,
-    traditional_anecdote: row.traditional_anecdote || "",
-    modern_significance: row.modern_significance || "",
-    date_label: row.date_label,
-    date: row.date_label,
-    source: row.source || GOLD_SOURCE,
-    needs_difficulty: true,
-    difficulties: [],
-  }));
+  return (res?.results || []).map((row) =>
+    goldNeedsRowToCard(/** @type {Record<string, unknown>} */ (row))
+  );
 }

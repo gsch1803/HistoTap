@@ -62,11 +62,28 @@ export async function recordDeclinedEvent(env, entry, nowIso) {
 }
 
 /**
- * Seed declined_events from already-scrapped prompt_queue_cards (idempotent).
+ * Seed declined_events from already-scrapped prompt_queue_cards.
+ * Runs once (bootstrap meta); later declines go through recordDeclinedEvent.
  * @param {{ DB: D1Database }} env
+ * @param {{ force?: boolean }} [opts]
  */
-export async function seedDeclinedFromScrapped(env) {
+export async function seedDeclinedFromScrapped(env, opts = {}) {
   await ensureGoldDeclinedSchema(env);
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS prompt_queue_bootstrap_meta (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+)`
+  ).run();
+  if (!opts.force) {
+    const prior = await env.DB.prepare(
+      `SELECT value FROM prompt_queue_bootstrap_meta WHERE key = 'declined_seeded'`
+    ).first();
+    if (prior?.value) {
+      return { seeded: 0, skipped: true };
+    }
+  }
   const res = await env.DB.prepare(
     `SELECT event_id, title, date_label, era, feedback, payload_json, updated_at
      FROM prompt_queue_cards WHERE status = ?`
@@ -89,7 +106,15 @@ export async function seedDeclinedFromScrapped(env) {
     );
     seeded += 1;
   }
-  return { seeded };
+  const now = new Date().toISOString();
+  await env.DB.prepare(
+    `INSERT INTO prompt_queue_bootstrap_meta (key, value, updated_at)
+     VALUES ('declined_seeded', ?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`
+  )
+    .bind(String(seeded), now)
+    .run();
+  return { seeded, skipped: false };
 }
 
 /**
