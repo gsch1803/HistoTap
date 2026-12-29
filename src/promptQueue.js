@@ -1,10 +1,8 @@
 /**
- * Official prompt-queue phone review.
- * Queues dual-reveal cards in ~era ratio; approve → event bank → 2-week D1 forecast.
+ * Official prompt-queue phone review — full process for game selection.
+ * Need-based next card, dual banks, rework/scrap, generate-via-webhook.
  * Progress persists in D1 via /api/prompt-queue (not localStorage).
  */
-
-const DATA_URL = new URL("../data/prompt-queue-batch.json", import.meta.url).href;
 
 const BATCH_ID = "prompt-queue-official-v1";
 
@@ -20,7 +18,9 @@ const ERA_LABELS = {
   more_recent: "More recent",
 };
 
-/** @typedef {"approve"|"disapprove"} Choice */
+const ERA_KEYS = ["deep_time", "prehistory", "ancient", "more_recent"];
+
+/** @typedef {"approve"|"rework"|"scrap"} Choice */
 /** @typedef {"significance"|"anecdote"} AnecdotePick */
 /** @typedef {"easy"|"medium"|"hard"} Difficulty */
 
@@ -46,14 +46,12 @@ function normalizeDifficulties(input) {
       .toLowerCase();
     if (DIFFICULTIES.includes(/** @type {Difficulty} */ (d))) set.add(d);
   }
-  return /** @type {Difficulty[]} */ (
-    DIFFICULTIES.filter((d) => set.has(d))
-  );
+  return /** @type {Difficulty[]} */ (DIFFICULTIES.filter((d) => set.has(d)));
 }
 
 const app = document.getElementById("app");
 
-/** @type {Array<{
+/** @type {{
  *   id: string,
  *   event: string,
  *   date: string,
@@ -62,13 +60,15 @@ const app = document.getElementById("app");
  *   prompt: string,
  *   modern_significance: string,
  *   traditional_anecdote: string,
- * }>} */
-let items = [];
-let index = 0;
+ *   reworked?: boolean,
+ *   reworkFeedback?: string,
+ * } | null} */
+let current = null;
 /** @type {Record<string, {
- *   choice?: Choice,
+ *   choice?: Choice | string,
  *   anecdotePick?: AnecdotePick | null,
  *   difficulty?: Difficulty | null,
+ *   difficulties?: Difficulty[] | null,
  *   feedback?: string,
  *   updatedAt?: string,
  * }>} */
@@ -79,11 +79,17 @@ let forecast = null;
 let shortage = null;
 /** @type {unknown[]} */
 let bank = [];
+/** @type {{ total?: number, byEra?: Record<string, number> } | null} */
+let unreviewed = null;
+/** @type {{ count?: number, completeDaysCovered?: number, forecastDays?: number, byEra?: Record<string, number> } | null} */
+let approved = null;
+let reworkCount = 0;
+/** @type {Record<string, unknown> | null} */
+let generation = null;
 let token = "";
 let saveStatus = "";
 let saveOk = true;
 let ready = false;
-let saveTimer = 0;
 let noteTimer = 0;
 let saveSeq = 0;
 
@@ -98,26 +104,6 @@ function readTokenFromUrl() {
   return (params.get("t") || params.get("token") || "").trim();
 }
 
-async function loadBatch() {
-  const res = await fetch(DATA_URL, { cache: "no-cache" });
-  if (!res.ok) throw new Error(`Failed to load queue batch (${res.status})`);
-  const data = await res.json();
-  const list = Array.isArray(data?.items) ? data.items : [];
-  if (list.length !== 93) {
-    throw new Error(`Expected 93 cards, got ${list.length}`);
-  }
-  return list.map((raw) => ({
-    id: String(raw.id || ""),
-    event: String(raw.event || ""),
-    date: String(raw.date || ""),
-    era: String(raw.era || ""),
-    theme: String(raw.theme || ""),
-    prompt: String(raw.prompt || ""),
-    modern_significance: String(raw.modern_significance || ""),
-    traditional_anecdote: String(raw.traditional_anecdote || ""),
-  }));
-}
-
 function apiUrl(path, extra = {}) {
   const url = new URL(path, location.origin);
   url.searchParams.set("t", token);
@@ -128,32 +114,76 @@ function apiUrl(path, extra = {}) {
   return url;
 }
 
+/**
+ * @param {Record<string, unknown>} data
+ */
+function applyServerState(data) {
+  decisions =
+    data.decisions && typeof data.decisions === "object"
+      ? /** @type {typeof decisions} */ (data.decisions)
+      : decisions;
+  forecast = data.forecast || forecast;
+  shortage = data.shortage || shortage;
+  bank = Array.isArray(data.bank) ? data.bank : bank;
+  if (data.unreviewed && typeof data.unreviewed === "object") {
+    unreviewed = /** @type {typeof unreviewed} */ (data.unreviewed);
+  }
+  if (data.approved && typeof data.approved === "object") {
+    approved = /** @type {typeof approved} */ (data.approved);
+  }
+  if (data.reworkCount != null) reworkCount = Number(data.reworkCount) || 0;
+  if (data.generation && typeof data.generation === "object") {
+    generation = /** @type {Record<string, unknown>} */ (data.generation);
+  }
+  if (data.current && typeof data.current === "object") {
+    const c = /** @type {Record<string, unknown>} */ (data.current);
+    const reworkFeedback = String(c.reworkFeedback || c.rework_feedback || "").trim();
+    current = {
+      id: String(c.id || c.event_id || ""),
+      event: String(c.event || c.title || ""),
+      date: String(c.date || c.date_label || ""),
+      era: String(c.era || ""),
+      theme: String(c.theme || ""),
+      prompt: String(c.prompt || ""),
+      modern_significance: String(c.modern_significance || ""),
+      traditional_anecdote: String(c.traditional_anecdote || ""),
+      reworked: Boolean(c.reworked) || Boolean(reworkFeedback),
+      reworkFeedback,
+    };
+  } else if (data.current === null) {
+    current = null;
+  }
+}
+
 async function loadProgress() {
   const res = await fetch(apiUrl("/api/prompt-queue"), { cache: "no-store" });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new Error(data.message || data.error || `Load failed (${res.status})`);
   }
-  index = Math.max(0, Number(data.index) || 0);
-  decisions =
-    data.decisions && typeof data.decisions === "object" ? data.decisions : {};
-  forecast = data.forecast || null;
-  shortage = data.shortage || null;
-  bank = Array.isArray(data.bank) ? data.bank : [];
-}
-
-function safeIndex() {
-  if (!items.length) return 0;
-  return Math.min(Math.max(0, index), items.length - 1);
+  applyServerState(data);
 }
 
 function currentDecision() {
-  const item = items[safeIndex()];
-  return item ? decisions[item.id] || null : null;
+  return current ? decisions[current.id] || null : null;
 }
 
 function syncDraftFromDecision() {
+  // Reworked cards are a fresh review: prior notes live only in the Reworked banner.
+  if (current?.reworked) {
+    draftPick = "";
+    draftDifficulties = [];
+    draftFeedback = "";
+    return;
+  }
   const d = currentDecision();
+  const choice = String(d?.choice || "");
+  if (choice === "awaiting_rereview") {
+    draftPick = "";
+    draftDifficulties = [];
+    draftFeedback = "";
+    return;
+  }
   draftPick = /** @type {AnecdotePick | ""} */ (d?.anecdotePick || "");
   draftDifficulties = normalizeDifficulties(d || {});
   draftFeedback = d?.feedback || "";
@@ -170,17 +200,6 @@ function toggleDraftDifficulty(diff) {
   }
 }
 
-function counted() {
-  let approved = 0;
-  let disapproved = 0;
-  for (const item of items) {
-    const c = decisions[item.id]?.choice;
-    if (c === "approve") approved += 1;
-    if (c === "disapprove") disapproved += 1;
-  }
-  return { approved, disapproved, done: approved + disapproved };
-}
-
 function updateStatus(message, ok = true) {
   saveStatus = message;
   saveOk = ok;
@@ -191,52 +210,11 @@ function updateStatus(message, ok = true) {
   el.classList.toggle("is-err", !ok);
 }
 
-function scheduleIndexSave() {
-  if (!ready || !token) return;
-  window.clearTimeout(saveTimer);
-  saveTimer = window.setTimeout(() => {
-    void persistIndexOnly();
-  }, 350);
-}
-
-async function persistIndexOnly() {
-  if (!ready || !token) return;
-  const seq = ++saveSeq;
-  try {
-    const res = await fetch(apiUrl("/api/prompt-queue"), {
-      method: "PUT",
-      headers: {
-        "content-type": "application/json",
-        "x-prompt-queue-token": token,
-      },
-      body: JSON.stringify({
-        batchId: BATCH_ID,
-        index: safeIndex(),
-        decisions,
-      }),
-    });
-    const data = await res.json().catch(() => ({}));
-    if (seq !== saveSeq) return;
-    if (!res.ok) {
-      throw new Error(data.message || data.error || `Save failed (${res.status})`);
-    }
-    if (data.forecast) forecast = data.forecast;
-    if (data.shortage) shortage = data.shortage;
-    if (Array.isArray(data.bank)) bank = data.bank;
-    updateStatus(`Saved · card ${safeIndex() + 1}`, true);
-  } catch (err) {
-    if (seq !== saveSeq) return;
-    console.error(err);
-    updateStatus(String(err.message || err), false);
-  }
-}
-
 /**
  * @param {Choice} choice
  */
 async function submitChoice(choice) {
-  const item = items[safeIndex()];
-  if (!item || !token) return;
+  if (!current || !token) return;
 
   if (choice === "approve") {
     if (draftPick !== "significance" && draftPick !== "anecdote") {
@@ -251,6 +229,10 @@ async function submitChoice(choice) {
       return;
     }
   }
+  if (choice === "rework" && !draftFeedback.trim()) {
+    updateStatus("Add feedback before sending to rework", false);
+    return;
+  }
 
   const seq = ++saveSeq;
   updateStatus("Saving…", true);
@@ -263,16 +245,16 @@ async function submitChoice(choice) {
       },
       body: JSON.stringify({
         batchId: BATCH_ID,
-        index: safeIndex(),
+        index: 0,
         decisions,
         decision: {
-          eventId: item.id,
+          eventId: current.id,
           choice,
           anecdotePick: draftPick || null,
           difficulty: draftDifficulties[0] || null,
           difficulties: draftDifficulties,
           feedback: draftFeedback,
-          card: item,
+          card: current,
         },
       }),
     });
@@ -281,20 +263,16 @@ async function submitChoice(choice) {
     if (!res.ok) {
       throw new Error(data.message || data.error || `Save failed (${res.status})`);
     }
-    decisions =
-      data.decisions && typeof data.decisions === "object"
-        ? data.decisions
-        : decisions;
-    forecast = data.forecast || forecast;
-    shortage = data.shortage || shortage;
-    bank = Array.isArray(data.bank) ? data.bank : bank;
-    updateStatus(
-      choice === "approve"
-        ? "Approved · added to event bank"
-        : "Disapproved · feedback saved",
-      true
-    );
+    applyServerState(data);
+    syncDraftFromDecision();
+    const labels = {
+      approve: "Approved · added to event bank",
+      rework: "Sent to rework",
+      scrap: "Scrapped",
+    };
+    updateStatus(labels[choice] || "Saved", true);
     render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
   } catch (err) {
     if (seq !== saveSeq) return;
     console.error(err);
@@ -302,22 +280,41 @@ async function submitChoice(choice) {
   }
 }
 
-function go(delta) {
-  if (!items.length) return;
-  index = (safeIndex() + delta + items.length) % items.length;
-  syncDraftFromDecision();
-  scheduleIndexSave();
-  render();
-  window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function jumpTo(value) {
-  const n = Number(value);
-  if (!Number.isFinite(n)) return;
-  index = Math.min(Math.max(0, Math.round(n)), items.length - 1);
-  syncDraftFromDecision();
-  scheduleIndexSave();
-  render();
+async function requestGenerate() {
+  if (!token) return;
+  const seq = ++saveSeq;
+  updateStatus("Requesting generation…", true);
+  try {
+    const res = await fetch(apiUrl("/api/prompt-queue/generate"), {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-prompt-queue-token": token,
+      },
+      body: JSON.stringify({ batchId: BATCH_ID, count: 20 }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (seq !== saveSeq) return;
+    if (!res.ok) {
+      throw new Error(data.message || data.error || `Generate failed (${res.status})`);
+    }
+    if (data.generation) generation = data.generation;
+    else if (data.status) {
+      generation = {
+        status: data.status,
+        requestId: data.requestId,
+        message: data.message,
+        webhookConfigured: data.webhookConfigured,
+        targetMix: data.targetMix,
+      };
+    }
+    updateStatus(String(data.message || "Generation requested"), true);
+    render();
+  } catch (err) {
+    if (seq !== saveSeq) return;
+    console.error(err);
+    updateStatus(String(err.message || err), false);
+  }
 }
 
 function escapeHtml(s) {
@@ -335,6 +332,43 @@ function renderGate(message) {
         <h1>HistoTap prompt queue</h1>
         <p class="sub">${escapeHtml(message)}</p>
       </header>
+    </div>
+  `;
+}
+
+function renderBars() {
+  const uTotal = Number(unreviewed?.total) || 0;
+  const uBy = unreviewed?.byEra || {};
+  const eraBits = ERA_KEYS.map(
+    (e) => `${ERA_LABELS[e] || e} ${Number(uBy[e]) || 0}`
+  ).join(" · ");
+  const aCount = Number(approved?.count) || bank.length || 0;
+  const covered = Number(approved?.completeDaysCovered) || 0;
+  const fDays = Number(approved?.forecastDays) || 14;
+  const gen = generation || {};
+  const genStatus = String(gen.status || "idle");
+  const genMsg = String(gen.message || "");
+  return `
+    <section class="bars" aria-label="Queue banks">
+      <div class="bar-card">
+        <div class="bar-title">Unfiltered bank</div>
+        <div class="bar-metric">${uTotal} left to review</div>
+        <div class="bar-sub">${escapeHtml(eraBits)}</div>
+      </div>
+      <div class="bar-card">
+        <div class="bar-title">Approved backlog</div>
+        <div class="bar-metric">${covered} / ${fDays} game days</div>
+        <div class="bar-sub">${aCount} approved · rework ${reworkCount}</div>
+      </div>
+    </section>
+    <div class="gen-row">
+      <button type="button" class="primary" data-act="generate">Generate 20 more</button>
+      <p class="gen-status" data-gen-status="${escapeHtml(genStatus)}">${escapeHtml(
+        genMsg ||
+          (genStatus === "not_configured"
+            ? "Webhook not configured"
+            : `Generation: ${genStatus}`)
+      )}</p>
     </div>
   `;
 }
@@ -376,7 +410,7 @@ function renderShortage() {
             s.shapeMismatch
               ? `<li><span class="shortage-label">Mix mismatch</span> ${escapeHtml(
                   String(s.remainingUnusedCount || 0)
-                )} unused bank card(s) cannot finish dual-quota days (2 more recent / 1 each other era + 2 easy / 1 medium / 2 hard).</li>`
+                )} unused bank card(s) cannot finish dual-quota days.</li>`
               : ""
           }
         </ul>`
@@ -399,7 +433,6 @@ function renderForecast() {
       difficulties?: string[],
       allowedDifficulties?: string[][],
     }>,
-    writesLiveSchedule?: boolean,
   } | null} */ (forecast);
   if (!f?.days?.length) {
     return `<section class="panel"><h2>2-week forecast</h2><p class="hint">No forecast yet.</p></section>`;
@@ -424,15 +457,11 @@ function renderForecast() {
                 const allowed = day.allowedDifficulties?.[i] || [];
                 const show = title || id;
                 const eraBit = era ? ` · ${ERA_LABELS[era] || era}` : "";
-                const slotBit = assigned
-                  ? ` · slot ${assigned}`
-                  : "";
+                const slotBit = assigned ? ` · slot ${assigned}` : "";
                 const allowBit =
                   allowed.length > 1
                     ? ` · allows ${allowed.join("/")}`
-                    : allowed.length === 1 && allowed[0] !== assigned
-                      ? ` · allows ${allowed[0]}`
-                      : "";
+                    : "";
                 return `<div>${escapeHtml(show)}${escapeHtml(
                   eraBit
                 )}${escapeHtml(slotBit)}${escapeHtml(allowBit)}</div>`;
@@ -450,87 +479,60 @@ function renderForecast() {
     })
     .join("");
 
-  const bankLines =
-    bank.length > 0
-      ? `<details class="bank-details"><summary>Event bank (${
-          bank.length
-        })</summary>${bank
-          .map((raw) => {
-            const row = /** @type {Record<string, unknown>} */ (raw);
-            const title = String(row.title || row.event_id || "");
-            const era = String(row.era || "");
-            const diffs = normalizeDifficulties(row);
-            return `<div class="bank-row">${escapeHtml(title)} · ${escapeHtml(
-              ERA_LABELS[era] || era
-            )} · ${escapeHtml(diffs.join(" / ") || "?")}</div>`;
-          })
-          .join("")}</details>`
-      : "";
-
   return `
     <section class="panel">
       <h2>2-week forecast</h2>
       <p class="hint">
-        Plans ${f.days.length} days starting at puzzle #${Number(
-          f.startPuzzleNumber
-        ) || "?"}
-        (today is #${Number(f.currentPuzzleNumber) || "?"}).
-        Live schedule days stay as-is; bank fills unscheduled days with
-        2 more recent / 1 deep time / 1 prehistory / 1 ancient and
-        2 easy / 1 medium / 2 hard (a multi-difficulty card can fill any one
-        of its allowed slots).
-        This forecast is stored in D1 and does <em>not</em> write data/schedule.json.
+        Bank fills unscheduled days with 2 more recent / 1 deep time / 1 prehistory / 1 ancient
+        and 2 easy / 1 medium / 2 hard. Does not write data/schedule.json.
       </p>
-      ${bankLines}
       ${days}
     </section>
   `;
 }
 
+function renderEmptyQueue() {
+  app.innerHTML = `
+    <header>
+      <h1>HistoTap prompt queue</h1>
+      <p class="sub">No unreviewed cards left. Generate more or wait for rework ingest.</p>
+      <p class="status ${saveOk ? "is-ok" : "is-err"}">${escapeHtml(
+        saveStatus || "Ready"
+      )}</p>
+      ${renderBars()}
+      ${renderShortage()}
+    </header>
+    ${renderForecast()}
+  `;
+  bind();
+}
+
 function render() {
   if (!ready) return;
-  const i = safeIndex();
-  const item = items[i];
-  const { approved, disapproved, done } = counted();
+  if (!current) {
+    renderEmptyQueue();
+    return;
+  }
+  const item = current;
   const existing = decisions[item.id];
-
-  const jumpOptions = items
-    .map((c, n) => {
-      const mark =
-        decisions[c.id]?.choice === "approve"
-          ? "✓ "
-          : decisions[c.id]?.choice === "disapprove"
-            ? "✗ "
-            : "";
-      const label = `${n + 1}. ${mark}${c.event.slice(0, 40)}${
-        c.event.length > 40 ? "…" : ""
-      }`;
-      return `<option value="${n}" ${n === i ? "selected" : ""}>${escapeHtml(
-        label
-      )}</option>`;
-    })
-    .join("");
-
   const eraLabel = ERA_LABELS[item.era] || item.era;
+  const done = Object.values(decisions).filter(
+    (d) => d?.choice === "approve" || d?.choice === "rework" || d?.choice === "scrap" || d?.choice === "disapprove"
+  ).length;
 
   app.innerHTML = `
     <header>
       <h1>HistoTap prompt queue</h1>
-      <p class="sub">Cards are interleaved ~20% deep time / 20% prehistory / 20% ancient / 40% more recent. Pick an anecdote, select one or more difficulties (an event can fit any selected slot), approve into the event bank (or disapprove with feedback). Each bank-filled day needs 2 more recent + 1 of each other era, and 2 easy + 1 medium + 2 hard. Progress saves to the server.</p>
-      <p class="counts">Done ${done}/${items.length} · Bank ${bank.length} · Approved ${approved} · Disapproved ${disapproved}</p>
+      <p class="sub">Pick an anecdote, select every difficulty that fits, then approve into the game bank — or send to rework / scrap. Next card is chosen by era need.</p>
+      <p class="counts">Reviewed ${done} · Unreviewed ${
+        Number(unreviewed?.total) || 0
+      } · Approved ${Number(approved?.count) || bank.length}</p>
       <p class="status ${saveOk ? "is-ok" : "is-err"}">${escapeHtml(
         saveStatus || "Ready"
       )}</p>
+      ${renderBars()}
       ${renderShortage()}
     </header>
-
-    <div class="nav-row">
-      <button type="button" data-act="prev">Prev</button>
-      <span class="counts">${i + 1} / ${items.length}</span>
-      <button type="button" data-act="next">Next</button>
-    </div>
-    <label class="hint" for="jump">Jump to card</label>
-    <select id="jump" data-act="jump">${jumpOptions}</select>
 
     <section class="card">
       <div class="card-head">
@@ -540,6 +542,16 @@ function render() {
       <p class="meta">${escapeHtml(item.date)} · ${escapeHtml(
         eraLabel
       )} · ${escapeHtml(item.theme)}</p>
+      ${
+        item.reworked && item.reworkFeedback
+          ? `<div class="rework-banner" role="status">
+              <span class="rework-tag">Reworked</span>
+              <p class="rework-feedback">${escapeHtml(item.reworkFeedback)}</p>
+            </div>`
+          : item.reworked
+            ? `<div class="rework-banner" role="status"><span class="rework-tag">Reworked</span></div>`
+            : ""
+      }
 
       <p class="panel-label">Question prompt</p>
       <p class="prompt-text">${escapeHtml(item.prompt)}</p>
@@ -571,37 +583,32 @@ function render() {
           }">${d}</button>`
         ).join("")}
       </div>
-      <p class="hint">Select every difficulty this event could run as. Forecast assigns it to one matching slot (2 easy / 1 medium / 2 hard per day). Selected: ${
+      <p class="hint">Selected: ${
         draftDifficulties.length
           ? escapeHtml(draftDifficulties.join(", "))
           : "none"
       }</p>
 
       <p class="panel-label">Feedback</p>
-      <textarea data-act="feedback" placeholder="Optional note">${escapeHtml(
+      <textarea data-act="feedback" placeholder="Required for rework">${escapeHtml(
         draftFeedback
       )}</textarea>
 
       <div class="actions">
         <button type="button" class="primary" data-act="approve">Approve → event bank</button>
-        <button type="button" class="warn" data-act="disapprove">Disapprove</button>
+        <button type="button" class="warn" data-act="rework">Rework</button>
+        <button type="button" data-act="scrap">Scrap</button>
       </div>
       ${
-        existing?.choice
+        existing?.choice &&
+        existing.choice !== "awaiting_rereview" &&
+        !item.reworked
           ? `<p class="hint">Saved as <strong>${escapeHtml(
-              existing.choice
+              String(existing.choice)
             )}</strong>${(() => {
               const diffs = normalizeDifficulties(existing);
-              return diffs.length
-                ? ` · ${escapeHtml(diffs.join(" / "))}`
-                : existing.difficulty
-                  ? ` · ${escapeHtml(String(existing.difficulty))}`
-                  : "";
-            })()}${
-              existing.anecdotePick
-                ? ` · ${escapeHtml(existing.anecdotePick)}`
-                : ""
-            }</p>`
+              return diffs.length ? ` · ${escapeHtml(diffs.join(" / "))}` : "";
+            })()}</p>`
           : ""
       }
     </section>
@@ -613,11 +620,6 @@ function render() {
 }
 
 function bind() {
-  app.querySelector('[data-act="prev"]')?.addEventListener("click", () => go(-1));
-  app.querySelector('[data-act="next"]')?.addEventListener("click", () => go(1));
-  app.querySelector('[data-act="jump"]')?.addEventListener("change", (e) => {
-    jumpTo(/** @type {HTMLSelectElement} */ (e.target).value);
-  });
   for (const btn of app.querySelectorAll('[data-act="pick"]')) {
     btn.addEventListener("click", () => {
       draftPick = /** @type {AnecdotePick} */ (btn.getAttribute("data-pick"));
@@ -639,33 +641,15 @@ function bind() {
   app.querySelector('[data-act="approve"]')?.addEventListener("click", () => {
     void submitChoice("approve");
   });
-  app.querySelector('[data-act="disapprove"]')?.addEventListener("click", () => {
-    void submitChoice("disapprove");
+  app.querySelector('[data-act="rework"]')?.addEventListener("click", () => {
+    void submitChoice("rework");
   });
-}
-
-function flushPendingSave() {
-  window.clearTimeout(noteTimer);
-  window.clearTimeout(saveTimer);
-  if (!ready || !token) return;
-  const payload = JSON.stringify({
-    batchId: BATCH_ID,
-    index: safeIndex(),
-    decisions,
+  app.querySelector('[data-act="scrap"]')?.addEventListener("click", () => {
+    void submitChoice("scrap");
   });
-  try {
-    void fetch(apiUrl("/api/prompt-queue"), {
-      method: "PUT",
-      headers: {
-        "content-type": "application/json",
-        "x-prompt-queue-token": token,
-      },
-      body: payload,
-      keepalive: true,
-    });
-  } catch (err) {
-    console.warn(err);
-  }
+  app.querySelector('[data-act="generate"]')?.addEventListener("click", () => {
+    void requestGenerate();
+  });
 }
 
 async function main() {
@@ -681,15 +665,8 @@ async function main() {
     return;
   }
 
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") flushPendingSave();
-  });
-  window.addEventListener("pagehide", flushPendingSave);
-
   try {
-    items = await loadBatch();
     await loadProgress();
-    if (index >= items.length) index = Math.max(0, items.length - 1);
     syncDraftFromDecision();
     ready = true;
     saveStatus = "Loaded from server";

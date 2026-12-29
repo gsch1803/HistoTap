@@ -22,6 +22,10 @@ import {
   QUEUE_DIFFICULTIES,
   EVENTS_PER_DAY,
   FORECAST_DAYS,
+  pickNextUnreviewedCard,
+  allocateGenerationTargetMix,
+  completeDaysCoveredByBank,
+  rankErasByApprovedNeed,
 } from "../worker/promptQueueCore.js";
 
 /**
@@ -566,6 +570,67 @@ describe("promptQueueCore dual-quota forecast", () => {
       ms < 200,
       `forecast for 93 mixed cards took ${ms.toFixed(1)}ms (want <200ms; pre-fix was multi-second)`
     );
+  });
+
+  it("picks next unreviewed card from the most underrepresented era", () => {
+    const approved = [
+      { era: "more_recent", difficulty: "easy" },
+      { era: "more_recent", difficulty: "easy" },
+      { era: "deep_time", difficulty: "hard" },
+      { era: "prehistory", difficulty: "hard" },
+      { era: "ancient", difficulty: "medium" },
+    ];
+    // Equal coverage for one day → next era by stable ERA_KEYS when ratios match.
+    // Over-supply more_recent so deep_time/prehistory/ancient stay preferred.
+    const approvedSkewed = [
+      ...approved,
+      { era: "more_recent", difficulty: "easy" },
+      { era: "more_recent", difficulty: "hard" },
+    ];
+    const unreviewed = [
+      { id: "mr_z", era: "more_recent" },
+      { id: "an_b", era: "ancient" },
+      { id: "an_a", era: "ancient" },
+      { id: "dt_a", era: "deep_time" },
+    ];
+    const next = pickNextUnreviewedCard(unreviewed, approvedSkewed);
+    assert.equal(next?.id, "dt_a");
+    const ranked = rankErasByApprovedNeed(approvedSkewed);
+    assert.equal(ranked[0], "deep_time");
+  });
+
+  it("falls through to another era when preferred pool is empty", () => {
+    const approved = [{ era: "more_recent", difficulty: "easy" }];
+    const unreviewed = [
+      { id: "mr_a", era: "more_recent" },
+      { id: "an_a", era: "ancient" },
+    ];
+    // deep_time is most needed but empty → prehistory empty → ancient
+    const next = pickNextUnreviewedCard(unreviewed, approved);
+    assert.equal(next?.id, "an_a");
+  });
+
+  it("allocates generation mix toward underrepresented eras", () => {
+    const mix = allocateGenerationTargetMix(
+      20,
+      { more_recent: 40, deep_time: 2, prehistory: 2, ancient: 2 },
+      { more_recent: 10, deep_time: 0, prehistory: 0, ancient: 0 }
+    );
+    const sum = ERA_KEYS.reduce((s, k) => s + mix[k], 0);
+    assert.equal(sum, 20);
+    assert.ok(
+      mix.deep_time + mix.prehistory + mix.ancient > mix.more_recent,
+      `expected short eras to get more than more_recent, got ${JSON.stringify(mix)}`
+    );
+  });
+
+  it("completeDaysCoveredByBank matches forecast complete days", () => {
+    const bank = [
+      ...balancedDayBank(1),
+      ...balancedDayBank(2),
+      ...balancedDayBank(3),
+    ];
+    assert.equal(completeDaysCoveredByBank(bank, 14), 3);
   });
 
   it("does not double-count multi-difficulty cards in shortage fills", () => {

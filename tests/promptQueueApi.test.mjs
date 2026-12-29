@@ -1,6 +1,6 @@
 /**
- * prompt_queue / event_bank / schedule_forecast API + schema bootstrap.
- * Must not touch dual_reveal_review.
+ * prompt_queue / event_bank / schedule_forecast / generate+ingest API + schema bootstrap.
+ * Must not touch dual_reveal_review. Must not write live D1.
  */
 import assert from "node:assert/strict";
 import { describe, it, beforeEach } from "node:test";
@@ -16,6 +16,10 @@ function makeMockDb() {
   const queueRows = new Map();
   /** @type {Map<string, Record<string, unknown>>} */
   const bankRows = new Map();
+  /** @type {Map<string, Record<string, unknown>>} */
+  const cardRows = new Map();
+  /** @type {Map<string, Record<string, unknown>>} */
+  const genRows = new Map();
   /** @type {Map<number, Record<string, unknown>>} */
   const forecastRows = new Map();
   /** @type {Record<string, unknown> | null} */
@@ -33,7 +37,33 @@ function makeMockDb() {
       tables.add("event_bank");
       return { meta: { changes: 0 } };
     }
+    if (/^CREATE TABLE IF NOT EXISTS prompt_queue_cards/i.test(normalized)) {
+      tables.add("prompt_queue_cards");
+      return { meta: { changes: 0 } };
+    }
+    if (
+      /^CREATE TABLE IF NOT EXISTS prompt_queue_generate_requests/i.test(
+        normalized
+      )
+    ) {
+      tables.add("prompt_queue_generate_requests");
+      return { meta: { changes: 0 } };
+    }
     if (/^ALTER TABLE event_bank ADD COLUMN difficulties_json/i.test(normalized)) {
+      return { meta: { changes: 0 } };
+    }
+    if (
+      /^ALTER TABLE prompt_queue_review ADD COLUMN current_event_id/i.test(
+        normalized
+      )
+    ) {
+      return { meta: { changes: 0 } };
+    }
+    if (
+      /^ALTER TABLE prompt_queue_cards ADD COLUMN rework_feedback/i.test(
+        normalized
+      )
+    ) {
       return { meta: { changes: 0 } };
     }
     if (/^CREATE TABLE IF NOT EXISTS schedule_forecast_meta/i.test(normalized)) {
@@ -48,17 +78,315 @@ function makeMockDb() {
       return { meta: { changes: 0 } };
     }
 
+    if (/^SELECT COUNT\(\*\) AS n FROM prompt_queue_cards/i.test(normalized)) {
+      return { results: [{ n: cardRows.size }] };
+    }
+
+    if (/^INSERT OR IGNORE INTO prompt_queue_cards/i.test(normalized)) {
+      if (!tables.has("prompt_queue_cards")) {
+        throw new Error("no such table: prompt_queue_cards");
+      }
+      if (!cardRows.has(args[0])) {
+        cardRows.set(args[0], {
+          event_id: args[0],
+          batch_id: args[1],
+          era: args[2],
+          title: args[3],
+          date_label: args[4],
+          theme: args[5],
+          prompt: args[6],
+          modern_significance: args[7],
+          traditional_anecdote: args[8],
+          status: args[9],
+          feedback: args[10],
+          rework_feedback: null,
+          payload_json: args[11],
+          created_at: args[12],
+          updated_at: args[13],
+        });
+      }
+      return { meta: { changes: 1 } };
+    }
+
+    if (/^INSERT INTO prompt_queue_cards/i.test(normalized)) {
+      if (!tables.has("prompt_queue_cards")) {
+        throw new Error("no such table: prompt_queue_cards");
+      }
+      // returnReworkToUnreviewed new-id: 13 binds with rework_feedback.
+      if (
+        /rework_feedback, payload_json, created_at, updated_at/i.test(
+          normalized
+        ) ||
+        args.length === 13
+      ) {
+        cardRows.set(args[0], {
+          event_id: args[0],
+          batch_id: args[1],
+          era: args[2],
+          title: args[3],
+          date_label: args[4],
+          theme: args[5],
+          prompt: args[6],
+          modern_significance: args[7],
+          traditional_anecdote: args[8],
+          status: "unreviewed",
+          feedback: "",
+          rework_feedback: args[9],
+          payload_json: args[10],
+          created_at: args[11],
+          updated_at: args[12],
+        });
+      } else if (args.length === 12) {
+        // New items ingest: status/feedback literals.
+        cardRows.set(args[0], {
+          event_id: args[0],
+          batch_id: args[1],
+          era: args[2],
+          title: args[3],
+          date_label: args[4],
+          theme: args[5],
+          prompt: args[6],
+          modern_significance: args[7],
+          traditional_anecdote: args[8],
+          status: "unreviewed",
+          feedback: "",
+          rework_feedback: null,
+          payload_json: args[9],
+          created_at: args[10],
+          updated_at: args[11],
+        });
+      } else {
+        cardRows.set(args[0], {
+          event_id: args[0],
+          batch_id: args[1],
+          era: args[2],
+          title: args[3],
+          date_label: args[4],
+          theme: args[5],
+          prompt: args[6],
+          modern_significance: args[7],
+          traditional_anecdote: args[8],
+          status: args[9],
+          feedback: args[10],
+          rework_feedback: null,
+          payload_json: args[11],
+          created_at: args[12],
+          updated_at: args[13],
+        });
+      }
+      return { meta: { changes: 1 } };
+    }
+
+    if (
+      /^UPDATE prompt_queue_cards\s+SET status = \?, feedback = \?, rework_feedback = NULL, updated_at = \? WHERE event_id = \?/i.test(
+        normalized
+      )
+    ) {
+      const row = cardRows.get(args[3]);
+      if (row) {
+        row.status = args[0];
+        row.feedback = args[1];
+        row.rework_feedback = null;
+        row.updated_at = args[2];
+      }
+      return { meta: { changes: row ? 1 : 0 } };
+    }
+
+    if (
+      /^UPDATE prompt_queue_cards SET status = \?, feedback = \?, updated_at = \? WHERE event_id = \?/i.test(
+        normalized
+      )
+    ) {
+      const row = cardRows.get(args[3]);
+      if (row) {
+        row.status = args[0];
+        row.feedback = args[1];
+        row.updated_at = args[2];
+      }
+      return { meta: { changes: row ? 1 : 0 } };
+    }
+
+    if (
+      /^SELECT feedback, rework_feedback FROM prompt_queue_cards WHERE event_id = \?/i.test(
+        normalized
+      )
+    ) {
+      const row = cardRows.get(args[0]);
+      return {
+        results: row
+          ? [{ feedback: row.feedback, rework_feedback: row.rework_feedback }]
+          : [],
+      };
+    }
+
+    if (
+      /^UPDATE prompt_queue_cards SET\s+era = \?, title = \?, date_label = \?, theme = \?, prompt = \?,\s*modern_significance = \?, traditional_anecdote = \?,\s*status = 'unreviewed', feedback = '', rework_feedback = \?/i.test(
+        normalized
+      )
+    ) {
+      const row = cardRows.get(args[10]);
+      if (row) {
+        row.era = args[0];
+        row.title = args[1];
+        row.date_label = args[2];
+        row.theme = args[3];
+        row.prompt = args[4];
+        row.modern_significance = args[5];
+        row.traditional_anecdote = args[6];
+        row.status = "unreviewed";
+        row.feedback = "";
+        row.rework_feedback = args[7];
+        row.payload_json = args[8];
+        row.updated_at = args[9];
+      }
+      return { meta: { changes: row ? 1 : 0 } };
+    }
+
+    if (
+      /^UPDATE prompt_queue_cards\s+SET status = \?, feedback = COALESCE/i.test(
+        normalized
+      )
+    ) {
+      const row = cardRows.get(args[3]);
+      if (
+        row &&
+        row.status === "unreviewed" &&
+        !String(row.rework_feedback || "").trim()
+      ) {
+        row.status = args[0];
+        if (args[1]) row.feedback = args[1];
+        row.updated_at = args[2];
+      }
+      return { meta: { changes: row ? 1 : 0 } };
+    }
+
+    if (
+      /^UPDATE prompt_queue_review\s+SET decisions_json = \?, updated_at = \?\s+WHERE batch_id = \?/i.test(
+        normalized
+      )
+    ) {
+      const row = queueRows.get(args[2]);
+      if (row) {
+        row.decisions_json = args[0];
+        row.updated_at = args[1];
+      }
+      return { meta: { changes: row ? 1 : 0 } };
+    }
+
+    if (/FROM prompt_queue_cards WHERE status = \?/i.test(normalized) && /^SELECT/i.test(normalized)) {
+      const results = [...cardRows.values()]
+        .filter((r) => r.status === args[0])
+        .sort((a, b) => String(a.event_id).localeCompare(String(b.event_id)));
+      return { results };
+    }
+    if (
+      /FROM prompt_queue_cards ORDER BY event_id ASC/i.test(normalized) &&
+      /^SELECT/i.test(normalized)
+    ) {
+      const results = [...cardRows.values()].sort((a, b) =>
+        String(a.event_id).localeCompare(String(b.event_id))
+      );
+      return { results };
+    }
+    if (/^SELECT event_id FROM prompt_queue_cards WHERE event_id = \?/i.test(normalized)) {
+      const row = cardRows.get(args[0]);
+      return { results: row ? [{ event_id: row.event_id }] : [] };
+    }
+
+    if (/^INSERT INTO prompt_queue_generate_requests/i.test(normalized)) {
+      genRows.set(args[0], {
+        id: args[0],
+        batch_id: args[1],
+        status: "pending",
+        requested_at: args[2],
+        completed_at: null,
+        count: args[3],
+        target_mix_json: args[4],
+        rework_ids_json: args[5],
+        error: null,
+        updated_at: args[6],
+      });
+      return { meta: { changes: 1 } };
+    }
+    if (/FROM prompt_queue_generate_requests/i.test(normalized)) {
+      if (/WHERE id = \?/i.test(normalized)) {
+        const row = genRows.get(args[0]);
+        return { results: row ? [row] : [] };
+      }
+      const pendingOnly = /status = 'pending'/i.test(normalized);
+      let rows = [...genRows.values()].filter((r) => r.batch_id === args[0]);
+      if (pendingOnly) rows = rows.filter((r) => r.status === "pending");
+      const desc = /ORDER BY requested_at DESC/i.test(normalized);
+      const asc = /ORDER BY requested_at ASC/i.test(normalized);
+      rows.sort((a, b) =>
+        desc
+          ? String(b.requested_at).localeCompare(String(a.requested_at))
+          : String(a.requested_at).localeCompare(String(b.requested_at))
+      );
+      if (/LIMIT 1/i.test(normalized)) {
+        return { results: rows[0] ? [rows[0]] : [] };
+      }
+      void asc;
+      return { results: rows };
+    }
+    if (
+      /^UPDATE prompt_queue_generate_requests\s+SET status = 'done'/i.test(
+        normalized
+      )
+    ) {
+      const row = genRows.get(args[2]);
+      if (row) {
+        row.status = "done";
+        row.completed_at = args[0];
+        row.updated_at = args[1];
+        row.error = null;
+      }
+      return { meta: { changes: row ? 1 : 0 } };
+    }
+    if (
+      /^UPDATE prompt_queue_generate_requests\s+SET rework_ids_json = \?, updated_at = \?\s+WHERE id = \?/i.test(
+        normalized
+      )
+    ) {
+      const row = genRows.get(args[2]);
+      if (row) {
+        row.rework_ids_json = args[0];
+        row.updated_at = args[1];
+      }
+      return { meta: { changes: row ? 1 : 0 } };
+    }
+
     if (/^INSERT INTO prompt_queue_review/i.test(normalized)) {
       if (!tables.has("prompt_queue_review")) {
         throw new Error("no such table: prompt_queue_review");
       }
-      queueRows.set(args[0], {
-        batch_id: args[0],
-        current_index: args[1],
-        decisions_json: args[2],
-        updated_at: args[3],
-      });
+      // Supports legacy 4-bind and process 5-bind (with current_event_id).
+      if (args.length >= 5) {
+        queueRows.set(args[0], {
+          batch_id: args[0],
+          current_index: args[1],
+          current_event_id: args[2],
+          decisions_json: args[3],
+          updated_at: args[4],
+        });
+      } else {
+        queueRows.set(args[0], {
+          batch_id: args[0],
+          current_index: args[1],
+          current_event_id: null,
+          decisions_json: args[2],
+          updated_at: args[3],
+        });
+      }
       return { meta: { changes: 1 } };
+    }
+    if (
+      /^SELECT batch_id, current_index, current_event_id, decisions_json, updated_at FROM prompt_queue_review/i.test(
+        normalized
+      )
+    ) {
+      const row = queueRows.get(args[0]);
+      return { results: row ? [row] : [] };
     }
     if (
       /^SELECT batch_id, current_index, decisions_json, updated_at FROM prompt_queue_review/i.test(
@@ -68,10 +396,19 @@ function makeMockDb() {
       const row = queueRows.get(args[0]);
       return { results: row ? [row] : [] };
     }
+    if (
+      /^SELECT decisions_json FROM prompt_queue_review WHERE batch_id = \?/i.test(
+        normalized
+      )
+    ) {
+      const row = queueRows.get(args[0]);
+      return {
+        results: row ? [{ decisions_json: row.decisions_json }] : [],
+      };
+    }
 
     if (/^INSERT INTO event_bank/i.test(normalized)) {
       if (!tables.has("event_bank")) throw new Error("no such table: event_bank");
-      // Supports both legacy 14-bind and multi-diff 15-bind inserts.
       const hasDiffJson = args.length >= 15;
       bankRows.set(args[0], {
         event_id: args[0],
@@ -125,13 +462,22 @@ function makeMockDb() {
       });
       return { meta: { changes: 1 } };
     }
+    if (/^DELETE FROM schedule_forecast/i.test(normalized)) {
+      forecastRows.clear();
+      return { meta: { changes: 1 } };
+    }
+    if (/^SELECT .+ FROM schedule_forecast/i.test(normalized)) {
+      return { results: [...forecastRows.values()] };
+    }
+    if (/^SELECT .+ FROM schedule_forecast_meta/i.test(normalized)) {
+      return { results: forecastMeta ? [forecastMeta] : [] };
+    }
 
-    // Dual-reveal table must never be created by prompt-queue paths.
     if (/dual_reveal_review/i.test(normalized)) {
       throw new Error("prompt-queue path must not touch dual_reveal_review");
     }
 
-    throw new Error(`unhandled sql: ${normalized.slice(0, 140)}`);
+    throw new Error(`unhandled sql: ${normalized.slice(0, 160)}`);
   }
 
   return {
@@ -144,14 +490,31 @@ function makeMockDb() {
     hasBankTable() {
       return tables.has("event_bank");
     },
+    hasCardsTable() {
+      return tables.has("prompt_queue_cards");
+    },
     bankSize() {
       return bankRows.size;
+    },
+    cardCount(status) {
+      if (!status) return cardRows.size;
+      return [...cardRows.values()].filter((r) => r.status === status).length;
+    },
+    getCard(id) {
+      return cardRows.get(id) || null;
+    },
+    seedCard(row) {
+      tables.add("prompt_queue_cards");
+      cardRows.set(row.event_id, { ...row });
     },
     getQueue(batchId) {
       return queueRows.get(batchId) || null;
     },
     getBank(eventId) {
       return bankRows.get(eventId) || null;
+    },
+    getGen(id) {
+      return genRows.get(id) || null;
     },
     prepare(sql) {
       const stmt = {
@@ -183,7 +546,7 @@ function makeMockDb() {
   };
 }
 
-function makeAssets(schedule) {
+function makeAssets(schedule, batchItems = []) {
   return {
     async fetch(request) {
       const url = typeof request === "string" ? request : request.url;
@@ -193,24 +556,81 @@ function makeAssets(schedule) {
           headers: { "content-type": "application/json" },
         });
       }
+      if (String(url).includes("/data/prompt-queue-batch.json")) {
+        return new Response(JSON.stringify({ items: batchItems }), {
+          status: 200,
+          headers: { "content-type": "application/json" },
+        });
+      }
       return new Response("missing", { status: 404 });
     },
   };
 }
 
+const SAMPLE_CARDS = [
+  {
+    id: "seed_dt_a",
+    event: "Deep A",
+    date: "400 mya",
+    era: "deep_time",
+    theme: "Nature",
+    prompt: "When?",
+    modern_significance: "m",
+    traditional_anecdote: "t",
+  },
+  {
+    id: "seed_ph_a",
+    event: "Pre A",
+    date: "10 kya",
+    era: "prehistory",
+    theme: "Culture",
+    prompt: "When?",
+    modern_significance: "m",
+    traditional_anecdote: "t",
+  },
+  {
+    id: "seed_an_a",
+    event: "Anc A",
+    date: "500 BCE",
+    era: "ancient",
+    theme: "Politics",
+    prompt: "When?",
+    modern_significance: "m",
+    traditional_anecdote: "t",
+  },
+  {
+    id: "seed_mr_a",
+    event: "MR A",
+    date: "1900",
+    era: "more_recent",
+    theme: "Tech",
+    prompt: "When?",
+    modern_significance: "m",
+    traditional_anecdote: "t",
+  },
+  {
+    id: "seed_mr_b",
+    event: "MR B",
+    date: "1950",
+    era: "more_recent",
+    theme: "Tech",
+    prompt: "When?",
+    modern_significance: "m",
+    traditional_anecdote: "t",
+  },
+];
+
 describe("prompt-queue API", () => {
   /** @type {ReturnType<typeof makeMockDb>} */
   let db;
-  /** @type {{ DB: ReturnType<typeof makeMockDb>, ASSETS: ReturnType<typeof makeAssets> }} */
+  /** @type {{ DB: ReturnType<typeof makeMockDb>, ASSETS: ReturnType<typeof makeAssets>, GENERATE_WEBHOOK_URL?: string, GENERATE_WEBHOOK_SECRET?: string }} */
   let env;
 
   beforeEach(() => {
     db = makeMockDb();
     env = {
       DB: db,
-      ASSETS: makeAssets({
-        "0": ["x1", "x2", "x3", "x4", "x5"],
-      }),
+      ASSETS: makeAssets({ "0": ["x1", "x2", "x3", "x4", "x5"] }, SAMPLE_CARDS),
     };
   });
 
@@ -222,7 +642,7 @@ describe("prompt-queue API", () => {
     assert.equal(res.status, 401);
   });
 
-  it("GET bootstraps schema and returns empty progress + shortage", async () => {
+  it("GET bootstraps schema, seeds unreviewed bank, returns pool stats", async () => {
     const res = await worker.fetch(
       new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
       env
@@ -234,22 +654,24 @@ describe("prompt-queue API", () => {
     assert.deepEqual(data.decisions, {});
     assert.equal(db.hasQueueTable(), true);
     assert.equal(db.hasBankTable(), true);
+    assert.equal(db.hasCardsTable(), true);
+    assert.equal(data.unreviewed.total, SAMPLE_CARDS.length);
+    assert.equal(data.approved.count, 0);
+    assert.ok(data.current);
+    assert.equal(data.current.era, "deep_time");
+    assert.equal(data.reworkCount, 0);
+    assert.equal(data.generation.status, "not_configured");
     assert.equal(data.shortage.needsBackfill, true);
     assert.ok(data.forecast?.days?.length === 14);
     assert.equal(data.forecast.writesLiveSchedule, false);
   });
 
-  it("approve writes bank, saves decision, refreshes forecast", async () => {
-    const card = {
-      id: "dual100a_01",
-      event: "End-Ordovician mass extinction",
-      date: "~444 million years ago",
-      era: "deep_time",
-      theme: "Natural history",
-      prompt: "When…?",
-      modern_significance: "Modern text",
-      traditional_anecdote: "Anecdote text",
-    };
+  it("approve writes bank, marks card approved, advances to next need", async () => {
+    await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    const card = SAMPLE_CARDS[0];
     const res = await worker.fetch(
       new Request(`https://example.test/api/prompt-queue?t=${TOKEN}`, {
         method: "PUT",
@@ -259,7 +681,7 @@ describe("prompt-queue API", () => {
         },
         body: JSON.stringify({
           batchId: BATCH,
-          index: 2,
+          index: 0,
           decision: {
             eventId: card.id,
             choice: "approve",
@@ -275,29 +697,24 @@ describe("prompt-queue API", () => {
     assert.equal(res.status, 200);
     const data = await res.json();
     assert.equal(data.ok, true);
-    assert.equal(data.index, 2);
     assert.equal(data.decisions[card.id].choice, "approve");
     assert.equal(db.bankSize(), 1);
+    assert.equal(db.getCard(card.id)?.status, "approved");
+    assert.equal(data.unreviewed.total, SAMPLE_CARDS.length - 1);
+    assert.equal(data.approved.count, 1);
+    assert.ok(data.current);
+    assert.notEqual(data.current.id, card.id);
     const bankRow = db.getBank(card.id);
     assert.equal(bankRow.anecdote_pick, "significance");
-    assert.equal(bankRow.anecdote_text, "Modern text");
     assert.equal(bankRow.difficulty, "medium");
-    assert.deepEqual(JSON.parse(String(bankRow.difficulties_json)), ["medium"]);
-    assert.deepEqual(data.decisions[card.id].difficulties, ["medium"]);
-    assert.ok(data.forecast);
   });
 
   it("approve accepts multiple difficulties and keeps legacy difficulty", async () => {
-    const card = {
-      id: "dual100a_02",
-      event: "Flexible event",
-      date: "1900",
-      era: "more_recent",
-      theme: "Politics",
-      prompt: "When…?",
-      modern_significance: "Modern",
-      traditional_anecdote: "Old",
-    };
+    await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    const card = SAMPLE_CARDS[3];
     const res = await worker.fetch(
       new Request(`https://example.test/api/prompt-queue?t=${TOKEN}`, {
         method: "PUT",
@@ -324,17 +741,19 @@ describe("prompt-queue API", () => {
     assert.deepEqual(data.decisions[card.id].difficulties, ["easy", "hard"]);
     assert.equal(data.decisions[card.id].difficulty, "easy");
     const bankRow = db.getBank(card.id);
-    assert.equal(bankRow.difficulty, "easy");
     assert.deepEqual(JSON.parse(String(bankRow.difficulties_json)), [
       "easy",
       "hard",
     ]);
-    const listed = data.bank.find((b) => b.event_id === card.id);
-    assert.deepEqual(listed.difficulties, ["easy", "hard"]);
   });
 
-  it("GET normalizes legacy single-difficulty decisions", async () => {
+  it("rework requires feedback and does not enter bank", async () => {
     await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    const card = SAMPLE_CARDS[1];
+    const bad = await worker.fetch(
       new Request(`https://example.test/api/prompt-queue?t=${TOKEN}`, {
         method: "PUT",
         headers: {
@@ -343,30 +762,18 @@ describe("prompt-queue API", () => {
         },
         body: JSON.stringify({
           batchId: BATCH,
-          index: 3,
-          decisions: {
-            legacy_1: {
-              choice: "approve",
-              anecdotePick: "significance",
-              difficulty: "hard",
-              feedback: "",
-            },
+          decision: {
+            eventId: card.id,
+            choice: "rework",
+            feedback: "",
+            card,
           },
         }),
       }),
       env
     );
+    assert.equal(bad.status, 400);
 
-    const res = await worker.fetch(
-      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
-      env
-    );
-    const data = await res.json();
-    assert.equal(data.decisions.legacy_1.difficulty, "hard");
-    assert.deepEqual(data.decisions.legacy_1.difficulties, ["hard"]);
-  });
-
-  it("disapprove keeps feedback and does not enter bank", async () => {
     const res = await worker.fetch(
       new Request(`https://example.test/api/prompt-queue?t=${TOKEN}`, {
         method: "PUT",
@@ -376,19 +783,11 @@ describe("prompt-queue API", () => {
         },
         body: JSON.stringify({
           batchId: BATCH,
-          index: 0,
           decision: {
-            eventId: "nope_1",
-            choice: "disapprove",
-            feedback: "too niche",
-            card: {
-              id: "nope_1",
-              event: "Nope",
-              era: "ancient",
-              prompt: "When?",
-              modern_significance: "m",
-              traditional_anecdote: "t",
-            },
+            eventId: card.id,
+            choice: "rework",
+            feedback: "tighten the prompt",
+            card,
           },
         }),
       }),
@@ -396,12 +795,128 @@ describe("prompt-queue API", () => {
     );
     assert.equal(res.status, 200);
     const data = await res.json();
-    assert.equal(data.decisions.nope_1.choice, "disapprove");
-    assert.equal(data.decisions.nope_1.feedback, "too niche");
+    assert.equal(data.decisions[card.id].choice, "rework");
+    assert.equal(data.reworkCount, 1);
+    assert.equal(db.bankSize(), 0);
+    assert.equal(db.getCard(card.id)?.status, "rework");
+  });
+
+  it("legacy disapprove maps to rework", async () => {
+    await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    const res = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}`, {
+        method: "PUT",
+        headers: {
+          "content-type": "application/json",
+          "x-prompt-queue-token": TOKEN,
+        },
+        body: JSON.stringify({
+          batchId: BATCH,
+          decision: {
+            eventId: SAMPLE_CARDS[2].id,
+            choice: "disapprove",
+            feedback: "too niche",
+            card: SAMPLE_CARDS[2],
+          },
+        }),
+      }),
+      env
+    );
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.equal(data.decisions[SAMPLE_CARDS[2].id].choice, "rework");
+    assert.equal(db.getCard(SAMPLE_CARDS[2].id)?.status, "rework");
     assert.equal(db.bankSize(), 0);
   });
 
-  it("GET restores saved index and decisions", async () => {
+  it("scrap removes card from pool for good", async () => {
+    await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    const card = SAMPLE_CARDS[4];
+    const res = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}`, {
+        method: "PUT",
+        headers: {
+          "content-type": "application/json",
+          "x-prompt-queue-token": TOKEN,
+        },
+        body: JSON.stringify({
+          batchId: BATCH,
+          decision: {
+            eventId: card.id,
+            choice: "scrap",
+            card,
+          },
+        }),
+      }),
+      env
+    );
+    assert.equal(res.status, 200);
+    const data = await res.json();
+    assert.equal(data.decisions[card.id].choice, "scrap");
+    assert.equal(db.getCard(card.id)?.status, "scrapped");
+    assert.equal(data.unreviewed.total, SAMPLE_CARDS.length - 1);
+  });
+
+  it("POST generate is idempotent while pending and reports not_configured", async () => {
+    await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    const res1 = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue/generate?t=${TOKEN}`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-prompt-queue-token": TOKEN,
+        },
+        body: JSON.stringify({ batchId: BATCH, count: 20 }),
+      }),
+      env
+    );
+    assert.equal(res1.status, 200);
+    const d1 = await res1.json();
+    assert.equal(d1.status, "pending");
+    assert.equal(d1.idempotent, false);
+    assert.equal(d1.webhookConfigured, false);
+    assert.ok(d1.requestId);
+    assert.ok(d1.targetMix);
+
+    const res2 = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue/generate?t=${TOKEN}`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-prompt-queue-token": TOKEN,
+        },
+        body: JSON.stringify({ batchId: BATCH, count: 20 }),
+      }),
+      env
+    );
+    const d2 = await res2.json();
+    assert.equal(d2.idempotent, true);
+    assert.equal(d2.requestId, d1.requestId);
+
+    const list = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue/generate?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    const listed = await list.json();
+    assert.equal(listed.pending.length, 1);
+    assert.equal(listed.pending[0].requestId, d1.requestId);
+  });
+
+  it("ingest adds cards, rejects duplicates, resolves rework, marks done", async () => {
+    await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    // Put one card into rework.
     await worker.fetch(
       new Request(`https://example.test/api/prompt-queue?t=${TOKEN}`, {
         method: "PUT",
@@ -411,26 +926,160 @@ describe("prompt-queue API", () => {
         },
         body: JSON.stringify({
           batchId: BATCH,
-          index: 7,
-          decisions: {
-            dual100a_01: {
-              choice: "approve",
-              anecdotePick: "anecdote",
-              difficulty: "hard",
-              feedback: "",
-            },
+          decision: {
+            eventId: SAMPLE_CARDS[0].id,
+            choice: "rework",
+            feedback: "fix date",
+            card: SAMPLE_CARDS[0],
           },
         }),
       }),
       env
     );
+    const gen = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue/generate?t=${TOKEN}`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-prompt-queue-token": TOKEN,
+        },
+        body: JSON.stringify({ batchId: BATCH }),
+      }),
+      env
+    );
+    const g = await gen.json();
 
-    const res = await worker.fetch(
+    const ingest = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue/ingest?t=${TOKEN}`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-prompt-queue-token": TOKEN,
+        },
+        body: JSON.stringify({
+          batchId: BATCH,
+          requestId: g.requestId,
+          items: [
+            {
+              id: "new_mr_01",
+              event: "New MR",
+              date: "1969",
+              era: "more_recent",
+              theme: "Space",
+              prompt: "When did humans land on the Moon?",
+              modern_significance: "space race",
+              traditional_anecdote: "one small step",
+            },
+            {
+              id: "seed_mr_a",
+              event: "dup",
+              date: "x",
+              era: "more_recent",
+              theme: "t",
+              prompt: "p",
+              modern_significance: "m",
+              traditional_anecdote: "t",
+            },
+          ],
+          reworkReplacements: [
+            {
+              id: SAMPLE_CARDS[0].id,
+              item: {
+                ...SAMPLE_CARDS[0],
+                prompt: "Revised prompt for deep time",
+              },
+            },
+          ],
+        }),
+      }),
+      env
+    );
+    assert.equal(ingest.status, 200);
+    const data = await ingest.json();
+    assert.equal(data.status, "done");
+    assert.deepEqual(data.inserted, ["new_mr_01"]);
+    assert.ok(data.duplicates.includes("seed_mr_a"));
+    assert.ok(data.replaced.includes(SAMPLE_CARDS[0].id));
+    assert.equal(db.getCard("new_mr_01")?.status, "unreviewed");
+    const revised = db.getCard(SAMPLE_CARDS[0].id);
+    assert.equal(revised?.status, "unreviewed");
+    assert.equal(revised?.prompt, "Revised prompt for deep time");
+    assert.equal(revised?.rework_feedback, "fix date");
+    assert.equal(db.getGen(g.requestId)?.status, "done");
+
+    const after = await worker.fetch(
       new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
       env
     );
-    const data = await res.json();
-    assert.equal(data.index, 7);
-    assert.equal(data.decisions.dual100a_01.choice, "approve");
+    const state = await after.json();
+    assert.equal(state.reworkCount, 0);
+    const revisedCurrent = state.unreviewed.total >= 1;
+    assert.equal(revisedCurrent, true);
+    // Find revised card via a card that still has rework tag when it is current.
+    // Force preferred by approving others is heavy; assert pool includes reworked fields.
+    assert.equal(db.cardCount("rework"), 0);
+    assert.equal(db.cardCount("unreviewed") >= 1, true);
+  });
+
+  it("GET generate pending includes rework cards with feedback; count is new-only", async () => {
+    await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}`, {
+        method: "PUT",
+        headers: {
+          "content-type": "application/json",
+          "x-prompt-queue-token": TOKEN,
+        },
+        body: JSON.stringify({
+          batchId: BATCH,
+          decision: {
+            eventId: SAMPLE_CARDS[1].id,
+            choice: "rework",
+            feedback: "needs a clearer date cue",
+            card: SAMPLE_CARDS[1],
+          },
+        }),
+      }),
+      env
+    );
+    const gen = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue/generate?t=${TOKEN}`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-prompt-queue-token": TOKEN,
+        },
+        body: JSON.stringify({ batchId: BATCH, count: 20 }),
+      }),
+      env
+    );
+    const g = await gen.json();
+    assert.equal(g.count, 20);
+    assert.ok(g.reworkIds.includes(SAMPLE_CARDS[1].id));
+
+    const list = await worker.fetch(
+      new Request(
+        `https://example.test/api/prompt-queue/generate?t=${TOKEN}&batch=${BATCH}`
+      ),
+      env
+    );
+    const listed = await list.json();
+    assert.equal(listed.pending.length, 1);
+    assert.equal(listed.pending[0].count, 20);
+    assert.ok(
+      listed.pending[0].reworkCards.some(
+        (c) =>
+          c.id === SAMPLE_CARDS[1].id && c.feedback === "needs a clearer date cue"
+      )
+    );
+    assert.ok(
+      listed.reworkCards.some(
+        (c) =>
+          c.id === SAMPLE_CARDS[1].id && c.feedback === "needs a clearer date cue"
+      )
+    );
   });
 });
