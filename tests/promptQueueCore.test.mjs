@@ -519,6 +519,55 @@ describe("promptQueueCore dual-quota forecast", () => {
     ]);
   });
 
+  it("builds a full 93-card mixed bank forecast quickly", () => {
+    const eras = [
+      "deep_time",
+      "prehistory",
+      "ancient",
+      "more_recent",
+      "more_recent",
+    ];
+    const sets = [
+      ["easy"],
+      ["medium"],
+      ["hard"],
+      ["easy", "medium"],
+      ["medium", "hard"],
+      ["easy", "hard"],
+      ["easy", "medium", "hard"],
+    ];
+    /** @type {Array<Record<string, unknown>>} */
+    const bank = [];
+    for (let i = 0; i < 93; i++) {
+      const diffs = sets[i % sets.length];
+      bank.push({
+        event_id: `full${i}`,
+        era: eras[i % eras.length],
+        title: `Full ${i}`,
+        difficulty: diffs[0],
+        difficulties: diffs,
+      });
+    }
+    const t0 = performance.now();
+    const built = buildScheduleForecast({
+      startPuzzleNumber: 1,
+      liveSchedule: {},
+      bank,
+      forecastDays: FORECAST_DAYS,
+      eventsPerDay: EVENTS_PER_DAY,
+    });
+    const ms = performance.now() - t0;
+    assert.equal(built.days.length, FORECAST_DAYS);
+    assert.ok(
+      built.shortage.completeDaysFilled >= 1,
+      "should form at least one complete day"
+    );
+    assert.ok(
+      ms < 200,
+      `forecast for 93 mixed cards took ${ms.toFixed(1)}ms (want <200ms; pre-fix was multi-second)`
+    );
+  });
+
   it("does not double-count multi-difficulty cards in shortage fills", () => {
     const bank = [
       {

@@ -442,15 +442,6 @@ function setCountsFromPool(pool) {
 /**
  * @param {Record<string, Record<string, number>>} counts
  */
-function serializeSetCounts(counts) {
-  return ERA_KEYS.map((era) =>
-    DIFF_SET_KEYS.map((k) => counts[era][k] || 0).join(",")
-  ).join("|");
-}
-
-/**
- * @param {Record<string, Record<string, number>>} counts
- */
 function cloneSetCounts(counts) {
   return Object.fromEntries(
     ERA_KEYS.map((era) => [
@@ -485,15 +476,19 @@ function upperBoundFromSetCounts(counts) {
 
 /**
  * Max complete dual-quota days from set-type inventory (multi-difficulty aware).
+ *
+ * Uses iterative tight-first packing over the finite difficulty assignments —
+ * O(days × assignments × slots), not the exponential covering search that
+ * previously froze Workers at ~30 flexible bank cards.
+ *
  * @param {Record<string, Record<string, number>>} counts
- * @param {Map<string, number>} [memo]
+ * @param {Map<string, number>} [_memo] unused; kept for call-site compat
  */
-export function maxCompleteDaysFromCounts(counts, memo = new Map()) {
-  // Accept legacy (era → difficulty) counts by converting single-diff keys.
+export function maxCompleteDaysFromCounts(counts, _memo = new Map()) {
   const normalized = looksLikeLegacyDiffCounts(counts)
     ? legacyDiffCountsToSetCounts(counts)
     : counts;
-  return maxCompleteDaysFromSetCounts(normalized, memo);
+  return maxCompleteDaysFromSetCounts(normalized);
 }
 
 /**
@@ -523,47 +518,53 @@ function legacyDiffCountsToSetCounts(counts) {
 }
 
 /**
+ * Consume one complete day from set-counts with tightest covering sets.
+ * Mutates `counts` on success; restores on failure.
  * @param {Record<string, Record<string, number>>} counts
- * @param {Map<string, number>} [memo]
+ * @param {readonly string[]} assignment
  */
-function maxCompleteDaysFromSetCounts(counts, memo = new Map()) {
-  const key = serializeSetCounts(counts);
-  if (memo.has(key)) return /** @type {number} */ (memo.get(key));
-
-  let best = 0;
-  const ub = upperBoundFromSetCounts(counts);
-  if (ub <= 0) {
-    memo.set(key, 0);
-    return 0;
-  }
-
-  for (const assignment of DAY_DIFFICULTY_ASSIGNMENTS) {
-    /**
-     * @param {number} slotIdx
-     * @param {Record<string, Record<string, number>>} cur
-     */
-    function cover(slotIdx, cur) {
-      if (best >= ub) return;
-      if (slotIdx >= ERA_DAY_SLOTS.length) {
-        best = Math.max(best, 1 + maxCompleteDaysFromSetCounts(cur, memo));
-        return;
-      }
-      const era = ERA_DAY_SLOTS[slotIdx];
-      const need = assignment[slotIdx];
-      for (const sk of setKeysCovering(need)) {
-        if ((cur[era][sk] || 0) < 1) continue;
-        cur[era][sk] -= 1;
-        cover(slotIdx + 1, cur);
-        cur[era][sk] += 1;
-        if (best >= ub) return;
+function greedyCoverAssignment(counts, assignment) {
+  /** @type {{ era: string, sk: string }[]} */
+  const takes = [];
+  for (let i = 0; i < ERA_DAY_SLOTS.length; i++) {
+    const era = ERA_DAY_SLOTS[i];
+    const need = assignment[i];
+    let found = null;
+    for (const sk of setKeysCovering(need)) {
+      if ((counts[era][sk] || 0) > 0) {
+        found = sk;
+        break;
       }
     }
-    cover(0, cloneSetCounts(counts));
-    if (best >= ub) break;
+    if (!found) {
+      for (const t of takes) counts[t.era][t.sk] += 1;
+      return false;
+    }
+    counts[era][found] -= 1;
+    takes.push({ era, sk: found });
   }
+  return true;
+}
 
-  memo.set(key, best);
-  return best;
+/**
+ * Fast complete-day packing count (tight-first, deterministic).
+ * @param {Record<string, Record<string, number>>} counts
+ */
+function maxCompleteDaysFromSetCounts(counts) {
+  const cur = cloneSetCounts(counts);
+  let days = 0;
+  const ub = upperBoundFromSetCounts(cur);
+  while (days < ub) {
+    let formed = false;
+    for (const assignment of DAY_DIFFICULTY_ASSIGNMENTS) {
+      if (!greedyCoverAssignment(cur, assignment)) continue;
+      days += 1;
+      formed = true;
+      break;
+    }
+    if (!formed) break;
+  }
+  return days;
 }
 
 /**
@@ -645,85 +646,76 @@ function commitTaken(pool, taken) {
 }
 
 /**
- * Select one complete dual-quota day, preferring assignments that leave
- * `remainingTarget - 1` further complete days possible. Deterministic.
+ * Select one complete dual-quota day. Tries every difficulty assignment and
+ * keeps the match that maximizes remaining complete-day packing (tight-first
+ * estimate). Deterministic; polynomial in bank size.
  * @param {Record<string, BankEvent[]>} pool
- * @param {number} remainingTarget including this day
  * @returns {BankEvent[] | null}
  */
-function selectCompleteDay(pool, remainingTarget) {
-  const memo = new Map();
+function selectBestCompleteDay(pool) {
+  /** @type {BankEvent[] | null} */
+  let bestMatch = null;
+  let bestLeft = -1;
+  const baseCounts = setCountsFromPool(pool);
   for (const assignment of DAY_DIFFICULTY_ASSIGNMENTS) {
     const matched = matchAssignment(pool, assignment);
     if (!matched) continue;
-    commitTaken(pool, matched);
-    const left = maxCompleteDaysFromSetCounts(setCountsFromPool(pool), memo);
-    if (left >= remainingTarget - 1) {
-      return matched;
+    const trial = cloneSetCounts(baseCounts);
+    for (const row of matched) {
+      const sk = difficultySetKey(row.difficulties || []);
+      if (sk) trial[row.era][sk] -= 1;
     }
-    // Restore: put events back at front in reverse order for stability.
-    for (let i = matched.length - 1; i >= 0; i--) {
-      const row = matched[i];
-      const { assignedDifficulty: _a, ...rest } = row;
-      pool[row.era].unshift({
-        ...rest,
-        difficulties: [...(rest.difficulties || [])],
-        difficulty: primaryDifficulty(rest.difficulties || []),
-      });
+    const left = maxCompleteDaysFromSetCounts(trial);
+    if (left > bestLeft) {
+      bestLeft = left;
+      bestMatch = matched;
     }
   }
-  return null;
+  if (!bestMatch) return null;
+  commitTaken(pool, bestMatch);
+  return bestMatch;
 }
 
 /**
- * Maximal partial fill under both per-day quotas (never exceeds either).
+ * Partial fill under both per-day quotas (never exceeds either).
+ * Greedy over ERA_DAY_SLOTS with tight-first picks — polynomial and safe for
+ * large leftover banks (the previous DFS could explode when no full day fits).
  * @param {Record<string, BankEvent[]>} pool
  * @returns {BankEvent[]}
  */
 function selectPartialDay(pool) {
-  /** @type {BankEvent[]} */
-  let best = [];
-  /** @type {BankEvent[]} */
-  const chosen = [];
+  /** @type {Record<string, number>} */
+  const diffHave = Object.fromEntries(QUEUE_DIFFICULTIES.map((d) => [d, 0]));
   /** @type {Set<string>} */
   const usedIds = new Set();
+  /** @type {BankEvent[]} */
+  const chosen = [];
 
-  /**
-   * @param {number} slotIdx
-   * @param {Record<string, number>} diffHave
-   */
-  function dfs(slotIdx, diffHave) {
-    if (chosen.length > best.length) best = chosen.slice();
-    if (slotIdx >= ERA_DAY_SLOTS.length) return;
-    if (best.length >= EVENTS_PER_DAY) return;
-
-    const era = ERA_DAY_SLOTS[slotIdx];
+  for (const era of ERA_DAY_SLOTS) {
+    let picked = null;
     for (const diff of QUEUE_DIFFICULTIES) {
       if ((diffHave[diff] || 0) >= DAY_DIFFICULTY_QUOTA[diff]) continue;
-      for (const idx of eligibleIndexes(pool, era, diff, usedIds)) {
-        const row = pool[era][idx];
-        usedIds.add(row.event_id);
-        chosen.push({
-          ...row,
-          difficulties: [...(row.difficulties || [])],
-          assignedDifficulty: diff,
-          difficulty: diff,
-        });
-        diffHave[diff] = (diffHave[diff] || 0) + 1;
-        dfs(slotIdx + 1, diffHave);
-        diffHave[diff] -= 1;
-        chosen.pop();
-        usedIds.delete(row.event_id);
-        if (best.length >= EVENTS_PER_DAY) return;
-      }
+      const idxs = eligibleIndexes(pool, era, diff, usedIds);
+      if (!idxs.length) continue;
+      const row = pool[era][idxs[0]];
+      picked = {
+        ...row,
+        difficulties: [...(row.difficulties || [])],
+        assignedDifficulty: diff,
+        difficulty: diff,
+      };
+      break;
     }
-    dfs(slotIdx + 1, diffHave);
+    if (!picked) continue;
+    chosen.push(picked);
+    usedIds.add(picked.event_id);
+    diffHave[picked.assignedDifficulty] =
+      (diffHave[picked.assignedDifficulty] || 0) + 1;
   }
 
-  dfs(0, Object.fromEntries(QUEUE_DIFFICULTIES.map((d) => [d, 0])));
-  if (!best.length) return [];
-  commitTaken(pool, best);
-  return best;
+  if (!chosen.length) return [];
+  commitTaken(pool, chosen);
+  return chosen;
 }
 
 /**
@@ -806,23 +798,19 @@ export function buildScheduleForecast(opts) {
 
   const bankDaysTarget = bankDayIndexes.length;
   const bankSlotsTarget = bankDaysTarget * eventsPerDay;
-  const maxComplete = Math.min(
-    bankDaysTarget,
-    maxCompleteDaysFromSetCounts(setCountsFromPool(pool))
-  );
 
   /** @type {BankEvent[]} */
   const filledEvents = [];
+  let completeDaysFilled = 0;
 
   for (let bi = 0; bi < bankDayIndexes.length; bi++) {
     const dayIdx = bankDayIndexes[bi];
     /** @type {BankEvent[] | null} */
-    let picked = null;
-    if (bi < maxComplete) {
-      picked = selectCompleteDay(pool, maxComplete - bi);
-    }
+    let picked = selectBestCompleteDay(pool);
     if (!picked || picked.length < eventsPerDay) {
       picked = selectPartialDay(pool);
+    } else {
+      completeDaysFilled += 1;
     }
 
     const eventIds = picked.map((r) => r.event_id);
@@ -871,7 +859,7 @@ export function buildScheduleForecast(opts) {
     remainingByEra,
     remainingByDifficulty,
     remainingUnusedCount,
-    completeDaysFilled: maxComplete,
+    completeDaysFilled,
     quotas,
   });
 
