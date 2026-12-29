@@ -276,12 +276,44 @@ function makeMockDb() {
     if (
       /^CREATE TABLE IF NOT EXISTS committed_schedule/i.test(normalized) ||
       /^ALTER TABLE committed_schedule/i.test(normalized) ||
-      /^ALTER TABLE prompt_queue_cards ADD COLUMN used_in_/i.test(normalized)
+      /^ALTER TABLE prompt_queue_cards ADD COLUMN used_in_/i.test(normalized) ||
+      /^CREATE TABLE IF NOT EXISTS declined_events/i.test(normalized) ||
+      /^CREATE TABLE IF NOT EXISTS gold_import_meta/i.test(normalized) ||
+      /^CREATE TABLE IF NOT EXISTS ingest_near_duplicates/i.test(normalized) ||
+      /^CREATE INDEX IF NOT EXISTS idx_declined_events/i.test(normalized) ||
+      /^CREATE INDEX IF NOT EXISTS idx_ingest_near_duplicates/i.test(normalized) ||
+      /^ALTER TABLE event_bank ADD COLUMN (source|needs_difficulty|normalized_key|traditional_anecdote|modern_significance)/i.test(
+        normalized
+      )
     ) {
       return { meta: { changes: 0 } };
     }
     if (/FROM committed_schedule/i.test(normalized)) {
       return { results: [] };
+    }
+    if (/FROM gold_import_meta/i.test(normalized)) {
+      return { results: [] };
+    }
+    if (/^INSERT INTO gold_import_meta/i.test(normalized)) {
+      return { meta: { changes: 1 } };
+    }
+    if (/FROM declined_events/i.test(normalized)) {
+      return { results: [] };
+    }
+    if (/^INSERT INTO declined_events/i.test(normalized)) {
+      return { meta: { changes: 1 } };
+    }
+    if (/FROM ingest_near_duplicates/i.test(normalized)) {
+      return { results: [] };
+    }
+    if (/^INSERT INTO ingest_near_duplicates/i.test(normalized)) {
+      return { meta: { changes: 1 } };
+    }
+    if (
+      /FROM prompt_queue_cards\s+WHERE status IN/i.test(normalized) &&
+      /^SELECT/i.test(normalized)
+    ) {
+      return { results: [...cardRows.values()] };
     }
     if (/FROM prompt_queue_cards WHERE status = \?/i.test(normalized) && /^SELECT/i.test(normalized)) {
       const results = [...cardRows.values()]

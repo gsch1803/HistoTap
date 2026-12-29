@@ -492,6 +492,16 @@ export function buildWebhookPayload(opts) {
   ingestUrl.searchParams.set("t", opts.token);
   const pendingUrl = new URL("/api/prompt-queue/generate", opts.origin);
   pendingUrl.searchParams.set("t", opts.token);
+  const contextUrl = new URL(
+    "/api/prompt-queue/generator-context",
+    opts.origin
+  );
+  contextUrl.searchParams.set("t", opts.token);
+  const contextTxtUrl = new URL(
+    "/api/prompt-queue/generator-context.txt",
+    opts.origin
+  );
+  contextTxtUrl.searchParams.set("t", opts.token);
   return {
     requestId: opts.requestId,
     batchId: opts.batchId,
@@ -502,9 +512,12 @@ export function buildWebhookPayload(opts) {
     reworkCount: opts.plan.reworkCount,
     ingestUrl: ingestUrl.toString(),
     pendingUrl: pendingUrl.toString(),
+    generatorContextUrl: contextUrl.toString(),
+    generatorContextTxtUrl: contextTxtUrl.toString(),
+    generatorContext: opts.generatorContext || null,
     requestedAt: opts.requestedAt,
     eras: ERA_KEYS,
     note:
-      "Generate exactly `count` NEW cards matching targetMix (rework does not count toward count). Also revise EVERY reworkCards entry using its feedback. POST new cards as items and revisions as reworkReplacements to ingestUrl; revised cards return to the unfiltered review queue.",
+      "Generate exactly `count` NEW cards matching targetMix (rework does not count toward count). Also revise EVERY reworkCards entry using its feedback. POST new cards as items and revisions as reworkReplacements to ingestUrl; revised cards return to the unfiltered review queue. Never repeat events listed in generatorContext (also GET generatorContextUrl).",
   };
 }

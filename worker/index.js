@@ -47,6 +47,23 @@ import {
   maxScheduledPuzzle,
   nextCommitPuzzle,
 } from "./committedSchedule.js";
+import {
+  ensureGoldDeclinedSchema,
+  ensureGoldBankImport,
+  listGoldNeedsDifficulty,
+  GOLD_SOURCE,
+} from "./goldImport.js";
+import {
+  recordDeclinedEvent,
+  seedDeclinedFromScrapped,
+  listDeclinedEvents,
+} from "./declinedEvents.js";
+import { loadGeneratorContext } from "./generatorContext.js";
+import { findNearDuplicate } from "./nearDuplicate.js";
+import {
+  displayTitle,
+  normalizedEventKey,
+} from "./eventNormalize.js";
 
 const HISTOGRAM_BUCKET_SIZE = 50;
 const SCORE_MAX_TOTAL = 1000;
@@ -349,6 +366,7 @@ async function ensurePromptQueueSchema(env) {
       }
       await ensurePromptQueueProcessSchema(env);
       await ensureCommittedScheduleSchema(env);
+      await ensureGoldDeclinedSchema(env);
     })().catch((err) => {
       promptQueueSchemaByDb.delete(env.DB);
       throw err;
@@ -455,13 +473,38 @@ export default {
         return await getPromptQueueForecast(url, env, request);
       }
       if (url.pathname === "/api/prompt-queue/generate" && request.method === "GET") {
-        return await getPromptQueueGenerate(url, env);
+        return await getPromptQueueGenerate(url, env, request);
       }
       if (url.pathname === "/api/prompt-queue/generate" && request.method === "POST") {
         return await postPromptQueueGenerate(request, url, env);
       }
       if (url.pathname === "/api/prompt-queue/ingest" && request.method === "POST") {
         return await postPromptQueueIngest(request, url, env);
+      }
+      if (
+        (url.pathname === "/api/prompt-queue/generator-context" ||
+          url.pathname === "/api/prompt-queue/generator-context.txt") &&
+        request.method === "GET"
+      ) {
+        return await getPromptQueueGeneratorContext(url, env, request);
+      }
+      if (url.pathname === "/api/prompt-queue/gold-import" && request.method === "POST") {
+        return await postGoldImport(request, url, env);
+      }
+      if (url.pathname === "/api/prompt-queue/gold" && request.method === "PUT") {
+        return await putGoldDifficulty(request, url, env);
+      }
+      if (
+        url.pathname === "/api/prompt-queue/near-duplicates" &&
+        request.method === "GET"
+      ) {
+        return await getNearDuplicates(url, env);
+      }
+      if (
+        url.pathname === "/api/prompt-queue/near-duplicates/release" &&
+        request.method === "POST"
+      ) {
+        return await postReleaseNearDuplicate(request, url, env);
       }
       if (url.pathname === "/api/puzzle" && request.method === "GET") {
         return await getPuzzleDay(url, env, request);
@@ -1650,15 +1693,29 @@ async function getPromptQueue(url, env, request) {
     ? normalizeDecisionsMap(parseJsonObject(row.decisions_json))
     : {};
   await seedPromptQueueCards(env, request, batchId, decisions);
+  await seedDeclinedFromScrapped(env);
+
+  // First Worker load after deploy: idempotent gold → bank import (never mutates existing rows).
+  const staticEvents = await loadStaticEventsForContext(env, request);
+  const goldImport = await ensureGoldBankImport(env, request, {
+    existingRows: [
+      ...staticEvents,
+      ...(await listBankAndCardRowsForMatch(env)),
+    ],
+  });
 
   const bank = await listEventBank(env);
   const unreviewed = await listPromptQueueCards(env, CARD_STATUS.unreviewed);
   const rework = await listPromptQueueCards(env, CARD_STATUS.rework);
+  const goldNeedsDifficulty = await listGoldNeedsDifficulty(env);
+  const nearDuplicates = await listHeldNearDuplicates(env);
   const preferredId = row?.current_event_id
     ? String(row.current_event_id)
     : null;
-  const current = resolveCurrentCard(unreviewed, bank, preferredId);
-  const pool = buildPoolStats(bank, unreviewed);
+  // Day assembly ignores gold until difficulties are set (normalizeBankEvent).
+  const bankForPool = bank.filter((b) => !b.needs_difficulty);
+  const current = resolveCurrentCard(unreviewed, bankForPool, preferredId);
+  const pool = buildPoolStats(bankForPool, unreviewed);
   const forecastBundle = await rebuildAndPersistForecast(env, request);
   const generation = await getGenerationStatus(env, batchId);
 
@@ -1680,6 +1737,9 @@ async function getPromptQueue(url, env, request) {
     shortage: forecastBundle.shortage,
     committed: forecastBundle.committed || [],
     newlyCommitted: forecastBundle.newlyCommitted || [],
+    goldNeedsDifficulty,
+    goldImport,
+    nearDuplicates,
     webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
   });
 }
@@ -1759,6 +1819,7 @@ async function putPromptQueue(request, url, env) {
     let choice = String(decision.choice || "").trim().toLowerCase();
     // Legacy "disapprove" maps to rework (keep card + feedback for generator).
     if (choice === "disapprove") choice = "rework";
+    if (choice === "decline") choice = "scrap";
     if (choice !== "approve" && choice !== "rework" && choice !== "scrap") {
       return json({ error: "choice_required" }, 400);
     }
@@ -1887,11 +1948,19 @@ async function putPromptQueue(request, url, env) {
       await setCardStatus(env, eventId, CARD_STATUS.rework, feedback);
       await uncommitFromEventId(env, eventId);
     } else {
-      // scrap
+      // scrap / decline (uninteresting) — keep card status + declined_events row
       await env.DB.prepare(`DELETE FROM event_bank WHERE event_id = ?`)
         .bind(eventId)
         .run();
       await setCardStatus(env, eventId, CARD_STATUS.scrapped, feedback);
+      await recordDeclinedEvent(env, {
+        id: eventId,
+        title,
+        date_label: dateLabel,
+        era,
+        feedback,
+        payload: { card, choice: "decline" },
+      }, now);
       await uncommitFromEventId(env, eventId);
     }
   } else if (body.decisions && typeof body.decisions === "object") {
@@ -1949,20 +2018,47 @@ async function putPromptQueue(request, url, env) {
  * @param {{ DB: D1Database }} env
  */
 async function listEventBank(env) {
-  const res = await env.DB.prepare(
-    `SELECT event_id, batch_id, era, title, prompt, anecdote_pick, anecdote_text,
-            difficulty, difficulties_json, feedback, theme, date_label,
-            payload_json, approved_at, updated_at
-     FROM event_bank
-     ORDER BY approved_at ASC`
-  ).all();
+  let res;
+  try {
+    res = await env.DB.prepare(
+      `SELECT event_id, batch_id, era, title, prompt, anecdote_pick, anecdote_text,
+              difficulty, difficulties_json, feedback, theme, date_label,
+              payload_json, approved_at, updated_at, source, needs_difficulty,
+              normalized_key, traditional_anecdote, modern_significance
+       FROM event_bank
+       ORDER BY approved_at ASC`
+    ).all();
+  } catch (err) {
+    const msg = String(err?.message || err);
+    if (!/no such column/i.test(msg)) throw err;
+    res = await env.DB.prepare(
+      `SELECT event_id, batch_id, era, title, prompt, anecdote_pick, anecdote_text,
+              difficulty, difficulties_json, feedback, theme, date_label,
+              payload_json, approved_at, updated_at
+       FROM event_bank
+       ORDER BY approved_at ASC`
+    ).all();
+  }
   return (res?.results || []).map((row) => {
-    const normalized = normalizeBankEvent(row) || {
-      event_id: String(row.event_id || ""),
-      era: String(row.era || ""),
-      difficulty: String(row.difficulty || ""),
-      difficulties: normalizeDifficulties(row.difficulty),
-    };
+    const difficulties = normalizeDifficulties(
+      row.difficulties_json != null && String(row.difficulties_json).trim()
+        ? row.difficulties_json
+        : row.difficulty
+    );
+    const needsDiff =
+      Number(row.needs_difficulty) === 1 ||
+      (String(row.source || "") === GOLD_SOURCE && !difficulties.length);
+    const normalized = needsDiff
+      ? null
+      : normalizeBankEvent({
+          ...row,
+          difficulties,
+        }) || {
+          event_id: String(row.event_id || ""),
+          era: String(row.era || ""),
+          difficulty: difficulties[0] || String(row.difficulty || ""),
+          difficulties,
+        };
     return {
       event_id: row.event_id,
       batch_id: row.batch_id,
@@ -1971,14 +2067,21 @@ async function listEventBank(env) {
       prompt: row.prompt,
       anecdote_pick: row.anecdote_pick,
       anecdote_text: row.anecdote_text,
-      difficulty: normalized.difficulty || row.difficulty,
-      difficulties: normalized.difficulties || [],
+      traditional_anecdote: row.traditional_anecdote || "",
+      modern_significance: row.modern_significance || "",
+      difficulty: difficulties[0] || row.difficulty || "",
+      difficulties,
       feedback: row.feedback,
       theme: row.theme,
       date_label: row.date_label,
       payload_json: row.payload_json,
       approved_at: row.approved_at,
       updated_at: row.updated_at,
+      source: row.source || "queue",
+      needs_difficulty: needsDiff,
+      normalized_key:
+        row.normalized_key ||
+        normalizedEventKey(String(row.title || ""), String(row.date_label || "")),
     };
   });
 }
@@ -1991,7 +2094,9 @@ async function listEventBank(env) {
  */
 async function rebuildAndPersistForecast(env, request) {
   const liveSchedule = await loadLiveSchedule(env, request);
-  const bank = await listEventBank(env);
+  const bankAll = await listEventBank(env);
+  // Gold / needs-difficulty rows stay out of day assembly until rated.
+  const bank = bankAll.filter((b) => !b.needs_difficulty && b.difficulties?.length);
   const nowDate = new Date();
   const currentPuzzle = puzzleNumberForNow(nowDate);
   const startPuzzleNumber = forecastStartPuzzle(currentPuzzle);
@@ -2266,9 +2371,10 @@ function parseJsonArray(raw) {
 /**
  * List pending generation requests (and optional latest) for outside agents.
  * @param {URL} url
- * @param {{ DB: D1Database, GENERATE_WEBHOOK_URL?: string }} env
+ * @param {{ DB: D1Database, ASSETS?: { fetch: typeof fetch }, GENERATE_WEBHOOK_URL?: string }} env
+ * @param {Request} request
  */
-async function getPromptQueueGenerate(url, env) {
+async function getPromptQueueGenerate(url, env, request) {
   const denied = requirePromptQueueToken(url);
   if (denied) return denied;
   await ensurePromptQueueSchema(env);
@@ -2329,6 +2435,14 @@ async function getPromptQueueGenerate(url, env) {
       error: row.error || null,
     };
   });
+  const generatorContext = await loadGeneratorContext({
+    env,
+    request,
+    listEventBank,
+    listPromptQueueCards,
+    loadStaticEvents: loadStaticEventsForContext,
+  });
+
   return json({
     ok: true,
     batchId,
@@ -2345,6 +2459,11 @@ async function getPromptQueueGenerate(url, env) {
       traditional_anecdote: c.traditional_anecdote,
       feedback: c.feedback,
     })),
+    generatorContext: {
+      generatedAt: generatorContext.generatedAt,
+      count: generatorContext.count,
+      entries: generatorContext.entries,
+    },
   });
 }
 
@@ -2448,9 +2567,21 @@ async function postPromptQueueGenerate(request, url, env) {
   const bank = await listEventBank(env);
   const unreviewed = await listPromptQueueCards(env, CARD_STATUS.unreviewed);
   const rework = await listPromptQueueCards(env, CARD_STATUS.rework);
-  const plan = buildGeneratePlan(bank, unreviewed, rework, count);
+  const plan = buildGeneratePlan(
+    bank.filter((b) => !b.needs_difficulty),
+    unreviewed,
+    rework,
+    count
+  );
   const requestId = newRequestId();
   const now = new Date().toISOString();
+  const generatorContext = await loadGeneratorContext({
+    env,
+    request,
+    listEventBank,
+    listPromptQueueCards,
+    loadStaticEvents: loadStaticEventsForContext,
+  });
 
   await env.DB.prepare(
     `INSERT INTO prompt_queue_generate_requests (
@@ -2484,6 +2615,11 @@ async function postPromptQueueGenerate(request, url, env) {
       origin: url.origin,
       token,
       requestedAt: now,
+      generatorContext: {
+        generatedAt: generatorContext.generatedAt,
+        count: generatorContext.count,
+        entries: generatorContext.entries,
+      },
     });
     const bodyText = JSON.stringify(payload);
     /** @type {Record<string, string>} */
@@ -2588,6 +2724,17 @@ async function postPromptQueueIngest(request, url, env) {
   const replacements = Array.isArray(body.reworkReplacements)
     ? body.reworkReplacements
     : [];
+  /** @type {Set<string>} */
+  const allowNear = new Set(
+    [
+      ...(Array.isArray(body.allowNearDuplicateIds)
+        ? body.allowNearDuplicateIds
+        : []),
+      ...(Array.isArray(body.releaseNearDuplicateIds)
+        ? body.releaseNearDuplicateIds
+        : []),
+    ].map((x) => String(x || "").trim()).filter(Boolean)
+  );
   const now = new Date().toISOString();
   /** @type {string[]} */
   const inserted = [];
@@ -2597,6 +2744,12 @@ async function postPromptQueueIngest(request, url, env) {
   const replaced = [];
   /** @type {string[]} */
   const rejected = [];
+  /** @type {object[]} */
+  const nearDuplicates = [];
+
+  const corpus = await buildIngestCorpus(env, request);
+  /** @type {object[]} */
+  const batchSeen = [];
 
   for (const raw of items) {
     const card = normalizeQueueCardItem(
@@ -2614,6 +2767,40 @@ async function postPromptQueueIngest(request, url, env) {
     if (exists) {
       duplicates.push(card.id);
       continue;
+    }
+    const cand = {
+      id: card.id,
+      title: card.title,
+      event: card.title,
+      prompt: card.prompt,
+      date: card.date_label,
+      date_label: card.date_label,
+      era: card.era,
+    };
+    if (!allowNear.has(card.id)) {
+      const hit =
+        findNearDuplicate(cand, corpus, { allowIds: allowNear }) ||
+        findNearDuplicate(cand, batchSeen, { allowIds: allowNear });
+      if (hit) {
+        nearDuplicates.push({
+          id: card.id,
+          title: card.title,
+          date: card.date_label,
+          era: card.era,
+          matchedId: hit.match.id || hit.match.event_id,
+          matchedTitle: displayTitle(hit.match),
+          matchedStatus: hit.match.status || "",
+          reason: hit.score.reason,
+        });
+        await holdNearDuplicate(env, {
+          card,
+          batchId,
+          hit,
+          raw,
+          now,
+        });
+        continue;
+      }
     }
     await env.DB.prepare(
       `INSERT INTO prompt_queue_cards (
@@ -2638,6 +2825,8 @@ async function postPromptQueueIngest(request, url, env) {
       )
       .run();
     inserted.push(card.id);
+    batchSeen.push({ ...cand, status: "batch" });
+    corpus.push({ ...cand, status: "unreviewed" });
   }
 
   for (const rep of replacements) {
@@ -2657,6 +2846,50 @@ async function postPromptQueueIngest(request, url, env) {
     const priorFeedback = String(
       priorRow?.feedback || priorRow?.rework_feedback || rep?.feedback || ""
     ).trim();
+
+    const cand = {
+      id: item.id,
+      title: item.title,
+      event: item.title,
+      prompt: item.prompt,
+      date: item.date_label,
+      date_label: item.date_label,
+      era: item.era,
+    };
+    // Reworked card may match its own original id.
+    if (!allowNear.has(item.id)) {
+      const hit =
+        findNearDuplicate(cand, corpus, {
+          allowIds: allowNear,
+          selfId: oldId,
+        }) ||
+        findNearDuplicate(cand, batchSeen, {
+          allowIds: allowNear,
+          selfId: oldId,
+        });
+      if (hit) {
+        nearDuplicates.push({
+          id: item.id,
+          title: item.title,
+          date: item.date_label,
+          era: item.era,
+          matchedId: hit.match.id || hit.match.event_id,
+          matchedTitle: displayTitle(hit.match),
+          matchedStatus: hit.match.status || "",
+          reason: hit.score.reason,
+          replacesId: oldId,
+        });
+        await holdNearDuplicate(env, {
+          card: item,
+          batchId,
+          hit,
+          raw: rep,
+          now,
+          replacesId: oldId,
+        });
+        continue;
+      }
+    }
 
     // Revised card may keep same id or take a new id; leaves rework list and
     // rejoins the unfiltered queue with a visible prior-feedback tag.
@@ -2680,6 +2913,7 @@ async function postPromptQueueIngest(request, url, env) {
       now,
     });
     replaced.push(item.id !== oldId ? `${oldId}->${item.id}` : oldId);
+    batchSeen.push({ ...cand, status: "batch" });
   }
 
   await env.DB.prepare(
@@ -2744,8 +2978,461 @@ async function postPromptQueueIngest(request, url, env) {
     duplicates,
     replaced,
     rejected: rejected.filter(Boolean),
-    message: `Ingested ${inserted.length} new card(s); resolved ${replaced.length} rework replacement(s)`,
+    nearDuplicates,
+    message: `Ingested ${inserted.length} new card(s); resolved ${replaced.length} rework replacement(s); held ${nearDuplicates.length} near-duplicate(s)`,
   });
+}
+
+/**
+ * Static schedule events (id/title/date/era) for generator-context + gold match.
+ * @param {{ ASSETS?: { fetch: typeof fetch } }} env
+ * @param {Request} request
+ */
+async function loadStaticEventsForContext(env, request) {
+  try {
+    const schedule = await loadLiveSchedule(env, request);
+    /** @type {Set<string>} */
+    const ids = new Set();
+    for (const arr of Object.values(schedule || {})) {
+      if (!Array.isArray(arr)) continue;
+      for (const id of arr) if (id) ids.add(String(id));
+    }
+    const events = await loadEventsJson(env, request);
+    /** @type {Array<Record<string, unknown>>} */
+    const out = [];
+    for (const ev of events) {
+      const id = String(ev.id || "");
+      if (!id || !ids.has(id)) continue;
+      const title = String(ev.event || ev.title || id);
+      const date = formatAnswerAsDateLabel(ev.answer);
+      out.push({
+        id,
+        title,
+        event: title,
+        date,
+        date_label: date,
+        era: String(ev.era || ""),
+        normalized_key: normalizedEventKey(title, date),
+        status: "static",
+      });
+    }
+    return out;
+  } catch (err) {
+    console.warn("loadStaticEventsForContext failed", err);
+    return [];
+  }
+}
+
+/**
+ * @param {{ ASSETS?: { fetch: typeof fetch } }} env
+ * @param {Request} request
+ */
+async function loadEventsJson(env, request) {
+  try {
+    const origin = new URL(request.url).origin;
+    const assetUrl = new URL("/data/events.json", origin);
+    let res = null;
+    if (env.ASSETS?.fetch) {
+      res = await env.ASSETS.fetch(new Request(assetUrl.toString()));
+    } else {
+      res = await fetch(assetUrl.toString());
+    }
+    if (!res?.ok) return [];
+    const data = await res.json();
+    if (Array.isArray(data)) return data;
+    if (Array.isArray(data?.events)) return data.events;
+    return [];
+  } catch {
+    return [];
+  }
+}
+
+/** @param {unknown} answer */
+function formatAnswerAsDateLabel(answer) {
+  if (!answer || typeof answer !== "object") return "";
+  const a = /** @type {{ amount?: number, unit?: string }} */ (answer);
+  const amount = a.amount;
+  const unit = String(a.unit || "");
+  if (amount == null || !Number.isFinite(Number(amount))) return "";
+  if (unit === "mya") return `~${amount} million years ago`;
+  if (unit === "bya") return `~${amount} billion years ago`;
+  if (unit === "kya") return `~${amount}000 years ago`;
+  if (unit === "ya") return `~${amount} years ago`;
+  if (unit === "BCE" || unit === "BC") return `${amount} BCE`;
+  if (unit === "CE" || unit === "AD") return String(amount);
+  return `${amount} ${unit}`.trim();
+}
+
+/**
+ * @param {{ DB: D1Database }} env
+ */
+async function listBankAndCardRowsForMatch(env) {
+  const bank = await listEventBank(env);
+  const unreviewed = await listPromptQueueCards(env, CARD_STATUS.unreviewed);
+  const rework = await listPromptQueueCards(env, CARD_STATUS.rework);
+  const declined = await listDeclinedEvents(env);
+  const committed = await listCommittedDays(env);
+  /** @type {Array<Record<string, unknown>>} */
+  const out = [];
+  for (const b of bank) {
+    out.push({
+      id: b.event_id,
+      title: b.title,
+      prompt: b.prompt,
+      date_label: b.date_label,
+      era: b.era,
+      normalized_key: b.normalized_key,
+      status: "bank",
+    });
+  }
+  for (const c of [...unreviewed, ...rework]) {
+    out.push({
+      id: c.id,
+      title: c.event || c.title,
+      prompt: c.prompt,
+      date_label: c.date || c.date_label,
+      era: c.era,
+      status: c.status || "unreviewed",
+    });
+  }
+  for (const d of declined) {
+    out.push({
+      id: d.id,
+      title: d.title,
+      date_label: d.date_label || d.date,
+      era: d.era,
+      normalized_key: d.normalizedKey,
+      status: "declined",
+    });
+  }
+  for (const day of committed) {
+    for (const ev of day.events || []) {
+      out.push({
+        id: ev.id,
+        title: ev.title || ev.event,
+        date_label: ev.date_label,
+        era: ev.queue_era || ev.era,
+        status: day.source === "fallback" ? "fallback" : "committed",
+      });
+    }
+  }
+  return out;
+}
+
+/**
+ * Full corpus for ingest near-duplicate checks.
+ * @param {{ DB: D1Database, ASSETS?: { fetch: typeof fetch } }} env
+ * @param {Request} request
+ */
+async function buildIngestCorpus(env, request) {
+  const staticEvents = await loadStaticEventsForContext(env, request);
+  const rest = await listBankAndCardRowsForMatch(env);
+  return [...staticEvents, ...rest];
+}
+
+/**
+ * @param {{ DB: D1Database }} env
+ * @param {{ card: object, batchId: string, hit: object, raw: unknown, now: string, replacesId?: string }} opts
+ */
+async function holdNearDuplicate(env, opts) {
+  await ensureGoldDeclinedSchema(env);
+  const card = opts.card;
+  const title = displayTitle(card);
+  const dateLabel = String(card.date_label || card.date || "");
+  await env.DB.prepare(
+    `INSERT INTO ingest_near_duplicates (
+      id, batch_id, title, date_label, era, prompt, normalized_key,
+      matched_id, matched_title, matched_status, reason, payload_json,
+      status, created_at, updated_at
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'held', ?, ?)
+    ON CONFLICT(id) DO UPDATE SET
+      reason = excluded.reason,
+      matched_id = excluded.matched_id,
+      matched_title = excluded.matched_title,
+      matched_status = excluded.matched_status,
+      payload_json = excluded.payload_json,
+      status = 'held',
+      updated_at = excluded.updated_at`
+  )
+    .bind(
+      String(card.id),
+      opts.batchId,
+      title.slice(0, 300),
+      dateLabel.slice(0, 120),
+      String(card.era || "").slice(0, 40),
+      String(card.prompt || "").slice(0, 2000),
+      normalizedEventKey(title, dateLabel),
+      String(opts.hit.match.id || opts.hit.match.event_id || ""),
+      displayTitle(opts.hit.match).slice(0, 300),
+      String(opts.hit.match.status || ""),
+      String(opts.hit.score.reason || "near-duplicate").slice(0, 500),
+      JSON.stringify({
+        card,
+        raw: opts.raw,
+        replacesId: opts.replacesId || null,
+      }).slice(0, 100_000),
+      opts.now,
+      opts.now
+    )
+    .run();
+}
+
+/**
+ * @param {{ DB: D1Database }} env
+ */
+async function listHeldNearDuplicates(env) {
+  await ensureGoldDeclinedSchema(env);
+  const res = await env.DB.prepare(
+    `SELECT id, batch_id, title, date_label, era, prompt, normalized_key,
+            matched_id, matched_title, matched_status, reason, status,
+            created_at, updated_at
+     FROM ingest_near_duplicates
+     WHERE status = 'held'
+     ORDER BY created_at DESC`
+  ).all();
+  return (res?.results || []).map((row) => ({
+    id: row.id,
+    batchId: row.batch_id,
+    title: row.title,
+    date: row.date_label,
+    era: row.era,
+    prompt: row.prompt,
+    normalizedKey: row.normalized_key,
+    matchedId: row.matched_id,
+    matchedTitle: row.matched_title,
+    matchedStatus: row.matched_status,
+    reason: row.reason,
+    status: row.status,
+    createdAt: row.created_at,
+  }));
+}
+
+/**
+ * @param {URL} url
+ * @param {{ DB: D1Database, ASSETS?: { fetch: typeof fetch } }} env
+ * @param {Request} request
+ */
+async function getPromptQueueGeneratorContext(url, env, request) {
+  const denied = requirePromptQueueToken(url);
+  if (denied) return denied;
+  await ensurePromptQueueSchema(env);
+  const ctx = await loadGeneratorContext({
+    env,
+    request,
+    listEventBank,
+    listPromptQueueCards,
+    loadStaticEvents: loadStaticEventsForContext,
+  });
+  if (url.pathname.endsWith(".txt")) {
+    return new Response(ctx.text, {
+      status: 200,
+      headers: {
+        "content-type": "text/plain; charset=utf-8",
+        "cache-control": "no-store",
+      },
+    });
+  }
+  return json({
+    ok: true,
+    generatedAt: ctx.generatedAt,
+    count: ctx.count,
+    entries: ctx.entries,
+  });
+}
+
+/**
+ * @param {Request} request
+ * @param {URL} url
+ * @param {{ DB: D1Database, ASSETS?: { fetch: typeof fetch } }} env
+ */
+async function postGoldImport(request, url, env) {
+  const denied = requirePromptQueueToken(url, {
+    headerToken: request.headers.get("x-prompt-queue-token"),
+  });
+  if (denied) return denied;
+  await ensurePromptQueueSchema(env);
+  const staticEvents = await loadStaticEventsForContext(env, request);
+  const result = await ensureGoldBankImport(env, request, {
+    force: true,
+    existingRows: [...staticEvents, ...(await listBankAndCardRowsForMatch(env))],
+  });
+  return json({ ok: true, ...result });
+}
+
+/**
+ * Set difficulties (and optional anecdote pick) on a gold bank row.
+ * @param {Request} request
+ * @param {URL} url
+ * @param {{ DB: D1Database }} env
+ */
+async function putGoldDifficulty(request, url, env) {
+  const text = await request.text();
+  let body = {};
+  try {
+    body = text ? JSON.parse(text) : {};
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+  const denied = requirePromptQueueToken(url, {
+    headerToken: request.headers.get("x-prompt-queue-token"),
+    bodyToken: body?.token,
+  });
+  if (denied) return denied;
+  await ensurePromptQueueSchema(env);
+  const eventId = String(body.eventId || body.id || "").trim();
+  if (!eventId) return json({ error: "event_id_required" }, 400);
+  const difficulties = normalizeDifficulties(
+    body.difficulties != null ? body.difficulties : body.difficulty
+  );
+  if (!difficulties.length) {
+    return json({ error: "difficulty_required" }, 400);
+  }
+  let anecdotePick = String(body.anecdotePick || "").trim().toLowerCase();
+  if (anecdotePick && anecdotePick !== "significance" && anecdotePick !== "anecdote") {
+    return json({ error: "anecdote_pick_invalid" }, 400);
+  }
+  const row = await env.DB.prepare(
+    `SELECT event_id, anecdote_pick, traditional_anecdote, modern_significance,
+            anecdote_text, payload_json, source
+     FROM event_bank WHERE event_id = ?`
+  )
+    .bind(eventId)
+    .first();
+  if (!row) return json({ error: "not_found" }, 404);
+  if (!anecdotePick) anecdotePick = String(row.anecdote_pick || "anecdote");
+  const traditional = String(row.traditional_anecdote || "");
+  const modern = String(row.modern_significance || "");
+  const anecdoteText =
+    anecdotePick === "significance"
+      ? modern || String(row.anecdote_text || "")
+      : traditional || String(row.anecdote_text || "");
+  const now = new Date().toISOString();
+  await env.DB.prepare(
+    `UPDATE event_bank
+     SET difficulty = ?, difficulties_json = ?, needs_difficulty = 0,
+         anecdote_pick = ?, anecdote_text = ?, updated_at = ?
+     WHERE event_id = ?`
+  )
+    .bind(
+      primaryDifficulty(difficulties),
+      JSON.stringify(difficulties),
+      anecdotePick,
+      anecdoteText.slice(0, 8000),
+      now,
+      eventId
+    )
+    .run();
+  return json({
+    ok: true,
+    eventId,
+    difficulties,
+    anecdotePick,
+    needs_difficulty: false,
+  });
+}
+
+/**
+ * @param {URL} url
+ * @param {{ DB: D1Database }} env
+ */
+async function getNearDuplicates(url, env) {
+  const denied = requirePromptQueueToken(url);
+  if (denied) return denied;
+  await ensurePromptQueueSchema(env);
+  const held = await listHeldNearDuplicates(env);
+  return json({ ok: true, count: held.length, nearDuplicates: held });
+}
+
+/**
+ * One-tap: release a held near-duplicate into the unreviewed queue.
+ * @param {Request} request
+ * @param {URL} url
+ * @param {{ DB: D1Database }} env
+ */
+async function postReleaseNearDuplicate(request, url, env) {
+  const text = await request.text();
+  let body = {};
+  try {
+    body = text ? JSON.parse(text) : {};
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+  const denied = requirePromptQueueToken(url, {
+    headerToken: request.headers.get("x-prompt-queue-token"),
+    bodyToken: body?.token,
+  });
+  if (denied) return denied;
+  await ensurePromptQueueSchema(env);
+  const id = String(body.id || body.eventId || "").trim();
+  if (!id) return json({ error: "id_required" }, 400);
+  const row = await env.DB.prepare(
+    `SELECT id, batch_id, title, date_label, era, prompt, payload_json, status
+     FROM ingest_near_duplicates WHERE id = ?`
+  )
+    .bind(id)
+    .first();
+  if (!row) return json({ error: "not_found" }, 404);
+  if (String(row.status) !== "held") {
+    return json({ ok: true, idempotent: true, id, status: row.status });
+  }
+  let payload = {};
+  try {
+    payload =
+      typeof row.payload_json === "string"
+        ? JSON.parse(row.payload_json)
+        : row.payload_json || {};
+  } catch {
+    payload = {};
+  }
+  const card =
+    normalizeQueueCardItem(
+      /** @type {Record<string, unknown>} */ (payload.card || payload.raw || {
+        id: row.id,
+        event: row.title,
+        date: row.date_label,
+        era: row.era,
+        prompt: row.prompt,
+        modern_significance: "",
+        traditional_anecdote: "",
+      })
+    ) || null;
+  if (!card) return json({ error: "invalid_held_card" }, 400);
+  const now = new Date().toISOString();
+  const exists = await env.DB.prepare(
+    `SELECT event_id FROM prompt_queue_cards WHERE event_id = ?`
+  )
+    .bind(card.id)
+    .first();
+  if (!exists) {
+    await env.DB.prepare(
+      `INSERT INTO prompt_queue_cards (
+        event_id, batch_id, era, title, date_label, theme, prompt,
+        modern_significance, traditional_anecdote, status, feedback,
+        payload_json, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'unreviewed', '', ?, ?, ?)`
+    )
+      .bind(
+        card.id,
+        String(row.batch_id || promptQueueBatchId(url)),
+        card.era,
+        card.title,
+        card.date_label,
+        card.theme,
+        card.prompt,
+        card.modern_significance,
+        card.traditional_anecdote,
+        JSON.stringify(payload).slice(0, 100_000),
+        now,
+        now
+      )
+      .run();
+  }
+  await env.DB.prepare(
+    `UPDATE ingest_near_duplicates SET status = 'released', updated_at = ? WHERE id = ?`
+  )
+    .bind(now, id)
+    .run();
+  return json({ ok: true, id, status: "released", inserted: !exists });
 }
 
 /**
