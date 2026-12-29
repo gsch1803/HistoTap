@@ -63,13 +63,14 @@ Review the fixed **candidate-batch-dual-reveal-100** deck (93 cards) on a phone:
 
 ### Official prompt queue (full game-selection process)
 
-Phone review that feeds the game bank. Card view: event, prompt, both anecdotes, anecdote pick, multi-select difficulty, feedback, then **Approve**, **Rework**, or **Scrap**. After each decision the next card is chosen from the unreviewed pool by era need vs the daily mix (2 more recent / 1 deep time / 1 prehistory / 1 ancient), with stable fall-through when an era’s pool is empty.
+Phone review that feeds the game bank. Card view: event, prompt, both anecdotes, anecdote pick, multi-select difficulty, feedback, then **Approve**, **Rework**, or **Decline (uninteresting)**. After each decision the next card is chosen from the unreviewed pool by era need vs the daily mix (2 more recent / 1 deep time / 1 prehistory / 1 ancient), with stable fall-through when an era’s pool is empty. Gold molds import into the approved bank with **needs difficulty** (excluded from day assembly until set). Decline writes a permanent `declined_events` row (rework stays as-is).
 
 Top of page: **unfiltered bank** (unreviewed left, by era) and **approved backlog** (complete dual-quota days covered out of the 14-day forecast + approved count). A small rework count is shown; **Generate 20 more** records a D1 generation request and pings an outside agent webhook (no LLM in the Worker).
 
 - **Page:** `/prompt-queue.html?t=<queue-token>`
 - **Batch seed:** [`data/prompt-queue-batch.json`](./data/prompt-queue-batch.json) (93 cards → unfiltered bank on first load; additive D1 only)
-- **API:** `GET|PUT /api/prompt-queue`, `GET /api/prompt-queue/forecast`, `GET|POST /api/prompt-queue/generate`, `POST /api/prompt-queue/ingest`
+- **API:** `GET|PUT /api/prompt-queue`, `GET /api/prompt-queue/forecast`, `GET|POST /api/prompt-queue/generate`, `POST /api/prompt-queue/ingest`, `GET /api/prompt-queue/generator-context` (`.txt` variant), `PUT /api/prompt-queue/gold`, `POST /api/prompt-queue/near-duplicates/release`
+- **Gold molds:** [`data/gold/gold-prompts.md`](./data/gold/gold-prompts.md), [`data/gold/gold-anecdotes.md`](./data/gold/gold-anecdotes.md), [`data/gold/gold-dates.json`](./data/gold/gold-dates.json) — imported into `event_bank` on first Worker load (`source: gold`, needs difficulty)
 
 #### Generate / ingest contract (outside agent)
 
@@ -97,15 +98,20 @@ Auth: same queue token as the page — `?t=<token>` and/or header `x-prompt-queu
   "reworkCards": [{ "id", "event", "date", "era", "theme", "prompt", "modern_significance", "traditional_anecdote", "feedback" }],
   "ingestUrl": "https://…/api/prompt-queue/ingest?t=…",
   "pendingUrl": "https://…/api/prompt-queue/generate?t=…",
+  "generatorContextUrl": "https://…/api/prompt-queue/generator-context?t=…",
+  "generatorContextTxtUrl": "https://…/api/prompt-queue/generator-context.txt?t=…",
+  "generatorContext": { "generatedAt": "<ISO>", "count": 0, "entries": [{ "id", "title", "date", "era", "status", "normalizedKey" }] },
   "requestedAt": "<ISO>",
   "eras": ["deep_time", "prehistory", "ancient", "more_recent"],
-  "note": "Generate exactly `count` NEW cards matching targetMix (rework does not count toward count). Also revise EVERY reworkCards entry using its feedback. POST new cards as items and revisions as reworkReplacements to ingestUrl; revised cards return to the unfiltered review queue."
+  "note": "Generate exactly `count` NEW cards matching targetMix (rework does not count toward count). Also revise EVERY reworkCards entry using its feedback. POST new cards as items and revisions as reworkReplacements to ingestUrl; revised cards return to the unfiltered review queue. Never repeat events listed in generatorContext."
 }
 ```
 
 Signing (when `GENERATE_WEBHOOK_SECRET` is set): header `X-Signature-256: sha256=<hex>` where `<hex>` is HMAC-SHA256 of the **raw request body** with that secret. If `GENERATE_WEBHOOK_URL` is unset, the request stays `pending` and the page shows not configured.
 
-**`GET /api/prompt-queue/generate`** — lists pending requests with `targetMix`, `reworkIds`, and full `reworkCards` (including `feedback`). Top-level `reworkCards` mirrors the live rework pool.
+**`GET /api/prompt-queue/generator-context`** (and **`.txt`**) — the generator’s **no-repeat** source. Lists every event across the live static schedule, committed/fallback days, approved bank (including gold), unreviewed pool, rework items, and declined events. Each entry has `title`, `date`, `era`, `status`, and `normalizedKey`. Also embedded on generate webhook + pending GET as `generatorContext`.
+
+**`GET /api/prompt-queue/generate`** — lists pending requests with `targetMix`, `reworkIds`, full `reworkCards` (including `feedback`), and `generatorContext`. Top-level `reworkCards` mirrors the live rework pool.
 
 **`POST /api/prompt-queue/ingest`** — body:
 
@@ -131,7 +137,7 @@ Signing (when `GENERATE_WEBHOOK_SECRET` is set): header `X-Signature-256: sha256
 }
 ```
 
-New `items` are inserted as `unreviewed` (duplicate ids rejected). Each `reworkReplacements` entry returns that card to the **unfiltered review queue** (`unreviewed`) alongside the new cards, keeps the earlier feedback for a visible **Reworked** tag on the phone UI, and removes it from the rework list. Same id updates in place; a new id inserts the revision and scraps the old rework row. Marks the generate request `done`.
+New `items` are inserted as `unreviewed` (duplicate ids rejected). Before insert, each card is checked against `generatorContext` plus other cards in the same batch for near-duplicates (normalized title-token overlap after stripping stopwords/generics like *first* / *battle* / *invention*, shared proper nouns, and date proximity). Near-duplicates are **not** queued; they return in `nearDuplicates` and appear on `/prompt-queue.html` as **Held as possible duplicates** with a one-tap **Let through**. A reworked card may match its own original id. Pass `allowNearDuplicateIds` to force-accept. Each `reworkReplacements` entry returns that card to the **unfiltered review queue** (`unreviewed`) alongside the new cards, keeps the earlier feedback for a visible **Reworked** tag on the phone UI, and removes it from the rework list. Same id updates in place; a new id inserts the revision and scraps the old rework row. Marks the generate request `done`.
 
 ### Author studio (refine future games)
 
