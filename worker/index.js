@@ -55,6 +55,7 @@ import {
   listGoldNeedsDifficulty,
   listNeedsAnecdote,
   seedNeedsAnecdoteFromEmptyReveals,
+  markNeedsAnecdoteSeedDone,
   GOLD_SOURCE,
 } from "./goldImport.js";
 import {
@@ -1713,20 +1714,28 @@ async function getPromptQueue(url, env, request) {
     });
   }
 
-  // Empty-reveal gold → needs_anecdote line (idempotent; never deletes rows).
+  // Empty-reveal gold → needs_anecdote line (one-time; warm loads skip via meta).
   const anecdoteSeed = await seedNeedsAnecdoteFromEmptyReveals(env, {
     batchId,
   });
   let anecdoteUncommit = { removed: [], cutFrom: null, currentPuzzle: null };
-  const anecdoteUncommitIds =
-    anecdoteSeed.uncommitIds?.length > 0
-      ? anecdoteSeed.uncommitIds
-      : anecdoteSeed.movedIds || [];
-  if (anecdoteUncommitIds.length) {
-    anecdoteUncommit = await uncommitFutureDaysContaining(
-      env,
-      anecdoteUncommitIds
-    );
+  if (!anecdoteSeed.skipped) {
+    const anecdoteUncommitIds =
+      anecdoteSeed.uncommitIds?.length > 0
+        ? anecdoteSeed.uncommitIds
+        : anecdoteSeed.movedIds || [];
+    if (anecdoteUncommitIds.length) {
+      anecdoteUncommit = await uncommitFutureDaysContaining(
+        env,
+        anecdoteUncommitIds
+      );
+    }
+    // Record completion only after seed + uncommit so a failed uncommit retries.
+    await markNeedsAnecdoteSeedDone(env, {
+      moved: anecdoteSeed.moved,
+      ratedMoved: anecdoteSeed.ratedMoved,
+      uncommittedDays: anecdoteUncommit.removed || [],
+    });
   }
 
   const preferredId = row?.current_event_id
@@ -1755,18 +1764,19 @@ async function getPromptQueue(url, env, request) {
   const bankForPool = bank.filter(
     (b) => !b.needs_difficulty && !b.needs_anecdote
   );
+  const pool = buildPoolStats(bankForPool, unreviewed);
+  // Forecast first so the next-card picker can use shortage (not raw ratios).
+  const forecastBundle = await rebuildAndPersistForecast(env, request, {
+    bankAll: bank,
+  });
   // Gold needing difficulty (with reveals) is shown first in the main review flow.
   const current = resolveCurrentCard(
     unreviewed,
     bankForPool,
     preferredId,
-    goldNeedsDifficulty
+    goldNeedsDifficulty,
+    forecastBundle.shortage
   );
-  const pool = buildPoolStats(bankForPool, unreviewed);
-  // Pass bank so forecast/commit does not re-query event_bank.
-  const forecastBundle = await rebuildAndPersistForecast(env, request, {
-    bankAll: bank,
-  });
 
   return json({
     ok: true,
@@ -1791,6 +1801,7 @@ async function getPromptQueue(url, env, request) {
     goldImport,
     anecdoteNeeds,
     anecdoteSeed: {
+      skipped: Boolean(anecdoteSeed.skipped),
       moved: anecdoteSeed.moved,
       ratedMoved: anecdoteSeed.ratedMoved,
       uncommittedDays: anecdoteUncommit.removed || [],
@@ -2111,11 +2122,15 @@ async function putPromptQueue(request, url, env) {
   const bankForPool = bank.filter(
     (b) => !b.needs_difficulty && !b.needs_anecdote
   );
+  const forecastBundle = await rebuildAndPersistForecast(env, request, {
+    bankAll: bank,
+  });
   const next = resolveCurrentCard(
     unreviewed,
     bankForPool,
     null,
-    goldNeedsDifficulty
+    goldNeedsDifficulty,
+    forecastBundle.shortage
   );
   const currentEventId = next ? next.id : null;
 
@@ -2132,9 +2147,6 @@ async function putPromptQueue(request, url, env) {
     .bind(batchId, index, currentEventId, JSON.stringify(decisions), now)
     .run();
 
-  const forecastBundle = await rebuildAndPersistForecast(env, request, {
-    bankAll: bank,
-  });
   const pool = buildPoolStats(bankForPool, unreviewed);
   const generation = await getGenerationStatus(env, batchId);
 

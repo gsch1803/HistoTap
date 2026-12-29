@@ -805,15 +805,82 @@ export async function listNeedsAnecdote(env) {
   );
 }
 
+/** Bootstrap meta key — warm GET loads skip the N+1 anecdote self-heal. */
+export const NEEDS_ANECDOTE_SEED_META_KEY = "needs_anecdote_seeded";
+
+/**
+ * @param {{ DB: D1Database }} env
+ */
+async function ensureBootstrapMetaTable(env) {
+  await env.DB.prepare(
+    `CREATE TABLE IF NOT EXISTS prompt_queue_bootstrap_meta (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL,
+  updated_at TEXT NOT NULL
+)`
+  ).run();
+}
+
+/**
+ * Cheap one-row peek: true when the empty-reveal → needs_anecdote self-heal
+ * (plus its uncommit pass) has already completed.
+ * @param {{ DB: D1Database }} env
+ */
+export async function peekNeedsAnecdoteSeedDone(env) {
+  await ensureGoldDeclinedSchema(env);
+  await ensureBootstrapMetaTable(env);
+  const prior = await env.DB.prepare(
+    `SELECT value FROM prompt_queue_bootstrap_meta WHERE key = ?`
+  )
+    .bind(NEEDS_ANECDOTE_SEED_META_KEY)
+    .first();
+  return Boolean(prior?.value);
+}
+
+/**
+ * @param {{ DB: D1Database }} env
+ * @param {object} report
+ */
+async function writeNeedsAnecdoteSeedMeta(env, report) {
+  await ensureBootstrapMetaTable(env);
+  const now = new Date().toISOString();
+  await env.DB.prepare(
+    `INSERT INTO prompt_queue_bootstrap_meta (key, value, updated_at)
+     VALUES (?, ?, ?)
+     ON CONFLICT(key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at`
+  )
+    .bind(NEEDS_ANECDOTE_SEED_META_KEY, JSON.stringify(report), now)
+    .run();
+}
+
 /**
  * Flag gold bank rows with empty reveal text as needs_anecdote (additive).
  * Upserts a prompt_queue_cards row with status needs_anecdote so the generate
  * line can list them. Never deletes bank or card rows. Idempotent.
+ *
+ * After the first successful run (seed + caller uncommit), completion is
+ * recorded in prompt_queue_bootstrap_meta so warm loads skip the per-row
+ * D1 loop entirely.
  * @param {{ DB: D1Database }} env
- * @param {{ now?: string, batchId?: string }} [opts]
+ * @param {{ now?: string, batchId?: string, force?: boolean }} [opts]
  */
 export async function seedNeedsAnecdoteFromEmptyReveals(env, opts = {}) {
   await ensureGoldDeclinedSchema(env);
+  await ensureBootstrapMetaTable(env);
+  if (!opts.force) {
+    const done = await peekNeedsAnecdoteSeedDone(env);
+    if (done) {
+      return {
+        skipped: true,
+        moved: 0,
+        movedIds: [],
+        ratedMoved: 0,
+        ratedMovedIds: [],
+        uncommitIds: [],
+      };
+    }
+  }
+
   const now = opts.now || new Date().toISOString();
   const batchId = opts.batchId || GOLD_BATCH_ID;
   // Include already-flagged rows so card upserts stay additive after gold
@@ -934,10 +1001,32 @@ export async function seedNeedsAnecdoteFromEmptyReveals(env, opts = {}) {
     }
   }
   return {
+    skipped: false,
     moved: moved.length,
     movedIds: moved,
     ratedMoved: ratedMoved.length,
     ratedMovedIds: ratedMoved,
     uncommitIds,
   };
+}
+
+/**
+ * Mark the anecdote self-heal (seed + uncommit) complete so warm loads skip.
+ * Call only after uncommit has finished for this run.
+ * @param {{ DB: D1Database }} env
+ * @param {{
+ *   moved?: number,
+ *   ratedMoved?: number,
+ *   uncommittedDays?: number[],
+ * }} [report]
+ */
+export async function markNeedsAnecdoteSeedDone(env, report = {}) {
+  await writeNeedsAnecdoteSeedMeta(env, {
+    moved: Number(report.moved) || 0,
+    ratedMoved: Number(report.ratedMoved) || 0,
+    uncommittedDays: Array.isArray(report.uncommittedDays)
+      ? report.uncommittedDays
+      : [],
+    completedAt: new Date().toISOString(),
+  });
 }

@@ -1136,54 +1136,125 @@ export function rankKeysByNeed(counts, quotas) {
 }
 
 /**
- * Eras most underrepresented in the approved bank vs daily era quotas.
- * Tie-break: difficulty underrepresentation, then ERA_KEYS order.
+ * Eras most underrepresented in the approved bank vs daily era quotas (2/1/1/1).
+ * Used only when the forecast has no era shortage.
  * @param {Iterable<{ era?: string, difficulty?: string, difficulties?: string[] }>} approved
  * @returns {string[]}
  */
 export function rankErasByApprovedNeed(approved) {
   const list = [...approved];
   const byEra = countByEra(list);
-  const byDiff = countByDifficulty(
-    list.map((row) => ({
-      difficulty: primaryDifficulty(
-        normalizeDifficulties(row.difficulties ?? row.difficulty)
-      ),
-    }))
-  );
   const eraNeedScore = (era) => {
     const q = Math.max(1e-9, Number(DAY_ERA_QUOTA[era]) || 0);
     return (Number(byEra[era]) || 0) / q;
   };
-  // Scarcest difficulty ratio (lower = more needed) used only as a tie-break.
-  const scarcestDiffRatio = (() => {
-    let best = Infinity;
-    for (const d of QUEUE_DIFFICULTIES) {
-      const q = Math.max(1e-9, Number(DAY_DIFFICULTY_QUOTA[d]) || 0);
-      const r = (Number(byDiff[d]) || 0) / q;
-      if (r < best) best = r;
-    }
-    return best;
-  })();
-  void scarcestDiffRatio;
   return [...ERA_KEYS].sort((a, b) => {
     const ra = eraNeedScore(a);
     const rb = eraNeedScore(b);
     if (ra !== rb) return ra - rb;
-    // Tie-break: stable ERA_KEYS order (difficulty need already shapes bank fill).
     return ERA_KEYS.indexOf(a) - ERA_KEYS.indexOf(b);
   });
 }
 
 /**
- * Pick the next unreviewed card: preferred era by approved need, then stable id.
- * Falls through eras when a preferred era has no unreviewed cards.
- * @template {{ id?: string, event_id?: string, era?: string }} T
- * @param {T[]} unreviewed
+ * Whether the forecast shortage still needs more cards of any era.
+ * @param {{ shortByEra?: Record<string, number>, needsBackfill?: boolean } | null | undefined} shortage
+ */
+export function shortageHasEraNeed(shortage) {
+  if (!shortage || typeof shortage !== "object") return false;
+  const shortByEra = shortage.shortByEra || {};
+  return ERA_KEYS.some((era) => (Number(shortByEra[era]) || 0) > 0);
+}
+
+/**
+ * Rank eras for the next-card picker.
+ * When forecast shortage exists, most-short era first (not raw approved ratios).
+ * Otherwise fall back to least-represented vs the 2/1/1/1 daily quota.
  * @param {Iterable<{ era?: string, difficulty?: string, difficulties?: string[] }>} approved
+ * @param {{ shortByEra?: Record<string, number> } | null | undefined} [shortage]
+ * @returns {string[]}
+ */
+export function rankErasForNextCard(approved, shortage = null) {
+  if (shortageHasEraNeed(shortage)) {
+    const shortByEra = shortage?.shortByEra || {};
+    return [...ERA_KEYS].sort((a, b) => {
+      const sa = Number(shortByEra[a]) || 0;
+      const sb = Number(shortByEra[b]) || 0;
+      if (sa !== sb) return sb - sa;
+      return ERA_KEYS.indexOf(a) - ERA_KEYS.indexOf(b);
+    });
+  }
+  return rankErasByApprovedNeed(approved);
+}
+
+/**
+ * Known difficulties on an unreviewed card (preselected / rated), if any.
+ * @param {{
+ *   difficulty?: string,
+ *   difficulties?: string[],
+ *   preselectedDifficulties?: string[],
+ * }} card
+ * @returns {string[]}
+ */
+function knownCardDifficulties(card) {
+  const fromMulti = normalizeDifficulties(
+    card.difficulties ?? card.preselectedDifficulties ?? card.difficulty
+  );
+  return fromMulti;
+}
+
+/**
+ * Within an era pool, prefer cards that fill a short difficulty when known.
+ * Cards without a matching known difficulty keep stable id order (era still wins).
+ * @template {{ id?: string, event_id?: string, difficulty?: string, difficulties?: string[], preselectedDifficulties?: string[] }} T
+ * @param {T[]} cards already sorted by stable id
+ * @param {{ shortByDifficulty?: Record<string, number> } | null | undefined} shortage
  * @returns {T | null}
  */
-export function pickNextUnreviewedCard(unreviewed, approved) {
+function pickCardInEra(cards, shortage) {
+  if (!cards.length) return null;
+  const shortByDiff = shortage?.shortByDifficulty || {};
+  /** @type {string[]} */
+  const shortDiffs = QUEUE_DIFFICULTIES.filter(
+    (d) => (Number(shortByDiff[d]) || 0) > 0
+  ).sort(
+    (a, b) =>
+      (Number(shortByDiff[b]) || 0) - (Number(shortByDiff[a]) || 0) ||
+      QUEUE_DIFFICULTIES.indexOf(a) - QUEUE_DIFFICULTIES.indexOf(b)
+  );
+  if (!shortDiffs.length) return cards[0];
+
+  let best = null;
+  let bestScore = Infinity;
+  for (const card of cards) {
+    const known = knownCardDifficulties(card);
+    if (!known.length) continue;
+    let score = Infinity;
+    for (const d of known) {
+      const r = shortDiffs.indexOf(d);
+      if (r !== -1 && r < score) score = r;
+    }
+    if (score < bestScore) {
+      best = card;
+      bestScore = score;
+    }
+  }
+  return best || cards[0];
+}
+
+/**
+ * Pick the next unreviewed card.
+ * Prefer forecast-shortage eras (then short difficulty when known on the card);
+ * with no shortage, prefer least-represented era vs the 2/1/1/1 daily quota.
+ * Falls through eras when a preferred era has no unreviewed cards.
+ * Rework / new-anecdote cards count by their era like any other unreviewed card.
+ * @template {{ id?: string, event_id?: string, era?: string, difficulty?: string, difficulties?: string[], preselectedDifficulties?: string[] }} T
+ * @param {T[]} unreviewed
+ * @param {Iterable<{ era?: string, difficulty?: string, difficulties?: string[] }>} approved
+ * @param {{ shortByEra?: Record<string, number>, shortByDifficulty?: Record<string, number> } | null} [shortage]
+ * @returns {T | null}
+ */
+export function pickNextUnreviewedCard(unreviewed, approved, shortage = null) {
   if (!Array.isArray(unreviewed) || !unreviewed.length) return null;
   /** @type {Record<string, T[]>} */
   const byEra = Object.fromEntries(ERA_KEYS.map((k) => [k, []]));
@@ -1206,11 +1277,13 @@ export function pickNextUnreviewedCard(unreviewed, approved) {
     )
   );
 
-  for (const era of rankErasByApprovedNeed(approved)) {
-    if (byEra[era]?.length) return byEra[era][0];
+  for (const era of rankErasForNextCard(approved, shortage)) {
+    const pick = pickCardInEra(byEra[era] || [], shortage);
+    if (pick) return pick;
   }
   for (const era of ERA_KEYS) {
-    if (byEra[era]?.length) return byEra[era][0];
+    const pick = pickCardInEra(byEra[era] || [], shortage);
+    if (pick) return pick;
   }
   return other[0] || null;
 }
