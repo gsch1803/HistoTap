@@ -1697,7 +1697,10 @@ async function getPromptQueue(url, env, request) {
   const decisions = row
     ? normalizeDecisionsMap(parseJsonObject(row.decisions_json))
     : {};
-  await seedPromptQueueCards(env, request, batchId, decisions);
+  // Warm GET: skip re-syncing every decision into cards (PUT already updates).
+  await seedPromptQueueCards(env, request, batchId, decisions, {
+    syncFromDecisions: false,
+  });
 
   // One-time legacy scrap → declined seed (cheap skip after first run).
   await seedDeclinedFromScrapped(env);
@@ -2302,15 +2305,45 @@ async function listEventBank(env) {
 }
 
 /**
- * Rebuild the 14-day D1 forecast from live schedule.json + event bank.
- * Does not write data/schedule.json.
- * @param {{ DB: D1Database, ASSETS?: { fetch: typeof fetch } }} env
- * @param {Request} request
+ * Stable fingerprint of the day-assembly bank so warm GETs can reuse a
+ * persisted forecast instead of rewriting 14 D1 rows every load.
+ * @param {Array<Record<string, unknown>>} bank
  */
+function bankForecastFingerprint(bank) {
+  const ids = (bank || [])
+    .map((b) => String(b.event_id || b.id || ""))
+    .filter(Boolean)
+    .sort();
+  let h = 2166136261;
+  for (const id of ids) {
+    for (let i = 0; i < id.length; i += 1) {
+      h ^= id.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    h ^= 124;
+    h = Math.imul(h, 16777619);
+  }
+  return `${ids.length}:${(h >>> 0).toString(16)}`;
+}
+
+/**
+ * @param {{ DB: D1Database }} env
+ */
+async function ensureForecastMetaFingerprintColumn(env) {
+  try {
+    await env.DB.prepare(
+      `ALTER TABLE schedule_forecast_meta ADD COLUMN bank_fingerprint TEXT`
+    ).run();
+  } catch (err) {
+    const msg = String(err?.message || err);
+    if (!/duplicate column name/i.test(msg)) throw err;
+  }
+}
+
 /**
  * @param {{ DB: D1Database, ASSETS?: { fetch: typeof fetch } }} env
  * @param {Request} request
- * @param {{ bankAll?: Array<Record<string, unknown>> }} [opts]
+ * @param {{ bankAll?: Array<Record<string, unknown>>, forceRebuild?: boolean }} [opts]
  */
 async function rebuildAndPersistForecast(env, request, opts = {}) {
   const liveSchedule = await loadLiveSchedule(env, request);
@@ -2323,6 +2356,7 @@ async function rebuildAndPersistForecast(env, request, opts = {}) {
   const nowDate = new Date();
   const currentPuzzle = puzzleNumberForNow(nowDate);
   const startPuzzleNumber = forecastStartPuzzle(currentPuzzle);
+  const bankFp = bankForecastFingerprint(bank);
 
   // Gapless commit of complete dual-quota bank days beyond static schedule.
   const commitResult = await commitCompleteDaysFromBank({
@@ -2332,6 +2366,118 @@ async function rebuildAndPersistForecast(env, request, opts = {}) {
     now: nowDate,
   });
   const committed = commitResult.committed;
+  const committedByPuzzle = new Map(
+    committed.map((d) => [d.puzzleNumber, d])
+  );
+  const staticMax = maxScheduledPuzzle(liveSchedule);
+  const nextOpen = nextCommitPuzzle(staticMax, committed);
+
+  const mapCommitted = () =>
+    committed.map((d) => ({
+      puzzleNumber: d.puzzleNumber,
+      source: d.source,
+      eventIds: d.eventIds,
+      label: committedDayLabel(d),
+      approvedCount: d.approvedCount,
+      unreviewedCount: d.unreviewedCount,
+      committedAt: d.committedAt,
+    }));
+
+  // Warm path: reuse persisted forecast when bank + window unchanged.
+  if (!opts.forceRebuild && !(commitResult.newlyCommitted || []).length) {
+    await ensureForecastMetaFingerprintColumn(env);
+    let meta = null;
+    try {
+      meta = await env.DB.prepare(
+        `SELECT start_puzzle, forecast_days, shortage_json, updated_at,
+                bank_fingerprint
+         FROM schedule_forecast_meta WHERE id = 1`
+      ).first();
+    } catch (err) {
+      const msg = String(err?.message || err);
+      if (!/no such column/i.test(msg)) throw err;
+      meta = await env.DB.prepare(
+        `SELECT start_puzzle, forecast_days, shortage_json, updated_at
+         FROM schedule_forecast_meta WHERE id = 1`
+      ).first();
+    }
+    if (
+      meta &&
+      Number(meta.start_puzzle) === startPuzzleNumber &&
+      Number(meta.forecast_days) === FORECAST_DAYS &&
+      String(meta.bank_fingerprint || "") === bankFp
+    ) {
+      const cached = await env.DB.prepare(
+        `SELECT puzzle_number, source, event_ids_json, eras_json, titles_json,
+                difficulties_json, updated_at
+         FROM schedule_forecast
+         WHERE puzzle_number >= ? AND puzzle_number < ?
+         ORDER BY puzzle_number ASC`
+      )
+        .bind(startPuzzleNumber, startPuzzleNumber + FORECAST_DAYS)
+        .all();
+      const rows = cached?.results || [];
+      if (rows.length === FORECAST_DAYS) {
+        const shortage = parseJsonObject(meta.shortage_json);
+        const days = rows.map((row) => {
+          const puzzleNumber = Number(row.puzzle_number);
+          const eventIds = parseJsonArray(row.event_ids_json).map(String);
+          const eras = parseJsonArray(row.eras_json);
+          const titles = parseJsonArray(row.titles_json);
+          const difficulties = parseJsonArray(row.difficulties_json);
+          const c = committedByPuzzle.get(puzzleNumber);
+          const base = {
+            puzzleNumber,
+            source: String(row.source || "bank"),
+            eventIds,
+            eras,
+            titles,
+            difficulties,
+          };
+          if (c) {
+            return {
+              ...base,
+              source: c.source === "fallback" ? "fallback" : "committed",
+              commitLabel: committedDayLabel(c),
+              locked: true,
+            };
+          }
+          if (base.source === "live") {
+            return { ...base, commitLabel: "live schedule", locked: true };
+          }
+          return { ...base, locked: false };
+        });
+        return {
+          forecast: {
+            startPuzzleNumber,
+            currentPuzzleNumber: currentPuzzle,
+            forecastDays: FORECAST_DAYS,
+            eventsPerDay: EVENTS_PER_DAY,
+            days,
+            bankSlotsTarget: shortage.bankDaysTarget
+              ? shortage.bankDaysTarget * EVENTS_PER_DAY
+              : FORECAST_DAYS * EVENTS_PER_DAY,
+            bankSlotsFilled: Number(shortage.completeDaysFilled || 0) * EVENTS_PER_DAY,
+            writesLiveSchedule: false,
+            updatedAt: String(meta.updated_at || ""),
+            nextUncommittedPuzzle: nextOpen,
+            needsCommit:
+              nextOpen <= currentPuzzle + FORECAST_DAYS &&
+              !committedByPuzzle.has(nextOpen) &&
+              !(
+                Array.isArray(liveSchedule[String(nextOpen)]) &&
+                liveSchedule[String(nextOpen)].length >= EVENTS_PER_DAY
+              ),
+            cached: true,
+          },
+          shortage,
+          bankCount: bank.length,
+          committed: mapCommitted(),
+          newlyCommitted: [],
+        };
+      }
+    }
+  }
 
   const built = buildForecastWithCommitted({
     startPuzzleNumber,
@@ -2343,9 +2489,6 @@ async function rebuildAndPersistForecast(env, request, opts = {}) {
   const now = nowDate.toISOString();
 
   // Annotate forecast days that are already committed / static.
-  const committedByPuzzle = new Map(
-    committed.map((d) => [d.puzzleNumber, d])
-  );
   const days = built.days.map((day) => {
     const c = committedByPuzzle.get(day.puzzleNumber);
     if (c) {
@@ -2362,6 +2505,7 @@ async function rebuildAndPersistForecast(env, request, opts = {}) {
     return { ...day, locked: false };
   });
 
+  await ensureForecastMetaFingerprintColumn(env);
   const stmts = [];
   for (const day of days) {
     stmts.push(
@@ -2391,24 +2535,23 @@ async function rebuildAndPersistForecast(env, request, opts = {}) {
   stmts.push(
     env.DB.prepare(
       `INSERT INTO schedule_forecast_meta (
-        id, start_puzzle, forecast_days, shortage_json, updated_at
-      ) VALUES (1, ?, ?, ?, ?)
+        id, start_puzzle, forecast_days, shortage_json, updated_at, bank_fingerprint
+      ) VALUES (1, ?, ?, ?, ?, ?)
       ON CONFLICT(id) DO UPDATE SET
         start_puzzle = excluded.start_puzzle,
         forecast_days = excluded.forecast_days,
         shortage_json = excluded.shortage_json,
-        updated_at = excluded.updated_at`
+        updated_at = excluded.updated_at,
+        bank_fingerprint = excluded.bank_fingerprint`
     ).bind(
       startPuzzleNumber,
       FORECAST_DAYS,
       JSON.stringify(built.shortage),
-      now
+      now,
+      bankFp
     )
   );
   if (stmts.length) await env.DB.batch(stmts);
-
-  const staticMax = maxScheduledPuzzle(liveSchedule);
-  const nextOpen = nextCommitPuzzle(staticMax, committed);
 
   return {
     forecast: {
@@ -2427,18 +2570,11 @@ async function rebuildAndPersistForecast(env, request, opts = {}) {
         !committedByPuzzle.has(nextOpen) &&
         !(Array.isArray(liveSchedule[String(nextOpen)]) &&
           liveSchedule[String(nextOpen)].length >= EVENTS_PER_DAY),
+      cached: false,
     },
     shortage: built.shortage,
     bankCount: bank.length,
-    committed: committed.map((d) => ({
-      puzzleNumber: d.puzzleNumber,
-      source: d.source,
-      eventIds: d.eventIds,
-      label: committedDayLabel(d),
-      approvedCount: d.approvedCount,
-      unreviewedCount: d.unreviewedCount,
-      committedAt: d.committedAt,
-    })),
+    committed: mapCommitted(),
     newlyCommitted: commitResult.newlyCommitted,
   };
 }
