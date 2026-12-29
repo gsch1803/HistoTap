@@ -1764,18 +1764,19 @@ async function getPromptQueue(url, env, request) {
   const bankForPool = bank.filter(
     (b) => !b.needs_difficulty && !b.needs_anecdote
   );
+  const pool = buildPoolStats(bankForPool, unreviewed);
+  // Forecast first so the next-card picker can use shortage (not raw ratios).
+  const forecastBundle = await rebuildAndPersistForecast(env, request, {
+    bankAll: bank,
+  });
   // Gold needing difficulty (with reveals) is shown first in the main review flow.
   const current = resolveCurrentCard(
     unreviewed,
     bankForPool,
     preferredId,
-    goldNeedsDifficulty
+    goldNeedsDifficulty,
+    forecastBundle.shortage
   );
-  const pool = buildPoolStats(bankForPool, unreviewed);
-  // Pass bank so forecast/commit does not re-query event_bank.
-  const forecastBundle = await rebuildAndPersistForecast(env, request, {
-    bankAll: bank,
-  });
 
   return json({
     ok: true,
@@ -2121,11 +2122,15 @@ async function putPromptQueue(request, url, env) {
   const bankForPool = bank.filter(
     (b) => !b.needs_difficulty && !b.needs_anecdote
   );
+  const forecastBundle = await rebuildAndPersistForecast(env, request, {
+    bankAll: bank,
+  });
   const next = resolveCurrentCard(
     unreviewed,
     bankForPool,
     null,
-    goldNeedsDifficulty
+    goldNeedsDifficulty,
+    forecastBundle.shortage
   );
   const currentEventId = next ? next.id : null;
 
@@ -2142,9 +2147,6 @@ async function putPromptQueue(request, url, env) {
     .bind(batchId, index, currentEventId, JSON.stringify(decisions), now)
     .run();
 
-  const forecastBundle = await rebuildAndPersistForecast(env, request, {
-    bankAll: bank,
-  });
   const pool = buildPoolStats(bankForPool, unreviewed);
   const generation = await getGenerationStatus(env, batchId);
 

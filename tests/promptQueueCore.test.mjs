@@ -26,6 +26,7 @@ import {
   allocateGenerationTargetMix,
   completeDaysCoveredByBank,
   rankErasByApprovedNeed,
+  rankErasForNextCard,
 } from "../worker/promptQueueCore.js";
 
 /**
@@ -608,6 +609,78 @@ describe("promptQueueCore dual-quota forecast", () => {
     // deep_time is most needed but empty → prehistory empty → ancient
     const next = pickNextUnreviewedCard(unreviewed, approved);
     assert.equal(next?.id, "an_a");
+  });
+
+  it("uses forecast shortage eras over raw approved ratios (live Chaeronea bug)", () => {
+    // Mirrors Dec 29 live: approved ancient slightly below quota ratio, but
+    // forecast shortage is only more_recent (shortByEra more_recent:4).
+    const approved = [
+      ...Array.from({ length: 17 }, () => ({
+        era: "deep_time",
+        difficulty: "hard",
+      })),
+      ...Array.from({ length: 17 }, () => ({
+        era: "prehistory",
+        difficulty: "hard",
+      })),
+      ...Array.from({ length: 16 }, () => ({
+        era: "ancient",
+        difficulty: "medium",
+      })),
+      ...Array.from({ length: 33 }, () => ({
+        era: "more_recent",
+        difficulty: "easy",
+      })),
+    ];
+    const shortage = {
+      needsBackfill: true,
+      shortByEra: {
+        deep_time: 0,
+        prehistory: 0,
+        ancient: 0,
+        more_recent: 4,
+      },
+      shortByDifficulty: { easy: 4, medium: 0, hard: 0 },
+    };
+    assert.equal(rankErasByApprovedNeed(approved)[0], "ancient");
+    assert.equal(rankErasForNextCard(approved, shortage)[0], "more_recent");
+
+    const unreviewed = [
+      { id: "chaeronea", era: "ancient" },
+      { id: "an_b", era: "ancient" },
+      { id: "mr_easy", era: "more_recent", preselectedDifficulties: ["easy"] },
+      { id: "mr_hard", era: "more_recent", preselectedDifficulties: ["hard"] },
+      { id: "mr_unk", era: "more_recent" },
+    ];
+    // Without shortage → ancient (raw ratio). With shortage → more_recent,
+    // and among those prefer known easy (short difficulty).
+    assert.equal(pickNextUnreviewedCard(unreviewed, approved)?.id, "an_b");
+    const next = pickNextUnreviewedCard(unreviewed, approved, shortage);
+    assert.equal(next?.id, "mr_easy");
+  });
+
+  it("falls back to quota ratios when shortage eras are all zero", () => {
+    const approved = [
+      { era: "more_recent", difficulty: "easy" },
+      { era: "more_recent", difficulty: "easy" },
+      { era: "more_recent", difficulty: "hard" },
+      { era: "ancient", difficulty: "medium" },
+    ];
+    const shortage = {
+      shortByEra: {
+        deep_time: 0,
+        prehistory: 0,
+        ancient: 0,
+        more_recent: 0,
+      },
+      shortByDifficulty: { easy: 0, medium: 0, hard: 0 },
+    };
+    const unreviewed = [
+      { id: "mr_a", era: "more_recent" },
+      { id: "dt_a", era: "deep_time" },
+    ];
+    const next = pickNextUnreviewedCard(unreviewed, approved, shortage);
+    assert.equal(next?.id, "dt_a");
   });
 
   it("allocates generation mix toward underrepresented eras", () => {

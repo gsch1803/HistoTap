@@ -858,7 +858,8 @@ describe("prompt-queue API", () => {
     assert.equal(data.unreviewed.total, SAMPLE_CARDS.length);
     assert.equal(data.approved.count, 0);
     assert.ok(data.current);
-    assert.equal(data.current.era, "deep_time");
+    // Empty bank → forecast shortage weights more_recent highest (2/day).
+    assert.equal(data.current.era, "more_recent");
     assert.equal(data.reworkCount, 0);
     assert.equal(data.generation.status, "idle");
     assert.match(String(data.generation.message || ""), /15 minutes/i);

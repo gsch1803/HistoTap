@@ -444,17 +444,20 @@ export function buildPoolStats(bank, unreviewed) {
 
 /**
  * Next card for review. Gold bank rows that still need a difficulty always
- * come first (one-time cleanup), ahead of need-based unreviewed ordering.
+ * come first (one-time cleanup), ahead of shortage-/quota-based unreviewed
+ * ordering. Pass forecast `shortage` so short eras beat raw approved ratios.
  * @param {unknown[]} unreviewed
  * @param {unknown[]} bank
  * @param {string | null} preferredId
  * @param {unknown[]} [goldNeedsDifficulty]
+ * @param {{ shortByEra?: Record<string, number>, shortByDifficulty?: Record<string, number> } | null} [shortage]
  */
 export function resolveCurrentCard(
   unreviewed,
   bank,
   preferredId,
-  goldNeedsDifficulty = []
+  goldNeedsDifficulty = [],
+  shortage = null
 ) {
   const gold = Array.isArray(goldNeedsDifficulty) ? goldNeedsDifficulty : [];
   if (gold.length) {
@@ -469,7 +472,8 @@ export function resolveCurrentCard(
   }
   return pickNextUnreviewedCard(
     /** @type {any[]} */ (list),
-    /** @type {any[]} */ (bank || [])
+    /** @type {any[]} */ (bank || []),
+    shortage
   );
 }
 
