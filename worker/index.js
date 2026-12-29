@@ -55,6 +55,7 @@ import {
   listGoldNeedsDifficulty,
   listNeedsAnecdote,
   seedNeedsAnecdoteFromEmptyReveals,
+  markNeedsAnecdoteSeedDone,
   GOLD_SOURCE,
 } from "./goldImport.js";
 import {
@@ -1713,20 +1714,28 @@ async function getPromptQueue(url, env, request) {
     });
   }
 
-  // Empty-reveal gold → needs_anecdote line (idempotent; never deletes rows).
+  // Empty-reveal gold → needs_anecdote line (one-time; warm loads skip via meta).
   const anecdoteSeed = await seedNeedsAnecdoteFromEmptyReveals(env, {
     batchId,
   });
   let anecdoteUncommit = { removed: [], cutFrom: null, currentPuzzle: null };
-  const anecdoteUncommitIds =
-    anecdoteSeed.uncommitIds?.length > 0
-      ? anecdoteSeed.uncommitIds
-      : anecdoteSeed.movedIds || [];
-  if (anecdoteUncommitIds.length) {
-    anecdoteUncommit = await uncommitFutureDaysContaining(
-      env,
-      anecdoteUncommitIds
-    );
+  if (!anecdoteSeed.skipped) {
+    const anecdoteUncommitIds =
+      anecdoteSeed.uncommitIds?.length > 0
+        ? anecdoteSeed.uncommitIds
+        : anecdoteSeed.movedIds || [];
+    if (anecdoteUncommitIds.length) {
+      anecdoteUncommit = await uncommitFutureDaysContaining(
+        env,
+        anecdoteUncommitIds
+      );
+    }
+    // Record completion only after seed + uncommit so a failed uncommit retries.
+    await markNeedsAnecdoteSeedDone(env, {
+      moved: anecdoteSeed.moved,
+      ratedMoved: anecdoteSeed.ratedMoved,
+      uncommittedDays: anecdoteUncommit.removed || [],
+    });
   }
 
   const preferredId = row?.current_event_id
@@ -1791,6 +1800,7 @@ async function getPromptQueue(url, env, request) {
     goldImport,
     anecdoteNeeds,
     anecdoteSeed: {
+      skipped: Boolean(anecdoteSeed.skipped),
       moved: anecdoteSeed.moved,
       ratedMoved: anecdoteSeed.ratedMoved,
       uncommittedDays: anecdoteUncommit.removed || [],

@@ -24,7 +24,12 @@ function makeMockDb() {
   const forecastRows = new Map();
   /** @type {Record<string, unknown> | null} */
   let forecastMeta = null;
+  /** @type {Map<string, { key: string, value: string, updated_at: string }>} */
+  const bootstrapMeta = new Map();
   let batchCalls = 0;
+  let prepareCalls = 0;
+  /** @type {string[]} */
+  const preparedSql = [];
 
   function execSql(sql, args = []) {
     const normalized = String(sql).replace(/\s+/g, " ").trim();
@@ -335,10 +340,19 @@ function makeMockDb() {
     ) {
       return { meta: { changes: 0 } };
     }
+    if (/FROM prompt_queue_bootstrap_meta WHERE key = \?/i.test(normalized)) {
+      const row = bootstrapMeta.get(String(args[0]));
+      return { results: row ? [row] : [] };
+    }
     if (/FROM prompt_queue_bootstrap_meta/i.test(normalized)) {
-      return { results: [] };
+      return { results: [...bootstrapMeta.values()] };
     }
     if (/^INSERT INTO prompt_queue_bootstrap_meta/i.test(normalized)) {
+      bootstrapMeta.set(String(args[0]), {
+        key: String(args[0]),
+        value: String(args[1] ?? ""),
+        updated_at: String(args[2] ?? ""),
+      });
       return { meta: { changes: 1 } };
     }
     if (/^DELETE FROM committed_schedule WHERE puzzle_number = \?/i.test(normalized)) {
@@ -594,16 +608,12 @@ function makeMockDb() {
             (String(r.source || "") === "gold" && emptyDiffs)
           );
         });
-      } else if (
-        /source = 'gold'/i.test(normalized) &&
-        /needs_anecdote IS NULL OR needs_anecdote = 0/i.test(normalized)
-      ) {
-        // Seed scan for empty-reveal gold not yet flagged.
-        results = results.filter(
-          (r) =>
-            String(r.source || "") === "gold" &&
-            Number(r.needs_anecdote || 0) === 0
-        );
+      } else if (/source = 'gold'/i.test(normalized)) {
+        // Anecdote seed scans all gold (flags empty-reveal; skips those with text).
+        results = results.filter((r) => String(r.source || "") === "gold");
+        if (/needs_anecdote IS NULL OR needs_anecdote = 0/i.test(normalized)) {
+          results = results.filter((r) => Number(r.needs_anecdote || 0) === 0);
+        }
       }
       results.sort((a, b) =>
         String(a.approved_at || "").localeCompare(String(b.approved_at || ""))
@@ -692,6 +702,8 @@ function makeMockDb() {
       return genRows.get(id) || null;
     },
     prepare(sql) {
+      prepareCalls += 1;
+      preparedSql.push(String(sql));
       const stmt = {
         _sql: sql,
         _args: [],
@@ -717,6 +729,19 @@ function makeMockDb() {
       const out = [];
       for (const s of stmts) out.push(await s.run());
       return out;
+    },
+    _prepareCalls() {
+      return prepareCalls;
+    },
+    _preparedSql() {
+      return preparedSql.slice();
+    },
+    _resetPrepareCalls() {
+      prepareCalls = 0;
+      preparedSql.length = 0;
+    },
+    _bootstrapMeta() {
+      return bootstrapMeta;
     },
   };
 }
@@ -1576,5 +1601,71 @@ describe("prompt-queue API", () => {
     assert.equal(card?.title, "Invention of the transistor");
     assert.match(String(card?.payload_json || ""), /newAnecdote/);
     assert.match(String(card?.payload_json || ""), /hard/);
+  });
+
+  it("needs_anecdote self-heal records completion and skips on warm GET", async () => {
+    // Many empty-reveal gold rows: without the meta guard, every warm load
+    // would issue a per-row prompt_queue_cards SELECT (production ~13s).
+    for (let i = 0; i < 40; i += 1) {
+      db.seedBank({
+        event_id: `gold_empty_${i}`,
+        batch_id: "gold-molds",
+        era: "more_recent",
+        title: `Empty gold ${i}`,
+        prompt: `When ${i}?`,
+        anecdote_pick: "anecdote",
+        anecdote_text: "",
+        difficulty: "",
+        difficulties_json: "[]",
+        feedback: "",
+        theme: "t",
+        date_label: String(1900 + i),
+        payload_json: "{}",
+        approved_at: `2020-01-01T00:00:${String(i).padStart(2, "0")}.000Z`,
+        updated_at: `2020-01-01T00:00:${String(i).padStart(2, "0")}.000Z`,
+        source: "gold",
+        needs_difficulty: 1,
+        needs_anecdote: 0,
+        traditional_anecdote: "",
+        modern_significance: "",
+      });
+    }
+
+    const cold = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    const coldState = await cold.json();
+    assert.equal(cold.status, 200);
+    assert.equal(coldState.anecdoteSeed?.skipped, false);
+    assert.equal(coldState.anecdoteSeed?.moved, 40);
+    assert.equal(coldState.anecdoteCount, 40);
+    assert.ok(db._bootstrapMeta().has("needs_anecdote_seeded"));
+
+    db._resetPrepareCalls();
+    const warm = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    const warmState = await warm.json();
+    assert.equal(warm.status, 200);
+    assert.equal(warmState.anecdoteSeed?.skipped, true);
+    assert.equal(warmState.anecdoteSeed?.moved, 0);
+    assert.equal(warmState.anecdoteCount, 40);
+    // Warm path must not re-scan gold or per-row card upserts.
+    const seedScans = db
+      ._preparedSql()
+      .filter(
+        (s) =>
+          /FROM event_bank\s+WHERE source = 'gold'/i.test(s) ||
+          /UPDATE event_bank SET needs_anecdote = 1/i.test(s) ||
+          (/FROM prompt_queue_cards WHERE event_id = \?/i.test(s) &&
+            /status/i.test(s))
+      );
+    assert.equal(
+      seedScans.length,
+      0,
+      `warm GET re-ran anecdote seed D1 work: ${seedScans.slice(0, 3).join(" | ")}`
+    );
   });
 });
