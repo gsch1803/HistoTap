@@ -18,7 +18,23 @@ import {
   primaryDifficulty,
   normalizeDecisionsMap,
   normalizeBankEvent,
+  CARD_STATUS,
+  GENERATE_DEFAULT_COUNT,
+  normalizeQueueCardItem,
 } from "./promptQueueCore.js";
+import {
+  ensurePromptQueueProcessSchema,
+  seedPromptQueueCards,
+  listPromptQueueCards,
+  setCardStatus,
+  buildPoolStats,
+  resolveCurrentCard,
+  buildGeneratePlan,
+  buildWebhookPayload,
+  returnReworkToUnreviewed,
+  signatureHeaderValue,
+  newRequestId,
+} from "./promptQueueProcess.js";
 
 const HISTOGRAM_BUCKET_SIZE = 50;
 const SCORE_MAX_TOTAL = 1000;
@@ -319,6 +335,7 @@ async function ensurePromptQueueSchema(env) {
         const msg = String(err?.message || err);
         if (!/duplicate column name/i.test(msg)) throw err;
       }
+      await ensurePromptQueueProcessSchema(env);
     })().catch((err) => {
       promptQueueSchemaByDb.delete(env.DB);
       throw err;
@@ -337,6 +354,8 @@ export default {
    *   ADMIN_SECRET?: string,
    *   OPENAI_API_KEY?: string,
    *   OPENAI_MODEL?: string,
+   *   GENERATE_WEBHOOK_URL?: string,
+   *   GENERATE_WEBHOOK_SECRET?: string,
    * }} env
    */
   async fetch(request, env) {
@@ -421,6 +440,15 @@ export default {
       }
       if (url.pathname === "/api/prompt-queue/forecast" && request.method === "GET") {
         return await getPromptQueueForecast(url, env, request);
+      }
+      if (url.pathname === "/api/prompt-queue/generate" && request.method === "GET") {
+        return await getPromptQueueGenerate(url, env);
+      }
+      if (url.pathname === "/api/prompt-queue/generate" && request.method === "POST") {
+        return await postPromptQueueGenerate(request, url, env);
+      }
+      if (url.pathname === "/api/prompt-queue/ingest" && request.method === "POST") {
+        return await postPromptQueueIngest(request, url, env);
       }
       if (url.pathname === "/api/health" && request.method === "GET") {
         return json({ ok: true });
@@ -1596,28 +1624,45 @@ async function getPromptQueue(url, env, request) {
 
   const batchId = promptQueueBatchId(url);
   const row = await env.DB.prepare(
-    `SELECT batch_id, current_index, decisions_json, updated_at
+    `SELECT batch_id, current_index, current_event_id, decisions_json, updated_at
      FROM prompt_queue_review WHERE batch_id = ?`
   )
     .bind(batchId)
     .first();
 
-  const bank = await listEventBank(env);
-  const forecastBundle = await rebuildAndPersistForecast(env, request);
   const decisions = row
     ? normalizeDecisionsMap(parseJsonObject(row.decisions_json))
     : {};
+  await seedPromptQueueCards(env, request, batchId, decisions);
+
+  const bank = await listEventBank(env);
+  const unreviewed = await listPromptQueueCards(env, CARD_STATUS.unreviewed);
+  const rework = await listPromptQueueCards(env, CARD_STATUS.rework);
+  const preferredId = row?.current_event_id
+    ? String(row.current_event_id)
+    : null;
+  const current = resolveCurrentCard(unreviewed, bank, preferredId);
+  const pool = buildPoolStats(bank, unreviewed);
+  const forecastBundle = await rebuildAndPersistForecast(env, request);
+  const generation = await getGenerationStatus(env, batchId);
 
   return json({
     ok: true,
     batchId,
     index: row ? Number(row.current_index) || 0 : 0,
+    currentEventId: current ? current.id : null,
+    current,
     decisions,
     updatedAt: row?.updated_at || null,
     difficulties: QUEUE_DIFFICULTIES,
     bank,
+    unreviewed: pool.unreviewed,
+    approved: pool.approved,
+    reworkCount: rework.length,
+    generation,
     forecast: forecastBundle.forecast,
     shortage: forecastBundle.shortage,
+    webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
   });
 }
 
@@ -1691,8 +1736,10 @@ async function putPromptQueue(request, url, env) {
     if (!eventId) {
       return json({ error: "event_id_required" }, 400);
     }
-    const choice = String(decision.choice || "").trim().toLowerCase();
-    if (choice !== "approve" && choice !== "disapprove") {
+    let choice = String(decision.choice || "").trim().toLowerCase();
+    // Legacy "disapprove" maps to rework (keep card + feedback for generator).
+    if (choice === "disapprove") choice = "rework";
+    if (choice !== "approve" && choice !== "rework" && choice !== "scrap") {
       return json({ error: "choice_required" }, 400);
     }
     const anecdotePick = String(decision.anecdotePick || "")
@@ -1721,6 +1768,15 @@ async function putPromptQueue(request, url, env) {
 
     const feedback =
       decision.feedback == null ? "" : String(decision.feedback).slice(0, 4000);
+    if (choice === "rework" && !feedback.trim()) {
+      return json(
+        {
+          error: "feedback_required",
+          message: "Add feedback before sending a card to rework",
+        },
+        400
+      );
+    }
     const card = decision.card && typeof decision.card === "object"
       ? decision.card
       : {};
@@ -1739,6 +1795,8 @@ async function putPromptQueue(request, url, env) {
         : anecdotePick === "anecdote"
           ? traditional
           : "";
+
+    await seedPromptQueueCards(env, request, batchId, decisions);
 
     decisions = {
       ...decisions,
@@ -1801,42 +1859,65 @@ async function putPromptQueue(request, url, env) {
           now
         )
         .run();
-    } else {
-      // Disapprove: keep feedback in decisions; remove from bank if previously approved.
+      await setCardStatus(env, eventId, CARD_STATUS.approved, feedback);
+    } else if (choice === "rework") {
       await env.DB.prepare(`DELETE FROM event_bank WHERE event_id = ?`)
         .bind(eventId)
         .run();
+      await setCardStatus(env, eventId, CARD_STATUS.rework, feedback);
+    } else {
+      // scrap
+      await env.DB.prepare(`DELETE FROM event_bank WHERE event_id = ?`)
+        .bind(eventId)
+        .run();
+      await setCardStatus(env, eventId, CARD_STATUS.scrapped, feedback);
     }
   } else if (body.decisions && typeof body.decisions === "object") {
     decisions = normalizeDecisionsMap(body.decisions);
   }
 
   decisions = normalizeDecisionsMap(decisions);
+  await seedPromptQueueCards(env, request, batchId, decisions);
+
+  const bank = await listEventBank(env);
+  const unreviewed = await listPromptQueueCards(env, CARD_STATUS.unreviewed);
+  const rework = await listPromptQueueCards(env, CARD_STATUS.rework);
+  const next = resolveCurrentCard(unreviewed, bank, null);
+  const currentEventId = next ? next.id : null;
 
   await env.DB.prepare(
     `INSERT INTO prompt_queue_review (
-      batch_id, current_index, decisions_json, updated_at
-    ) VALUES (?, ?, ?, ?)
+      batch_id, current_index, current_event_id, decisions_json, updated_at
+    ) VALUES (?, ?, ?, ?, ?)
     ON CONFLICT(batch_id) DO UPDATE SET
       current_index = excluded.current_index,
+      current_event_id = excluded.current_event_id,
       decisions_json = excluded.decisions_json,
       updated_at = excluded.updated_at`
   )
-    .bind(batchId, index, JSON.stringify(decisions), now)
+    .bind(batchId, index, currentEventId, JSON.stringify(decisions), now)
     .run();
 
   const forecastBundle = await rebuildAndPersistForecast(env, request);
-  const bank = await listEventBank(env);
+  const pool = buildPoolStats(bank, unreviewed);
+  const generation = await getGenerationStatus(env, batchId);
 
   return json({
     ok: true,
     batchId,
     index,
+    currentEventId,
+    current: next,
     decisions,
     updatedAt: now,
     bank,
+    unreviewed: pool.unreviewed,
+    approved: pool.approved,
+    reworkCount: rework.length,
+    generation,
     forecast: forecastBundle.forecast,
     shortage: forecastBundle.shortage,
+    webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
   });
 }
 
@@ -1958,6 +2039,566 @@ async function rebuildAndPersistForecast(env, request) {
     shortage: built.shortage,
     bankCount: bank.length,
   };
+}
+
+/**
+ * @param {{ DB: D1Database, GENERATE_WEBHOOK_URL?: string }} env
+ * @param {string} batchId
+ */
+async function getGenerationStatus(env, batchId) {
+  const pending = await env.DB.prepare(
+    `SELECT id, status, requested_at, completed_at, count, target_mix_json,
+            rework_ids_json, error, updated_at
+     FROM prompt_queue_generate_requests
+     WHERE batch_id = ? AND status = 'pending'
+     ORDER BY requested_at DESC LIMIT 1`
+  )
+    .bind(batchId)
+    .first();
+  if (pending) {
+    return {
+      status: "pending",
+      requestId: pending.id,
+      count: Number(pending.count) || GENERATE_DEFAULT_COUNT,
+      targetMix: parseJsonObject(pending.target_mix_json),
+      reworkIds: parseJsonArray(pending.rework_ids_json),
+      requestedAt: pending.requested_at,
+      message: env.GENERATE_WEBHOOK_URL
+        ? "Generation request pending — waiting for outside agent ingest"
+        : "Generation request pending, but GENERATE_WEBHOOK_URL is not set on the Worker",
+      webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
+    };
+  }
+  const latest = await env.DB.prepare(
+    `SELECT id, status, requested_at, completed_at, count, error
+     FROM prompt_queue_generate_requests
+     WHERE batch_id = ?
+     ORDER BY requested_at DESC LIMIT 1`
+  )
+    .bind(batchId)
+    .first();
+  if (!latest) {
+    return {
+      status: env.GENERATE_WEBHOOK_URL ? "idle" : "not_configured",
+      requestId: null,
+      message: env.GENERATE_WEBHOOK_URL
+        ? "No generation request yet"
+        : "Set Worker secret GENERATE_WEBHOOK_URL to enable Generate 20 more",
+      webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
+    };
+  }
+  return {
+    status: String(latest.status || "idle"),
+    requestId: latest.id,
+    count: Number(latest.count) || GENERATE_DEFAULT_COUNT,
+    requestedAt: latest.requested_at,
+    completedAt: latest.completed_at,
+    error: latest.error || null,
+    message:
+      latest.status === "done"
+        ? "Last generation completed"
+        : latest.error
+          ? String(latest.error)
+          : String(latest.status),
+    webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
+  };
+}
+
+/** @param {unknown} raw */
+function parseJsonArray(raw) {
+  if (Array.isArray(raw)) return raw;
+  if (raw == null || raw === "") return [];
+  try {
+    const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+/**
+ * List pending generation requests (and optional latest) for outside agents.
+ * @param {URL} url
+ * @param {{ DB: D1Database, GENERATE_WEBHOOK_URL?: string }} env
+ */
+async function getPromptQueueGenerate(url, env) {
+  const denied = requirePromptQueueToken(url);
+  if (denied) return denied;
+  await ensurePromptQueueSchema(env);
+  const batchId = promptQueueBatchId(url);
+  const res = await env.DB.prepare(
+    `SELECT id, batch_id, status, requested_at, completed_at, count,
+            target_mix_json, rework_ids_json, error, updated_at
+     FROM prompt_queue_generate_requests
+     WHERE batch_id = ? AND status = 'pending'
+     ORDER BY requested_at ASC`
+  )
+    .bind(batchId)
+    .all();
+  // All cards currently in the rework list (with feedback) — every generate run
+  // must revise these; they do not count toward the new-card `count`.
+  const rework = await listPromptQueueCards(env, CARD_STATUS.rework);
+  const reworkById = new Map(rework.map((c) => [c.id, c]));
+  const pending = (res?.results || []).map((row) => {
+    const reworkIds = parseJsonArray(row.rework_ids_json).map(String);
+    const reworkCards = reworkIds
+      .map((id) => reworkById.get(id))
+      .filter(Boolean)
+      .map((c) => ({
+        id: c.id,
+        event: c.event,
+        date: c.date,
+        era: c.era,
+        theme: c.theme,
+        prompt: c.prompt,
+        modern_significance: c.modern_significance,
+        traditional_anecdote: c.traditional_anecdote,
+        feedback: c.feedback,
+      }));
+    // If snapshot ids are stale, still expose the live rework pool.
+    const cards =
+      reworkCards.length > 0
+        ? reworkCards
+        : rework.map((c) => ({
+            id: c.id,
+            event: c.event,
+            date: c.date,
+            era: c.era,
+            theme: c.theme,
+            prompt: c.prompt,
+            modern_significance: c.modern_significance,
+            traditional_anecdote: c.traditional_anecdote,
+            feedback: c.feedback,
+          }));
+    return {
+      requestId: row.id,
+      batchId: row.batch_id,
+      status: row.status,
+      count: Number(row.count) || GENERATE_DEFAULT_COUNT,
+      targetMix: parseJsonObject(row.target_mix_json),
+      reworkIds: reworkIds.length ? reworkIds : rework.map((c) => c.id),
+      reworkCards: cards,
+      requestedAt: row.requested_at,
+      error: row.error || null,
+    };
+  });
+  return json({
+    ok: true,
+    batchId,
+    webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
+    pending,
+    reworkCards: rework.map((c) => ({
+      id: c.id,
+      event: c.event,
+      date: c.date,
+      era: c.era,
+      theme: c.theme,
+      prompt: c.prompt,
+      modern_significance: c.modern_significance,
+      traditional_anecdote: c.traditional_anecdote,
+      feedback: c.feedback,
+    })),
+  });
+}
+
+/**
+ * Create (or return existing) pending generation request; ping webhook.
+ * @param {Request} request
+ * @param {URL} url
+ * @param {{
+ *   DB: D1Database,
+ *   ASSETS?: { fetch: typeof fetch },
+ *   GENERATE_WEBHOOK_URL?: string,
+ *   GENERATE_WEBHOOK_SECRET?: string,
+ * }} env
+ */
+async function postPromptQueueGenerate(request, url, env) {
+  const text = await request.text();
+  if (text.length > MAX_PROMPT_QUEUE_BODY_BYTES) {
+    return json({ error: "payload_too_large" }, 413);
+  }
+  let body = {};
+  try {
+    body = text ? JSON.parse(text) : {};
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+  const denied = requirePromptQueueToken(url, {
+    headerToken: request.headers.get("x-prompt-queue-token"),
+    bodyToken: body?.token,
+  });
+  if (denied) return denied;
+  await ensurePromptQueueSchema(env);
+
+  const batchId = String(body.batchId || promptQueueBatchId(url))
+    .trim()
+    .slice(0, 120);
+  const count = Math.min(
+    40,
+    Math.max(1, Math.round(Number(body.count) || GENERATE_DEFAULT_COUNT))
+  );
+
+  const existing = await env.DB.prepare(
+    `SELECT id, status, requested_at, count, target_mix_json, rework_ids_json, error
+     FROM prompt_queue_generate_requests
+     WHERE batch_id = ? AND status = 'pending'
+     ORDER BY requested_at DESC LIMIT 1`
+  )
+    .bind(batchId)
+    .first();
+  if (existing) {
+    // Refresh rework snapshot so a pending request always includes every card
+    // currently marked for rework (with feedback), even if it was empty at create.
+    const bankExisting = await listEventBank(env);
+    const unreviewedExisting = await listPromptQueueCards(
+      env,
+      CARD_STATUS.unreviewed
+    );
+    const reworkExisting = await listPromptQueueCards(env, CARD_STATUS.rework);
+    const refreshPlan = buildGeneratePlan(
+      bankExisting,
+      unreviewedExisting,
+      reworkExisting,
+      Number(existing.count) || count
+    );
+    const refreshNow = new Date().toISOString();
+    await env.DB.prepare(
+      `UPDATE prompt_queue_generate_requests
+       SET rework_ids_json = ?, updated_at = ?
+       WHERE id = ?`
+    )
+      .bind(JSON.stringify(refreshPlan.reworkIds), refreshNow, existing.id)
+      .run();
+    return json({
+      ok: true,
+      idempotent: true,
+      requestId: existing.id,
+      status: "pending",
+      count: Number(existing.count) || count,
+      targetMix: parseJsonObject(existing.target_mix_json),
+      reworkIds: refreshPlan.reworkIds,
+      reworkCards: refreshPlan.reworkCards,
+      reworkCount: refreshPlan.reworkCount,
+      requestedAt: existing.requested_at,
+      webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
+      message: env.GENERATE_WEBHOOK_URL
+        ? "Existing pending generation request (rework list refreshed)"
+        : "Pending request exists, but GENERATE_WEBHOOK_URL is not set",
+      generation: await getGenerationStatus(env, batchId),
+    });
+  }
+
+  const decisionsRow = await env.DB.prepare(
+    `SELECT decisions_json FROM prompt_queue_review WHERE batch_id = ?`
+  )
+    .bind(batchId)
+    .first();
+  const decisions = normalizeDecisionsMap(
+    parseJsonObject(decisionsRow?.decisions_json)
+  );
+  await seedPromptQueueCards(env, request, batchId, decisions);
+
+  const bank = await listEventBank(env);
+  const unreviewed = await listPromptQueueCards(env, CARD_STATUS.unreviewed);
+  const rework = await listPromptQueueCards(env, CARD_STATUS.rework);
+  const plan = buildGeneratePlan(bank, unreviewed, rework, count);
+  const requestId = newRequestId();
+  const now = new Date().toISOString();
+
+  await env.DB.prepare(
+    `INSERT INTO prompt_queue_generate_requests (
+      id, batch_id, status, requested_at, completed_at, count,
+      target_mix_json, rework_ids_json, error, updated_at
+    ) VALUES (?, ?, 'pending', ?, NULL, ?, ?, ?, NULL, ?)`
+  )
+    .bind(
+      requestId,
+      batchId,
+      now,
+      plan.count,
+      JSON.stringify(plan.targetMix),
+      JSON.stringify(plan.reworkIds),
+      now
+    )
+    .run();
+
+  let webhookDelivered = false;
+  let webhookError = null;
+  if (env.GENERATE_WEBHOOK_URL) {
+    const token =
+      url.searchParams.get("t") ||
+      url.searchParams.get("token") ||
+      request.headers.get("x-prompt-queue-token") ||
+      "";
+    const payload = buildWebhookPayload({
+      requestId,
+      batchId,
+      plan,
+      origin: url.origin,
+      token,
+      requestedAt: now,
+    });
+    const bodyText = JSON.stringify(payload);
+    /** @type {Record<string, string>} */
+    const headers = {
+      "content-type": "application/json",
+      "x-prompt-queue-request-id": requestId,
+    };
+    if (env.GENERATE_WEBHOOK_SECRET) {
+      headers["x-signature-256"] = await signatureHeaderValue(
+        env.GENERATE_WEBHOOK_SECRET,
+        bodyText
+      );
+    }
+    try {
+      const res = await fetch(env.GENERATE_WEBHOOK_URL, {
+        method: "POST",
+        headers,
+        body: bodyText,
+      });
+      webhookDelivered = res.ok;
+      if (!res.ok) {
+        webhookError = `webhook_http_${res.status}`;
+      }
+    } catch (err) {
+      webhookError = String(err?.message || err);
+    }
+  }
+
+  return json({
+    ok: true,
+    idempotent: false,
+    requestId,
+    status: "pending",
+    count: plan.count,
+    targetMix: plan.targetMix,
+    reworkIds: plan.reworkIds,
+    reworkCards: plan.reworkCards,
+    reworkCount: plan.reworkCount,
+    requestedAt: now,
+    webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
+    webhookDelivered,
+    webhookError,
+    message: env.GENERATE_WEBHOOK_URL
+      ? webhookDelivered
+        ? "Generation request recorded and webhook pinged"
+        : `Generation request recorded; webhook ping failed (${webhookError})`
+      : "Generation request recorded, but GENERATE_WEBHOOK_URL is not set — configure the Worker secret",
+    generation: await getGenerationStatus(env, batchId),
+  });
+}
+
+/**
+ * Ingest generated / revised cards from the outside agent.
+ * @param {Request} request
+ * @param {URL} url
+ * @param {{ DB: D1Database, ASSETS?: { fetch: typeof fetch } }} env
+ */
+async function postPromptQueueIngest(request, url, env) {
+  const text = await request.text();
+  if (text.length > MAX_PROMPT_QUEUE_BODY_BYTES) {
+    return json({ error: "payload_too_large" }, 413);
+  }
+  let body;
+  try {
+    body = JSON.parse(text || "{}");
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+  const denied = requirePromptQueueToken(url, {
+    headerToken: request.headers.get("x-prompt-queue-token"),
+    bodyToken: body?.token,
+  });
+  if (denied) return denied;
+  await ensurePromptQueueSchema(env);
+
+  const batchId = String(body.batchId || promptQueueBatchId(url))
+    .trim()
+    .slice(0, 120);
+  const requestId = String(body.requestId || "").trim();
+  if (!requestId) {
+    return json({ error: "request_id_required" }, 400);
+  }
+  const reqRow = await env.DB.prepare(
+    `SELECT id, status, batch_id FROM prompt_queue_generate_requests WHERE id = ?`
+  )
+    .bind(requestId)
+    .first();
+  if (!reqRow) {
+    return json({ error: "request_not_found" }, 404);
+  }
+  if (String(reqRow.status) === "done") {
+    return json({
+      ok: true,
+      idempotent: true,
+      requestId,
+      status: "done",
+      message: "Request already completed",
+    });
+  }
+
+  const items = Array.isArray(body.items) ? body.items : [];
+  const replacements = Array.isArray(body.reworkReplacements)
+    ? body.reworkReplacements
+    : [];
+  const now = new Date().toISOString();
+  /** @type {string[]} */
+  const inserted = [];
+  /** @type {string[]} */
+  const duplicates = [];
+  /** @type {string[]} */
+  const replaced = [];
+  /** @type {string[]} */
+  const rejected = [];
+
+  for (const raw of items) {
+    const card = normalizeQueueCardItem(
+      /** @type {Record<string, unknown>} */ (raw)
+    );
+    if (!card) {
+      rejected.push(String(raw?.id || ""));
+      continue;
+    }
+    const exists = await env.DB.prepare(
+      `SELECT event_id FROM prompt_queue_cards WHERE event_id = ?`
+    )
+      .bind(card.id)
+      .first();
+    if (exists) {
+      duplicates.push(card.id);
+      continue;
+    }
+    await env.DB.prepare(
+      `INSERT INTO prompt_queue_cards (
+        event_id, batch_id, era, title, date_label, theme, prompt,
+        modern_significance, traditional_anecdote, status, feedback,
+        payload_json, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'unreviewed', '', ?, ?, ?)`
+    )
+      .bind(
+        card.id,
+        batchId,
+        card.era,
+        card.title,
+        card.date_label,
+        card.theme,
+        card.prompt,
+        card.modern_significance,
+        card.traditional_anecdote,
+        JSON.stringify(raw).slice(0, 100_000),
+        now,
+        now
+      )
+      .run();
+    inserted.push(card.id);
+  }
+
+  for (const rep of replacements) {
+    const oldId = String(rep?.id || rep?.replacesId || "").trim();
+    const item = normalizeQueueCardItem(
+      /** @type {Record<string, unknown>} */ (rep?.item || rep || {})
+    );
+    if (!oldId || !item) {
+      rejected.push(oldId || "");
+      continue;
+    }
+    const priorRow = await env.DB.prepare(
+      `SELECT feedback, rework_feedback FROM prompt_queue_cards WHERE event_id = ?`
+    )
+      .bind(oldId)
+      .first();
+    const priorFeedback = String(
+      priorRow?.feedback || priorRow?.rework_feedback || rep?.feedback || ""
+    ).trim();
+
+    // Revised card may keep same id or take a new id; leaves rework list and
+    // rejoins the unfiltered queue with a visible prior-feedback tag.
+    if (item.id !== oldId) {
+      const clash = await env.DB.prepare(
+        `SELECT event_id FROM prompt_queue_cards WHERE event_id = ?`
+      )
+        .bind(item.id)
+        .first();
+      if (clash) {
+        duplicates.push(item.id);
+        continue;
+      }
+    }
+    await returnReworkToUnreviewed(env, {
+      oldId,
+      card: item,
+      batchId,
+      priorFeedback,
+      payloadJson: JSON.stringify(rep?.item || rep).slice(0, 100_000),
+      now,
+    });
+    replaced.push(item.id !== oldId ? `${oldId}->${item.id}` : oldId);
+  }
+
+  await env.DB.prepare(
+    `UPDATE prompt_queue_generate_requests
+     SET status = 'done', completed_at = ?, updated_at = ?, error = NULL
+     WHERE id = ?`
+  )
+    .bind(now, now, requestId)
+    .run();
+
+  // Clear rework choices for resolved ids so GET seed sync cannot re-queue them.
+  if (replaced.length) {
+    const review = await env.DB.prepare(
+      `SELECT decisions_json FROM prompt_queue_review WHERE batch_id = ?`
+    )
+      .bind(batchId)
+      .first();
+    const decisions = normalizeDecisionsMap(
+      parseJsonObject(review?.decisions_json)
+    );
+    let changed = false;
+    for (const entry of replaced) {
+      const oldId = String(entry).includes("->")
+        ? String(entry).split("->")[0]
+        : String(entry);
+      const newId = String(entry).includes("->")
+        ? String(entry).split("->")[1]
+        : String(entry);
+      for (const id of [oldId, newId]) {
+        if (!id || !decisions[id]) continue;
+        const prev = /** @type {Record<string, unknown>} */ (decisions[id]);
+        if (
+          prev.choice === "rework" ||
+          prev.choice === "disapprove" ||
+          prev.choice === "scrap"
+        ) {
+          decisions[id] = {
+            ...prev,
+            choice: "awaiting_rereview",
+            updatedAt: now,
+          };
+          changed = true;
+        }
+      }
+    }
+    if (changed) {
+      await env.DB.prepare(
+        `UPDATE prompt_queue_review
+         SET decisions_json = ?, updated_at = ?
+         WHERE batch_id = ?`
+      )
+        .bind(JSON.stringify(decisions), now, batchId)
+        .run();
+    }
+  }
+
+  return json({
+    ok: true,
+    requestId,
+    status: "done",
+    inserted,
+    duplicates,
+    replaced,
+    rejected: rejected.filter(Boolean),
+    message: `Ingested ${inserted.length} new card(s); resolved ${replaced.length} rework replacement(s)`,
+  });
 }
 
 /**

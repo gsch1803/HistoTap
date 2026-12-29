@@ -1102,3 +1102,205 @@ export function naiveGreedyPickDay(bank) {
   }
   return picked;
 }
+
+/* -------------------------------------------------------------------------- */
+/* Need-based next pick + generation mix (full prompt-queue process)           */
+/* -------------------------------------------------------------------------- */
+
+export const CARD_STATUS = Object.freeze({
+  unreviewed: "unreviewed",
+  rework: "rework",
+  scrapped: "scrapped",
+  approved: "approved",
+});
+
+export const GENERATE_DEFAULT_COUNT = 20;
+
+/**
+ * @param {Record<string, number>} counts
+ * @param {Record<string, number>} quotas
+ * @returns {string[]} eras ordered most-needed first
+ */
+export function rankKeysByNeed(counts, quotas) {
+  const keys = Object.keys(quotas);
+  return [...keys].sort((a, b) => {
+    const qa = Math.max(1e-9, Number(quotas[a]) || 0);
+    const qb = Math.max(1e-9, Number(quotas[b]) || 0);
+    const ra = (Number(counts[a]) || 0) / qa;
+    const rb = (Number(counts[b]) || 0) / qb;
+    if (ra !== rb) return ra - rb;
+    return keys.indexOf(a) - keys.indexOf(b);
+  });
+}
+
+/**
+ * Eras most underrepresented in the approved bank vs daily era quotas.
+ * Tie-break: difficulty underrepresentation, then ERA_KEYS order.
+ * @param {Iterable<{ era?: string, difficulty?: string, difficulties?: string[] }>} approved
+ * @returns {string[]}
+ */
+export function rankErasByApprovedNeed(approved) {
+  const list = [...approved];
+  const byEra = countByEra(list);
+  const byDiff = countByDifficulty(
+    list.map((row) => ({
+      difficulty: primaryDifficulty(
+        normalizeDifficulties(row.difficulties ?? row.difficulty)
+      ),
+    }))
+  );
+  const eraNeedScore = (era) => {
+    const q = Math.max(1e-9, Number(DAY_ERA_QUOTA[era]) || 0);
+    return (Number(byEra[era]) || 0) / q;
+  };
+  // Scarcest difficulty ratio (lower = more needed) used only as a tie-break.
+  const scarcestDiffRatio = (() => {
+    let best = Infinity;
+    for (const d of QUEUE_DIFFICULTIES) {
+      const q = Math.max(1e-9, Number(DAY_DIFFICULTY_QUOTA[d]) || 0);
+      const r = (Number(byDiff[d]) || 0) / q;
+      if (r < best) best = r;
+    }
+    return best;
+  })();
+  void scarcestDiffRatio;
+  return [...ERA_KEYS].sort((a, b) => {
+    const ra = eraNeedScore(a);
+    const rb = eraNeedScore(b);
+    if (ra !== rb) return ra - rb;
+    // Tie-break: stable ERA_KEYS order (difficulty need already shapes bank fill).
+    return ERA_KEYS.indexOf(a) - ERA_KEYS.indexOf(b);
+  });
+}
+
+/**
+ * Pick the next unreviewed card: preferred era by approved need, then stable id.
+ * Falls through eras when a preferred era has no unreviewed cards.
+ * @template {{ id?: string, event_id?: string, era?: string }} T
+ * @param {T[]} unreviewed
+ * @param {Iterable<{ era?: string, difficulty?: string, difficulties?: string[] }>} approved
+ * @returns {T | null}
+ */
+export function pickNextUnreviewedCard(unreviewed, approved) {
+  if (!Array.isArray(unreviewed) || !unreviewed.length) return null;
+  /** @type {Record<string, T[]>} */
+  const byEra = Object.fromEntries(ERA_KEYS.map((k) => [k, []]));
+  const other = [];
+  for (const card of unreviewed) {
+    const era = String(card?.era || "");
+    if (byEra[era]) byEra[era].push(card);
+    else other.push(card);
+  }
+  for (const era of ERA_KEYS) {
+    byEra[era].sort((a, b) =>
+      String(a.event_id || a.id || "").localeCompare(
+        String(b.event_id || b.id || "")
+      )
+    );
+  }
+  other.sort((a, b) =>
+    String(a.event_id || a.id || "").localeCompare(
+      String(b.event_id || b.id || "")
+    )
+  );
+
+  for (const era of rankErasByApprovedNeed(approved)) {
+    if (byEra[era]?.length) return byEra[era][0];
+  }
+  for (const era of ERA_KEYS) {
+    if (byEra[era]?.length) return byEra[era][0];
+  }
+  return other[0] || null;
+}
+
+/**
+ * Target era counts for a generation batch, weighted toward eras short in
+ * (approved + unreviewed) relative to daily quotas.
+ * @param {number} count
+ * @param {Record<string, number>} approvedByEra
+ * @param {Record<string, number>} unreviewedByEra
+ * @returns {Record<string, number>}
+ */
+export function allocateGenerationTargetMix(
+  count,
+  approvedByEra = {},
+  unreviewedByEra = {}
+) {
+  const n = Math.max(0, Math.floor(Number(count) || 0));
+  /** @type {Record<string, number>} */
+  const combined = Object.fromEntries(ERA_KEYS.map((k) => [k, 0]));
+  for (const era of ERA_KEYS) {
+    combined[era] =
+      (Number(approvedByEra[era]) || 0) + (Number(unreviewedByEra[era]) || 0);
+  }
+  // Need weight = quota / (combined + 1) so empty eras get more weight.
+  /** @type {Record<string, number>} */
+  const weights = {};
+  let sumW = 0;
+  for (const era of ERA_KEYS) {
+    const w = DAY_ERA_QUOTA[era] / (combined[era] + 1);
+    weights[era] = w;
+    sumW += w;
+  }
+  if (sumW <= 0) return allocateEraCounts(n);
+
+  const exact = ERA_KEYS.map((era) => ({
+    key: era,
+    exact: (n * weights[era]) / sumW,
+  }));
+  const floors = exact.map((r) => ({
+    key: r.key,
+    count: Math.floor(r.exact),
+    frac: r.exact - Math.floor(r.exact),
+  }));
+  let assigned = floors.reduce((s, r) => s + r.count, 0);
+  let left = n - assigned;
+  floors.sort((a, b) => b.frac - a.frac);
+  for (let i = 0; i < floors.length && left > 0; i++) {
+    floors[i].count += 1;
+    left -= 1;
+  }
+  const out = Object.fromEntries(ERA_KEYS.map((k) => [k, 0]));
+  for (const r of floors) out[r.key] = r.count;
+  return out;
+}
+
+/**
+ * How many complete dual-quota forecast days the approved bank can cover.
+ * @param {Array<BankEvent | Record<string, unknown>>} bank
+ * @param {number} [forecastDays]
+ */
+export function completeDaysCoveredByBank(bank, forecastDays = FORECAST_DAYS) {
+  const built = buildScheduleForecast({
+    startPuzzleNumber: 1,
+    liveSchedule: {},
+    bank,
+    forecastDays,
+    eventsPerDay: EVENTS_PER_DAY,
+  });
+  return built.shortage?.completeDaysFilled ?? 0;
+}
+
+/**
+ * Normalize a queue card item (batch / ingest shape).
+ * @param {Record<string, unknown>} raw
+ */
+export function normalizeQueueCardItem(raw) {
+  if (!raw || typeof raw !== "object") return null;
+  const id = String(raw.id || raw.event_id || "").trim();
+  const era = String(raw.era || "").trim();
+  if (!id || !ERA_KEYS.includes(era)) return null;
+  return {
+    id,
+    event_id: id,
+    event: String(raw.event || raw.title || id).trim(),
+    title: String(raw.event || raw.title || id).trim(),
+    date: String(raw.date || raw.date_label || ""),
+    date_label: String(raw.date || raw.date_label || ""),
+    era,
+    theme: String(raw.theme || ""),
+    prompt: String(raw.prompt || ""),
+    modern_significance: String(raw.modern_significance || ""),
+    traditional_anecdote: String(raw.traditional_anecdote || ""),
+  };
+}

@@ -61,13 +61,77 @@ Review the fixed **candidate-batch-dual-reveal-100** deck (93 cards) on a phone:
 - **Batch:** [`data/candidate-batch-dual-reveal-100.json`](./data/candidate-batch-dual-reveal-100.json)
 - **API:** `GET|PUT|DELETE /api/dual-reveal-review`, `GET /api/dual-reveal-review/export.txt`
 
-### Official prompt queue (event bank + 2-week forecast)
+### Official prompt queue (full game-selection process)
 
-Phone review of the same 93 dual-reveal cards, **reordered** to roughly match era quotas (20% deep time / 20% prehistory / 20% ancient / 40% more recent). On each card: pick modern significance vs traditional anecdote, approve or disapprove with feedback, and rate difficulty (`easy` / `medium` / `hard` — the official scheduled-event scale). Approvals land in the D1 **event bank**, which builds a **14-day × 5-event** planning forecast (does **not** write `data/schedule.json`). Live schedule days stay as-is; bank fills only unscheduled days. If the bank cannot fill that window, the page shows a shortage notice by era. Progress saves to D1 (URL token — no admin secret).
+Phone review that feeds the game bank. Card view: event, prompt, both anecdotes, anecdote pick, multi-select difficulty, feedback, then **Approve**, **Rework**, or **Scrap**. After each decision the next card is chosen from the unreviewed pool by era need vs the daily mix (2 more recent / 1 deep time / 1 prehistory / 1 ancient), with stable fall-through when an era’s pool is empty.
+
+Top of page: **unfiltered bank** (unreviewed left, by era) and **approved backlog** (complete dual-quota days covered out of the 14-day forecast + approved count). A small rework count is shown; **Generate 20 more** records a D1 generation request and pings an outside agent webhook (no LLM in the Worker).
 
 - **Page:** `/prompt-queue.html?t=<queue-token>`
-- **Batch:** [`data/prompt-queue-batch.json`](./data/prompt-queue-batch.json)
-- **API:** `GET|PUT /api/prompt-queue`, `GET /api/prompt-queue/forecast`
+- **Batch seed:** [`data/prompt-queue-batch.json`](./data/prompt-queue-batch.json) (93 cards → unfiltered bank on first load; additive D1 only)
+- **API:** `GET|PUT /api/prompt-queue`, `GET /api/prompt-queue/forecast`, `GET|POST /api/prompt-queue/generate`, `POST /api/prompt-queue/ingest`
+
+#### Generate / ingest contract (outside agent)
+
+Auth: same queue token as the page — `?t=<token>` and/or header `x-prompt-queue-token`.
+
+**Worker secrets (set on the Cloudflare Worker):**
+
+| Secret | Required | Purpose |
+|--------|----------|---------|
+| `GENERATE_WEBHOOK_URL` | for Generate button | Outbound POST target when a generation request is created |
+| `GENERATE_WEBHOOK_SECRET` | optional | If set, Worker signs the webhook body |
+
+**`POST /api/prompt-queue/generate`** — idempotent while a request is `pending`. Records `{ id, status: pending, requested_at, count: 20, targetMix, reworkIds }` in D1, then POSTs JSON to `GENERATE_WEBHOOK_URL`.
+
+`count` / `targetMix` are **new cards only**. Every card currently marked for rework is also included (`reworkCards` with Garrett’s feedback) and must be revised in the same run — rework does **not** count toward the 20.
+
+```json
+{
+  "requestId": "<uuid>",
+  "batchId": "prompt-queue-official-v1",
+  "count": 20,
+  "targetMix": { "deep_time": 5, "prehistory": 5, "ancient": 5, "more_recent": 5 },
+  "reworkIds": ["…"],
+  "reworkCount": 2,
+  "reworkCards": [{ "id", "event", "date", "era", "theme", "prompt", "modern_significance", "traditional_anecdote", "feedback" }],
+  "ingestUrl": "https://…/api/prompt-queue/ingest?t=…",
+  "pendingUrl": "https://…/api/prompt-queue/generate?t=…",
+  "requestedAt": "<ISO>",
+  "eras": ["deep_time", "prehistory", "ancient", "more_recent"],
+  "note": "Generate exactly `count` NEW cards matching targetMix (rework does not count toward count). Also revise EVERY reworkCards entry using its feedback. POST new cards as items and revisions as reworkReplacements to ingestUrl; revised cards return to the unfiltered review queue."
+}
+```
+
+Signing (when `GENERATE_WEBHOOK_SECRET` is set): header `X-Signature-256: sha256=<hex>` where `<hex>` is HMAC-SHA256 of the **raw request body** with that secret. If `GENERATE_WEBHOOK_URL` is unset, the request stays `pending` and the page shows not configured.
+
+**`GET /api/prompt-queue/generate`** — lists pending requests with `targetMix`, `reworkIds`, and full `reworkCards` (including `feedback`). Top-level `reworkCards` mirrors the live rework pool.
+
+**`POST /api/prompt-queue/ingest`** — body:
+
+```json
+{
+  "batchId": "prompt-queue-official-v1",
+  "requestId": "<uuid from generate>",
+  "items": [
+    {
+      "id": "unique_id",
+      "event": "Title",
+      "date": "…",
+      "era": "more_recent",
+      "theme": "…",
+      "prompt": "…",
+      "modern_significance": "…",
+      "traditional_anecdote": "…"
+    }
+  ],
+  "reworkReplacements": [
+    { "id": "<old rework id>", "item": { "id": "<same or new>", "event": "…", "date": "…", "era": "…", "theme": "…", "prompt": "…", "modern_significance": "…", "traditional_anecdote": "…" } }
+  ]
+}
+```
+
+New `items` are inserted as `unreviewed` (duplicate ids rejected). Each `reworkReplacements` entry returns that card to the **unfiltered review queue** (`unreviewed`) alongside the new cards, keeps the earlier feedback for a visible **Reworked** tag on the phone UI, and removes it from the rework list. Same id updates in place; a new id inserts the revision and scraps the old rework row. Marks the generate request `done`.
 
 ### Author studio (refine future games)
 
