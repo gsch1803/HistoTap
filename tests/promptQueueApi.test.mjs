@@ -193,6 +193,52 @@ function makeMockDb() {
     }
 
     if (
+      /^UPDATE prompt_queue_cards SET\s+era = \?, title = \?, date_label = \?, theme = \?, prompt = \?,\s*modern_significance = \?, traditional_anecdote = \?,\s*status = 'unreviewed', feedback = '', rework_feedback = NULL,\s*payload_json = \?, updated_at = \?\s*WHERE event_id = \?/i.test(
+        normalized
+      )
+    ) {
+      const row = cardRows.get(args[9]);
+      if (row) {
+        row.era = args[0];
+        row.title = args[1];
+        row.date_label = args[2];
+        row.theme = args[3];
+        row.prompt = args[4];
+        row.modern_significance = args[5];
+        row.traditional_anecdote = args[6];
+        row.status = "unreviewed";
+        row.feedback = "";
+        row.rework_feedback = null;
+        row.payload_json = args[7];
+        row.updated_at = args[8];
+      }
+      return { meta: { changes: row ? 1 : 0 } };
+    }
+
+    if (
+      /^UPDATE prompt_queue_cards\s+SET status = 'needs_anecdote', payload_json = \?/i.test(
+        normalized
+      )
+    ) {
+      const row = cardRows.get(args[args.length - 1]);
+      if (row) {
+        row.status = "needs_anecdote";
+        row.payload_json = args[0];
+        row.updated_at = args[1];
+        if (args.length >= 10) {
+          row.title = args[2];
+          row.date_label = args[3];
+          row.theme = args[4];
+          row.prompt = args[5];
+          row.modern_significance = args[6];
+          row.traditional_anecdote = args[7];
+          row.era = args[8];
+        }
+      }
+      return { meta: { changes: row ? 1 : 0 } };
+    }
+
+    if (
       /^UPDATE prompt_queue_cards SET status = \?, feedback = \?, updated_at = \? WHERE event_id = \?/i.test(
         normalized
       )
@@ -283,7 +329,7 @@ function makeMockDb() {
       /^CREATE TABLE IF NOT EXISTS prompt_queue_bootstrap_meta/i.test(normalized) ||
       /^CREATE INDEX IF NOT EXISTS idx_declined_events/i.test(normalized) ||
       /^CREATE INDEX IF NOT EXISTS idx_ingest_near_duplicates/i.test(normalized) ||
-      /^ALTER TABLE event_bank ADD COLUMN (source|needs_difficulty|normalized_key|traditional_anecdote|modern_significance)/i.test(
+      /^ALTER TABLE event_bank ADD COLUMN (source|needs_difficulty|needs_anecdote|normalized_key|traditional_anecdote|modern_significance)/i.test(
         normalized
       )
     ) {
@@ -293,6 +339,9 @@ function makeMockDb() {
       return { results: [] };
     }
     if (/^INSERT INTO prompt_queue_bootstrap_meta/i.test(normalized)) {
+      return { meta: { changes: 1 } };
+    }
+    if (/^DELETE FROM committed_schedule WHERE puzzle_number = \?/i.test(normalized)) {
       return { meta: { changes: 1 } };
     }
     if (/FROM committed_schedule/i.test(normalized)) {
@@ -337,9 +386,11 @@ function makeMockDb() {
       );
       return { results };
     }
-    if (/^SELECT event_id FROM prompt_queue_cards WHERE event_id = \?/i.test(normalized)) {
+    if (
+      /^SELECT .+ FROM prompt_queue_cards WHERE event_id = \?/i.test(normalized)
+    ) {
       const row = cardRows.get(args[0]);
-      return { results: row ? [{ event_id: row.event_id }] : [] };
+      return { results: row ? [row] : [] };
     }
 
     if (/^INSERT INTO prompt_queue_generate_requests/i.test(normalized)) {
@@ -507,6 +558,18 @@ function makeMockDb() {
       }
       return { meta: { changes: row ? 1 : 0 } };
     }
+    if (
+      /^UPDATE event_bank SET needs_anecdote = 1, updated_at = \? WHERE event_id = \?/i.test(
+        normalized
+      )
+    ) {
+      const row = bankRows.get(args[1]);
+      if (row) {
+        row.needs_anecdote = 1;
+        row.updated_at = args[0];
+      }
+      return { meta: { changes: row ? 1 : 0 } };
+    }
     if (/^DELETE FROM event_bank WHERE event_id = \?/i.test(normalized)) {
       const had = bankRows.delete(args[0]);
       return { meta: { changes: had ? 1 : 0 } };
@@ -517,7 +580,11 @@ function makeMockDb() {
         return { results: row ? [row] : [] };
       }
       let results = [...bankRows.values()];
-      if (/needs_difficulty = 1/i.test(normalized)) {
+      if (/needs_anecdote = 1/i.test(normalized) && !/needs_anecdote IS NULL/i.test(normalized)) {
+        results = results.filter((r) => Number(r.needs_anecdote) === 1);
+      } else if (/needs_difficulty = 1/i.test(normalized)) {
+        // Gold-cleanup list: exclude needs_anecdote + require difficulty still open.
+        results = results.filter((r) => Number(r.needs_anecdote || 0) === 0);
         results = results.filter((r) => {
           const diffs = r.difficulties_json;
           const emptyDiffs =
@@ -527,6 +594,16 @@ function makeMockDb() {
             (String(r.source || "") === "gold" && emptyDiffs)
           );
         });
+      } else if (
+        /source = 'gold'/i.test(normalized) &&
+        /needs_anecdote IS NULL OR needs_anecdote = 0/i.test(normalized)
+      ) {
+        // Seed scan for empty-reveal gold not yet flagged.
+        results = results.filter(
+          (r) =>
+            String(r.source || "") === "gold" &&
+            Number(r.needs_anecdote || 0) === 0
+        );
       }
       results.sort((a, b) =>
         String(a.approved_at || "").localeCompare(String(b.approved_at || ""))
@@ -1353,5 +1430,151 @@ describe("prompt-queue API", () => {
     assert.deepEqual(state.goldNeedsDifficulty, []);
     assert.ok(!state.current?.goldCleanup);
     assert.ok(state.current?.id);
+  });
+
+  it("empty-reveal gold moves to needs_anecdote; rated difficulties preserved; gold cleanup skips them", async () => {
+    db.seedBank({
+      event_id: "gold_empty_rated",
+      batch_id: "gold-molds",
+      era: "more_recent",
+      title: "Empty rated gold",
+      prompt: "When was the transistor invented?",
+      anecdote_pick: "anecdote",
+      anecdote_text: "",
+      difficulty: "hard",
+      difficulties_json: '["hard"]',
+      feedback: "",
+      theme: "Tech",
+      date_label: "1947",
+      payload_json: "{}",
+      approved_at: "2020-01-01T00:00:00.000Z",
+      updated_at: "2020-01-01T00:00:00.000Z",
+      source: "gold",
+      needs_difficulty: 0,
+      needs_anecdote: 0,
+      traditional_anecdote: "",
+      modern_significance: "",
+    });
+    db.seedBank({
+      event_id: "gold_empty_unrated",
+      batch_id: "gold-molds",
+      era: "ancient",
+      title: "Empty unrated gold",
+      prompt: "When?",
+      anecdote_pick: "anecdote",
+      anecdote_text: "",
+      difficulty: "",
+      difficulties_json: "[]",
+      feedback: "",
+      theme: "t",
+      date_label: "100 BCE",
+      payload_json: "{}",
+      approved_at: "2020-01-02T00:00:00.000Z",
+      updated_at: "2020-01-02T00:00:00.000Z",
+      source: "gold",
+      needs_difficulty: 1,
+      needs_anecdote: 0,
+      traditional_anecdote: "",
+      modern_significance: "",
+    });
+    db.seedBank({
+      event_id: "gold_with_reveal",
+      batch_id: "gold-molds",
+      era: "prehistory",
+      title: "Has reveal",
+      prompt: "When were chickens domesticated?",
+      anecdote_pick: "anecdote",
+      anecdote_text: "junglefowl",
+      difficulty: "",
+      difficulties_json: "[]",
+      feedback: "",
+      theme: "Animals",
+      date_label: "6000 BCE",
+      payload_json: "{}",
+      approved_at: "2020-01-03T00:00:00.000Z",
+      updated_at: "2020-01-03T00:00:00.000Z",
+      source: "gold",
+      needs_difficulty: 1,
+      needs_anecdote: 0,
+      traditional_anecdote: "Red junglefowl.",
+      modern_significance: "Poultry.",
+    });
+
+    const get = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    const state = await get.json();
+    assert.equal(get.status, 200);
+    assert.equal(state.anecdoteSeed?.moved, 2);
+    assert.equal(state.anecdoteSeed?.ratedMoved, 1);
+    assert.equal(state.anecdoteCount, 2);
+    assert.equal(db.getBank("gold_empty_rated")?.needs_anecdote, 1);
+    assert.equal(db.getBank("gold_empty_unrated")?.needs_anecdote, 1);
+    assert.match(String(db.getBank("gold_empty_rated")?.difficulties_json), /hard/);
+    // Gold cleanup only includes the card that has reveals.
+    assert.equal(state.current?.id, "gold_with_reveal");
+    assert.equal(state.current?.goldCleanup, true);
+    assert.equal(state.goldNeedsDifficulty?.length, 1);
+
+    const gen = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue/generate?t=${TOKEN}`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-prompt-queue-token": TOKEN,
+        },
+        body: JSON.stringify({ batchId: BATCH }),
+      }),
+      env
+    );
+    const g = await gen.json();
+    assert.equal(g.anecdoteCount, 2);
+    assert.ok(g.anecdoteCards.some((c) => c.id === "gold_empty_rated"));
+    const rated = g.anecdoteCards.find((c) => c.id === "gold_empty_rated");
+    assert.deepEqual(rated.difficulties, ["hard"]);
+
+    const list = await worker.fetch(
+      new Request(
+        `https://example.test/api/prompt-queue/generate?t=${TOKEN}&batch=${BATCH}`
+      ),
+      env
+    );
+    const listed = await list.json();
+    assert.equal(listed.anecdoteCount, 2);
+    assert.equal(listed.pending[0].anecdoteCount, 2);
+
+    const ingest = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue/ingest?t=${TOKEN}`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-prompt-queue-token": TOKEN,
+        },
+        body: JSON.stringify({
+          batchId: BATCH,
+          requestId: g.requestId,
+          items: [],
+          anecdoteReplacements: [
+            {
+              id: "gold_empty_rated",
+              event: "Invention of the transistor",
+              modern_significance: "Birth of modern electronics.",
+              traditional_anecdote: "Bell Labs, Christmas 1947.",
+            },
+          ],
+        }),
+      }),
+      env
+    );
+    assert.equal(ingest.status, 200);
+    const ingested = await ingest.json();
+    assert.deepEqual(ingested.anecdoteFilled, ["gold_empty_rated"]);
+    assert.equal(db.getBank("gold_empty_rated"), null);
+    const card = db.getCard("gold_empty_rated");
+    assert.equal(card?.status, "unreviewed");
+    assert.equal(card?.title, "Invention of the transistor");
+    assert.match(String(card?.payload_json || ""), /newAnecdote/);
+    assert.match(String(card?.payload_json || ""), /hard/);
   });
 });

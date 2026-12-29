@@ -14,6 +14,8 @@ import {
   commitCompleteDaysFromBank,
   getCommittedDay,
   ensureCommittedScheduleSchema,
+  uncommitFutureDaysContaining,
+  listCommittedDays,
 } from "../worker/committedSchedule.js";
 import { puzzleNumberForNow, FORECAST_DAYS } from "../worker/promptQueueCore.js";
 
@@ -86,6 +88,10 @@ function makeDb() {
       }
       return { meta: { changes: 1 } };
     }
+    if (/^DELETE FROM committed_schedule/i.test(n)) {
+      committed.delete(Number(args[0]));
+      return { meta: { changes: 1 } };
+    }
     if (/FROM committed_schedule WHERE puzzle_number = \?/i.test(n)) {
       const row = committed.get(Number(args[0]));
       return { results: row ? [row] : [] };
@@ -96,10 +102,6 @@ function makeDb() {
           (a, b) => Number(a.puzzle_number) - Number(b.puzzle_number)
         ),
       };
-    }
-    if (/^DELETE FROM committed_schedule/i.test(n)) {
-      committed.delete(Number(args[0]));
-      return { meta: { changes: 1 } };
     }
     if (/^UPDATE prompt_queue_cards\s+SET used_in_puzzle/i.test(n)) {
       const id = args[3];
@@ -248,6 +250,67 @@ describe("fallback day selection", () => {
 });
 
 describe("commit helpers", () => {
+  it("uncommitFutureDaysContaining drops the hit day and every later day", async () => {
+    const db = makeDb();
+    const env = { DB: db };
+    const today = puzzleNumberForNow(new Date());
+    db.committed.set(today, {
+      puzzle_number: today,
+      event_ids_json: JSON.stringify(["today_card"]),
+      events_json: "[]",
+      source: "fallback",
+      unreviewed_ids_json: "[]",
+      meta_json: "{}",
+      committed_at: "t",
+      updated_at: "t",
+    });
+    db.committed.set(today + 1, {
+      puzzle_number: today + 1,
+      event_ids_json: JSON.stringify(["safe_a"]),
+      events_json: "[]",
+      source: "bank",
+      unreviewed_ids_json: "[]",
+      meta_json: "{}",
+      committed_at: "t",
+      updated_at: "t",
+    });
+    db.committed.set(today + 2, {
+      puzzle_number: today + 2,
+      event_ids_json: JSON.stringify([
+        "gold_n26_cotton_indus",
+        "gold_n25_transistor",
+      ]),
+      events_json: "[]",
+      source: "bank",
+      unreviewed_ids_json: "[]",
+      meta_json: "{}",
+      committed_at: "t",
+      updated_at: "t",
+    });
+    db.committed.set(today + 3, {
+      puzzle_number: today + 3,
+      event_ids_json: JSON.stringify(["later"]),
+      events_json: "[]",
+      source: "bank",
+      unreviewed_ids_json: "[]",
+      meta_json: "{}",
+      committed_at: "t",
+      updated_at: "t",
+    });
+
+    const result = await uncommitFutureDaysContaining(env, [
+      "gold_n26_cotton_indus",
+      "gold_n25_transistor",
+    ]);
+    assert.equal(result.cutFrom, today + 2);
+    assert.deepEqual(result.removed, [today + 2, today + 3]);
+    const left = await listCommittedDays(env);
+    assert.deepEqual(
+      left.map((d) => d.puzzleNumber),
+      [today, today + 1]
+    );
+  });
+
   it("nextCommitPuzzle is gapless after static + committed", () => {
     assert.equal(nextCommitPuzzle(18, []), 19);
     assert.equal(nextCommitPuzzle(18, [{ puzzleNumber: 19 }]), 20);

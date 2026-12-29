@@ -15,6 +15,19 @@ import { scoreNearDuplicate } from "./nearDuplicate.js";
 export const GOLD_SOURCE = "gold";
 export const GOLD_BATCH_ID = "gold-molds";
 export const NEEDS_DIFFICULTY = "needs_difficulty";
+export const NEEDS_ANECDOTE = "needs_anecdote";
+
+/**
+ * True when any reveal/anecdote field has non-empty text.
+ * @param {Record<string, unknown>} row
+ */
+export function hasRevealText(row) {
+  return Boolean(
+    String(row?.traditional_anecdote || "").trim() ||
+      String(row?.modern_significance || "").trim() ||
+      String(row?.anecdote_text || "").trim()
+  );
+}
 
 /**
  * Parse gold-prompts.md + gold-anecdotes.md (+ optional dates map).
@@ -282,6 +295,7 @@ export async function ensureGoldDeclinedSchema(env) {
   for (const sql of [
     `ALTER TABLE event_bank ADD COLUMN source TEXT NOT NULL DEFAULT 'queue'`,
     `ALTER TABLE event_bank ADD COLUMN needs_difficulty INTEGER NOT NULL DEFAULT 0`,
+    `ALTER TABLE event_bank ADD COLUMN needs_anecdote INTEGER NOT NULL DEFAULT 0`,
     `ALTER TABLE event_bank ADD COLUMN normalized_key TEXT`,
     `ALTER TABLE event_bank ADD COLUMN traditional_anecdote TEXT`,
     `ALTER TABLE event_bank ADD COLUMN modern_significance TEXT`,
@@ -393,14 +407,24 @@ export async function ensureGoldBankImport(env, request, opts = {}) {
         modern_significance: entry.modern_significance,
       },
     };
+    const traditional = String(entry.traditional_anecdote || "").slice(0, 8000);
+    const modern = String(entry.modern_significance || "").slice(0, 8000);
+    const anecdoteText = String(entry.anecdote_text || "").slice(0, 8000);
+    const needsAnecdote = hasRevealText({
+      traditional_anecdote: traditional,
+      modern_significance: modern,
+      anecdote_text: anecdoteText,
+    })
+      ? 0
+      : 1;
     try {
       const res = await env.DB.prepare(
         `INSERT INTO event_bank (
           event_id, batch_id, era, title, prompt, anecdote_pick, anecdote_text,
           difficulty, difficulties_json, feedback, theme, date_label, payload_json,
-          approved_at, updated_at, source, needs_difficulty, normalized_key,
-          traditional_anecdote, modern_significance
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, '', '[]', '', 'culture', ?, ?, ?, ?, ?, 1, ?, ?, ?)`
+          approved_at, updated_at, source, needs_difficulty, needs_anecdote,
+          normalized_key, traditional_anecdote, modern_significance
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, '', '[]', '', 'culture', ?, ?, ?, ?, ?, 1, ?, ?, ?, ?)`
       )
         .bind(
           eventId,
@@ -409,15 +433,16 @@ export async function ensureGoldBankImport(env, request, opts = {}) {
           String(entry.title || "").slice(0, 300),
           String(entry.prompt || "").slice(0, 2000),
           String(entry.anecdote_pick || "anecdote"),
-          String(entry.anecdote_text || "").slice(0, 8000),
+          anecdoteText,
           String(entry.date_label || "").slice(0, 120),
           JSON.stringify(payload).slice(0, 100_000),
           now,
           now,
           GOLD_SOURCE,
+          needsAnecdote,
           String(entry.normalized_key || ""),
-          String(entry.traditional_anecdote || "").slice(0, 8000),
-          String(entry.modern_significance || "").slice(0, 8000)
+          traditional,
+          modern
         )
         .run();
       // D1 may not throw on conflict depending on driver; check changes.
@@ -613,11 +638,11 @@ async function listExistingForGoldMatch(env) {
 }
 
 /**
- * Shape a gold bank row as a normal queue card for the main review flow.
+ * Pull theme + reveal fallbacks from payload_json.
  * @param {Record<string, unknown>} row
  */
-export function goldNeedsRowToCard(row) {
-  let theme = "";
+function enrichFromPayload(row) {
+  let theme = String(row.theme || "");
   let modern = String(row.modern_significance || "");
   let traditional = String(row.traditional_anecdote || "");
   try {
@@ -636,7 +661,7 @@ export function goldNeedsRowToCard(row) {
         p.card && typeof p.card === "object" && !Array.isArray(p.card)
           ? /** @type {Record<string, unknown>} */ (p.card)
           : null;
-      theme = String(p.theme || nested?.theme || "");
+      if (!theme) theme = String(p.theme || nested?.theme || "");
       if (!modern && nested) modern = String(nested.modern_significance || "");
       if (!traditional && nested) {
         traditional = String(nested.traditional_anecdote || "");
@@ -645,6 +670,15 @@ export function goldNeedsRowToCard(row) {
   } catch {
     /* ignore bad payload */
   }
+  return { theme, modern, traditional };
+}
+
+/**
+ * Shape a gold bank row as a normal queue card for the main review flow.
+ * @param {Record<string, unknown>} row
+ */
+export function goldNeedsRowToCard(row) {
+  const { theme, modern, traditional } = enrichFromPayload(row);
   const id = String(row.event_id || row.id || "");
   const anecdotePick = String(row.anecdote_pick || "anecdote").toLowerCase();
   return {
@@ -671,22 +705,239 @@ export function goldNeedsRowToCard(row) {
 }
 
 /**
- * Bank rows that still need a difficulty assignment (gold).
- * Returned as normal review cards for the main queue flow.
+ * Parse difficulties from a bank row (preserves Garrett's ratings).
+ * @param {Record<string, unknown>} row
+ * @returns {string[]}
+ */
+function difficultiesFromBankRow(row) {
+  try {
+    const raw = row.difficulties_json;
+    if (typeof raw === "string" && raw.trim()) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) {
+        return parsed.map((d) => String(d).toLowerCase()).filter(Boolean);
+      }
+    }
+  } catch {
+    /* ignore */
+  }
+  const single = String(row.difficulty || "")
+    .trim()
+    .toLowerCase();
+  return single ? [single] : [];
+}
+
+/**
+ * Bank rows that still need a difficulty assignment (gold) AND already have
+ * reveal text. Empty-reveal gold is on the needs_anecdote line instead.
  * @param {{ DB: D1Database }} env
  */
 export async function listGoldNeedsDifficulty(env) {
   await ensureGoldDeclinedSchema(env);
   const res = await env.DB.prepare(
     `SELECT event_id, era, title, prompt, anecdote_pick, anecdote_text,
-            difficulty, difficulties_json, date_label, payload_json,
+            difficulty, difficulties_json, date_label, payload_json, theme,
             traditional_anecdote, modern_significance, source, needs_difficulty,
-            normalized_key, approved_at, updated_at
+            needs_anecdote, normalized_key, approved_at, updated_at
      FROM event_bank
-     WHERE needs_difficulty = 1 OR (source = 'gold' AND (difficulties_json IS NULL OR difficulties_json = '' OR difficulties_json = '[]'))
+     WHERE (needs_anecdote IS NULL OR needs_anecdote = 0)
+       AND (
+         needs_difficulty = 1
+         OR (source = 'gold' AND (difficulties_json IS NULL OR difficulties_json = '' OR difficulties_json = '[]'))
+       )
+     ORDER BY approved_at ASC`
+  ).all();
+  return (res?.results || [])
+    .map((row) => goldNeedsRowToCard(/** @type {Record<string, unknown>} */ (row)))
+    .filter((card) =>
+      hasRevealText({
+        traditional_anecdote: card.traditional_anecdote,
+        modern_significance: card.modern_significance,
+        anecdote_text: card.anecdote_text,
+      })
+    );
+}
+
+/**
+ * Shape a needs-anecdote bank row for the generate contract.
+ * @param {Record<string, unknown>} row
+ */
+export function needsAnecdoteRowToCard(row) {
+  const { theme, modern, traditional } = enrichFromPayload(row);
+  const id = String(row.event_id || row.id || "");
+  const difficulties = difficultiesFromBankRow(row);
+  return {
+    id,
+    event_id: id,
+    event: String(row.title || ""),
+    title: String(row.title || ""),
+    date: String(row.date_label || row.date || ""),
+    date_label: String(row.date_label || row.date || ""),
+    era: String(row.era || ""),
+    theme,
+    prompt: String(row.prompt || ""),
+    modern_significance: modern,
+    traditional_anecdote: traditional,
+    difficulties,
+    source: String(row.source || GOLD_SOURCE),
+    needs_anecdote: true,
+    status: "needs_anecdote",
+  };
+}
+
+/**
+ * Bank rows flagged needs_anecdote (awaiting generator-written reveals).
+ * @param {{ DB: D1Database }} env
+ */
+export async function listNeedsAnecdote(env) {
+  await ensureGoldDeclinedSchema(env);
+  const res = await env.DB.prepare(
+    `SELECT event_id, era, title, prompt, anecdote_pick, anecdote_text,
+            difficulty, difficulties_json, date_label, payload_json, theme,
+            traditional_anecdote, modern_significance, source, needs_difficulty,
+            needs_anecdote, normalized_key, approved_at, updated_at
+     FROM event_bank
+     WHERE needs_anecdote = 1
      ORDER BY approved_at ASC`
   ).all();
   return (res?.results || []).map((row) =>
-    goldNeedsRowToCard(/** @type {Record<string, unknown>} */ (row))
+    needsAnecdoteRowToCard(/** @type {Record<string, unknown>} */ (row))
   );
+}
+
+/**
+ * Flag gold bank rows with empty reveal text as needs_anecdote (additive).
+ * Upserts a prompt_queue_cards row with status needs_anecdote so the generate
+ * line can list them. Never deletes bank or card rows. Idempotent.
+ * @param {{ DB: D1Database }} env
+ * @param {{ now?: string, batchId?: string }} [opts]
+ */
+export async function seedNeedsAnecdoteFromEmptyReveals(env, opts = {}) {
+  await ensureGoldDeclinedSchema(env);
+  const now = opts.now || new Date().toISOString();
+  const batchId = opts.batchId || GOLD_BATCH_ID;
+  // Include already-flagged rows so card upserts stay additive after gold
+  // import (which may set needs_anecdote=1 at INSERT time).
+  const res = await env.DB.prepare(
+    `SELECT event_id, era, title, prompt, anecdote_pick, anecdote_text,
+            difficulty, difficulties_json, date_label, payload_json, theme,
+            traditional_anecdote, modern_significance, source, needs_difficulty,
+            needs_anecdote, batch_id, approved_at, updated_at
+     FROM event_bank
+     WHERE source = 'gold'`
+  ).all();
+
+  /** @type {string[]} */
+  const moved = [];
+  /** @type {string[]} */
+  const ratedMoved = [];
+  /** @type {string[]} */
+  const uncommitIds = [];
+  for (const raw of res?.results || []) {
+    const row = /** @type {Record<string, unknown>} */ (raw);
+    const enriched = enrichFromPayload(row);
+    if (
+      hasRevealText({
+        traditional_anecdote: enriched.traditional,
+        modern_significance: enriched.modern,
+        anecdote_text: row.anecdote_text,
+      })
+    ) {
+      continue;
+    }
+    const eventId = String(row.event_id || "");
+    if (!eventId) continue;
+    const difficulties = difficultiesFromBankRow(row);
+    const rated = difficulties.length > 0;
+    const alreadyFlagged = Number(row.needs_anecdote) === 1;
+    if (!alreadyFlagged) {
+      await env.DB.prepare(
+        `UPDATE event_bank SET needs_anecdote = 1, updated_at = ? WHERE event_id = ?`
+      )
+        .bind(now, eventId)
+        .run();
+      moved.push(eventId);
+      if (rated) ratedMoved.push(eventId);
+    }
+    uncommitIds.push(eventId);
+
+    const payload = {
+      source: GOLD_SOURCE,
+      needs_anecdote: true,
+      preselectedDifficulties: difficulties,
+      traditional_anecdote: enriched.traditional,
+      modern_significance: enriched.modern,
+      card: {
+        era: row.era,
+        theme: enriched.theme || row.theme,
+        date: row.date_label,
+        prompt: row.prompt,
+      },
+    };
+    const existing = await env.DB.prepare(
+      `SELECT event_id, status FROM prompt_queue_cards WHERE event_id = ?`
+    )
+      .bind(eventId)
+      .first();
+    if (!existing) {
+      await env.DB.prepare(
+        `INSERT INTO prompt_queue_cards (
+          event_id, batch_id, era, title, date_label, theme, prompt,
+          modern_significance, traditional_anecdote, status, feedback,
+          payload_json, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'needs_anecdote', '', ?, ?, ?)`
+      )
+        .bind(
+          eventId,
+          String(row.batch_id || batchId),
+          String(row.era || ""),
+          String(row.title || eventId).slice(0, 300),
+          String(row.date_label || "").slice(0, 120),
+          String(enriched.theme || row.theme || "").slice(0, 200),
+          String(row.prompt || "").slice(0, 2000),
+          enriched.modern,
+          enriched.traditional,
+          JSON.stringify(payload).slice(0, 100_000),
+          now,
+          now
+        )
+        .run();
+    } else if (String(existing.status) !== "needs_anecdote") {
+      // Don't clobber unreviewed/rework/scrapped that happen to share an id;
+      // only promote approved (or unknown) gold mirrors into the anecdote line.
+      if (
+        String(existing.status) === "approved" ||
+        !String(existing.status || "").trim()
+      ) {
+        await env.DB.prepare(
+          `UPDATE prompt_queue_cards
+           SET status = 'needs_anecdote', payload_json = ?, updated_at = ?,
+               title = ?, date_label = ?, theme = ?, prompt = ?,
+               modern_significance = ?, traditional_anecdote = ?,
+               era = ?
+           WHERE event_id = ?`
+        )
+          .bind(
+            JSON.stringify(payload).slice(0, 100_000),
+            now,
+            String(row.title || eventId).slice(0, 300),
+            String(row.date_label || "").slice(0, 120),
+            String(enriched.theme || row.theme || "").slice(0, 200),
+            String(row.prompt || "").slice(0, 2000),
+            enriched.modern,
+            enriched.traditional,
+            String(row.era || ""),
+            eventId
+          )
+          .run();
+      }
+    }
+  }
+  return {
+    moved: moved.length,
+    movedIds: moved,
+    ratedMoved: ratedMoved.length,
+    ratedMovedIds: ratedMoved,
+    uncommitIds,
+  };
 }

@@ -62,6 +62,8 @@ const app = document.getElementById("app");
  *   traditional_anecdote: string,
  *   anecdote_pick?: AnecdotePick | "",
  *   goldCleanup?: boolean,
+ *   newAnecdote?: boolean,
+ *   preselectedDifficulties?: Difficulty[],
  *   reworked?: boolean,
  *   reworkFeedback?: string,
  *   usedInPuzzle?: number | null,
@@ -102,6 +104,7 @@ let committed = [];
 let goldNeedsDifficulty = [];
 /** @type {Array<Record<string, unknown>>} */
 let nearDuplicates = [];
+let anecdoteCount = 0;
 let token = "";
 let saveStatus = "";
 let saveOk = true;
@@ -160,6 +163,11 @@ function applyServerState(data) {
   if (Array.isArray(data.nearDuplicates)) {
     nearDuplicates = data.nearDuplicates;
   }
+  if (data.anecdoteCount != null) {
+    anecdoteCount = Number(data.anecdoteCount) || 0;
+  } else if (Array.isArray(data.anecdoteNeeds)) {
+    anecdoteCount = data.anecdoteNeeds.length;
+  }
   if (data.current && typeof data.current === "object") {
     const c = /** @type {Record<string, unknown>} */ (data.current);
     const reworkFeedback = String(c.reworkFeedback || c.rework_feedback || "").trim();
@@ -175,6 +183,10 @@ function applyServerState(data) {
       pickRaw === "significance" || pickRaw === "anecdote"
         ? /** @type {AnecdotePick} */ (pickRaw)
         : /** @type {""} */ ("");
+    const preselected = normalizeDifficulties(
+      Array.isArray(c.preselectedDifficulties) ? c.preselectedDifficulties : []
+    );
+    const newAnecdote = Boolean(c.newAnecdote);
     current = {
       id: String(c.id || c.event_id || ""),
       event: String(c.event || c.title || ""),
@@ -186,7 +198,9 @@ function applyServerState(data) {
       traditional_anecdote: String(c.traditional_anecdote || ""),
       anecdote_pick: anecdotePick,
       goldCleanup: Boolean(c.goldCleanup) || Boolean(c.needs_difficulty),
-      reworked: Boolean(c.reworked) || Boolean(reworkFeedback),
+      newAnecdote,
+      preselectedDifficulties: preselected,
+      reworked: (Boolean(c.reworked) || Boolean(reworkFeedback)) && !newAnecdote,
       reworkFeedback,
       usedInPuzzle: Number.isFinite(usedPuzzle) ? usedPuzzle : null,
       usedInGameDate: String(c.usedInGameDate || c.used_in_game_date || "").trim() || null,
@@ -221,15 +235,26 @@ function syncDraftFromDecision() {
   const choice = String(d?.choice || "");
   if (choice === "awaiting_rereview") {
     draftPick = "";
-    draftDifficulties = [];
+    draftDifficulties = current?.newAnecdote
+      ? normalizeDifficulties(current.preselectedDifficulties || [])
+      : [];
     draftFeedback = "";
+    if (current?.newAnecdote) {
+      draftPick = "anecdote";
+    }
     return;
   }
   draftPick = /** @type {AnecdotePick | ""} */ (d?.anecdotePick || "");
   draftDifficulties = normalizeDifficulties(d || {});
   draftFeedback = d?.feedback || "";
+  // New-anecdote returns: preselect difficulties Garrett already set.
+  if (current?.newAnecdote && !draftDifficulties.length) {
+    draftDifficulties = normalizeDifficulties(
+      current.preselectedDifficulties || []
+    );
+  }
   // Gold cleanup: traditional anecdote is preselected when both reveals exist.
-  if (!draftPick && current?.goldCleanup) {
+  if (!draftPick && (current?.goldCleanup || current?.newAnecdote)) {
     draftPick =
       current.anecdote_pick === "significance" ||
       current.anecdote_pick === "anecdote"
@@ -415,6 +440,11 @@ function renderBars() {
     </section>
     <div class="gen-row">
       <button type="button" class="primary" data-act="generate">Generate 20 more</button>
+      ${
+        anecdoteCount > 0
+          ? `<p class="hint awaiting-anecdotes">Awaiting anecdotes: ${anecdoteCount}</p>`
+          : ""
+      }
       <p class="gen-status" data-gen-status="${escapeHtml(genStatus)}">${escapeHtml(
         genMsg ||
           (genStatus === "pending"
@@ -683,14 +713,16 @@ function render() {
         eraLabel
       )} · ${escapeHtml(item.theme)}</p>
       ${
-        item.reworked && item.reworkFeedback
-          ? `<div class="rework-banner" role="status">
+        item.newAnecdote
+          ? `<div class="rework-banner" role="status"><span class="rework-tag">New anecdote</span></div>`
+          : item.reworked && item.reworkFeedback
+            ? `<div class="rework-banner" role="status">
               <span class="rework-tag">Reworked</span>
               <p class="rework-feedback">${escapeHtml(item.reworkFeedback)}</p>
             </div>`
-          : item.reworked
-            ? `<div class="rework-banner" role="status"><span class="rework-tag">Reworked</span></div>`
-            : ""
+            : item.reworked
+              ? `<div class="rework-banner" role="status"><span class="rework-tag">Reworked</span></div>`
+              : ""
       }
       ${
         item.usedInGameDate || item.usedInPuzzle != null

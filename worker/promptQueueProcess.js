@@ -273,6 +273,32 @@ function rowToCard(row) {
       ? Number(row.used_in_puzzle)
       : null;
   const usedInGameDate = String(row.used_in_game_date || "").trim() || null;
+  /** @type {string[]} */
+  let preselectedDifficulties = [];
+  let newAnecdote = false;
+  try {
+    const raw = row.payload_json;
+    const payload =
+      typeof raw === "string" && raw.trim()
+        ? JSON.parse(raw)
+        : raw && typeof raw === "object"
+          ? raw
+          : null;
+    if (payload && typeof payload === "object" && !Array.isArray(payload)) {
+      const p = /** @type {Record<string, unknown>} */ (payload);
+      newAnecdote = Boolean(p.newAnecdote);
+      if (Array.isArray(p.preselectedDifficulties)) {
+        preselectedDifficulties = p.preselectedDifficulties
+          .map((d) => String(d).toLowerCase())
+          .filter(Boolean);
+      }
+    }
+  } catch {
+    /* ignore */
+  }
+  if (String(row.status || "") === CARD_STATUS.needs_anecdote) {
+    newAnecdote = false;
+  }
   return {
     id: String(row.event_id || ""),
     event_id: String(row.event_id || ""),
@@ -288,7 +314,9 @@ function rowToCard(row) {
     status: String(row.status || ""),
     feedback: String(row.feedback || ""),
     reworkFeedback,
-    reworked: Boolean(reworkFeedback),
+    reworked: Boolean(reworkFeedback) && !newAnecdote,
+    newAnecdote,
+    preselectedDifficulties,
     usedInPuzzle: Number.isFinite(usedInPuzzle) ? usedInPuzzle : null,
     usedInGameDate,
     batch_id: row.batch_id != null ? String(row.batch_id) : null,
@@ -446,17 +474,19 @@ export function resolveCurrentCard(
 }
 
 /**
- * Build generation target mix + rework payload snapshot.
+ * Build generation target mix + rework + anecdote payload snapshot.
  * @param {unknown[]} bank
  * @param {unknown[]} unreviewed
  * @param {unknown[]} reworkCards
  * @param {number} [count]
+ * @param {unknown[]} [anecdoteCards]
  */
 export function buildGeneratePlan(
   bank,
   unreviewed,
   reworkCards,
-  count = GENERATE_DEFAULT_COUNT
+  count = GENERATE_DEFAULT_COUNT,
+  anecdoteCards = []
 ) {
   const approvedByEra = countByEra(/** @type {any[]} */ (bank || []));
   const unreviewedByEra = countByEra(/** @type {any[]} */ (unreviewed || []));
@@ -479,13 +509,34 @@ export function buildGeneratePlan(
       feedback: String(card.feedback || ""),
     };
   });
+  const anecdotes = (Array.isArray(anecdoteCards) ? anecdoteCards : []).map(
+    (c) => {
+      const card = /** @type {Record<string, unknown>} */ (c);
+      const diffs = Array.isArray(card.difficulties)
+        ? card.difficulties.map((d) => String(d).toLowerCase()).filter(Boolean)
+        : [];
+      return {
+        id: String(card.id || card.event_id || ""),
+        event: String(card.event || card.title || ""),
+        title: String(card.title || card.event || ""),
+        date: String(card.date || card.date_label || ""),
+        era: String(card.era || ""),
+        theme: String(card.theme || ""),
+        prompt: String(card.prompt || ""),
+        difficulties: diffs,
+      };
+    }
+  );
   return {
-    // `count` / targetMix are NEW cards only; reworkCards are additional revisions.
+    // `count` / targetMix are NEW cards only; rework + anecdote cards are extras.
     count,
     targetMix,
     reworkIds: rework.map((r) => r.id).filter(Boolean),
     reworkCards: rework,
     reworkCount: rework.length,
+    anecdoteIds: anecdotes.map((a) => a.id).filter(Boolean),
+    anecdoteCards: anecdotes,
+    anecdoteCount: anecdotes.length,
   };
 }
 
@@ -522,6 +573,9 @@ export function buildWebhookPayload(opts) {
     reworkIds: opts.plan.reworkIds,
     reworkCards: opts.plan.reworkCards,
     reworkCount: opts.plan.reworkCount,
+    anecdoteIds: opts.plan.anecdoteIds || [],
+    anecdoteCards: opts.plan.anecdoteCards || [],
+    anecdoteCount: opts.plan.anecdoteCount || 0,
     ingestUrl: ingestUrl.toString(),
     pendingUrl: pendingUrl.toString(),
     generatorContextUrl: contextUrl.toString(),
@@ -530,6 +584,6 @@ export function buildWebhookPayload(opts) {
     requestedAt: opts.requestedAt,
     eras: ERA_KEYS,
     note:
-      "Generate exactly `count` NEW cards matching targetMix (rework does not count toward count). Also revise EVERY reworkCards entry using its feedback. POST new cards as items and revisions as reworkReplacements to ingestUrl; revised cards return to the unfiltered review queue. Never repeat events listed in generatorContext (also GET generatorContextUrl).",
+      "Generate exactly `count` NEW cards matching targetMix (rework and anecdoteCards do not count toward count). Also revise EVERY reworkCards entry using its feedback. For EVERY anecdoteCards entry, write modern_significance + traditional_anecdote (and optionally a cleaned short `event` title); keep the same id and POST as anecdoteReplacements. POST new cards as items, revisions as reworkReplacements, and anecdote fills as anecdoteReplacements to ingestUrl; revised/anecdote cards return to the unfiltered review queue. Never repeat events listed in generatorContext (also GET generatorContextUrl).",
   };
 }
