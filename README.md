@@ -63,7 +63,7 @@ Review the fixed **candidate-batch-dual-reveal-100** deck (93 cards) on a phone:
 
 ### Official prompt queue (full game-selection process)
 
-Phone review that feeds the game bank. Card view: event, prompt, both anecdotes, anecdote pick, multi-select difficulty, feedback, then **Approve**, **Rework**, or **Decline (uninteresting)**. After each decision the next card is chosen from the unreviewed pool by era need vs the daily mix (2 more recent / 1 deep time / 1 prehistory / 1 ancient), with stable fall-through when an era’s pool is empty. Gold molds import into the approved bank with **needs difficulty** (excluded from day assembly until set). Decline writes a permanent `declined_events` row (rework stays as-is).
+Phone review that feeds the game bank. Card view: event, prompt, both anecdotes, anecdote pick, multi-select difficulty, feedback, then **Approve**, **Rework**, or **Decline (uninteresting)**. After each decision the next card is chosen from the unreviewed pool by era need vs the daily mix (2 more recent / 1 deep time / 1 prehistory / 1 ancient), with stable fall-through when an era’s pool is empty. Gold molds import into the approved bank with **needs difficulty** (excluded from day assembly until set); those cards appear **first** in the main review flow (with a temporary “Gold cleanup: N left” line) until every one has a difficulty, is declined, or is sent to rework — then all gold-specific UI disappears. Decline writes a permanent `declined_events` row (rework stays as-is).
 
 Top of page: **unfiltered bank** (unreviewed left, by era) and **approved backlog** (complete dual-quota days covered out of the 14-day forecast + approved count). A small rework count is shown; **Generate 20 more** records a D1 generation request and pings an outside agent webhook (no LLM in the Worker).
 
@@ -80,10 +80,10 @@ Auth: same queue token as the page — `?t=<token>` and/or header `x-prompt-queu
 
 | Secret | Required | Purpose |
 |--------|----------|---------|
-| `GENERATE_WEBHOOK_URL` | for Generate button | Outbound POST target when a generation request is created |
+| `GENERATE_WEBHOOK_URL` | optional | Outbound POST target when a generation request is created. Leave unset for the ~15‑minute poller path |
 | `GENERATE_WEBHOOK_SECRET` | optional | If set, Worker signs the webhook body |
 
-**`POST /api/prompt-queue/generate`** — idempotent while a request is `pending`. Records `{ id, status: pending, requested_at, count: 20, targetMix, reworkIds }` in D1, then POSTs JSON to `GENERATE_WEBHOOK_URL`.
+**`POST /api/prompt-queue/generate`** — idempotent while a request is `pending`. Always records `{ id, status: pending, requested_at, count: 20, targetMix, reworkIds }` in D1. If `GENERATE_WEBHOOK_URL` is set, POSTs JSON to that URL; if unset (the normal poller setup), the request stays `pending` until the outside agent picks it up from GET.
 
 `count` / `targetMix` are **new cards only**. Every card currently marked for rework is also included (`reworkCards` with Garrett’s feedback) and must be revised in the same run — rework does **not** count toward the 20.
 
@@ -107,11 +107,11 @@ Auth: same queue token as the page — `?t=<token>` and/or header `x-prompt-queu
 }
 ```
 
-Signing (when `GENERATE_WEBHOOK_SECRET` is set): header `X-Signature-256: sha256=<hex>` where `<hex>` is HMAC-SHA256 of the **raw request body** with that secret. If `GENERATE_WEBHOOK_URL` is unset, the request stays `pending` and the page shows not configured.
+Signing (when `GENERATE_WEBHOOK_SECRET` is set): header `X-Signature-256: sha256=<hex>` where `<hex>` is HMAC-SHA256 of the **raw request body** with that secret. If `GENERATE_WEBHOOK_URL` is unset, the request stays `pending` and the phone UI shows a queued/poller message (generation starts within about 15 minutes).
 
 **`GET /api/prompt-queue/generator-context`** (and **`.txt`**) — the generator’s **no-repeat** source. Lists every event across the live static schedule, committed/fallback days, approved bank (including gold), unreviewed pool, rework items, and declined events. Each entry has `title`, `date`, `era`, `status`, and `normalizedKey`. Also embedded on generate webhook + pending GET as `generatorContext`.
 
-**`GET /api/prompt-queue/generate`** — lists pending requests with `targetMix`, `reworkIds`, full `reworkCards` (including `feedback`), and `generatorContext`. Top-level `reworkCards` mirrors the live rework pool.
+**`GET /api/prompt-queue/generate`** — lists pending requests with `id` (and `requestId` alias), `targetMix`, `reworkIds`, full `reworkCards` (including `feedback`), and `generatorContext`. Top-level `reworkCards` mirrors the live rework pool. The outside poller reads `/pending/0/id`.
 
 **`POST /api/prompt-queue/ingest`** — body:
 

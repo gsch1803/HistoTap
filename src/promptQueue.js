@@ -1,6 +1,6 @@
 /**
  * Official prompt-queue phone review — full process for game selection.
- * Need-based next card, dual banks, rework/scrap, generate-via-webhook.
+ * Need-based next card, dual banks, rework/decline, generate via pending poll.
  * Progress persists in D1 via /api/prompt-queue (not localStorage).
  */
 
@@ -60,6 +60,8 @@ const app = document.getElementById("app");
  *   prompt: string,
  *   modern_significance: string,
  *   traditional_anecdote: string,
+ *   anecdote_pick?: AnecdotePick | "",
+ *   goldCleanup?: boolean,
  *   reworked?: boolean,
  *   reworkFeedback?: string,
  *   usedInPuzzle?: number | null,
@@ -100,8 +102,6 @@ let committed = [];
 let goldNeedsDifficulty = [];
 /** @type {Array<Record<string, unknown>>} */
 let nearDuplicates = [];
-/** @type {Record<string, unknown> | null} */
-let goldImport = null;
 let token = "";
 let saveStatus = "";
 let saveOk = true;
@@ -114,8 +114,6 @@ let draftPick = /** @type {AnecdotePick | ""} */ ("");
 /** @type {Difficulty[]} */
 let draftDifficulties = [];
 let draftFeedback = "";
-/** @type {Map<string, { pick: AnecdotePick, difficulties: Difficulty[] }>} */
-const goldDrafts = new Map();
 
 function readTokenFromUrl() {
   const params = new URLSearchParams(location.search);
@@ -162,9 +160,6 @@ function applyServerState(data) {
   if (Array.isArray(data.nearDuplicates)) {
     nearDuplicates = data.nearDuplicates;
   }
-  if (data.goldImport && typeof data.goldImport === "object") {
-    goldImport = /** @type {Record<string, unknown>} */ (data.goldImport);
-  }
   if (data.current && typeof data.current === "object") {
     const c = /** @type {Record<string, unknown>} */ (data.current);
     const reworkFeedback = String(c.reworkFeedback || c.rework_feedback || "").trim();
@@ -173,6 +168,13 @@ function applyServerState(data) {
       usedPuzzleRaw != null && usedPuzzleRaw !== ""
         ? Number(usedPuzzleRaw)
         : null;
+    const pickRaw = String(c.anecdote_pick || c.anecdotePick || "")
+      .trim()
+      .toLowerCase();
+    const anecdotePick =
+      pickRaw === "significance" || pickRaw === "anecdote"
+        ? /** @type {AnecdotePick} */ (pickRaw)
+        : /** @type {""} */ ("");
     current = {
       id: String(c.id || c.event_id || ""),
       event: String(c.event || c.title || ""),
@@ -182,6 +184,8 @@ function applyServerState(data) {
       prompt: String(c.prompt || ""),
       modern_significance: String(c.modern_significance || ""),
       traditional_anecdote: String(c.traditional_anecdote || ""),
+      anecdote_pick: anecdotePick,
+      goldCleanup: Boolean(c.goldCleanup) || Boolean(c.needs_difficulty),
       reworked: Boolean(c.reworked) || Boolean(reworkFeedback),
       reworkFeedback,
       usedInPuzzle: Number.isFinite(usedPuzzle) ? usedPuzzle : null,
@@ -224,6 +228,14 @@ function syncDraftFromDecision() {
   draftPick = /** @type {AnecdotePick | ""} */ (d?.anecdotePick || "");
   draftDifficulties = normalizeDifficulties(d || {});
   draftFeedback = d?.feedback || "";
+  // Gold cleanup: traditional anecdote is preselected when both reveals exist.
+  if (!draftPick && current?.goldCleanup) {
+    draftPick =
+      current.anecdote_pick === "significance" ||
+      current.anecdote_pick === "anecdote"
+        ? current.anecdote_pick
+        : "anecdote";
+  }
 }
 
 /**
@@ -272,6 +284,7 @@ async function submitChoice(choice) {
   }
 
   const seq = ++saveSeq;
+  const wasGoldCleanup = Boolean(current.goldCleanup);
   updateStatus("Saving…", true);
   try {
     const res = await fetch(apiUrl("/api/prompt-queue"), {
@@ -303,9 +316,11 @@ async function submitChoice(choice) {
     applyServerState(data);
     syncDraftFromDecision();
     const labels = {
-      approve: "Approved · added to event bank",
+      approve: wasGoldCleanup
+        ? "Difficulty set · in day assembly"
+        : "Approved · added to event bank",
       rework: "Sent to rework",
-      scrap: "Scrapped",
+      scrap: "Declined",
     };
     updateStatus(labels[choice] || "Saved", true);
     render();
@@ -402,8 +417,8 @@ function renderBars() {
       <button type="button" class="primary" data-act="generate">Generate 20 more</button>
       <p class="gen-status" data-gen-status="${escapeHtml(genStatus)}">${escapeHtml(
         genMsg ||
-          (genStatus === "not_configured"
-            ? "Webhook not configured"
+          (genStatus === "pending"
+            ? "Queued: generation starts within about 15 minutes. New cards appear in your queue when ready"
             : `Generation: ${genStatus}`)
       )}</p>
     </div>
@@ -564,7 +579,6 @@ function renderForecast() {
 
   return `
     ${renderCommittedPanel()}
-    ${renderGoldNeedsDifficulty()}
     ${renderNearDuplicates()}
     <section class="panel">
       <h2>2-week forecast</h2>
@@ -577,74 +591,11 @@ function renderForecast() {
   `;
 }
 
-function renderGoldNeedsDifficulty() {
-  const rows = goldNeedsDifficulty || [];
-  if (!rows.length) {
-    return `<section class="panel"><h2>Gold: needs difficulty</h2><p class="hint">No gold bank cards waiting on difficulty.</p></section>`;
-  }
-  const items = rows
-    .map((g) => {
-      const id = String(g.id || g.event_id || "");
-      const pick = String(g.anecdote_pick || "anecdote");
-      return `<div class="forecast-day" data-gold-id="${escapeHtml(id)}">
-        <strong>${escapeHtml(String(g.title || id))}</strong>
-        <p class="hint">${escapeHtml(String(g.date || g.date_label || ""))} · ${escapeHtml(
-          ERA_LABELS[String(g.era)] || String(g.era || "")
-        )}</p>
-        <p class="prompt-text">${escapeHtml(String(g.prompt || ""))}</p>
-        <p class="panel-label">Reveal</p>
-        <div class="choice-row">
-          <button type="button" data-act="gold-pick" data-id="${escapeHtml(
-            id
-          )}" data-pick="anecdote" class="${
-            pick === "anecdote" ? "is-active" : ""
-          }">Traditional anecdote</button>
-          <button type="button" data-act="gold-pick" data-id="${escapeHtml(
-            id
-          )}" data-pick="significance" class="${
-            pick === "significance" ? "is-active" : ""
-          }">Modern significance</button>
-        </div>
-        <p class="panel-label">Difficulty</p>
-        <div class="choice-row" data-gold-diffs="${escapeHtml(id)}">
-          ${DIFFICULTIES.map(
-            (d) =>
-              `<button type="button" data-act="gold-diff" data-id="${escapeHtml(
-                id
-              )}" data-diff="${d}">${d}</button>`
-          ).join("")}
-        </div>
-        <button type="button" class="primary" data-act="gold-save" data-id="${escapeHtml(
-          id
-        )}">Save difficulties</button>
-      </div>`;
-    })
-    .join("");
-  const report =
-    goldImport?.report && typeof goldImport.report === "object"
-      ? `<p class="hint">Import: ${escapeHtml(
-          String(
-            /** @type {Record<string, unknown>} */ (goldImport.report).imported ??
-              ""
-          )
-        )} added · ${escapeHtml(
-          String(
-            /** @type {Record<string, unknown>} */ (goldImport.report)
-              .skippedDuplicates ?? ""
-          )
-        )} skipped · ${escapeHtml(
-          String(
-            /** @type {Record<string, unknown>} */ (goldImport.report)
-              .nearMatchCount ?? ""
-          )
-        )} near-matches flagged</p>`
-      : "";
-  return `<section class="panel">
-    <h2>Gold: needs difficulty</h2>
-    <p class="hint">Approved gold molds — set difficulties (multi-select) without re-review. Traditional anecdote is preselected when both reveals exist.</p>
-    ${report}
-    ${items}
-  </section>`;
+/** One-time gold cleanup progress — omitted entirely when none remain. */
+function renderGoldCleanupProgress() {
+  const n = (goldNeedsDifficulty || []).length;
+  if (!n) return "";
+  return `<p class="hint gold-cleanup-progress">Gold cleanup: ${n} left</p>`;
 }
 
 function renderNearDuplicates() {
@@ -680,6 +631,7 @@ function renderEmptyQueue() {
     <header>
       <h1>HistoTap prompt queue</h1>
       <p class="sub">No unreviewed cards left. Generate more or wait for rework ingest.</p>
+      ${renderGoldCleanupProgress()}
       <p class="status ${saveOk ? "is-ok" : "is-err"}">${escapeHtml(
         saveStatus || "Ready"
       )}</p>
@@ -703,11 +655,15 @@ function render() {
   const done = Object.values(decisions).filter(
     (d) => d?.choice === "approve" || d?.choice === "rework" || d?.choice === "scrap" || d?.choice === "disapprove"
   ).length;
+  const approveLabel = item.goldCleanup
+    ? "Confirm → day assembly"
+    : "Approve → event bank";
 
   app.innerHTML = `
     <header>
       <h1>HistoTap prompt queue</h1>
       <p class="sub">Pick an anecdote, select every difficulty that fits, then approve into the game bank — or send to rework / decline. Next card is chosen by era need.</p>
+      ${renderGoldCleanupProgress()}
       <p class="counts">Reviewed ${done} · Unreviewed ${
         Number(unreviewed?.total) || 0
       } · Approved ${Number(approved?.count) || bank.length}</p>
@@ -786,7 +742,7 @@ function render() {
       )}</textarea>
 
       <div class="actions">
-        <button type="button" class="primary" data-act="approve">Approve → event bank</button>
+        <button type="button" class="primary" data-act="approve">${approveLabel}</button>
         <button type="button" class="warn" data-act="rework">Rework</button>
         <button type="button" data-act="scrap">Decline (uninteresting)</button>
       </div>
@@ -842,111 +798,11 @@ function bind() {
     void requestGenerate();
   });
 
-  for (const btn of app.querySelectorAll('[data-act="gold-pick"]')) {
-    btn.addEventListener("click", () => {
-      const id = btn.getAttribute("data-id") || "";
-      const pick = /** @type {AnecdotePick} */ (btn.getAttribute("data-pick"));
-      const cur = goldDrafts.get(id) || {
-        pick: /** @type {AnecdotePick} */ ("anecdote"),
-        difficulties: /** @type {Difficulty[]} */ ([]),
-      };
-      cur.pick = pick;
-      goldDrafts.set(id, cur);
-      for (const b of app.querySelectorAll('[data-act="gold-pick"]')) {
-        if (b.getAttribute("data-id") !== id) continue;
-        b.classList.toggle(
-          "is-active",
-          b.getAttribute("data-pick") === pick
-        );
-      }
-    });
-  }
-  for (const btn of app.querySelectorAll('[data-act="gold-diff"]')) {
-    btn.addEventListener("click", () => {
-      const id = btn.getAttribute("data-id") || "";
-      const diff = /** @type {Difficulty} */ (btn.getAttribute("data-diff"));
-      const cur = goldDrafts.get(id) || {
-        pick: /** @type {AnecdotePick} */ ("anecdote"),
-        difficulties: /** @type {Difficulty[]} */ ([]),
-      };
-      if (cur.difficulties.includes(diff)) {
-        cur.difficulties = cur.difficulties.filter((d) => d !== diff);
-      } else {
-        cur.difficulties = DIFFICULTIES.filter(
-          (d) => d === diff || cur.difficulties.includes(d)
-        );
-      }
-      goldDrafts.set(id, cur);
-      btn.classList.toggle("is-active", cur.difficulties.includes(diff));
-      btn.setAttribute(
-        "aria-pressed",
-        cur.difficulties.includes(diff) ? "true" : "false"
-      );
-    });
-  }
-  for (const btn of app.querySelectorAll('[data-act="gold-save"]')) {
-    btn.addEventListener("click", () => {
-      const id = btn.getAttribute("data-id") || "";
-      const row = goldNeedsDifficulty.find(
-        (g) => String(g.id || g.event_id) === id
-      );
-      const cur = goldDrafts.get(id) || {
-        pick: /** @type {AnecdotePick} */ (
-          String(row?.anecdote_pick || "anecdote")
-        ),
-        difficulties: /** @type {Difficulty[]} */ ([]),
-      };
-      void saveGoldDifficulty(id, cur.difficulties, cur.pick);
-    });
-  }
   for (const btn of app.querySelectorAll('[data-act="release-dup"]')) {
     btn.addEventListener("click", () => {
       const id = btn.getAttribute("data-id") || "";
       void releaseNearDuplicate(id);
     });
-  }
-}
-
-/**
- * @param {string} eventId
- * @param {Difficulty[]} difficulties
- * @param {AnecdotePick} anecdotePick
- */
-async function saveGoldDifficulty(eventId, difficulties, anecdotePick) {
-  if (!difficulties.length) {
-    saveStatus = "Select at least one difficulty for this gold card";
-    saveOk = false;
-    render();
-    return;
-  }
-  saveStatus = "Saving gold difficulties…";
-  saveOk = true;
-  render();
-  try {
-    const res = await fetch(apiUrl("/api/prompt-queue/gold"), {
-      method: "PUT",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({
-        eventId,
-        difficulties,
-        anecdotePick,
-      }),
-    });
-    const data = await res.json();
-    if (!res.ok || !data?.ok) {
-      throw new Error(data?.error || `HTTP ${res.status}`);
-    }
-    goldNeedsDifficulty = goldNeedsDifficulty.filter(
-      (g) => String(g.id || g.event_id) !== eventId
-    );
-    saveStatus = "Gold difficulties saved";
-    saveOk = true;
-    await loadProgress();
-    render();
-  } catch (err) {
-    saveStatus = `Gold save failed: ${String(err?.message || err)}`;
-    saveOk = false;
-    render();
   }
 }
 

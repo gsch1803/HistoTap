@@ -280,6 +280,7 @@ function makeMockDb() {
       /^CREATE TABLE IF NOT EXISTS declined_events/i.test(normalized) ||
       /^CREATE TABLE IF NOT EXISTS gold_import_meta/i.test(normalized) ||
       /^CREATE TABLE IF NOT EXISTS ingest_near_duplicates/i.test(normalized) ||
+      /^CREATE TABLE IF NOT EXISTS prompt_queue_bootstrap_meta/i.test(normalized) ||
       /^CREATE INDEX IF NOT EXISTS idx_declined_events/i.test(normalized) ||
       /^CREATE INDEX IF NOT EXISTS idx_ingest_near_duplicates/i.test(normalized) ||
       /^ALTER TABLE event_bank ADD COLUMN (source|needs_difficulty|normalized_key|traditional_anecdote|modern_significance)/i.test(
@@ -287,6 +288,12 @@ function makeMockDb() {
       )
     ) {
       return { meta: { changes: 0 } };
+    }
+    if (/FROM prompt_queue_bootstrap_meta/i.test(normalized)) {
+      return { results: [] };
+    }
+    if (/^INSERT INTO prompt_queue_bootstrap_meta/i.test(normalized)) {
+      return { meta: { changes: 1 } };
     }
     if (/FROM committed_schedule/i.test(normalized)) {
       return { results: [] };
@@ -452,6 +459,7 @@ function makeMockDb() {
     if (/^INSERT INTO event_bank/i.test(normalized)) {
       if (!tables.has("event_bank")) throw new Error("no such table: event_bank");
       const hasDiffJson = args.length >= 15;
+      const prev = bankRows.get(args[0]) || {};
       bankRows.set(args[0], {
         event_id: args[0],
         batch_id: args[1],
@@ -468,16 +476,60 @@ function makeMockDb() {
         payload_json: hasDiffJson ? args[12] : args[11],
         approved_at: hasDiffJson ? args[13] : args[12],
         updated_at: hasDiffJson ? args[14] : args[13],
+        source: prev.source || "queue",
+        needs_difficulty: 0,
+        traditional_anecdote: prev.traditional_anecdote || "",
+        modern_significance: prev.modern_significance || "",
       });
       return { meta: { changes: 1 } };
+    }
+    if (
+      /^UPDATE event_bank\s+SET difficulty = \?, difficulties_json = \?, needs_difficulty = 0/i.test(
+        normalized
+      )
+    ) {
+      const eventId = args[args.length - 1];
+      const row = bankRows.get(eventId);
+      if (row) {
+        row.difficulty = args[0];
+        row.difficulties_json = args[1];
+        row.needs_difficulty = 0;
+        row.anecdote_pick = args[2];
+        row.anecdote_text = args[3];
+        if (args.length >= 9) {
+          row.feedback = args[4];
+          if (args[5]) row.traditional_anecdote = args[5];
+          if (args[6]) row.modern_significance = args[6];
+          row.updated_at = args[7];
+        } else {
+          row.updated_at = args[4];
+        }
+      }
+      return { meta: { changes: row ? 1 : 0 } };
     }
     if (/^DELETE FROM event_bank WHERE event_id = \?/i.test(normalized)) {
       const had = bankRows.delete(args[0]);
       return { meta: { changes: had ? 1 : 0 } };
     }
     if (/^SELECT .+ FROM event_bank/i.test(normalized)) {
-      const results = [...bankRows.values()].sort((a, b) =>
-        String(a.approved_at).localeCompare(String(b.approved_at))
+      if (/WHERE event_id = \?/i.test(normalized)) {
+        const row = bankRows.get(args[0]);
+        return { results: row ? [row] : [] };
+      }
+      let results = [...bankRows.values()];
+      if (/needs_difficulty = 1/i.test(normalized)) {
+        results = results.filter((r) => {
+          const diffs = r.difficulties_json;
+          const emptyDiffs =
+            diffs == null || diffs === "" || diffs === "[]";
+          return (
+            Number(r.needs_difficulty) === 1 ||
+            (String(r.source || "") === "gold" && emptyDiffs)
+          );
+        });
+      }
+      results.sort((a, b) =>
+        String(a.approved_at || "").localeCompare(String(b.approved_at || ""))
       );
       return { results };
     }
@@ -554,6 +606,10 @@ function makeMockDb() {
     },
     getBank(eventId) {
       return bankRows.get(eventId) || null;
+    },
+    seedBank(row) {
+      tables.add("event_bank");
+      bankRows.set(row.event_id, { ...row });
     },
     getGen(id) {
       return genRows.get(id) || null;
@@ -702,7 +758,8 @@ describe("prompt-queue API", () => {
     assert.ok(data.current);
     assert.equal(data.current.era, "deep_time");
     assert.equal(data.reworkCount, 0);
-    assert.equal(data.generation.status, "not_configured");
+    assert.equal(data.generation.status, "idle");
+    assert.match(String(data.generation.message || ""), /15 minutes/i);
     assert.equal(data.shortage.needsBackfill, true);
     assert.ok(data.forecast?.days?.length === 14);
     assert.equal(data.forecast.writesLiveSchedule, false);
@@ -905,7 +962,7 @@ describe("prompt-queue API", () => {
     assert.equal(data.unreviewed.total, SAMPLE_CARDS.length - 1);
   });
 
-  it("POST generate is idempotent while pending and reports not_configured", async () => {
+  it("POST generate records pending without webhook and exposes pending[].id", async () => {
     await worker.fetch(
       new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
       env
@@ -928,6 +985,9 @@ describe("prompt-queue API", () => {
     assert.equal(d1.webhookConfigured, false);
     assert.ok(d1.requestId);
     assert.ok(d1.targetMix);
+    assert.match(String(d1.message || ""), /15 minutes/i);
+    assert.equal(d1.generation?.status, "pending");
+    assert.match(String(d1.generation?.message || ""), /Queued/i);
 
     const res2 = await worker.fetch(
       new Request(`https://example.test/api/prompt-queue/generate?t=${TOKEN}`, {
@@ -951,6 +1011,7 @@ describe("prompt-queue API", () => {
     const listed = await list.json();
     assert.equal(listed.pending.length, 1);
     assert.equal(listed.pending[0].requestId, d1.requestId);
+    assert.equal(listed.pending[0].id, d1.requestId);
   });
 
   it("ingest adds cards, rejects duplicates, resolves rework, marks done", async () => {
@@ -1123,5 +1184,174 @@ describe("prompt-queue API", () => {
           c.id === SAMPLE_CARDS[1].id && c.feedback === "needs a clearer date cue"
       )
     );
+  });
+
+  it("gold needing difficulty is current first; confirm clears flag and keeps source", async () => {
+    db.seedBank({
+      event_id: "gold_chickens",
+      batch_id: "gold-molds",
+      era: "prehistory",
+      title: "Chicken domestication",
+      prompt: "When were chickens first domesticated?",
+      anecdote_pick: "anecdote",
+      anecdote_text: "junglefowl",
+      difficulty: "",
+      difficulties_json: "[]",
+      feedback: "",
+      theme: "Animals",
+      date_label: "6000 BCE",
+      payload_json: JSON.stringify({
+        traditional_anecdote: "Red junglefowl in Southeast Asia.",
+        modern_significance: "Still the world's main poultry.",
+      }),
+      approved_at: "2020-01-01T00:00:00.000Z",
+      updated_at: "2020-01-01T00:00:00.000Z",
+      source: "gold",
+      needs_difficulty: 1,
+      traditional_anecdote: "Red junglefowl in Southeast Asia.",
+      modern_significance: "Still the world's main poultry.",
+    });
+    db.seedBank({
+      event_id: "gold_photo",
+      batch_id: "gold-molds",
+      era: "more_recent",
+      title: "Oldest photograph",
+      prompt: "When was the oldest surviving photograph taken?",
+      anecdote_pick: "anecdote",
+      anecdote_text: "Niépce",
+      difficulty: "",
+      difficulties_json: "[]",
+      feedback: "",
+      theme: "Tech",
+      date_label: "1826",
+      payload_json: "{}",
+      approved_at: "2020-01-02T00:00:00.000Z",
+      updated_at: "2020-01-02T00:00:00.000Z",
+      source: "gold",
+      needs_difficulty: 1,
+      traditional_anecdote: "View from the Window at Le Gras.",
+      modern_significance: "Birth of photography.",
+    });
+
+    await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    const get = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    const state = await get.json();
+    assert.equal(state.current?.id, "gold_chickens");
+    assert.equal(state.current?.goldCleanup, true);
+    assert.equal(state.goldNeedsDifficulty?.length, 2);
+
+    const put = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}`, {
+        method: "PUT",
+        headers: {
+          "content-type": "application/json",
+          "x-prompt-queue-token": TOKEN,
+        },
+        body: JSON.stringify({
+          batchId: BATCH,
+          decision: {
+            eventId: "gold_chickens",
+            choice: "approve",
+            anecdotePick: "anecdote",
+            difficulties: ["easy", "medium"],
+            card: state.current,
+          },
+        }),
+      }),
+      env
+    );
+    assert.equal(put.status, 200);
+    const after = await put.json();
+    const bankRow = db.getBank("gold_chickens");
+    assert.equal(bankRow?.needs_difficulty, 0);
+    assert.equal(bankRow?.source, "gold");
+    assert.match(String(bankRow?.difficulties_json || ""), /easy/);
+    assert.equal(after.current?.id, "gold_photo");
+    assert.equal(after.goldNeedsDifficulty?.length, 1);
+    assert.equal(after.current?.goldCleanup, true);
+  });
+
+  it("decline removes gold from bank; when none need difficulty, current is normal queue", async () => {
+    db.seedBank({
+      event_id: "gold_only",
+      batch_id: "gold-molds",
+      era: "ancient",
+      title: "Gold only",
+      prompt: "When?",
+      anecdote_pick: "anecdote",
+      anecdote_text: "t",
+      difficulty: "",
+      difficulties_json: "[]",
+      feedback: "",
+      theme: "t",
+      date_label: "100 BCE",
+      payload_json: "{}",
+      approved_at: "2020-01-01T00:00:00.000Z",
+      updated_at: "2020-01-01T00:00:00.000Z",
+      source: "gold",
+      needs_difficulty: 1,
+      traditional_anecdote: "trad",
+      modern_significance: "mod",
+    });
+
+    await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    const get = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    const state = await get.json();
+    assert.equal(state.current?.id, "gold_only");
+
+    const put = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}`, {
+        method: "PUT",
+        headers: {
+          "content-type": "application/json",
+          "x-prompt-queue-token": TOKEN,
+        },
+        body: JSON.stringify({
+          batchId: BATCH,
+          decision: {
+            eventId: "gold_only",
+            choice: "decline",
+            feedback: "not interesting",
+            card: state.current,
+          },
+        }),
+      }),
+      env
+    );
+    assert.equal(put.status, 200);
+    const after = await put.json();
+    assert.equal(db.getBank("gold_only"), null);
+    assert.equal(after.goldNeedsDifficulty?.length, 0);
+    assert.ok(!after.current?.goldCleanup);
+    // Falls through to need-based unreviewed card from seed batch.
+    assert.ok(after.current?.id);
+    assert.notEqual(after.current.id, "gold_only");
+  });
+
+  it("with no gold needing difficulty, GET has empty gold list and normal current", async () => {
+    await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    const get = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    const state = await get.json();
+    assert.deepEqual(state.goldNeedsDifficulty, []);
+    assert.ok(!state.current?.goldCleanup);
+    assert.ok(state.current?.id);
   });
 });

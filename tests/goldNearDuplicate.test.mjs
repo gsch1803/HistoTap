@@ -47,6 +47,8 @@ function makeDb() {
   const declined = new Map();
   /** @type {Record<string, unknown> | null} */
   let goldMeta = null;
+  /** @type {Map<string, Record<string, unknown>>} */
+  const bootstrap = new Map();
 
   function exec(sql, args = []) {
     const n = String(sql).replace(/\s+/g, " ").trim();
@@ -54,6 +56,18 @@ function makeDb() {
       return { meta: { changes: 0 } };
     }
     if (/^ALTER TABLE/i.test(n)) return { meta: { changes: 0 } };
+    if (/FROM prompt_queue_bootstrap_meta WHERE key = /i.test(n)) {
+      const row = bootstrap.get(String(args[0]));
+      return { results: row ? [row] : [] };
+    }
+    if (/^INSERT INTO prompt_queue_bootstrap_meta/i.test(n)) {
+      bootstrap.set(String(args[0]), {
+        key: args[0],
+        value: args[1],
+        updated_at: args[2],
+      });
+      return { meta: { changes: 1 } };
+    }
     if (/FROM gold_import_meta WHERE id = 1/i.test(n)) {
       return { results: goldMeta ? [goldMeta] : [] };
     }

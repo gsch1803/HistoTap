@@ -50,6 +50,7 @@ import {
 import {
   ensureGoldDeclinedSchema,
   ensureGoldBankImport,
+  peekGoldImportMeta,
   listGoldNeedsDifficulty,
   GOLD_SOURCE,
 } from "./goldImport.js";
@@ -1693,31 +1694,50 @@ async function getPromptQueue(url, env, request) {
     ? normalizeDecisionsMap(parseJsonObject(row.decisions_json))
     : {};
   await seedPromptQueueCards(env, request, batchId, decisions);
+
+  // One-time legacy scrap → declined seed (cheap skip after first run).
   await seedDeclinedFromScrapped(env);
 
-  // First Worker load after deploy: idempotent gold → bank import (never mutates existing rows).
-  const staticEvents = await loadStaticEventsForContext(env, request);
-  const goldImport = await ensureGoldBankImport(env, request, {
-    existingRows: [
-      ...staticEvents,
-      ...(await listBankAndCardRowsForMatch(env)),
-    ],
-  });
+  // Gold import: peek meta first so warm loads skip schedule/events matching.
+  let goldImport = await peekGoldImportMeta(env);
+  if (!goldImport) {
+    const staticEvents = await loadStaticEventsForContext(env, request);
+    goldImport = await ensureGoldBankImport(env, request, {
+      existingRows: [
+        ...staticEvents,
+        ...(await listBankAndCardRowsForMatch(env)),
+      ],
+    });
+  }
 
-  const bank = await listEventBank(env);
-  const unreviewed = await listPromptQueueCards(env, CARD_STATUS.unreviewed);
-  const rework = await listPromptQueueCards(env, CARD_STATUS.rework);
-  const goldNeedsDifficulty = await listGoldNeedsDifficulty(env);
-  const nearDuplicates = await listHeldNearDuplicates(env);
   const preferredId = row?.current_event_id
     ? String(row.current_event_id)
     : null;
+
+  const [bank, unreviewed, rework, goldNeedsDifficulty, nearDuplicates, generation] =
+    await Promise.all([
+      listEventBank(env),
+      listPromptQueueCards(env, CARD_STATUS.unreviewed),
+      listPromptQueueCards(env, CARD_STATUS.rework),
+      listGoldNeedsDifficulty(env),
+      listHeldNearDuplicates(env),
+      getGenerationStatus(env, batchId),
+    ]);
+
   // Day assembly ignores gold until difficulties are set (normalizeBankEvent).
   const bankForPool = bank.filter((b) => !b.needs_difficulty);
-  const current = resolveCurrentCard(unreviewed, bankForPool, preferredId);
+  // Gold needing difficulty is shown first in the main review flow.
+  const current = resolveCurrentCard(
+    unreviewed,
+    bankForPool,
+    preferredId,
+    goldNeedsDifficulty
+  );
   const pool = buildPoolStats(bankForPool, unreviewed);
-  const forecastBundle = await rebuildAndPersistForecast(env, request);
-  const generation = await getGenerationStatus(env, batchId);
+  // Pass bank so forecast/commit does not re-query event_bank.
+  const forecastBundle = await rebuildAndPersistForecast(env, request, {
+    bankAll: bank,
+  });
 
   return json({
     ok: true,
@@ -1891,68 +1911,145 @@ async function putPromptQueue(request, url, env) {
       },
     };
 
+    const isGoldCleanup =
+      Boolean(card.goldCleanup) ||
+      String(card.source || "").toLowerCase() === GOLD_SOURCE ||
+      Boolean(card.needs_difficulty);
+
     if (choice === "approve") {
       if (!era) {
         return json({ error: "era_required" }, 400);
       }
       const difficultiesJson = JSON.stringify(difficulties);
-      await env.DB.prepare(
-        `INSERT INTO event_bank (
-          event_id, batch_id, era, title, prompt, anecdote_pick, anecdote_text,
-          difficulty, difficulties_json, feedback, theme, date_label, payload_json,
-          approved_at, updated_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-        ON CONFLICT(event_id) DO UPDATE SET
-          batch_id = excluded.batch_id,
-          era = excluded.era,
-          title = excluded.title,
-          prompt = excluded.prompt,
-          anecdote_pick = excluded.anecdote_pick,
-          anecdote_text = excluded.anecdote_text,
-          difficulty = excluded.difficulty,
-          difficulties_json = excluded.difficulties_json,
-          feedback = excluded.feedback,
-          theme = excluded.theme,
-          date_label = excluded.date_label,
-          payload_json = excluded.payload_json,
-          updated_at = excluded.updated_at`
-      )
-        .bind(
-          eventId,
-          batchId,
+      if (isGoldCleanup) {
+        // Gold is already in the bank — set difficulties and clear the flag.
+        // source: gold stays untouched.
+        await env.DB.prepare(
+          `UPDATE event_bank
+           SET difficulty = ?, difficulties_json = ?, needs_difficulty = 0,
+               anecdote_pick = ?, anecdote_text = ?, feedback = ?,
+               traditional_anecdote = COALESCE(NULLIF(?, ''), traditional_anecdote),
+               modern_significance = COALESCE(NULLIF(?, ''), modern_significance),
+               updated_at = ?
+           WHERE event_id = ?`
+        )
+          .bind(
+            difficulty,
+            difficultiesJson,
+            anecdotePick,
+            anecdoteText.slice(0, 8000),
+            feedback,
+            traditional,
+            modern,
+            now,
+            eventId
+          )
+          .run();
+      } else {
+        await env.DB.prepare(
+          `INSERT INTO event_bank (
+            event_id, batch_id, era, title, prompt, anecdote_pick, anecdote_text,
+            difficulty, difficulties_json, feedback, theme, date_label, payload_json,
+            approved_at, updated_at
+          ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+          ON CONFLICT(event_id) DO UPDATE SET
+            batch_id = excluded.batch_id,
+            era = excluded.era,
+            title = excluded.title,
+            prompt = excluded.prompt,
+            anecdote_pick = excluded.anecdote_pick,
+            anecdote_text = excluded.anecdote_text,
+            difficulty = excluded.difficulty,
+            difficulties_json = excluded.difficulties_json,
+            feedback = excluded.feedback,
+            theme = excluded.theme,
+            date_label = excluded.date_label,
+            payload_json = excluded.payload_json,
+            needs_difficulty = 0,
+            updated_at = excluded.updated_at`
+        )
+          .bind(
+            eventId,
+            batchId,
+            era,
+            title,
+            prompt,
+            anecdotePick,
+            anecdoteText.slice(0, 8000),
+            difficulty,
+            difficultiesJson,
+            feedback,
+            theme,
+            dateLabel,
+            JSON.stringify({
+              modern_significance: modern,
+              traditional_anecdote: traditional,
+              difficulties,
+              card,
+            }).slice(0, 100_000),
+            now,
+            now
+          )
+          .run();
+      }
+      await ensurePromptQueueCardForDecision(env, {
+        eventId,
+        batchId,
+        card: {
           era,
           title,
-          prompt,
-          anecdotePick,
-          anecdoteText.slice(0, 8000),
-          difficulty,
-          difficultiesJson,
-          feedback,
+          date_label: dateLabel,
           theme,
-          dateLabel,
-          JSON.stringify({
-            modern_significance: modern,
-            traditional_anecdote: traditional,
-            difficulties,
-            card,
-          }).slice(0, 100_000),
-          now,
-          now
-        )
-        .run();
-      await setCardStatus(env, eventId, CARD_STATUS.approved, feedback);
+          prompt,
+          modern_significance: modern,
+          traditional_anecdote: traditional,
+        },
+        status: CARD_STATUS.approved,
+        feedback,
+        now,
+      });
     } else if (choice === "rework") {
       await env.DB.prepare(`DELETE FROM event_bank WHERE event_id = ?`)
         .bind(eventId)
         .run();
-      await setCardStatus(env, eventId, CARD_STATUS.rework, feedback);
+      await ensurePromptQueueCardForDecision(env, {
+        eventId,
+        batchId,
+        card: {
+          era,
+          title,
+          date_label: dateLabel,
+          theme,
+          prompt,
+          modern_significance: modern,
+          traditional_anecdote: traditional,
+        },
+        status: CARD_STATUS.rework,
+        feedback,
+        now,
+      });
       await uncommitFromEventId(env, eventId);
     } else {
       // scrap / decline (uninteresting) — keep card status + declined_events row
       await env.DB.prepare(`DELETE FROM event_bank WHERE event_id = ?`)
         .bind(eventId)
         .run();
-      await setCardStatus(env, eventId, CARD_STATUS.scrapped, feedback);
+      await ensurePromptQueueCardForDecision(env, {
+        eventId,
+        batchId,
+        card: {
+          era,
+          title,
+          date_label: dateLabel,
+          theme,
+          prompt,
+          modern_significance: modern,
+          traditional_anecdote: traditional,
+        },
+        status: CARD_STATUS.scrapped,
+        feedback,
+        now,
+      });
       await recordDeclinedEvent(env, {
         id: eventId,
         title,
@@ -1973,7 +2070,14 @@ async function putPromptQueue(request, url, env) {
   const bank = await listEventBank(env);
   const unreviewed = await listPromptQueueCards(env, CARD_STATUS.unreviewed);
   const rework = await listPromptQueueCards(env, CARD_STATUS.rework);
-  const next = resolveCurrentCard(unreviewed, bank, null);
+  const goldNeedsDifficulty = await listGoldNeedsDifficulty(env);
+  const bankForPool = bank.filter((b) => !b.needs_difficulty);
+  const next = resolveCurrentCard(
+    unreviewed,
+    bankForPool,
+    null,
+    goldNeedsDifficulty
+  );
   const currentEventId = next ? next.id : null;
 
   await env.DB.prepare(
@@ -1989,8 +2093,10 @@ async function putPromptQueue(request, url, env) {
     .bind(batchId, index, currentEventId, JSON.stringify(decisions), now)
     .run();
 
-  const forecastBundle = await rebuildAndPersistForecast(env, request);
-  const pool = buildPoolStats(bank, unreviewed);
+  const forecastBundle = await rebuildAndPersistForecast(env, request, {
+    bankAll: bank,
+  });
+  const pool = buildPoolStats(bankForPool, unreviewed);
   const generation = await getGenerationStatus(env, batchId);
 
   return json({
@@ -2010,8 +2116,59 @@ async function putPromptQueue(request, url, env) {
     shortage: forecastBundle.shortage,
     committed: forecastBundle.committed || [],
     newlyCommitted: forecastBundle.newlyCommitted || [],
+    goldNeedsDifficulty,
     webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
   });
+}
+
+/**
+ * Upsert a prompt_queue_cards row then set status. Gold cleanup cards live only
+ * in event_bank until a decision; rework/decline need a cards row.
+ * @param {{ DB: D1Database }} env
+ * @param {{
+ *   eventId: string,
+ *   batchId: string,
+ *   card: Record<string, unknown>,
+ *   status: string,
+ *   feedback: string,
+ *   now: string,
+ * }} opts
+ */
+async function ensurePromptQueueCardForDecision(env, opts) {
+  const c = opts.card || {};
+  const existing = await env.DB.prepare(
+    `SELECT event_id FROM prompt_queue_cards WHERE event_id = ?`
+  )
+    .bind(opts.eventId)
+    .first();
+  if (!existing) {
+    await env.DB.prepare(
+      `INSERT INTO prompt_queue_cards (
+        event_id, batch_id, era, title, date_label, theme, prompt,
+        modern_significance, traditional_anecdote, status, feedback,
+        payload_json, created_at, updated_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+    )
+      .bind(
+        opts.eventId,
+        opts.batchId,
+        String(c.era || ""),
+        String(c.title || opts.eventId).slice(0, 300),
+        String(c.date_label || "").slice(0, 120),
+        String(c.theme || "").slice(0, 200),
+        String(c.prompt || "").slice(0, 2000),
+        String(c.modern_significance || ""),
+        String(c.traditional_anecdote || ""),
+        opts.status,
+        opts.feedback || "",
+        JSON.stringify({ card: c }).slice(0, 100_000),
+        opts.now,
+        opts.now
+      )
+      .run();
+    return;
+  }
+  await setCardStatus(env, opts.eventId, opts.status, opts.feedback);
 }
 
 /**
@@ -2092,11 +2249,18 @@ async function listEventBank(env) {
  * @param {{ DB: D1Database, ASSETS?: { fetch: typeof fetch } }} env
  * @param {Request} request
  */
-async function rebuildAndPersistForecast(env, request) {
+/**
+ * @param {{ DB: D1Database, ASSETS?: { fetch: typeof fetch } }} env
+ * @param {Request} request
+ * @param {{ bankAll?: Array<Record<string, unknown>> }} [opts]
+ */
+async function rebuildAndPersistForecast(env, request, opts = {}) {
   const liveSchedule = await loadLiveSchedule(env, request);
-  const bankAll = await listEventBank(env);
+  const bankAll = opts.bankAll || (await listEventBank(env));
   // Gold / needs-difficulty rows stay out of day assembly until rated.
-  const bank = bankAll.filter((b) => !b.needs_difficulty && b.difficulties?.length);
+  const bank = bankAll.filter(
+    (b) => !b.needs_difficulty && b.difficulties?.length
+  );
   const nowDate = new Date();
   const currentPuzzle = puzzleNumberForNow(nowDate);
   const startPuzzleNumber = forecastStartPuzzle(currentPuzzle);
@@ -2311,13 +2475,14 @@ async function getGenerationStatus(env, batchId) {
     return {
       status: "pending",
       requestId: pending.id,
+      id: pending.id,
       count: Number(pending.count) || GENERATE_DEFAULT_COUNT,
       targetMix: parseJsonObject(pending.target_mix_json),
       reworkIds: parseJsonArray(pending.rework_ids_json),
       requestedAt: pending.requested_at,
       message: env.GENERATE_WEBHOOK_URL
         ? "Generation request pending — waiting for outside agent ingest"
-        : "Generation request pending, but GENERATE_WEBHOOK_URL is not set on the Worker",
+        : "Queued: generation starts within about 15 minutes. New cards appear in your queue when ready",
       webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
     };
   }
@@ -2330,18 +2495,21 @@ async function getGenerationStatus(env, batchId) {
     .bind(batchId)
     .first();
   if (!latest) {
+    // Webhook is optional — the outside poller reads pending requests from GET.
     return {
-      status: env.GENERATE_WEBHOOK_URL ? "idle" : "not_configured",
+      status: "idle",
       requestId: null,
+      id: null,
       message: env.GENERATE_WEBHOOK_URL
         ? "No generation request yet"
-        : "Set Worker secret GENERATE_WEBHOOK_URL to enable Generate 20 more",
+        : "Generate queues a request — the poller picks it up within about 15 minutes",
       webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
     };
   }
   return {
     status: String(latest.status || "idle"),
     requestId: latest.id,
+    id: latest.id,
     count: Number(latest.count) || GENERATE_DEFAULT_COUNT,
     requestedAt: latest.requested_at,
     completedAt: latest.completed_at,
@@ -2355,6 +2523,9 @@ async function getGenerationStatus(env, batchId) {
     webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
   };
 }
+
+const QUEUED_POLL_MESSAGE =
+  "Queued: generation starts within about 15 minutes. New cards appear in your queue when ready";
 
 /** @param {unknown} raw */
 function parseJsonArray(raw) {
@@ -2424,6 +2595,8 @@ async function getPromptQueueGenerate(url, env, request) {
             feedback: c.feedback,
           }));
     return {
+      // Poller reads /pending/0/id — keep requestId for older clients.
+      id: row.id,
       requestId: row.id,
       batchId: row.batch_id,
       status: row.status,
@@ -2435,6 +2608,7 @@ async function getPromptQueueGenerate(url, env, request) {
       error: row.error || null,
     };
   });
+  // Generator-context is for the outside poller / webhook — not for phone page loads.
   const generatorContext = await loadGeneratorContext({
     env,
     request,
@@ -2549,7 +2723,7 @@ async function postPromptQueueGenerate(request, url, env) {
       webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
       message: env.GENERATE_WEBHOOK_URL
         ? "Existing pending generation request (rework list refreshed)"
-        : "Pending request exists, but GENERATE_WEBHOOK_URL is not set",
+        : QUEUED_POLL_MESSAGE,
       generation: await getGenerationStatus(env, batchId),
     });
   }
@@ -2575,13 +2749,6 @@ async function postPromptQueueGenerate(request, url, env) {
   );
   const requestId = newRequestId();
   const now = new Date().toISOString();
-  const generatorContext = await loadGeneratorContext({
-    env,
-    request,
-    listEventBank,
-    listPromptQueueCards,
-    loadStaticEvents: loadStaticEventsForContext,
-  });
 
   await env.DB.prepare(
     `INSERT INTO prompt_queue_generate_requests (
@@ -2603,6 +2770,15 @@ async function postPromptQueueGenerate(request, url, env) {
   let webhookDelivered = false;
   let webhookError = null;
   if (env.GENERATE_WEBHOOK_URL) {
+    // Only build the heavy no-repeat context when a webhook will receive it.
+    // The poller loads it from GET /api/prompt-queue/generate instead.
+    const generatorContext = await loadGeneratorContext({
+      env,
+      request,
+      listEventBank,
+      listPromptQueueCards,
+      loadStaticEvents: loadStaticEventsForContext,
+    });
     const token =
       url.searchParams.get("t") ||
       url.searchParams.get("token") ||
@@ -2666,7 +2842,7 @@ async function postPromptQueueGenerate(request, url, env) {
       ? webhookDelivered
         ? "Generation request recorded and webhook pinged"
         : `Generation request recorded; webhook ping failed (${webhookError})`
-      : "Generation request recorded, but GENERATE_WEBHOOK_URL is not set — configure the Worker secret",
+      : QUEUED_POLL_MESSAGE,
     generation: await getGenerationStatus(env, batchId),
   });
 }
@@ -3435,12 +3611,16 @@ async function postReleaseNearDuplicate(request, url, env) {
   return json({ ok: true, id, status: "released", inserted: !exists });
 }
 
+/** Isolate-lifetime cache for static schedule.json (never mutated). */
+const liveScheduleCache = { value: /** @type {Record<string, string[]> | null} */ (null) };
+
 /**
  * Load production schedule.json via ASSETS (read-only). Never mutated.
  * @param {{ ASSETS?: { fetch: typeof fetch } }} env
  * @param {Request} request
  */
 async function loadLiveSchedule(env, request) {
+  if (liveScheduleCache.value) return liveScheduleCache.value;
   try {
     const origin = new URL(request.url).origin;
     const assetUrl = new URL("/data/schedule.json", origin);
@@ -3452,7 +3632,10 @@ async function loadLiveSchedule(env, request) {
     }
     if (!res?.ok) return {};
     const data = await res.json();
-    return data && typeof data === "object" && !Array.isArray(data) ? data : {};
+    const schedule =
+      data && typeof data === "object" && !Array.isArray(data) ? data : {};
+    liveScheduleCache.value = /** @type {Record<string, string[]>} */ (schedule);
+    return liveScheduleCache.value;
   } catch (err) {
     console.warn("loadLiveSchedule failed", err);
     return {};

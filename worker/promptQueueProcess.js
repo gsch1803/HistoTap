@@ -415,11 +415,23 @@ export function buildPoolStats(bank, unreviewed) {
 }
 
 /**
+ * Next card for review. Gold bank rows that still need a difficulty always
+ * come first (one-time cleanup), ahead of need-based unreviewed ordering.
  * @param {unknown[]} unreviewed
  * @param {unknown[]} bank
  * @param {string | null} preferredId
+ * @param {unknown[]} [goldNeedsDifficulty]
  */
-export function resolveCurrentCard(unreviewed, bank, preferredId) {
+export function resolveCurrentCard(
+  unreviewed,
+  bank,
+  preferredId,
+  goldNeedsDifficulty = []
+) {
+  const gold = Array.isArray(goldNeedsDifficulty) ? goldNeedsDifficulty : [];
+  if (gold.length) {
+    return gold[0];
+  }
   const list = Array.isArray(unreviewed) ? unreviewed : [];
   if (preferredId) {
     const hit = list.find(
