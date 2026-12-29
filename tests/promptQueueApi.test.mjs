@@ -273,6 +273,16 @@ function makeMockDb() {
       return { meta: { changes: row ? 1 : 0 } };
     }
 
+    if (
+      /^CREATE TABLE IF NOT EXISTS committed_schedule/i.test(normalized) ||
+      /^ALTER TABLE committed_schedule/i.test(normalized) ||
+      /^ALTER TABLE prompt_queue_cards ADD COLUMN used_in_/i.test(normalized)
+    ) {
+      return { meta: { changes: 0 } };
+    }
+    if (/FROM committed_schedule/i.test(normalized)) {
+      return { results: [] };
+    }
     if (/FROM prompt_queue_cards WHERE status = \?/i.test(normalized) && /^SELECT/i.test(normalized)) {
       const results = [...cardRows.values()]
         .filter((r) => r.status === args[0])

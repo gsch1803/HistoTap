@@ -402,7 +402,7 @@ function emptyPool() {
  * @param {Set<string>} usedIds
  * @returns {Record<string, BankEvent[]>}
  */
-function buildPool(bank, usedIds) {
+export function buildPool(bank, usedIds) {
   const pool = emptyPool();
   for (const raw of bank) {
     const row = normalizeBankEvent(/** @type {Record<string, unknown>} */ (raw));
@@ -652,7 +652,7 @@ function commitTaken(pool, taken) {
  * @param {Record<string, BankEvent[]>} pool
  * @returns {BankEvent[] | null}
  */
-function selectBestCompleteDay(pool) {
+export function selectBestCompleteDay(pool) {
   /** @type {BankEvent[] | null} */
   let bestMatch = null;
   let bestLeft = -1;
@@ -683,7 +683,7 @@ function selectBestCompleteDay(pool) {
  * @param {Record<string, BankEvent[]>} pool
  * @returns {BankEvent[]}
  */
-function selectPartialDay(pool) {
+export function selectPartialDay(pool) {
   /** @type {Record<string, number>} */
   const diffHave = Object.fromEntries(QUEUE_DIFFICULTIES.map((d) => [d, 0]));
   /** @type {Set<string>} */

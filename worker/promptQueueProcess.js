@@ -247,7 +247,8 @@ export async function listPromptQueueCards(env, status) {
     ? await env.DB.prepare(
         `SELECT event_id, batch_id, era, title, date_label, theme, prompt,
                 modern_significance, traditional_anecdote, status, feedback,
-                rework_feedback, created_at, updated_at
+                rework_feedback, used_in_puzzle, used_in_game_date,
+                created_at, updated_at
          FROM prompt_queue_cards WHERE status = ? ORDER BY event_id ASC`
       )
         .bind(status)
@@ -255,7 +256,8 @@ export async function listPromptQueueCards(env, status) {
     : await env.DB.prepare(
         `SELECT event_id, batch_id, era, title, date_label, theme, prompt,
                 modern_significance, traditional_anecdote, status, feedback,
-                rework_feedback, created_at, updated_at
+                rework_feedback, used_in_puzzle, used_in_game_date,
+                created_at, updated_at
          FROM prompt_queue_cards ORDER BY event_id ASC`
       ).all();
   return (res?.results || []).map(rowToCard);
@@ -266,6 +268,11 @@ export async function listPromptQueueCards(env, status) {
  */
 function rowToCard(row) {
   const reworkFeedback = String(row.rework_feedback || "").trim();
+  const usedInPuzzle =
+    row.used_in_puzzle != null && row.used_in_puzzle !== ""
+      ? Number(row.used_in_puzzle)
+      : null;
+  const usedInGameDate = String(row.used_in_game_date || "").trim() || null;
   return {
     id: String(row.event_id || ""),
     event_id: String(row.event_id || ""),
@@ -282,6 +289,8 @@ function rowToCard(row) {
     feedback: String(row.feedback || ""),
     reworkFeedback,
     reworked: Boolean(reworkFeedback),
+    usedInPuzzle: Number.isFinite(usedInPuzzle) ? usedInPuzzle : null,
+    usedInGameDate,
     batch_id: row.batch_id != null ? String(row.batch_id) : null,
     created_at: row.created_at,
     updated_at: row.updated_at,
