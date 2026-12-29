@@ -35,6 +35,18 @@ import {
   signatureHeaderValue,
   newRequestId,
 } from "./promptQueueProcess.js";
+import {
+  ensureCommittedScheduleSchema,
+  listCommittedDays,
+  getCommittedDay,
+  commitCompleteDaysFromBank,
+  ensureFallbackDayForToday,
+  uncommitFromEventId,
+  buildForecastWithCommitted,
+  committedDayLabel,
+  maxScheduledPuzzle,
+  nextCommitPuzzle,
+} from "./committedSchedule.js";
 
 const HISTOGRAM_BUCKET_SIZE = 50;
 const SCORE_MAX_TOTAL = 1000;
@@ -336,6 +348,7 @@ async function ensurePromptQueueSchema(env) {
         if (!/duplicate column name/i.test(msg)) throw err;
       }
       await ensurePromptQueueProcessSchema(env);
+      await ensureCommittedScheduleSchema(env);
     })().catch((err) => {
       promptQueueSchemaByDb.delete(env.DB);
       throw err;
@@ -449,6 +462,9 @@ export default {
       }
       if (url.pathname === "/api/prompt-queue/ingest" && request.method === "POST") {
         return await postPromptQueueIngest(request, url, env);
+      }
+      if (url.pathname === "/api/puzzle" && request.method === "GET") {
+        return await getPuzzleDay(url, env, request);
       }
       if (url.pathname === "/api/health" && request.method === "GET") {
         return json({ ok: true });
@@ -1662,6 +1678,8 @@ async function getPromptQueue(url, env, request) {
     generation,
     forecast: forecastBundle.forecast,
     shortage: forecastBundle.shortage,
+    committed: forecastBundle.committed || [],
+    newlyCommitted: forecastBundle.newlyCommitted || [],
     webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
   });
 }
@@ -1681,6 +1699,8 @@ async function getPromptQueueForecast(url, env, request) {
     forecast: forecastBundle.forecast,
     shortage: forecastBundle.shortage,
     bankCount: forecastBundle.bankCount,
+    committed: forecastBundle.committed || [],
+    newlyCommitted: forecastBundle.newlyCommitted || [],
   });
 }
 
@@ -1865,12 +1885,14 @@ async function putPromptQueue(request, url, env) {
         .bind(eventId)
         .run();
       await setCardStatus(env, eventId, CARD_STATUS.rework, feedback);
+      await uncommitFromEventId(env, eventId);
     } else {
       // scrap
       await env.DB.prepare(`DELETE FROM event_bank WHERE event_id = ?`)
         .bind(eventId)
         .run();
       await setCardStatus(env, eventId, CARD_STATUS.scrapped, feedback);
+      await uncommitFromEventId(env, eventId);
     }
   } else if (body.decisions && typeof body.decisions === "object") {
     decisions = normalizeDecisionsMap(body.decisions);
@@ -1917,6 +1939,8 @@ async function putPromptQueue(request, url, env) {
     generation,
     forecast: forecastBundle.forecast,
     shortage: forecastBundle.shortage,
+    committed: forecastBundle.committed || [],
+    newlyCommitted: forecastBundle.newlyCommitted || [],
     webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
   });
 }
@@ -1928,7 +1952,7 @@ async function listEventBank(env) {
   const res = await env.DB.prepare(
     `SELECT event_id, batch_id, era, title, prompt, anecdote_pick, anecdote_text,
             difficulty, difficulties_json, feedback, theme, date_label,
-            approved_at, updated_at
+            payload_json, approved_at, updated_at
      FROM event_bank
      ORDER BY approved_at ASC`
   ).all();
@@ -1952,6 +1976,7 @@ async function listEventBank(env) {
       feedback: row.feedback,
       theme: row.theme,
       date_label: row.date_label,
+      payload_json: row.payload_json,
       approved_at: row.approved_at,
       updated_at: row.updated_at,
     };
@@ -1967,20 +1992,50 @@ async function listEventBank(env) {
 async function rebuildAndPersistForecast(env, request) {
   const liveSchedule = await loadLiveSchedule(env, request);
   const bank = await listEventBank(env);
-  const currentPuzzle = puzzleNumberForNow(new Date());
+  const nowDate = new Date();
+  const currentPuzzle = puzzleNumberForNow(nowDate);
   const startPuzzleNumber = forecastStartPuzzle(currentPuzzle);
-  const built = buildScheduleForecast({
-    startPuzzleNumber,
-    liveSchedule,
+
+  // Gapless commit of complete dual-quota bank days beyond static schedule.
+  const commitResult = await commitCompleteDaysFromBank({
+    env,
+    staticSchedule: liveSchedule,
     bank,
-    eventsPerDay: EVENTS_PER_DAY,
+    now: nowDate,
+  });
+  const committed = commitResult.committed;
+
+  const built = buildForecastWithCommitted({
+    startPuzzleNumber,
+    staticSchedule: liveSchedule,
+    committed,
+    bank,
     forecastDays: FORECAST_DAYS,
   });
-  const now = new Date().toISOString();
+  const now = nowDate.toISOString();
 
-  // Replace forecast rows for this window only; leave unrelated puzzle rows alone.
+  // Annotate forecast days that are already committed / static.
+  const committedByPuzzle = new Map(
+    committed.map((d) => [d.puzzleNumber, d])
+  );
+  const days = built.days.map((day) => {
+    const c = committedByPuzzle.get(day.puzzleNumber);
+    if (c) {
+      return {
+        ...day,
+        source: c.source === "fallback" ? "fallback" : "committed",
+        commitLabel: committedDayLabel(c),
+        locked: true,
+      };
+    }
+    if (day.source === "live") {
+      return { ...day, commitLabel: "live schedule", locked: true };
+    }
+    return { ...day, locked: false };
+  });
+
   const stmts = [];
-  for (const day of built.days) {
+  for (const day of days) {
     stmts.push(
       env.DB.prepare(
         `INSERT INTO schedule_forecast (
@@ -2024,21 +2079,113 @@ async function rebuildAndPersistForecast(env, request) {
   );
   if (stmts.length) await env.DB.batch(stmts);
 
+  const staticMax = maxScheduledPuzzle(liveSchedule);
+  const nextOpen = nextCommitPuzzle(staticMax, committed);
+
   return {
     forecast: {
       startPuzzleNumber: built.startPuzzleNumber,
       currentPuzzleNumber: currentPuzzle,
       forecastDays: built.forecastDays,
       eventsPerDay: built.eventsPerDay,
-      days: built.days,
+      days,
       bankSlotsTarget: built.bankSlotsTarget,
       bankSlotsFilled: built.bankSlotsFilled,
       writesLiveSchedule: false,
       updatedAt: now,
+      nextUncommittedPuzzle: nextOpen,
+      needsCommit:
+        nextOpen <= currentPuzzle + FORECAST_DAYS &&
+        !committedByPuzzle.has(nextOpen) &&
+        !(Array.isArray(liveSchedule[String(nextOpen)]) &&
+          liveSchedule[String(nextOpen)].length >= EVENTS_PER_DAY),
     },
     shortage: built.shortage,
     bankCount: bank.length,
+    committed: committed.map((d) => ({
+      puzzleNumber: d.puzzleNumber,
+      source: d.source,
+      eventIds: d.eventIds,
+      label: committedDayLabel(d),
+      approvedCount: d.approvedCount,
+      unreviewedCount: d.unreviewedCount,
+      committedAt: d.committedAt,
+    })),
+    newlyCommitted: commitResult.newlyCommitted,
   };
+}
+
+/**
+ * Live puzzle day beyond static schedule.json (committed bank or today-fallback).
+ * Public read — no queue token (same as serving schedule.json).
+ * @param {URL} url
+ * @param {{ DB: D1Database, ASSETS?: { fetch: typeof fetch } }} env
+ * @param {Request} request
+ */
+async function getPuzzleDay(url, env, request) {
+  if (!env.DB) return json({ error: "db_unavailable" }, 503);
+  await ensurePromptQueueSchema(env);
+
+  const raw =
+    url.searchParams.get("n") ||
+    url.searchParams.get("puzzle") ||
+    url.searchParams.get("puzzleNumber") ||
+    "";
+  const puzzleNumber = Math.floor(Number(raw));
+  if (!Number.isFinite(puzzleNumber) || puzzleNumber < 0) {
+    return json({ error: "puzzle_required" }, 400);
+  }
+
+  const liveSchedule = await loadLiveSchedule(env, request);
+  const staticIds = liveSchedule[String(puzzleNumber)];
+  if (Array.isArray(staticIds) && staticIds.length >= EVENTS_PER_DAY) {
+    return json({
+      ok: true,
+      puzzleNumber,
+      source: "static",
+      eventIds: staticIds.slice(0, EVENTS_PER_DAY).map(String),
+      items: null,
+      message: "Use data/schedule.json + events.json for static days",
+    });
+  }
+
+  let day = await getCommittedDay(env, puzzleNumber);
+  if (!day) {
+    // Only today may build a locked fallback from approved leftovers + unreviewed.
+    const bank = await listEventBank(env);
+    const unreviewed = await listPromptQueueCards(env, CARD_STATUS.unreviewed);
+    const fallback = await ensureFallbackDayForToday({
+      env,
+      puzzleNumber,
+      staticSchedule: liveSchedule,
+      bank,
+      unreviewedCards: unreviewed,
+    });
+    day = fallback.day;
+    if (!day) {
+      return json(
+        {
+          ok: false,
+          puzzleNumber,
+          error: "no_puzzle",
+          reason: fallback.reason,
+          message: "No puzzle today — check back tomorrow!",
+        },
+        404
+      );
+    }
+  }
+
+  return json({
+    ok: true,
+    puzzleNumber: day.puzzleNumber,
+    source: day.source || "committed",
+    eventIds: day.eventIds,
+    items: day.events,
+    label: committedDayLabel(day),
+    unreviewedIds: day.unreviewedIds || [],
+    committedAt: day.committedAt,
+  });
 }
 
 /**

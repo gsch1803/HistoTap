@@ -644,7 +644,7 @@ async function beginPuzzle(eventsById, schedule, opts = {}) {
       );
       return;
     }
-    // Daily must only use approvedEvents (schedule is optional if it already is).
+    // Daily: static schedule first; beyond that, committed/fallback days from D1.
     const loaded = loadPuzzleItems(puzzleNumber, schedule, eventsById, {
       allowDraft: allowDraft || useAuthorDrafts,
       idAllowlist: approvedIds,
@@ -652,20 +652,20 @@ async function beginPuzzle(eventsById, schedule, opts = {}) {
     if (!loaded.error) {
       items = loaded.items;
     } else {
-      const picked = pickRandomPuzzleItems(eventsById, {
-        allowDraft: allowDraft || useAuthorDrafts,
-        seed: hashString(`daily:${puzzleNumber}`),
-        idAllowlist: approvedIds,
-        excludeIds: ["tutorial-WWII"],
-      });
-      if (!picked.items.length) {
+      const remote = await fetchCommittedPuzzle(puzzleNumber);
+      if (remote?.items?.length === 5) {
+        items = remote.items;
+        for (const it of items) {
+          if (it?.id) eventsById.set(it.id, it);
+        }
+      } else {
         showMessage(
           "No puzzle today",
-          "Could not deal today's quest from the approved event list."
+          remote?.message ||
+            "No puzzle today — check back tomorrow!"
         );
         return;
       }
-      items = picked.items;
     }
   }
 
@@ -972,6 +972,43 @@ function canonicalAnswerYearsAgo(item, presentYear) {
   const step = snapStepForGuess(raw, presentYear, precision, raw);
   const fmt = displayFormatForYearsAgo(raw);
   return snapYearsAgo(raw, step, presentYear, fmt);
+}
+
+/**
+ * Load a D1-committed (or today-fallback) puzzle day beyond static schedule.json.
+ * @param {number} puzzleNumber
+ * @returns {Promise<{ items: object[], source?: string, message?: string } | null>}
+ */
+async function fetchCommittedPuzzle(puzzleNumber) {
+  try {
+    const url = new URL("/api/puzzle", location.origin);
+    url.searchParams.set("n", String(puzzleNumber));
+    const res = await fetch(url.toString(), { cache: "no-store" });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data?.ok) {
+      return {
+        items: [],
+        message: data?.message || "No puzzle today — check back tomorrow!",
+      };
+    }
+    if (data.source === "static") {
+      return { items: [], message: "Static schedule day" };
+    }
+    const items = Array.isArray(data.items) ? data.items : [];
+    if (items.length !== 5) {
+      return {
+        items: [],
+        message: data.message || "No puzzle today — check back tomorrow!",
+      };
+    }
+    return { items, source: data.source };
+  } catch (err) {
+    console.error(err);
+    return {
+      items: [],
+      message: "No puzzle today — check back tomorrow!",
+    };
+  }
 }
 
 /**

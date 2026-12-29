@@ -62,6 +62,8 @@ const app = document.getElementById("app");
  *   traditional_anecdote: string,
  *   reworked?: boolean,
  *   reworkFeedback?: string,
+ *   usedInPuzzle?: number | null,
+ *   usedInGameDate?: string | null,
  * } | null} */
 let current = null;
 /** @type {Record<string, {
@@ -86,6 +88,14 @@ let approved = null;
 let reworkCount = 0;
 /** @type {Record<string, unknown> | null} */
 let generation = null;
+/** @type {Array<{
+ *   puzzleNumber?: number,
+ *   source?: string,
+ *   label?: string,
+ *   approvedCount?: number,
+ *   unreviewedCount?: number,
+ * }>} */
+let committed = [];
 let token = "";
 let saveStatus = "";
 let saveOk = true;
@@ -135,9 +145,17 @@ function applyServerState(data) {
   if (data.generation && typeof data.generation === "object") {
     generation = /** @type {Record<string, unknown>} */ (data.generation);
   }
+  if (Array.isArray(data.committed)) {
+    committed = data.committed;
+  }
   if (data.current && typeof data.current === "object") {
     const c = /** @type {Record<string, unknown>} */ (data.current);
     const reworkFeedback = String(c.reworkFeedback || c.rework_feedback || "").trim();
+    const usedPuzzleRaw = c.usedInPuzzle ?? c.used_in_puzzle;
+    const usedPuzzle =
+      usedPuzzleRaw != null && usedPuzzleRaw !== ""
+        ? Number(usedPuzzleRaw)
+        : null;
     current = {
       id: String(c.id || c.event_id || ""),
       event: String(c.event || c.title || ""),
@@ -149,6 +167,8 @@ function applyServerState(data) {
       traditional_anecdote: String(c.traditional_anecdote || ""),
       reworked: Boolean(c.reworked) || Boolean(reworkFeedback),
       reworkFeedback,
+      usedInPuzzle: Number.isFinite(usedPuzzle) ? usedPuzzle : null,
+      usedInGameDate: String(c.usedInGameDate || c.used_in_game_date || "").trim() || null,
     };
   } else if (data.current === null) {
     current = null;
@@ -420,13 +440,54 @@ function renderShortage() {
   )}</p>${detail}</div>`;
 }
 
+function renderCommittedPanel() {
+  const f = /** @type {{ nextUncommittedPuzzle?: number, currentPuzzleNumber?: number, needsCommit?: boolean } | null} */ (
+    forecast
+  );
+  const nextOpen = f?.nextUncommittedPuzzle;
+  const note =
+    f?.needsCommit && nextOpen != null
+      ? `<p class="shortage" role="status">Next game day #${escapeHtml(
+          String(nextOpen)
+        )} is not committed yet — approve more cards to lock a complete dual-quota set.</p>`
+      : "";
+  const rows = (committed || [])
+    .map((d) => {
+      const label =
+        d.label ||
+        (d.source === "fallback"
+          ? `Backup day: ${d.approvedCount ?? "?"} approved + ${
+              d.unreviewedCount ?? "?"
+            } unreviewed`
+          : d.source === "bank"
+            ? "committed from bank"
+            : String(d.source || "committed"));
+      return `<div class="forecast-day"><strong>Day ${escapeHtml(
+        String(d.puzzleNumber)
+      )}<span class="tag">${escapeHtml(label)}</span></strong></div>`;
+    })
+    .join("");
+  return `
+    <section class="panel">
+      <h2>Committed / live days</h2>
+      <p class="hint">Locked game days beyond the static schedule. Backup days use leftover approved cards plus unreviewed fill for today only.</p>
+      ${rows || `<p class="hint">No committed bank days yet.</p>`}
+      ${note}
+    </section>
+  `;
+}
+
 function renderForecast() {
   const f = /** @type {{
     startPuzzleNumber?: number,
     currentPuzzleNumber?: number,
+    nextUncommittedPuzzle?: number,
+    needsCommit?: boolean,
     days?: Array<{
       puzzleNumber: number,
       source: string,
+      commitLabel?: string,
+      locked?: boolean,
       eventIds: string[],
       titles?: string[],
       eras?: string[],
@@ -435,18 +496,23 @@ function renderForecast() {
     }>,
   } | null} */ (forecast);
   if (!f?.days?.length) {
-    return `<section class="panel"><h2>2-week forecast</h2><p class="hint">No forecast yet.</p></section>`;
+    return `${renderCommittedPanel()}<section class="panel"><h2>2-week forecast</h2><p class="hint">No forecast yet.</p></section>`;
   }
   const days = f.days
     .map((day) => {
       const label =
-        day.source === "live"
+        day.commitLabel ||
+        (day.source === "live"
           ? "live schedule"
-          : day.source === "bank"
-            ? "from bank"
-            : day.source === "partial"
-              ? "partial bank fill"
-              : "needs bank";
+          : day.source === "committed"
+            ? "committed from bank"
+            : day.source === "fallback"
+              ? "backup day"
+              : day.source === "bank"
+                ? "forecast from bank"
+                : day.source === "partial"
+                  ? "partial bank fill"
+                  : "needs bank");
       const lines =
         day.eventIds?.length
           ? day.eventIds
@@ -480,11 +546,12 @@ function renderForecast() {
     .join("");
 
   return `
+    ${renderCommittedPanel()}
     <section class="panel">
       <h2>2-week forecast</h2>
       <p class="hint">
-        Bank fills unscheduled days with 2 more recent / 1 deep time / 1 prehistory / 1 ancient
-        and 2 easy / 1 medium / 2 hard. Does not write data/schedule.json.
+        Complete dual-quota bank days commit automatically into the live game.
+        Partial days stay forecast-only.
       </p>
       ${days}
     </section>
@@ -551,6 +618,13 @@ function render() {
           : item.reworked
             ? `<div class="rework-banner" role="status"><span class="rework-tag">Reworked</span></div>`
             : ""
+      }
+      ${
+        item.usedInGameDate || item.usedInPuzzle != null
+          ? `<p class="hint">Used in game on ${escapeHtml(
+              item.usedInGameDate || `puzzle #${item.usedInPuzzle}`
+            )}</p>`
+          : ""
       }
 
       <p class="panel-label">Question prompt</p>
