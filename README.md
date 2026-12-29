@@ -63,7 +63,7 @@ Review the fixed **candidate-batch-dual-reveal-100** deck (93 cards) on a phone:
 
 ### Official prompt queue (full game-selection process)
 
-Phone review that feeds the game bank. Card view: event, prompt, both anecdotes, anecdote pick, multi-select difficulty, feedback, then **Approve**, **Rework**, or **Decline (uninteresting)**. After each decision the next card is chosen from the unreviewed pool by era need vs the daily mix (2 more recent / 1 deep time / 1 prehistory / 1 ancient), with stable fall-through when an era’s pool is empty. Gold molds import into the approved bank with **needs difficulty** (excluded from day assembly until set); those cards appear **first** in the main review flow (with a temporary “Gold cleanup: N left” line) until every one has a difficulty, is declined, or is sent to rework — then all gold-specific UI disappears. Decline writes a permanent `declined_events` row (rework stays as-is).
+Phone review that feeds the game bank. Card view: event, prompt, both anecdotes, anecdote pick, multi-select difficulty, feedback, then **Approve**, **Rework**, or **Decline (uninteresting)**. After each decision the next card is chosen from the unreviewed pool by era need vs the daily mix (2 more recent / 1 deep time / 1 prehistory / 1 ancient), with stable fall-through when an era’s pool is empty. Gold molds import into the approved bank with **needs difficulty** (excluded from day assembly until set); gold cards that already have reveal text and still need a difficulty appear **first** in the main review flow (with a temporary “Gold cleanup: N left” line). Gold cards with **no reveal text** are flagged `needs_anecdote` (leave day assembly; difficulties are preserved) and ride the generate/ingest **anecdote line** — the page shows “Awaiting anecdotes: N” near Generate until that line is empty. Decline writes a permanent `declined_events` row (rework stays as-is).
 
 Top of page: **unfiltered bank** (unreviewed left, by era) and **approved backlog** (complete dual-quota days covered out of the 14-day forecast + approved count). A small rework count is shown; **Generate 20 more** records a D1 generation request and pings an outside agent webhook (no LLM in the Worker).
 
@@ -85,7 +85,7 @@ Auth: same queue token as the page — `?t=<token>` and/or header `x-prompt-queu
 
 **`POST /api/prompt-queue/generate`** — idempotent while a request is `pending`. Always records `{ id, status: pending, requested_at, count: 20, targetMix, reworkIds }` in D1. If `GENERATE_WEBHOOK_URL` is set, POSTs JSON to that URL; if unset (the normal poller setup), the request stays `pending` until the outside agent picks it up from GET.
 
-`count` / `targetMix` are **new cards only**. Every card currently marked for rework is also included (`reworkCards` with Garrett’s feedback) and must be revised in the same run — rework does **not** count toward the 20.
+`count` / `targetMix` are **new cards only**. Every card currently marked for rework is also included (`reworkCards` with Garrett’s feedback) and must be revised in the same run — rework does **not** count toward the 20. Cards on the **needs_anecdote** line are included as `anecdoteCards` (id, title/event, date, era, theme, prompt, preselected `difficulties`) and also do **not** count toward the 20.
 
 ```json
 {
@@ -96,6 +96,9 @@ Auth: same queue token as the page — `?t=<token>` and/or header `x-prompt-queu
   "reworkIds": ["…"],
   "reworkCount": 2,
   "reworkCards": [{ "id", "event", "date", "era", "theme", "prompt", "modern_significance", "traditional_anecdote", "feedback" }],
+  "anecdoteIds": ["…"],
+  "anecdoteCount": 2,
+  "anecdoteCards": [{ "id", "event", "title", "date", "era", "theme", "prompt", "difficulties": ["easy"] }],
   "ingestUrl": "https://…/api/prompt-queue/ingest?t=…",
   "pendingUrl": "https://…/api/prompt-queue/generate?t=…",
   "generatorContextUrl": "https://…/api/prompt-queue/generator-context?t=…",
@@ -103,7 +106,7 @@ Auth: same queue token as the page — `?t=<token>` and/or header `x-prompt-queu
   "generatorContext": { "generatedAt": "<ISO>", "count": 0, "entries": [{ "id", "title", "date", "era", "status", "normalizedKey" }] },
   "requestedAt": "<ISO>",
   "eras": ["deep_time", "prehistory", "ancient", "more_recent"],
-  "note": "Generate exactly `count` NEW cards matching targetMix (rework does not count toward count). Also revise EVERY reworkCards entry using its feedback. POST new cards as items and revisions as reworkReplacements to ingestUrl; revised cards return to the unfiltered review queue. Never repeat events listed in generatorContext."
+  "note": "Generate exactly `count` NEW cards matching targetMix (rework and anecdoteCards do not count toward count). Also revise EVERY reworkCards entry using its feedback. For EVERY anecdoteCards entry, write modern_significance + traditional_anecdote (optional cleaned short event title); keep the same id and POST as anecdoteReplacements. POST new cards as items, revisions as reworkReplacements, and anecdote fills as anecdoteReplacements to ingestUrl."
 }
 ```
 
@@ -111,7 +114,7 @@ Signing (when `GENERATE_WEBHOOK_SECRET` is set): header `X-Signature-256: sha256
 
 **`GET /api/prompt-queue/generator-context`** (and **`.txt`**) — the generator’s **no-repeat** source. Lists every event across the live static schedule, committed/fallback days, approved bank (including gold), unreviewed pool, rework items, and declined events. Each entry has `title`, `date`, `era`, `status`, and `normalizedKey`. Also embedded on generate webhook + pending GET as `generatorContext`.
 
-**`GET /api/prompt-queue/generate`** — lists pending requests with `id` (and `requestId` alias), `targetMix`, `reworkIds`, full `reworkCards` (including `feedback`), and `generatorContext`. Top-level `reworkCards` mirrors the live rework pool. The outside poller reads `/pending/0/id`.
+**`GET /api/prompt-queue/generate`** — lists pending requests with `id` (and `requestId` alias), `targetMix`, `reworkIds`, full `reworkCards` (including `feedback`), `anecdoteCards` / `anecdoteIds` / `anecdoteCount`, and `generatorContext`. Top-level `reworkCards` and `anecdoteCards` mirror the live pools. The outside poller reads `/pending/0/id`.
 
 **`POST /api/prompt-queue/ingest`** — body:
 
@@ -133,11 +136,14 @@ Signing (when `GENERATE_WEBHOOK_SECRET` is set): header `X-Signature-256: sha256
   ],
   "reworkReplacements": [
     { "id": "<old rework id>", "item": { "id": "<same or new>", "event": "…", "date": "…", "era": "…", "theme": "…", "prompt": "…", "modern_significance": "…", "traditional_anecdote": "…" } }
+  ],
+  "anecdoteReplacements": [
+    { "id": "<same gold id>", "event": "Optional cleaned short title", "modern_significance": "…", "traditional_anecdote": "…" }
   ]
 }
 ```
 
-New `items` are inserted as `unreviewed` (duplicate ids rejected). Before insert, each card is checked against `generatorContext` plus other cards in the same batch for near-duplicates (normalized title-token overlap after stripping stopwords/generics like *first* / *battle* / *invention*, shared proper nouns, and date proximity). Near-duplicates are **not** queued; they return in `nearDuplicates` and appear on `/prompt-queue.html` as **Held as possible duplicates** with a one-tap **Let through**. A reworked card may match its own original id. Pass `allowNearDuplicateIds` to force-accept. Each `reworkReplacements` entry returns that card to the **unfiltered review queue** (`unreviewed`) alongside the new cards, keeps the earlier feedback for a visible **Reworked** tag on the phone UI, and removes it from the rework list. Same id updates in place; a new id inserts the revision and scraps the old rework row. Marks the generate request `done`.
+New `items` are inserted as `unreviewed` (duplicate ids rejected). Before insert, each card is checked against `generatorContext` plus other cards in the same batch for near-duplicates (normalized title-token overlap after stripping stopwords/generics like *first* / *battle* / *invention*, shared proper nouns, and date proximity). Near-duplicates are **not** queued; they return in `nearDuplicates` and appear on `/prompt-queue.html` as **Held as possible duplicates** with a one-tap **Let through**. A reworked or anecdote card may match its own original id (near-dup skips that self id). Pass `allowNearDuplicateIds` to force-accept. Each `reworkReplacements` entry returns that card to the **unfiltered review queue** (`unreviewed`) alongside the new cards, keeps the earlier feedback for a visible **Reworked** tag on the phone UI, and removes it from the rework list. Same id updates in place; a new id inserts the revision and scraps the old rework row. Each `anecdoteReplacements` entry keeps the original id, writes both reveals (and optional cleaned `event` title), leaves the approved bank, and returns to the unfiltered queue with a **New anecdote** tag and any previously set difficulties preselected. Marks the generate request `done`.
 
 ### Author studio (refine future games)
 

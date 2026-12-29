@@ -1112,6 +1112,8 @@ export const CARD_STATUS = Object.freeze({
   rework: "rework",
   scrapped: "scrapped",
   approved: "approved",
+  /** Gold (or other) cards awaiting generator-written reveals. */
+  needs_anecdote: "needs_anecdote",
 });
 
 export const GENERATE_DEFAULT_COUNT = 20;

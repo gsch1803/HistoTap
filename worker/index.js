@@ -42,6 +42,7 @@ import {
   commitCompleteDaysFromBank,
   ensureFallbackDayForToday,
   uncommitFromEventId,
+  uncommitFutureDaysContaining,
   buildForecastWithCommitted,
   committedDayLabel,
   maxScheduledPuzzle,
@@ -52,6 +53,8 @@ import {
   ensureGoldBankImport,
   peekGoldImportMeta,
   listGoldNeedsDifficulty,
+  listNeedsAnecdote,
+  seedNeedsAnecdoteFromEmptyReveals,
   GOLD_SOURCE,
 } from "./goldImport.js";
 import {
@@ -1710,23 +1713,49 @@ async function getPromptQueue(url, env, request) {
     });
   }
 
+  // Empty-reveal gold → needs_anecdote line (idempotent; never deletes rows).
+  const anecdoteSeed = await seedNeedsAnecdoteFromEmptyReveals(env, {
+    batchId,
+  });
+  let anecdoteUncommit = { removed: [], cutFrom: null, currentPuzzle: null };
+  const anecdoteUncommitIds =
+    anecdoteSeed.uncommitIds?.length > 0
+      ? anecdoteSeed.uncommitIds
+      : anecdoteSeed.movedIds || [];
+  if (anecdoteUncommitIds.length) {
+    anecdoteUncommit = await uncommitFutureDaysContaining(
+      env,
+      anecdoteUncommitIds
+    );
+  }
+
   const preferredId = row?.current_event_id
     ? String(row.current_event_id)
     : null;
 
-  const [bank, unreviewed, rework, goldNeedsDifficulty, nearDuplicates, generation] =
-    await Promise.all([
-      listEventBank(env),
-      listPromptQueueCards(env, CARD_STATUS.unreviewed),
-      listPromptQueueCards(env, CARD_STATUS.rework),
-      listGoldNeedsDifficulty(env),
-      listHeldNearDuplicates(env),
-      getGenerationStatus(env, batchId),
-    ]);
+  const [
+    bank,
+    unreviewed,
+    rework,
+    goldNeedsDifficulty,
+    anecdoteNeeds,
+    nearDuplicates,
+    generation,
+  ] = await Promise.all([
+    listEventBank(env),
+    listPromptQueueCards(env, CARD_STATUS.unreviewed),
+    listPromptQueueCards(env, CARD_STATUS.rework),
+    listGoldNeedsDifficulty(env),
+    listNeedsAnecdote(env),
+    listHeldNearDuplicates(env),
+    getGenerationStatus(env, batchId),
+  ]);
 
-  // Day assembly ignores gold until difficulties are set (normalizeBankEvent).
-  const bankForPool = bank.filter((b) => !b.needs_difficulty);
-  // Gold needing difficulty is shown first in the main review flow.
+  // Day assembly ignores gold until difficulties + reveals are set.
+  const bankForPool = bank.filter(
+    (b) => !b.needs_difficulty && !b.needs_anecdote
+  );
+  // Gold needing difficulty (with reveals) is shown first in the main review flow.
   const current = resolveCurrentCard(
     unreviewed,
     bankForPool,
@@ -1752,6 +1781,7 @@ async function getPromptQueue(url, env, request) {
     unreviewed: pool.unreviewed,
     approved: pool.approved,
     reworkCount: rework.length,
+    anecdoteCount: anecdoteNeeds.length,
     generation,
     forecast: forecastBundle.forecast,
     shortage: forecastBundle.shortage,
@@ -1759,6 +1789,12 @@ async function getPromptQueue(url, env, request) {
     newlyCommitted: forecastBundle.newlyCommitted || [],
     goldNeedsDifficulty,
     goldImport,
+    anecdoteNeeds,
+    anecdoteSeed: {
+      moved: anecdoteSeed.moved,
+      ratedMoved: anecdoteSeed.ratedMoved,
+      uncommittedDays: anecdoteUncommit.removed || [],
+    },
     nearDuplicates,
     webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
   });
@@ -2071,7 +2107,10 @@ async function putPromptQueue(request, url, env) {
   const unreviewed = await listPromptQueueCards(env, CARD_STATUS.unreviewed);
   const rework = await listPromptQueueCards(env, CARD_STATUS.rework);
   const goldNeedsDifficulty = await listGoldNeedsDifficulty(env);
-  const bankForPool = bank.filter((b) => !b.needs_difficulty);
+  const anecdoteNeeds = await listNeedsAnecdote(env);
+  const bankForPool = bank.filter(
+    (b) => !b.needs_difficulty && !b.needs_anecdote
+  );
   const next = resolveCurrentCard(
     unreviewed,
     bankForPool,
@@ -2111,12 +2150,14 @@ async function putPromptQueue(request, url, env) {
     unreviewed: pool.unreviewed,
     approved: pool.approved,
     reworkCount: rework.length,
+    anecdoteCount: anecdoteNeeds.length,
     generation,
     forecast: forecastBundle.forecast,
     shortage: forecastBundle.shortage,
     committed: forecastBundle.committed || [],
     newlyCommitted: forecastBundle.newlyCommitted || [],
     goldNeedsDifficulty,
+    anecdoteNeeds,
     webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
   });
 }
@@ -2181,7 +2222,8 @@ async function listEventBank(env) {
       `SELECT event_id, batch_id, era, title, prompt, anecdote_pick, anecdote_text,
               difficulty, difficulties_json, feedback, theme, date_label,
               payload_json, approved_at, updated_at, source, needs_difficulty,
-              normalized_key, traditional_anecdote, modern_significance
+              needs_anecdote, normalized_key, traditional_anecdote,
+              modern_significance
        FROM event_bank
        ORDER BY approved_at ASC`
     ).all();
@@ -2202,20 +2244,23 @@ async function listEventBank(env) {
         ? row.difficulties_json
         : row.difficulty
     );
+    const needsAnecdote = Number(row.needs_anecdote) === 1;
     const needsDiff =
-      Number(row.needs_difficulty) === 1 ||
-      (String(row.source || "") === GOLD_SOURCE && !difficulties.length);
-    const normalized = needsDiff
-      ? null
-      : normalizeBankEvent({
-          ...row,
-          difficulties,
-        }) || {
-          event_id: String(row.event_id || ""),
-          era: String(row.era || ""),
-          difficulty: difficulties[0] || String(row.difficulty || ""),
-          difficulties,
-        };
+      !needsAnecdote &&
+      (Number(row.needs_difficulty) === 1 ||
+        (String(row.source || "") === GOLD_SOURCE && !difficulties.length));
+    const normalized =
+      needsDiff || needsAnecdote
+        ? null
+        : normalizeBankEvent({
+            ...row,
+            difficulties,
+          }) || {
+            event_id: String(row.event_id || ""),
+            era: String(row.era || ""),
+            difficulty: difficulties[0] || String(row.difficulty || ""),
+            difficulties,
+          };
     return {
       event_id: row.event_id,
       batch_id: row.batch_id,
@@ -2236,6 +2281,7 @@ async function listEventBank(env) {
       updated_at: row.updated_at,
       source: row.source || "queue",
       needs_difficulty: needsDiff,
+      needs_anecdote: needsAnecdote,
       normalized_key:
         row.normalized_key ||
         normalizedEventKey(String(row.title || ""), String(row.date_label || "")),
@@ -2257,9 +2303,10 @@ async function listEventBank(env) {
 async function rebuildAndPersistForecast(env, request, opts = {}) {
   const liveSchedule = await loadLiveSchedule(env, request);
   const bankAll = opts.bankAll || (await listEventBank(env));
-  // Gold / needs-difficulty rows stay out of day assembly until rated.
+  // Gold / needs-difficulty / needs-anecdote stay out of day assembly.
   const bank = bankAll.filter(
-    (b) => !b.needs_difficulty && b.difficulties?.length
+    (b) =>
+      !b.needs_difficulty && !b.needs_anecdote && b.difficulties?.length
   );
   const nowDate = new Date();
   const currentPuzzle = puzzleNumberForNow(nowDate);
@@ -2559,41 +2606,42 @@ async function getPromptQueueGenerate(url, env, request) {
   )
     .bind(batchId)
     .all();
-  // All cards currently in the rework list (with feedback) — every generate run
-  // must revise these; they do not count toward the new-card `count`.
+  // Rework + anecdote lines — every generate run must cover these; they do not
+  // count toward the new-card `count`.
   const rework = await listPromptQueueCards(env, CARD_STATUS.rework);
+  const anecdoteNeeds = await listNeedsAnecdote(env);
   const reworkById = new Map(rework.map((c) => [c.id, c]));
+  const mapReworkCard = (c) => ({
+    id: c.id,
+    event: c.event,
+    date: c.date,
+    era: c.era,
+    theme: c.theme,
+    prompt: c.prompt,
+    modern_significance: c.modern_significance,
+    traditional_anecdote: c.traditional_anecdote,
+    feedback: c.feedback,
+  });
+  const mapAnecdoteCard = (c) => ({
+    id: c.id,
+    event: c.event || c.title,
+    title: c.title || c.event,
+    date: c.date || c.date_label,
+    era: c.era,
+    theme: c.theme,
+    prompt: c.prompt,
+    difficulties: Array.isArray(c.difficulties) ? c.difficulties : [],
+  });
+  const liveAnecdoteCards = anecdoteNeeds.map(mapAnecdoteCard);
   const pending = (res?.results || []).map((row) => {
     const reworkIds = parseJsonArray(row.rework_ids_json).map(String);
     const reworkCards = reworkIds
       .map((id) => reworkById.get(id))
       .filter(Boolean)
-      .map((c) => ({
-        id: c.id,
-        event: c.event,
-        date: c.date,
-        era: c.era,
-        theme: c.theme,
-        prompt: c.prompt,
-        modern_significance: c.modern_significance,
-        traditional_anecdote: c.traditional_anecdote,
-        feedback: c.feedback,
-      }));
+      .map(mapReworkCard);
     // If snapshot ids are stale, still expose the live rework pool.
     const cards =
-      reworkCards.length > 0
-        ? reworkCards
-        : rework.map((c) => ({
-            id: c.id,
-            event: c.event,
-            date: c.date,
-            era: c.era,
-            theme: c.theme,
-            prompt: c.prompt,
-            modern_significance: c.modern_significance,
-            traditional_anecdote: c.traditional_anecdote,
-            feedback: c.feedback,
-          }));
+      reworkCards.length > 0 ? reworkCards : rework.map(mapReworkCard);
     return {
       // Poller reads /pending/0/id — keep requestId for older clients.
       id: row.id,
@@ -2604,6 +2652,9 @@ async function getPromptQueueGenerate(url, env, request) {
       targetMix: parseJsonObject(row.target_mix_json),
       reworkIds: reworkIds.length ? reworkIds : rework.map((c) => c.id),
       reworkCards: cards,
+      anecdoteIds: liveAnecdoteCards.map((c) => c.id),
+      anecdoteCards: liveAnecdoteCards,
+      anecdoteCount: liveAnecdoteCards.length,
       requestedAt: row.requested_at,
       error: row.error || null,
     };
@@ -2622,17 +2673,9 @@ async function getPromptQueueGenerate(url, env, request) {
     batchId,
     webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
     pending,
-    reworkCards: rework.map((c) => ({
-      id: c.id,
-      event: c.event,
-      date: c.date,
-      era: c.era,
-      theme: c.theme,
-      prompt: c.prompt,
-      modern_significance: c.modern_significance,
-      traditional_anecdote: c.traditional_anecdote,
-      feedback: c.feedback,
-    })),
+    reworkCards: rework.map(mapReworkCard),
+    anecdoteCards: liveAnecdoteCards,
+    anecdoteCount: liveAnecdoteCards.length,
     generatorContext: {
       generatedAt: generatorContext.generatedAt,
       count: generatorContext.count,
@@ -2695,11 +2738,13 @@ async function postPromptQueueGenerate(request, url, env) {
       CARD_STATUS.unreviewed
     );
     const reworkExisting = await listPromptQueueCards(env, CARD_STATUS.rework);
+    const anecdoteExisting = await listNeedsAnecdote(env);
     const refreshPlan = buildGeneratePlan(
-      bankExisting,
+      bankExisting.filter((b) => !b.needs_difficulty && !b.needs_anecdote),
       unreviewedExisting,
       reworkExisting,
-      Number(existing.count) || count
+      Number(existing.count) || count,
+      anecdoteExisting
     );
     const refreshNow = new Date().toISOString();
     await env.DB.prepare(
@@ -2719,6 +2764,9 @@ async function postPromptQueueGenerate(request, url, env) {
       reworkIds: refreshPlan.reworkIds,
       reworkCards: refreshPlan.reworkCards,
       reworkCount: refreshPlan.reworkCount,
+      anecdoteIds: refreshPlan.anecdoteIds,
+      anecdoteCards: refreshPlan.anecdoteCards,
+      anecdoteCount: refreshPlan.anecdoteCount,
       requestedAt: existing.requested_at,
       webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
       message: env.GENERATE_WEBHOOK_URL
@@ -2741,11 +2789,13 @@ async function postPromptQueueGenerate(request, url, env) {
   const bank = await listEventBank(env);
   const unreviewed = await listPromptQueueCards(env, CARD_STATUS.unreviewed);
   const rework = await listPromptQueueCards(env, CARD_STATUS.rework);
+  const anecdoteNeeds = await listNeedsAnecdote(env);
   const plan = buildGeneratePlan(
-    bank.filter((b) => !b.needs_difficulty),
+    bank.filter((b) => !b.needs_difficulty && !b.needs_anecdote),
     unreviewed,
     rework,
-    count
+    count,
+    anecdoteNeeds
   );
   const requestId = newRequestId();
   const now = new Date().toISOString();
@@ -2834,6 +2884,9 @@ async function postPromptQueueGenerate(request, url, env) {
     reworkIds: plan.reworkIds,
     reworkCards: plan.reworkCards,
     reworkCount: plan.reworkCount,
+    anecdoteIds: plan.anecdoteIds,
+    anecdoteCards: plan.anecdoteCards,
+    anecdoteCount: plan.anecdoteCount,
     requestedAt: now,
     webhookConfigured: Boolean(env.GENERATE_WEBHOOK_URL),
     webhookDelivered,
@@ -2900,6 +2953,9 @@ async function postPromptQueueIngest(request, url, env) {
   const replacements = Array.isArray(body.reworkReplacements)
     ? body.reworkReplacements
     : [];
+  const anecdoteReplacements = Array.isArray(body.anecdoteReplacements)
+    ? body.anecdoteReplacements
+    : [];
   /** @type {Set<string>} */
   const allowNear = new Set(
     [
@@ -2918,6 +2974,8 @@ async function postPromptQueueIngest(request, url, env) {
   const duplicates = [];
   /** @type {string[]} */
   const replaced = [];
+  /** @type {string[]} */
+  const anecdoteFilled = [];
   /** @type {string[]} */
   const rejected = [];
   /** @type {object[]} */
@@ -3092,6 +3150,211 @@ async function postPromptQueueIngest(request, url, env) {
     batchSeen.push({ ...cand, status: "batch" });
   }
 
+  for (const rep of anecdoteReplacements) {
+    const eventId = String(rep?.id || rep?.eventId || "").trim();
+    if (!eventId) {
+      rejected.push("");
+      continue;
+    }
+    const bankRow = await env.DB.prepare(
+      `SELECT event_id, era, title, prompt, theme, date_label, difficulty,
+              difficulties_json, payload_json, source, needs_anecdote,
+              traditional_anecdote, modern_significance, anecdote_text
+       FROM event_bank WHERE event_id = ?`
+    )
+      .bind(eventId)
+      .first();
+    const cardRow = await env.DB.prepare(
+      `SELECT event_id, era, title, prompt, theme, date_label, payload_json,
+              status, modern_significance, traditional_anecdote
+       FROM prompt_queue_cards WHERE event_id = ?`
+    )
+      .bind(eventId)
+      .first();
+    if (!bankRow && !cardRow) {
+      rejected.push(eventId);
+      continue;
+    }
+
+    const modern = String(
+      rep?.modern_significance ?? rep?.item?.modern_significance ?? ""
+    ).trim();
+    const traditional = String(
+      rep?.traditional_anecdote ?? rep?.item?.traditional_anecdote ?? ""
+    ).trim();
+    if (!modern && !traditional) {
+      rejected.push(eventId);
+      continue;
+    }
+
+    let preselected = [];
+    try {
+      const diffsJson = bankRow?.difficulties_json;
+      if (typeof diffsJson === "string" && diffsJson.trim()) {
+        const parsed = JSON.parse(diffsJson);
+        if (Array.isArray(parsed)) {
+          preselected = normalizeDifficulties(parsed);
+        }
+      }
+      if (!preselected.length && bankRow?.difficulty) {
+        preselected = normalizeDifficulties(bankRow.difficulty);
+      }
+      if (!preselected.length && cardRow?.payload_json) {
+        const p = parseJsonObject(cardRow.payload_json);
+        if (Array.isArray(p.preselectedDifficulties)) {
+          preselected = normalizeDifficulties(p.preselectedDifficulties);
+        }
+      }
+    } catch {
+      /* ignore */
+    }
+
+    const era = String(
+      rep?.item?.era || rep?.era || bankRow?.era || cardRow?.era || ""
+    ).trim();
+    const title = String(
+      rep?.event ||
+        rep?.title ||
+        rep?.item?.event ||
+        rep?.item?.title ||
+        bankRow?.title ||
+        cardRow?.title ||
+        eventId
+    )
+      .trim()
+      .slice(0, 300);
+    const prompt = String(
+      rep?.item?.prompt || rep?.prompt || bankRow?.prompt || cardRow?.prompt || ""
+    ).slice(0, 2000);
+    const theme = String(
+      rep?.item?.theme || rep?.theme || bankRow?.theme || cardRow?.theme || ""
+    ).slice(0, 200);
+    const dateLabel = String(
+      rep?.item?.date ||
+        rep?.date ||
+        bankRow?.date_label ||
+        cardRow?.date_label ||
+        ""
+    ).slice(0, 120);
+
+    const cand = {
+      id: eventId,
+      title,
+      event: title,
+      prompt,
+      date: dateLabel,
+      date_label: dateLabel,
+      era,
+    };
+    // Near-dup only against other entries — never against this card's own id.
+    if (!allowNear.has(eventId)) {
+      const hit =
+        findNearDuplicate(cand, corpus, {
+          allowIds: allowNear,
+          selfId: eventId,
+        }) ||
+        findNearDuplicate(cand, batchSeen, {
+          allowIds: allowNear,
+          selfId: eventId,
+        });
+      if (hit) {
+        nearDuplicates.push({
+          id: eventId,
+          title,
+          date: dateLabel,
+          era,
+          matchedId: hit.match.id || hit.match.event_id,
+          matchedTitle: displayTitle(hit.match),
+          matchedStatus: hit.match.status || "",
+          reason: hit.score.reason,
+          anecdoteOf: eventId,
+        });
+        await holdNearDuplicate(env, {
+          card: {
+            id: eventId,
+            era,
+            title,
+            date_label: dateLabel,
+            theme,
+            prompt,
+            modern_significance: modern,
+            traditional_anecdote: traditional,
+          },
+          batchId,
+          hit,
+          raw: rep,
+          now,
+          replacesId: eventId,
+        });
+        continue;
+      }
+    }
+
+    const payload = {
+      newAnecdote: true,
+      preselectedDifficulties: preselected,
+      source: bankRow?.source || GOLD_SOURCE,
+      modern_significance: modern,
+      traditional_anecdote: traditional,
+    };
+
+    // Leave the approved bank: card returns to unfiltered review.
+    await env.DB.prepare(`DELETE FROM event_bank WHERE event_id = ?`)
+      .bind(eventId)
+      .run();
+
+    if (cardRow) {
+      await env.DB.prepare(
+        `UPDATE prompt_queue_cards SET
+           era = ?, title = ?, date_label = ?, theme = ?, prompt = ?,
+           modern_significance = ?, traditional_anecdote = ?,
+           status = 'unreviewed', feedback = '', rework_feedback = NULL,
+           payload_json = ?, updated_at = ?
+         WHERE event_id = ?`
+      )
+        .bind(
+          era,
+          title,
+          dateLabel,
+          theme,
+          prompt,
+          modern,
+          traditional,
+          JSON.stringify(payload).slice(0, 100_000),
+          now,
+          eventId
+        )
+        .run();
+    } else {
+      await env.DB.prepare(
+        `INSERT INTO prompt_queue_cards (
+          event_id, batch_id, era, title, date_label, theme, prompt,
+          modern_significance, traditional_anecdote, status, feedback,
+          payload_json, created_at, updated_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 'unreviewed', '', ?, ?, ?)`
+      )
+        .bind(
+          eventId,
+          batchId,
+          era,
+          title,
+          dateLabel,
+          theme,
+          prompt,
+          modern,
+          traditional,
+          JSON.stringify(payload).slice(0, 100_000),
+          now,
+          now
+        )
+        .run();
+    }
+
+    anecdoteFilled.push(eventId);
+    batchSeen.push({ ...cand, status: "batch" });
+    corpus.push({ ...cand, status: "unreviewed" });
+  }
+
   await env.DB.prepare(
     `UPDATE prompt_queue_generate_requests
      SET status = 'done', completed_at = ?, updated_at = ?, error = NULL
@@ -3100,8 +3363,8 @@ async function postPromptQueueIngest(request, url, env) {
     .bind(now, now, requestId)
     .run();
 
-  // Clear rework choices for resolved ids so GET seed sync cannot re-queue them.
-  if (replaced.length) {
+  // Clear rework/approve choices for resolved ids so GET seed sync cannot re-queue them.
+  if (replaced.length || anecdoteFilled.length) {
     const review = await env.DB.prepare(
       `SELECT decisions_json FROM prompt_queue_review WHERE batch_id = ?`
     )
@@ -3135,6 +3398,21 @@ async function postPromptQueueIngest(request, url, env) {
         }
       }
     }
+    for (const id of anecdoteFilled) {
+      const prev = decisions[id]
+        ? /** @type {Record<string, unknown>} */ (decisions[id])
+        : {};
+      decisions[id] = {
+        ...prev,
+        choice: "awaiting_rereview",
+        difficulties: Array.isArray(prev.difficulties)
+          ? prev.difficulties
+          : null,
+        difficulty: prev.difficulty || null,
+        updatedAt: now,
+      };
+      changed = true;
+    }
     if (changed) {
       await env.DB.prepare(
         `UPDATE prompt_queue_review
@@ -3153,9 +3431,10 @@ async function postPromptQueueIngest(request, url, env) {
     inserted,
     duplicates,
     replaced,
+    anecdoteFilled,
     rejected: rejected.filter(Boolean),
     nearDuplicates,
-    message: `Ingested ${inserted.length} new card(s); resolved ${replaced.length} rework replacement(s); held ${nearDuplicates.length} near-duplicate(s)`,
+    message: `Ingested ${inserted.length} new card(s); resolved ${replaced.length} rework replacement(s); filled ${anecdoteFilled.length} anecdote(s); held ${nearDuplicates.length} near-duplicate(s)`,
   });
 }
 

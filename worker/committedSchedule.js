@@ -863,6 +863,41 @@ function chicagoYmd(now) {
 }
 
 /**
+ * Drop every committed day at or after `cutFrom`. Never touches days
+ * at or before `currentPuzzle` (today). Returns removed puzzle numbers.
+ * @param {{ DB: D1Database }} env
+ * @param {number} cutFrom
+ * @param {number} currentPuzzle
+ * @param {Array<{ puzzleNumber: number }>} [days]
+ */
+export async function uncommitFromPuzzleOnward(
+  env,
+  cutFrom,
+  currentPuzzle,
+  days
+) {
+  if (cutFrom == null || !(cutFrom > currentPuzzle)) {
+    return { removed: /** @type {number[]} */ ([]) };
+  }
+  await ensureCommittedScheduleSchema(env);
+  const list = days || (await listCommittedDays(env));
+  /** @type {number[]} */
+  const removed = [];
+  for (const day of list) {
+    if (day.puzzleNumber <= currentPuzzle) continue;
+    if (day.puzzleNumber >= cutFrom) {
+      await env.DB.prepare(
+        `DELETE FROM committed_schedule WHERE puzzle_number = ?`
+      )
+        .bind(day.puzzleNumber)
+        .run();
+      removed.push(day.puzzleNumber);
+    }
+  }
+  return { removed, cutFrom, currentPuzzle };
+}
+
+/**
  * If a bank event id sits in a future committed day, drop that day and all
  * later committed days. Never touch today or the past.
  * @param {{ DB: D1Database }} env
@@ -884,20 +919,43 @@ export async function uncommitFromEventId(env, eventId, now = new Date()) {
     }
   }
   if (cutFrom == null) return { removed: [] };
+  return uncommitFromPuzzleOnward(env, cutFrom, currentPuzzle, days);
+}
 
-  /** @type {number[]} */
-  const removed = [];
+/**
+ * Uncommit the earliest future day that contains any of `eventIds`, plus every
+ * later committed day (gapless). Today and earlier stay locked.
+ * @param {{ DB: D1Database }} env
+ * @param {Iterable<string>} eventIds
+ * @param {Date} [now]
+ */
+export async function uncommitFutureDaysContaining(
+  env,
+  eventIds,
+  now = new Date()
+) {
+  /** @type {Set<string>} */
+  const ids = new Set(
+    [...(eventIds || [])].map((x) => String(x || "").trim()).filter(Boolean)
+  );
+  if (!ids.size) return { removed: [], cutFrom: null, currentPuzzle: null };
+  await ensureCommittedScheduleSchema(env);
+  const currentPuzzle = puzzleNumberForNow(now);
+  const days = await listCommittedDays(env);
+  let cutFrom = null;
   for (const day of days) {
-    if (day.puzzleNumber >= cutFrom) {
-      await env.DB.prepare(
-        `DELETE FROM committed_schedule WHERE puzzle_number = ?`
-      )
-        .bind(day.puzzleNumber)
-        .run();
-      removed.push(day.puzzleNumber);
+    if (day.puzzleNumber <= currentPuzzle) continue;
+    if (day.eventIds.some((eid) => ids.has(String(eid)))) {
+      cutFrom =
+        cutFrom == null
+          ? day.puzzleNumber
+          : Math.min(cutFrom, day.puzzleNumber);
     }
   }
-  return { removed, cutFrom, currentPuzzle };
+  if (cutFrom == null) {
+    return { removed: [], cutFrom: null, currentPuzzle };
+  }
+  return uncommitFromPuzzleOnward(env, cutFrom, currentPuzzle, days);
 }
 
 /**
