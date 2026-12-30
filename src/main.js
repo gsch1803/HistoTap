@@ -19,6 +19,7 @@ import {
   mergeSchedule,
   readAuthorSchedule,
 } from "./overrides.js";
+import { orderItemsByDifficultyPattern } from "./dayOrder.js";
 import {
   loadPuzzleItems,
   pickRandomPuzzleItems,
@@ -654,7 +655,7 @@ async function beginPuzzle(eventsById, schedule, opts = {}) {
     } else {
       const remote = await fetchCommittedPuzzle(puzzleNumber);
       if (remote?.items?.length === 5) {
-        items = remote.items;
+        items = orderItemsByDifficultyPattern(remote.items);
         for (const it of items) {
           if (it?.id) eventsById.set(it.id, it);
         }

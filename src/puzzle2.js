@@ -3,6 +3,7 @@
  */
 
 import { DIFFICULTY_PATTERN, EPOCH_DATE, ERAS } from "./config.js";
+import { orderItemsByDifficultyPattern } from "./dayOrder.js";
 import { mulberry32 } from "./range.js";
 
 /**
@@ -158,11 +159,11 @@ export function loadPuzzleItems(puzzleNumber, schedule, eventsById, opts = {}) {
       };
     }
     if (item.difficulty !== DIFFICULTY_PATTERN[i]) {
-      // Soft: still play; validator enforces at build time
+      // Soft: still play; we reorder below so in-game order is always the pattern.
     }
     items.push(item);
   }
-  return { items };
+  return { items: orderItemsByDifficultyPattern(items) };
 }
 
 /**

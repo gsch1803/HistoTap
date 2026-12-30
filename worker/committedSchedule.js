@@ -18,7 +18,10 @@ import {
   selectBestCompleteDay,
   selectPartialDay,
   buildPool,
+  orderDaySlotsByDifficultyPattern,
+  orderItemsByDifficultyPattern,
 } from "./promptQueueCore.js";
+import { primaryPlayType } from "./playType.js";
 
 const REF_YEAR = 2026;
 
@@ -178,7 +181,8 @@ export function bankRowToPlayableEvent(bankRow, assignedDifficulty, opts = {}) {
     era: gameEra,
     queue_era: queueEra,
     difficulty,
-    type: String(bankRow.theme || card.theme || "culture"),
+    // One TYPES key — never the full queue theme slash-list.
+    type: primaryPlayType(bankRow.theme || card.theme || card.type || "culture"),
     story: anecdoteText,
     anecdotes: anecdoteText ? [anecdoteText] : [],
     status: "verified",
@@ -288,17 +292,19 @@ function rowToCommittedDay(row) {
   const source = String(row.source || "bank");
   const unreviewedIds = parseJsonArray(row.unreviewed_ids_json).map(String);
   const meta = parseJsonObject(row.meta_json);
+  const eventIds = parseJsonArray(row.event_ids_json).map(String);
+  const events = parseJsonArray(row.events_json);
+  // Read-time reorder: older commits may still be era-slot order in D1.
+  // Do not rewrite D1 here — only serve play order.
+  const ordered = orderDaySlotsByDifficultyPattern({ eventIds, events });
   return {
     puzzleNumber: Number(row.puzzle_number),
-    eventIds: parseJsonArray(row.event_ids_json).map(String),
-    events: parseJsonArray(row.events_json),
+    eventIds: /** @type {string[]} */ (ordered.eventIds || eventIds),
+    events: /** @type {object[]} */ (ordered.events || events),
     source,
     unreviewedIds,
     meta,
-    approvedCount: Math.max(
-      0,
-      parseJsonArray(row.event_ids_json).length - unreviewedIds.length
-    ),
+    approvedCount: Math.max(0, eventIds.length - unreviewedIds.length),
     unreviewedCount: unreviewedIds.length,
     committedAt: String(row.committed_at || ""),
     updatedAt: String(row.updated_at || ""),
@@ -423,7 +429,14 @@ export function buildCommittedEventsForDay(day, bankById, unreviewedIds) {
     if (fromUnreviewed) unreviewedUsed.push(id);
   }
   if (events.length !== EVENTS_PER_DAY) return null;
-  return { eventIds: ids, events, unreviewedIds: unreviewedUsed };
+  // Persist + serve as easy/easy/medium/hard/hard (assigned slot kept).
+  const ordered = orderItemsByDifficultyPattern(events);
+  const orderedIds = ordered.map((e) => String(e.id));
+  return {
+    eventIds: orderedIds,
+    events: ordered,
+    unreviewedIds: unreviewedUsed,
+  };
 }
 
 /**
@@ -526,7 +539,7 @@ function selectionFromPicked(picked, unreviewedIds, fullById) {
     };
   });
   const unreviewedCount = rows.filter((r) => r.from_unreviewed).length;
-  return {
+  const selection = {
     eventIds: rows.map((r) => String(r.event_id)),
     difficulties: rows.map((r) =>
       String(r.assignedDifficulty || r.difficulty || "medium")
@@ -537,6 +550,9 @@ function selectionFromPicked(picked, unreviewedIds, fullById) {
     approvedCount: rows.length - unreviewedCount,
     unreviewedCount,
   };
+  return /** @type {typeof selection} */ (
+    orderDaySlotsByDifficultyPattern(selection)
+  );
 }
 
 /**

@@ -175,6 +175,42 @@ describe("bankRowToPlayableEvent", () => {
     assert.equal(playable.answer.unit, "CE");
     assert.ok(playable.story);
   });
+
+  it("maps a queue theme slash-list to one TYPES key", () => {
+    const playable = bankRowToPlayableEvent(
+      bankCard("nh1", "deep_time", "hard", {
+        date: "~444 million years ago",
+        theme: "Natural history / disasters / extinctions",
+      }),
+      "hard"
+    );
+    assert.equal(playable.type, "natural_history");
+  });
+});
+
+describe("fallback day play order", () => {
+  it("returns difficulties as easy/easy/medium/hard/hard", () => {
+    const approved = [
+      bankCard("dt", "deep_time", "hard", { date: "~444 million years ago" }),
+      bankCard("ph", "prehistory", "hard", { date: "~10000 years ago" }),
+      bankCard("an", "ancient", "medium", { date: "480 BCE" }),
+      bankCard("mr1", "more_recent", "easy", { date: "1066" }),
+      bankCard("mr2", "more_recent", "easy", { date: "1648" }),
+    ];
+    const sel = buildFallbackDaySelection(approved, []);
+    assert.ok(sel);
+    assert.deepEqual(sel.difficulties, [
+      "easy",
+      "easy",
+      "medium",
+      "hard",
+      "hard",
+    ]);
+    // Multi-diff-style: assigned slot preserved after reorder.
+    assert.equal(sel.eventIds[2], "an");
+    assert.ok(sel.eventIds.slice(0, 2).includes("mr1"));
+    assert.ok(sel.eventIds.slice(0, 2).includes("mr2"));
+  });
 });
 
 describe("fallback day selection", () => {
