@@ -76,8 +76,22 @@ describe("playRound25 prompt fit wiring", () => {
     // Extreme prompts: clip at min size rather than cover the year.
     assert.match(src, /maxHeight/);
     assert.match(src, /overflow/);
+    // First paint waits for fit so start→round does not flash a huge prompt.
+    assert.match(src, /visibility\s*=\s*["']hidden["']/);
+    assert.match(src, /allowGrow/);
     // No forced white backgrounds for dark-mode readability.
     assert.ok(!/background:\s*#fff/i.test(src));
     assert.ok(!/background:\s*white/i.test(src));
+  });
+});
+
+describe("reveal timeline wheel scroll", () => {
+  it("forwards wheel deltas from the display-only bar to .screen-reveal", () => {
+    const src = readFileSync(
+      new URL("../src/ui/answerReveal37.js", import.meta.url),
+      "utf8"
+    );
+    assert.match(src, /scrollRevealFromWheel|scrollTop \+= ev\.deltaY/);
+    assert.match(src, /addEventListener\(\s*["']wheel["']/);
   });
 });

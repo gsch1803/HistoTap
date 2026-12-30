@@ -146,17 +146,19 @@ function lockIntendedScale() {
   }
 
   /**
-   * Scrubber / timeline — allow the gesture to begin so tap-to-nudge and drag
-   * keep working; block zoom on a stationary second tap via touchend.
+   * Play-round scrubber only — allow the gesture to begin so tap-to-nudge and
+   * drag keep working; block zoom on a stationary second tap via touchend.
+   * Reveal reuses slider class names but is display-only (scroll via pan-y).
    * @param {EventTarget | null} target
    */
   function isScrubberSurface(target) {
     const el = eventElement(target);
+    if (!(el instanceof Element)) return false;
+    if (el.closest(".reveal-zoom, .screen-reveal")) return false;
     return Boolean(
-      el instanceof Element &&
-        el.closest(
-          ".slider-main-wrap, .slider-track, .slider-handle, .slider-live"
-        )
+      el.closest(
+        ".slider-main-wrap, .slider-track, .slider-handle, .slider-live"
+      )
     );
   }
 
@@ -480,7 +482,10 @@ function showStart(eventsById, schedule) {
   view = renderStartScreen(app, {
     resumeToday,
     onToday() {
-      document.body.classList.remove("is-start");
+      // Keep is-start until the next screen paints — removing it early shows the
+      // play header over the title hero (mixed frames / layout jump) while
+      // beginPuzzle awaits /api/puzzle on days past the static schedule.
+      document.body.classList.add("is-start-loading");
       const startDaily = () =>
         beginPuzzle(eventsById, schedule, { random: false }).catch((err) => {
           console.error(err);
@@ -521,7 +526,6 @@ function showStart(eventsById, schedule) {
  * @param {Record<string, string[]>} schedule
  */
 async function startTutorial(eventsById, schedule) {
-  document.body.classList.remove("is-start");
   const presentYear = new Date().getFullYear();
   const item = eventsById.get("tutorial-WWII");
   if (!item) {
@@ -534,7 +538,8 @@ async function startTutorial(eventsById, schedule) {
   const range = getRange(item, 1, presentYear);
   applyEraTheme(item.era);
 
-  teardown();
+  // Tear down the title screen and reveal play chrome in the same turn.
+  enterPlayFromStart();
   view = renderRound(app, {
     roundIndex: 0,
     item,
@@ -564,7 +569,7 @@ async function startTutorial(eventsById, schedule) {
         score,
       };
 
-      teardown();
+      enterPlayFromStart();
       applyEraTheme(item.era);
       view = renderReveal(app, {
         roundIndex: 0,
@@ -601,7 +606,8 @@ async function startTutorial(eventsById, schedule) {
  * @param {{ random?: boolean }} [opts]
  */
 async function beginPuzzle(eventsById, schedule, opts = {}) {
-  document.body.classList.remove("is-start");
+  // Leave is-start on through any async puzzle fetch; showRound/showMessage
+  // clear it when the next DOM is ready (avoids title/play mixed frames).
   const useRandom = Boolean(opts.random) || forceRandom;
 
   let puzzleNumber;
@@ -702,7 +708,7 @@ async function beginPuzzle(eventsById, schedule, opts = {}) {
 }
 
 function showRound(items, state, puzzleNumber, presentYear, playerId) {
-  teardown();
+  enterPlayFromStart();
   const roundIndex = state.currentRound;
   const item = items[roundIndex];
   applyEraTheme(item.era);
@@ -769,7 +775,7 @@ function showRound(items, state, puzzleNumber, presentYear, playerId) {
 }
 
 function showReveal(items, state, puzzleNumber, presentYear, playerId) {
-  teardown();
+  enterPlayFromStart();
   const roundIndex = state.currentRound;
   const item = items[roundIndex];
   applyEraTheme(item.era);
@@ -880,7 +886,7 @@ function showReveal(items, state, puzzleNumber, presentYear, playerId) {
 }
 
 async function showResults(items, state, puzzleNumber, presentYear, playerId) {
-  teardown();
+  enterPlayFromStart();
   applyEraTheme(null);
   const isRandomRun = puzzleNumber >= 900000;
   const yourTotal =
@@ -1040,7 +1046,7 @@ function applyApprovedTimelineResolutions(eventsById, approved) {
 }
 
 function showMessage(title, body) {
-  teardown();
+  enterPlayFromStart();
   app.innerHTML = `
     <section class="screen screen-empty">
       <h1>${escapeHtml(title)}</h1>
@@ -1048,6 +1054,15 @@ function showMessage(title, body) {
       <p class="muted">${escapeHtml(GAME_NAME)}</p>
     </section>
   `;
+}
+
+/**
+ * Swap off the title screen and play header chrome in one turn so Today's Quest
+ * never paints the site header over the start hero while puzzle data loads.
+ */
+function enterPlayFromStart() {
+  teardown();
+  document.body.classList.remove("is-start", "is-start-loading");
 }
 
 function teardown() {
