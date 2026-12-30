@@ -1138,6 +1138,7 @@ body.is-start-loading .start-random {
 }
 
 .slider-live__num,
+.slider-live__pair,
 .slider-live__digits,
 .slider-live__era,
 .slider-live__unit {
@@ -1145,21 +1146,40 @@ body.is-start-loading .start-random {
   touch-action: none;
 }
 
-/* Number pinned on the top line; unit (or reserved blank) sits underneath. */
+/*
+ * Number pinned on the top line; unit (or reserved blank) sits underneath.
+ * Grid rows keep the year slot height fixed when the unit font size changes
+ * (min-height in em on the unit used to grow with the fitted font and shove
+ * the digits up inside the flex-end scrubber pack).
+ * Row 2 is 0.8em of the live/number font — enough for the JS unit cap
+ * (≤0.68× number size) without depending on the unit's own font-size.
+ */
 .slider-live--stacked,
 .slider-live--deep {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
+  display: grid;
+  grid-template-rows: auto 0.8em;
+  justify-items: center;
+  align-content: start;
   gap: 0;
   line-height: 1;
   width: 100%;
 }
 
+/*
+ * Digits stay on the viewport center. Short era suffixes (BC) are taken out of
+ * flow so they sit to the right of the digits without shifting them.
+ */
 .slider-live__num {
-  display: block;
+  display: flex;
+  justify-content: center;
+  width: 100%;
   white-space: nowrap;
+  line-height: 1;
+}
+
+.slider-live__pair {
+  position: relative;
+  display: inline-block;
   line-height: 1;
 }
 
@@ -1168,20 +1188,25 @@ body.is-start-loading .start-random {
 }
 
 .slider-live__era {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  white-space: nowrap;
   text-shadow: none;
 }
 
 .slider-live__unit {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   /* Font size set in JS to fill available width (capped vs number size). */
   font-size: 1.85rem;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  /* Sit below the year (number stays pinned); a little air above the unit. */
-  margin: 0.14em 0 0;
-  line-height: 0.95;
-  /* Reserve unit-line height even when hidden so calendar years stay pinned. */
-  min-height: 1.65em;
+  margin: 0;
+  line-height: 1;
+  height: 100%;
+  min-height: 0;
   max-width: 100%;
   width: 100%;
   text-align: center;

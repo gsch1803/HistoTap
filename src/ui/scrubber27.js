@@ -322,8 +322,8 @@ export function createSlider(container, opts) {
   }
 
   /**
-   * Always keep number + unit slots so the year stays pinned at the deep-time
-   * number position; unit text appears underneath when present.
+   * Always keep number + unit slots. CSS reserves a fixed unit row so the
+   * digits stay pinned when unit text appears, disappears, or changes size.
    * @returns {{ num: HTMLElement, unit: HTMLElement }}
    */
   function ensureLiveParts() {
@@ -349,7 +349,7 @@ export function createSlider(container, opts) {
       if (unit.textContent !== unitText) unit.textContent = unitText;
       applyDeepUnitFit(unit, unitText);
     } else {
-      // Keep layout height so calendar / Today numbers stay aligned with deep time.
+      // Row height comes from CSS grid; keep a blank for accessibility.
       unit.hidden = false;
       unit.style.visibility = "hidden";
       unit.style.fontSize = "";
@@ -358,22 +358,25 @@ export function createSlider(container, opts) {
   }
 
   /**
-   * Live label: number always on the top line; unit phrase below for ya/mya/bya
-   * so "164,000" + "years ago" matches "800" + "million years ago" placement.
+   * Digits centered on their own; short BC era stays on the number line to the
+   * right (CE is omitted by formatYearsAgoWithFormat). Long unit phrases go on
+   * the line below via setLiveUnit — wording and thresholds are unchanged.
    */
-  /** Digits get the white outline; era/unit suffixes stay plain. */
   function setLiveDigits(numEl, digits, eraSuffix = "") {
     numEl.replaceChildren();
+    const pair = document.createElement("span");
+    pair.className = "slider-live__pair";
     const dig = document.createElement("span");
     dig.className = "slider-live__digits";
     dig.textContent = digits;
-    numEl.append(dig);
+    pair.append(dig);
     if (eraSuffix) {
       const era = document.createElement("span");
       era.className = "slider-live__era";
       era.textContent = eraSuffix;
-      numEl.append(era);
+      pair.append(era);
     }
+    numEl.append(pair);
   }
 
   function renderLiveLabel(ya) {
