@@ -116,7 +116,7 @@ describe("Safari double-tap zoom prevention", () => {
     );
   });
 
-  it("keeps scrubber / reveal track on touch-action: none", () => {
+  it("keeps play scrubber on touch-action: none", () => {
     const sheet = css();
     assert.match(
       sheet,
@@ -126,13 +126,39 @@ describe("Safari double-tap zoom prevention", () => {
       sheet,
       /\.slider-track\s*\{[^}]*touch-action:\s*none/
     );
+  });
+
+  it("allows vertical pan on the display-only reveal timeline", () => {
+    const sheet = css();
     assert.match(
       sheet,
-      /\.reveal-zoom__slider\.slider-main-wrap\s*\{[^}]*touch-action:\s*none/
+      /\.reveal-zoom__slider\.slider-main-wrap\s*\{[^}]*touch-action:\s*pan-y/
     );
     assert.match(
       sheet,
-      /\.reveal-zoom__track\.slider-track\s*\{[^}]*touch-action:\s*none/
+      /\.reveal-zoom__track\.slider-track\s*\{[^}]*touch-action:\s*pan-y/
+    );
+    assert.ok(
+      !/\.reveal-zoom__slider\.slider-main-wrap\s*\{[^}]*touch-action:\s*none/.test(
+        sheet
+      ),
+      "reveal slider must not use touch-action: none (blocks page scroll)"
+    );
+    assert.ok(
+      !/\.reveal-zoom__track\.slider-track\s*\{[^}]*touch-action:\s*none/.test(
+        sheet
+      ),
+      "reveal track must not use touch-action: none (blocks page scroll)"
+    );
+  });
+
+  it("excludes reveal timeline from play scrubber surface detection", () => {
+    const src = main();
+    const fn = src.match(/function isScrubberSurface\([\s\S]*?\n  \}/);
+    assert.ok(fn, "expected isScrubberSurface");
+    assert.ok(
+      fn[0].includes(".reveal-zoom") || fn[0].includes(".screen-reveal"),
+      "scrubber detection must skip reveal (display-only) timeline"
     );
   });
 

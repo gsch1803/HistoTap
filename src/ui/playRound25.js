@@ -150,71 +150,109 @@ export function renderRound(root, opts) {
   });
 
   // After layout (and on resize), shrink prompt until it clears the year.
+  // Hide until the first fit so start→round never flashes a large prompt.
+  eventText.style.visibility = "hidden";
   const yearEl = () => sliderHost.querySelector(".slider-live");
   let promptFitRaf = 0;
-  function measureAndFitPrompt() {
-    const live = yearEl();
-    if (!live || !eventText.isConnected) return;
-    const cssPx = parseFloat(getComputedStyle(eventText).fontSize);
-    const startPx = Number.isFinite(cssPx) ? cssPx : 24;
-    // Reset so a shorter prompt / taller viewport can grow back toward CSS.
-    eventText.style.fontSize = "";
-    const basePx = parseFloat(getComputedStyle(eventText).fontSize) || startPx;
-
-    eventText.style.maxHeight = "";
-    eventText.style.overflow = "";
-
-    const result = fitPromptFontAwayFromYear(basePx, (px) => {
-      eventText.style.fontSize = `${px}px`;
-      // Force layout; no paint side effects beyond font size.
-      return promptYearOverlapPx(
-        eventText.getBoundingClientRect(),
-        live.getBoundingClientRect(),
-        PROMPT_FIT_GAP_PX
-      );
-    }, { minPx: PROMPT_FIT_MIN_PX });
-
-    if (result.fontPx >= basePx - 0.25) {
-      eventText.style.fontSize = "";
-    } else {
-      eventText.style.fontSize = `${result.fontPx}px`;
-    }
-
-    // If still overlapping at the readable minimum, clip rather than cover the year.
-    const still =
-      promptYearOverlapPx(
-        eventText.getBoundingClientRect(),
-        live.getBoundingClientRect(),
-        PROMPT_FIT_GAP_PX
-      ) > 0;
-    if (still) {
-      const maxBottom =
-        live.getBoundingClientRect().top - PROMPT_FIT_GAP_PX;
-      const top = eventText.getBoundingClientRect().top;
-      const maxH = Math.max(48, maxBottom - top);
-      eventText.style.maxHeight = `${maxH}px`;
-      eventText.style.overflow = "hidden";
-    }
-  }
-  function schedulePromptFit() {
-    if (promptFitRaf) cancelAnimationFrame(promptFitRaf);
-    promptFitRaf = requestAnimationFrame(() => {
-      promptFitRaf = 0;
-      measureAndFitPrompt();
-    });
-  }
-  schedulePromptFit();
-  // Second pass after fonts/plates settle (common on phone).
-  const promptFitSettle = window.setTimeout(schedulePromptFit, 120);
+  let promptFitting = false;
   let promptFitRo = null;
-  if (typeof ResizeObserver !== "undefined") {
-    promptFitRo = new ResizeObserver(() => schedulePromptFit());
+
+  function reobservePromptFit() {
+    if (!promptFitRo) return;
+    promptFitRo.disconnect();
     promptFitRo.observe(screen);
     promptFitRo.observe(eventText);
     const liveNow = yearEl();
     if (liveNow) promptFitRo.observe(liveNow);
   }
-  window.addEventListener("resize", schedulePromptFit);
+
+  /**
+   * @param {{ allowGrow?: boolean }} [opts]
+   */
+  function measureAndFitPrompt(opts = {}) {
+    const allowGrow = Boolean(opts.allowGrow);
+    const live = yearEl();
+    if (!live || !eventText.isConnected || promptFitting) return;
+    promptFitting = true;
+    // Ignore ResizeObserver noise from our own font-size writes.
+    promptFitRo?.disconnect();
+    try {
+      eventText.style.maxHeight = "";
+      eventText.style.overflow = "";
+
+      // Read CSS base without leaving a large size painted (restore same turn).
+      const prevInline = eventText.style.fontSize;
+      eventText.style.fontSize = "";
+      const cssBase = parseFloat(getComputedStyle(eventText).fontSize) || 24;
+      if (prevInline && !allowGrow) {
+        eventText.style.fontSize = prevInline;
+      }
+
+      const currentPx = prevInline
+        ? parseFloat(prevInline) || cssBase
+        : cssBase;
+      // Subsequent settles only shrink further unless allowGrow (viewport grew).
+      const startPx = allowGrow ? cssBase : Math.min(cssBase, currentPx);
+
+      const result = fitPromptFontAwayFromYear(startPx, (px) => {
+        eventText.style.fontSize = `${px}px`;
+        return promptYearOverlapPx(
+          eventText.getBoundingClientRect(),
+          live.getBoundingClientRect(),
+          PROMPT_FIT_GAP_PX
+        );
+      }, { minPx: PROMPT_FIT_MIN_PX });
+
+      if (result.fontPx >= cssBase - 0.25) {
+        eventText.style.fontSize = "";
+      } else {
+        eventText.style.fontSize = `${result.fontPx}px`;
+      }
+
+      // If still overlapping at the readable minimum, clip rather than cover the year.
+      const still =
+        promptYearOverlapPx(
+          eventText.getBoundingClientRect(),
+          live.getBoundingClientRect(),
+          PROMPT_FIT_GAP_PX
+        ) > 0;
+      if (still) {
+        const maxBottom =
+          live.getBoundingClientRect().top - PROMPT_FIT_GAP_PX;
+        const top = eventText.getBoundingClientRect().top;
+        const maxH = Math.max(48, maxBottom - top);
+        eventText.style.maxHeight = `${maxH}px`;
+        eventText.style.overflow = "hidden";
+      }
+      eventText.style.visibility = "";
+    } finally {
+      promptFitting = false;
+      reobservePromptFit();
+    }
+  }
+  function schedulePromptFit(opts) {
+    if (promptFitRaf) cancelAnimationFrame(promptFitRaf);
+    promptFitRaf = requestAnimationFrame(() => {
+      promptFitRaf = 0;
+      measureAndFitPrompt(opts);
+    });
+  }
+  schedulePromptFit({ allowGrow: true });
+  // After rise animation + fonts settle — allow grow once, no mid-frame flash.
+  const promptFitSettle = window.setTimeout(
+    () => schedulePromptFit({ allowGrow: true }),
+    360
+  );
+  if (typeof ResizeObserver !== "undefined") {
+    promptFitRo = new ResizeObserver(() =>
+      schedulePromptFit({ allowGrow: true })
+    );
+    reobservePromptFit();
+  }
+  function onPromptFitResize() {
+    schedulePromptFit({ allowGrow: true });
+  }
+  window.addEventListener("resize", onPromptFitResize);
 
   /** Coach-style nudge when Lock in is pressed before moving the scrubber. */
   let moveNudgeEl = null;
@@ -336,7 +374,7 @@ export function renderRound(root, opts) {
       }
       if (promptFitRaf) cancelAnimationFrame(promptFitRaf);
       window.clearTimeout(promptFitSettle);
-      window.removeEventListener("resize", schedulePromptFit);
+      window.removeEventListener("resize", onPromptFitResize);
       promptFitRo?.disconnect();
       tutorialCoach?.destroy();
       slider.destroy();

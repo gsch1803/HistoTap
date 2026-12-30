@@ -878,6 +878,18 @@ function buildZoomTimeline(p) {
   mainWrap.addEventListener("selectstart", blockSelect);
   mainWrap.addEventListener("contextmenu", blockSelect);
 
+  // Mouse / trackpad wheel over the display-only bar must scroll the reveal page.
+  const scrollRevealFromWheel = (ev) => {
+    const scroller = wrap.closest(".screen-reveal");
+    if (!scroller) return;
+    if (Math.abs(ev.deltaY) < 0.5 && Math.abs(ev.deltaX) < 0.5) return;
+    const before = scroller.scrollTop;
+    scroller.scrollTop += ev.deltaY;
+    if (scroller.scrollTop !== before) ev.preventDefault();
+  };
+  wrap.addEventListener("wheel", scrollRevealFromWheel, { passive: false });
+  mainWrap.addEventListener("wheel", scrollRevealFromWheel, { passive: false });
+
   return wrap;
 }
 
