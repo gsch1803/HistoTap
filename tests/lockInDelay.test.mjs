@@ -79,8 +79,9 @@ describe("lock-in delay implementation", () => {
       "Should toggle is-lock-pending class while waiting"
     );
     assert.ok(
-      sourceCode.includes("lockBtn.disabled = !hasGuess"),
-      "disabled should only track missing guess, not the cooldown"
+      sourceCode.includes("lockBtn.disabled = false") &&
+        sourceCode.includes('aria-disabled'),
+      "cooldown uses is-lock-pending + aria-disabled; disabled stays false so the move-slider nudge can fire"
     );
     assert.ok(
       sourceCode.includes('root.append(screen, lockBtn)'),

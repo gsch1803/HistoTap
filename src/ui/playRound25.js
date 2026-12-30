@@ -8,25 +8,20 @@ import {
   ensureBackgroundArt,
   setBackgroundForYearsAgo,
 } from "../climatePlates5.js";
+import { primaryCategoryLabel } from "../categoryLabel.js";
 import { answerToYearsAgo, precisionForItem } from "../dates.js";
+import {
+  PROMPT_FIT_GAP_PX,
+  PROMPT_FIT_MIN_PX,
+  fitPromptFontAwayFromYear,
+  promptYearOverlapPx,
+} from "../promptFit.js";
 import { difficultyParts } from "../scoring.js";
 import { createSlider } from "./scrubber27.js";
 import { attachRoundTutorialCoach } from "./tutorialCoach.js";
 
 /** Delay in ms before lock-in is allowed after a prompt loads. */
 export const LOCK_IN_DELAY_MS = 2000;
-
-const TYPE_LABELS = {
-  war: "War",
-  religion: "Religion",
-  politics: "Politics",
-  science_tech: "Science & tech",
-  natural_history: "Natural history",
-  culture: "Culture",
-  exploration: "Exploration",
-  disaster: "Disaster",
-  economy: "Economy",
-};
 
 /**
  * @param {HTMLElement} root
@@ -58,8 +53,8 @@ export function renderRound(root, opts) {
 
   const header = document.createElement("header");
   header.className = "round-header";
-  // Single line: Round · category · difficulty (tight inner gaps)
-  const type = TYPE_LABELS[item.type] || item.type || "";
+  // Single line: Round · one category · difficulty (never a theme slash-list)
+  const type = primaryCategoryLabel(item.type || item.theme || "");
   const diff = difficultyParts(item.difficulty);
   const diffHtml = diff.multLabel
     ? `<span class="round-label__diff-name">${escapeHtml(
@@ -153,6 +148,73 @@ export function renderRound(root, opts) {
       setBackgroundForYearsAgo(ya, presentYear);
     },
   });
+
+  // After layout (and on resize), shrink prompt until it clears the year.
+  const yearEl = () => sliderHost.querySelector(".slider-live");
+  let promptFitRaf = 0;
+  function measureAndFitPrompt() {
+    const live = yearEl();
+    if (!live || !eventText.isConnected) return;
+    const cssPx = parseFloat(getComputedStyle(eventText).fontSize);
+    const startPx = Number.isFinite(cssPx) ? cssPx : 24;
+    // Reset so a shorter prompt / taller viewport can grow back toward CSS.
+    eventText.style.fontSize = "";
+    const basePx = parseFloat(getComputedStyle(eventText).fontSize) || startPx;
+
+    eventText.style.maxHeight = "";
+    eventText.style.overflow = "";
+
+    const result = fitPromptFontAwayFromYear(basePx, (px) => {
+      eventText.style.fontSize = `${px}px`;
+      // Force layout; no paint side effects beyond font size.
+      return promptYearOverlapPx(
+        eventText.getBoundingClientRect(),
+        live.getBoundingClientRect(),
+        PROMPT_FIT_GAP_PX
+      );
+    }, { minPx: PROMPT_FIT_MIN_PX });
+
+    if (result.fontPx >= basePx - 0.25) {
+      eventText.style.fontSize = "";
+    } else {
+      eventText.style.fontSize = `${result.fontPx}px`;
+    }
+
+    // If still overlapping at the readable minimum, clip rather than cover the year.
+    const still =
+      promptYearOverlapPx(
+        eventText.getBoundingClientRect(),
+        live.getBoundingClientRect(),
+        PROMPT_FIT_GAP_PX
+      ) > 0;
+    if (still) {
+      const maxBottom =
+        live.getBoundingClientRect().top - PROMPT_FIT_GAP_PX;
+      const top = eventText.getBoundingClientRect().top;
+      const maxH = Math.max(48, maxBottom - top);
+      eventText.style.maxHeight = `${maxH}px`;
+      eventText.style.overflow = "hidden";
+    }
+  }
+  function schedulePromptFit() {
+    if (promptFitRaf) cancelAnimationFrame(promptFitRaf);
+    promptFitRaf = requestAnimationFrame(() => {
+      promptFitRaf = 0;
+      measureAndFitPrompt();
+    });
+  }
+  schedulePromptFit();
+  // Second pass after fonts/plates settle (common on phone).
+  const promptFitSettle = window.setTimeout(schedulePromptFit, 120);
+  let promptFitRo = null;
+  if (typeof ResizeObserver !== "undefined") {
+    promptFitRo = new ResizeObserver(() => schedulePromptFit());
+    promptFitRo.observe(screen);
+    promptFitRo.observe(eventText);
+    const liveNow = yearEl();
+    if (liveNow) promptFitRo.observe(liveNow);
+  }
+  window.addEventListener("resize", schedulePromptFit);
 
   /** Coach-style nudge when Lock in is pressed before moving the scrubber. */
   let moveNudgeEl = null;
@@ -272,6 +334,10 @@ export function renderRound(root, opts) {
         window.clearTimeout(moveNudgeTimer);
         moveNudgeTimer = 0;
       }
+      if (promptFitRaf) cancelAnimationFrame(promptFitRaf);
+      window.clearTimeout(promptFitSettle);
+      window.removeEventListener("resize", schedulePromptFit);
+      promptFitRo?.disconnect();
       tutorialCoach?.destroy();
       slider.destroy();
       root.innerHTML = "";

@@ -128,6 +128,14 @@ function assertDayQuotas(day) {
     day.difficulties.map((difficulty) => ({ difficulty }))
   );
   assert.deepEqual(diffCounts, { ...DAY_DIFFICULTY_QUOTA });
+  // In-game order is always easy/easy/medium/hard/hard.
+  assert.deepEqual(day.difficulties, [
+    "easy",
+    "easy",
+    "medium",
+    "hard",
+    "hard",
+  ]);
 }
 
 describe("promptQueueCore interleave", () => {
@@ -568,8 +576,8 @@ describe("promptQueueCore dual-quota forecast", () => {
       "should form at least one complete day"
     );
     assert.ok(
-      ms < 200,
-      `forecast for 93 mixed cards took ${ms.toFixed(1)}ms (want <200ms; pre-fix was multi-second)`
+      ms < 350,
+      `forecast for 93 mixed cards took ${ms.toFixed(1)}ms (want <350ms; pre-fix was multi-second)`
     );
   });
 

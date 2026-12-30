@@ -317,6 +317,131 @@ export function countByDifficulty(items) {
 }
 
 /**
+ * In-game presentation order for each day's five rounds.
+ * Packing still uses ERA_DAY_SLOTS; play order is always this pattern.
+ * Multi-difficulty cards keep their assignedDifficulty slot.
+ */
+export const PLAY_DIFFICULTY_PATTERN = Object.freeze([
+  "easy",
+  "easy",
+  "medium",
+  "hard",
+  "hard",
+]);
+
+/**
+ * Stable reorder into PLAY_DIFFICULTY_PATTERN by assignedDifficulty/difficulty.
+ * @template {{ difficulty?: string, assignedDifficulty?: string }} T
+ * @param {T[]} items
+ * @param {readonly string[]} [pattern]
+ * @returns {T[]}
+ */
+export function orderItemsByDifficultyPattern(
+  items,
+  pattern = PLAY_DIFFICULTY_PATTERN
+) {
+  if (!Array.isArray(items) || items.length === 0) return [];
+  /** @type {{ item: T, i: number }[]} */
+  const remaining = items.map((item, i) => ({ item, i }));
+  /** @type {T[]} */
+  const out = [];
+  for (const need of pattern) {
+    const want = String(need || "").toLowerCase();
+    const idx = remaining.findIndex((r) => {
+      const d = String(
+        r.item.assignedDifficulty || r.item.difficulty || ""
+      ).toLowerCase();
+      return d === want;
+    });
+    if (idx >= 0) out.push(remaining.splice(idx, 1)[0].item);
+  }
+  for (const r of remaining) out.push(r.item);
+  return out;
+}
+
+/**
+ * Reorder parallel day slot arrays into play difficulty order.
+ * @param {{
+ *   eventIds?: string[],
+ *   difficulties?: string[],
+ *   eras?: string[],
+ *   titles?: string[],
+ *   allowedDifficulties?: string[][],
+ *   rows?: unknown[],
+ *   events?: unknown[],
+ * }} day
+ * @returns {typeof day}
+ */
+export function orderDaySlotsByDifficultyPattern(day) {
+  if (!day || typeof day !== "object") return day;
+  const diffs = Array.isArray(day.difficulties) ? day.difficulties : [];
+  const n = Math.max(
+    diffs.length,
+    Array.isArray(day.eventIds) ? day.eventIds.length : 0,
+    Array.isArray(day.events) ? day.events.length : 0,
+    Array.isArray(day.rows) ? day.rows.length : 0
+  );
+  if (n === 0) return day;
+
+  /** @type {Array<Record<string, unknown>>} */
+  const slots = [];
+  for (let i = 0; i < n; i++) {
+    const eventDiff =
+      Array.isArray(day.events) && day.events[i]
+        ? String(
+            /** @type {{ assignedDifficulty?: string, difficulty?: string }} */ (
+              day.events[i]
+            ).assignedDifficulty ||
+              /** @type {{ difficulty?: string }} */ (day.events[i]).difficulty ||
+              ""
+          )
+        : "";
+    slots.push({
+      difficulty: String(diffs[i] || eventDiff || "").toLowerCase(),
+      assignedDifficulty: String(diffs[i] || eventDiff || "").toLowerCase(),
+      eventId: Array.isArray(day.eventIds) ? day.eventIds[i] : undefined,
+      era: Array.isArray(day.eras) ? day.eras[i] : undefined,
+      title: Array.isArray(day.titles) ? day.titles[i] : undefined,
+      allowed: Array.isArray(day.allowedDifficulties)
+        ? day.allowedDifficulties[i]
+        : undefined,
+      row: Array.isArray(day.rows) ? day.rows[i] : undefined,
+      event: Array.isArray(day.events) ? day.events[i] : undefined,
+    });
+  }
+
+  const ordered = orderItemsByDifficultyPattern(slots);
+  /** @type {Record<string, unknown>} */
+  const out = { ...day };
+  if (Array.isArray(day.eventIds)) {
+    out.eventIds = ordered.map((s) => String(s.eventId || ""));
+  }
+  if (Array.isArray(day.difficulties)) {
+    out.difficulties = ordered.map((s) =>
+      String(s.assignedDifficulty || s.difficulty || "")
+    );
+  }
+  if (Array.isArray(day.eras)) {
+    out.eras = ordered.map((s) => String(s.era || ""));
+  }
+  if (Array.isArray(day.titles)) {
+    out.titles = ordered.map((s) => String(s.title || ""));
+  }
+  if (Array.isArray(day.allowedDifficulties)) {
+    out.allowedDifficulties = ordered.map((s) =>
+      Array.isArray(s.allowed) ? s.allowed : []
+    );
+  }
+  if (Array.isArray(day.rows)) {
+    out.rows = ordered.map((s) => s.row);
+  }
+  if (Array.isArray(day.events)) {
+    out.events = ordered.map((s) => s.event);
+  }
+  return out;
+}
+
+/**
  * @typedef {{
  *   event_id: string,
  *   era: string,
@@ -813,14 +938,25 @@ export function buildScheduleForecast(opts) {
       completeDaysFilled += 1;
     }
 
-    const eventIds = picked.map((r) => r.event_id);
-    const eras = picked.map((r) => r.era);
-    const titles = picked.map((r) => String(r.title || ""));
-    const difficulties = picked.map((r) =>
-      String(r.assignedDifficulty || r.difficulty || "")
-    );
-    const allowedDifficulties = picked.map((r) =>
-      normalizeDifficulties(r.difficulties || r.difficulty)
+    const packed = {
+      eventIds: picked.map((r) => r.event_id),
+      eras: picked.map((r) => r.era),
+      titles: picked.map((r) => String(r.title || "")),
+      difficulties: picked.map((r) =>
+        String(r.assignedDifficulty || r.difficulty || "")
+      ),
+      allowedDifficulties: picked.map((r) =>
+        normalizeDifficulties(r.difficulties || r.difficulty)
+      ),
+    };
+    // Present bank days in play order (easy/easy/medium/hard/hard).
+    const ordered = orderDaySlotsByDifficultyPattern(packed);
+    const eventIds = /** @type {string[]} */ (ordered.eventIds || []);
+    const eras = /** @type {string[]} */ (ordered.eras || []);
+    const titles = /** @type {string[]} */ (ordered.titles || []);
+    const difficulties = /** @type {string[]} */ (ordered.difficulties || []);
+    const allowedDifficulties = /** @type {string[][]} */ (
+      ordered.allowedDifficulties || []
     );
     for (const id of eventIds) usedIds.add(id);
     filledEvents.push(...picked);
