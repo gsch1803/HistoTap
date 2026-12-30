@@ -21,7 +21,6 @@ import {
   orderDaySlotsByDifficultyPattern,
   orderItemsByDifficultyPattern,
 } from "./promptQueueCore.js";
-import { primaryPlayType } from "./playType.js";
 
 const REF_YEAR = 2026;
 
@@ -181,8 +180,8 @@ export function bankRowToPlayableEvent(bankRow, assignedDifficulty, opts = {}) {
     era: gameEra,
     queue_era: queueEra,
     difficulty,
-    // One TYPES key — never the full queue theme slash-list.
-    type: primaryPlayType(bankRow.theme || card.theme || card.type || "culture"),
+    // Source theme; /api/puzzle maps it to one category when serving.
+    type: String(bankRow.theme || card.theme || card.type || ""),
     story: anecdoteText,
     anecdotes: anecdoteText ? [anecdoteText] : [],
     status: "verified",

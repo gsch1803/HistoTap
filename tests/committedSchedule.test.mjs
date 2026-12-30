@@ -17,6 +17,7 @@ import {
   uncommitFutureDaysContaining,
   listCommittedDays,
 } from "../worker/committedSchedule.js";
+import { withFixedCategory } from "../src/categoryLabel.js";
 import { puzzleNumberForNow, FORECAST_DAYS } from "../worker/promptQueueCore.js";
 
 function bankCard(id, era, difficulty, extra = {}) {
@@ -176,7 +177,7 @@ describe("bankRowToPlayableEvent", () => {
     assert.ok(playable.story);
   });
 
-  it("maps a queue theme slash-list to one TYPES key", () => {
+  it("keeps the source theme in storage and serves one TYPES key", () => {
     const playable = bankRowToPlayableEvent(
       bankCard("nh1", "deep_time", "hard", {
         date: "~444 million years ago",
@@ -184,7 +185,8 @@ describe("bankRowToPlayableEvent", () => {
       }),
       "hard"
     );
-    assert.equal(playable.type, "natural_history");
+    assert.equal(playable.type, "Natural history / disasters / extinctions");
+    assert.equal(withFixedCategory(playable).type, "natural_history");
   });
 });
 

@@ -72,7 +72,7 @@ describe("playRound25 prompt fit wiring", () => {
     assert.match(src, /getBoundingClientRect/);
     assert.match(src, /ResizeObserver/);
     assert.match(src, /PROMPT_FIT_MIN_PX/);
-    assert.match(src, /primaryCategoryLabel/);
+    assert.match(src, /categoryLabelForItem\(item\)/);
     // Extreme prompts: clip at min size rather than cover the year.
     assert.match(src, /maxHeight/);
     assert.match(src, /overflow/);
