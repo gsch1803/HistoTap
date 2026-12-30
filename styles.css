@@ -1145,18 +1145,25 @@ body.is-start-loading .start-random {
   touch-action: none;
 }
 
-/* Number pinned on the top line; unit (or reserved blank) sits underneath. */
+/*
+ * Number on the top line; unit (or reserved blank) sits underneath.
+ * The unit row is sized from the number's font, so the fitted unit font size
+ * can't change the block height and shift the number vertically.
+ */
 .slider-live--stacked,
 .slider-live--deep {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
+  display: grid;
+  grid-template-rows: auto 0.8em;
+  /* Keep an over-wide line centered instead of growing the column right. */
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  align-content: start;
   gap: 0;
   line-height: 1;
   width: 100%;
 }
 
+/* Digits and any inline era (BC) flow together and center as one line. */
 .slider-live__num {
   display: block;
   white-space: nowrap;
@@ -1172,16 +1179,17 @@ body.is-start-loading .start-random {
 }
 
 .slider-live__unit {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   /* Font size set in JS to fill available width (capped vs number size). */
   font-size: 1.85rem;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  /* Sit below the year (number stays pinned); a little air above the unit. */
-  margin: 0.14em 0 0;
-  line-height: 0.95;
-  /* Reserve unit-line height even when hidden so calendar years stay pinned. */
-  min-height: 1.65em;
+  margin: 0;
+  line-height: 1;
+  height: 100%;
+  min-height: 0;
   max-width: 100%;
   width: 100%;
   text-align: center;
