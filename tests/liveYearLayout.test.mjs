@@ -37,6 +37,7 @@ describe("live year layout CSS", () => {
     assert.match(num, /white-space:\s*nowrap;/);
     const era = css.match(/\n\.slider-live__era\s*\{([^}]*)\}/)[1];
     assert.doesNotMatch(era, /position|width|display/);
+    assert.match(css, /grid-template-columns:\s*minmax\(0, 1fr\);\s*justify-items:\s*center;/);
     assert.match(
       css,
       /\.slider-live--stacked,\s*\.slider-live--deep\s*\{[^}]*justify-items:\s*center;/

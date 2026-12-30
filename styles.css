@@ -1154,6 +1154,8 @@ body.is-start-loading .start-random {
 .slider-live--deep {
   display: grid;
   grid-template-rows: auto 0.8em;
+  /* Keep an over-wide line centered instead of growing the column right. */
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   align-content: start;
   gap: 0;
