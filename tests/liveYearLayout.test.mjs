@@ -8,7 +8,6 @@ import {
   displayFormatForYearsAgo,
   formatYearsAgoWithFormat,
 } from "../src/dates.js";
-import { eraFitScale } from "../src/ui/scrubber27.js";
 
 const css = readFileSync(new URL("../styles.css", import.meta.url), "utf8");
 const scrubber = readFileSync(
@@ -32,37 +31,16 @@ describe("live year layout CSS", () => {
     );
   });
 
-  it("centers the digits and hangs BC off their right edge", () => {
+  it("keeps BC in normal flow so the whole line centers", () => {
+    const num = css.match(/\n\.slider-live__num\s*\{([^}]*)\}/)[1];
+    assert.match(num, /display:\s*block;/);
+    assert.match(num, /white-space:\s*nowrap;/);
+    const era = css.match(/\n\.slider-live__era\s*\{([^}]*)\}/)[1];
+    assert.doesNotMatch(era, /position|width|display/);
     assert.match(
       css,
-      /\.slider-live__num\s*\{[^}]*justify-content:\s*center;/s
+      /\.slider-live--stacked,\s*\.slider-live--deep\s*\{[^}]*justify-items:\s*center;/
     );
-    assert.match(
-      css,
-      /\.slider-live__pair\s*\{[^}]*align-items:\s*baseline;/s
-    );
-    assert.match(css, /\.slider-live__era\s*\{[^}]*width:\s*0;/s);
-  });
-
-  it("keeps the space before BC", () => {
-    assert.match(css, /\.slider-live__era\s*\{[^}]*white-space:\s*pre;/s);
-  });
-});
-
-describe("eraFitScale", () => {
-  it("keeps BC full size when it fits", () => {
-    assert.equal(eraFitScale(120, 100), 1);
-    assert.equal(eraFitScale(100, 100), 1);
-  });
-
-  it("shrinks BC to stay inside the edge", () => {
-    const scale = eraFitScale(73, 106);
-    assert.ok(scale < 1 && scale * 106 <= 73);
-  });
-
-  it("moves BC to the unit line when there is too little room", () => {
-    assert.equal(eraFitScale(20, 100), 0);
-    assert.equal(eraFitScale(-5, 100), 0);
   });
 });
 
@@ -90,8 +68,7 @@ describe("live year text split (placement only)", () => {
       /years ago\|million years ago\|billion years ago/
     );
     assert.match(scrubber, /setLiveUnit\(unit,\s*m\[2\]\)/);
-    assert.match(scrubber, /setLiveDigits\(num,\s*cal\[1\]\.trim\(\),\s*` \$\{eraText\}`\)/);
-    assert.match(scrubber, /slider-live__pair/);
+    assert.match(scrubber, /setLiveDigits\(num,\s*cal\[1\]\.trim\(\),\s*` \$\{/);
     assert.match(scrubber, /setLiveUnit\(unit,\s*""\)/);
   });
 });

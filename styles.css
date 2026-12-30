@@ -1138,7 +1138,6 @@ body.is-start-loading .start-random {
 }
 
 .slider-live__num,
-.slider-live__pair,
 .slider-live__digits,
 .slider-live__era,
 .slider-live__unit {
@@ -1147,12 +1146,9 @@ body.is-start-loading .start-random {
 }
 
 /*
- * Number pinned on the top line; unit (or reserved blank) sits underneath.
- * Grid rows keep the year slot height fixed when the unit font size changes
- * (min-height in em on the unit used to grow with the fitted font and shove
- * the digits up inside the flex-end scrubber pack).
- * Row 2 is 0.8em of the live/number font — enough for the JS unit cap
- * (≤0.68× number size) without depending on the unit's own font-size.
+ * Number on the top line; unit (or reserved blank) sits underneath.
+ * The unit row is sized from the number's font, so the fitted unit font size
+ * can't change the block height and shift the number vertically.
  */
 .slider-live--stacked,
 .slider-live--deep {
@@ -1165,22 +1161,10 @@ body.is-start-loading .start-random {
   width: 100%;
 }
 
-/*
- * Digits stay on the viewport center. Short era suffixes (BC) are taken out of
- * flow so they sit to the right of the digits without shifting them.
- */
+/* Digits and any inline era (BC) flow together and center as one line. */
 .slider-live__num {
-  display: flex;
-  justify-content: center;
-  width: 100%;
+  display: block;
   white-space: nowrap;
-  line-height: 1;
-}
-
-.slider-live__pair {
-  display: inline-flex;
-  align-items: baseline;
-  height: 1em;
   line-height: 1;
 }
 
@@ -1188,14 +1172,7 @@ body.is-start-loading .start-random {
   text-shadow: none;
 }
 
-/* Zero-width slot: BC hangs off the digits' right edge on the same baseline.
-   `pre` keeps the leading space. */
 .slider-live__era {
-  flex: none;
-  width: 0;
-  overflow: visible;
-  white-space: pre;
-  text-align: left;
   text-shadow: none;
 }
 

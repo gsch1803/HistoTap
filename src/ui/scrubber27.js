@@ -47,21 +47,6 @@ const HOLD_ACCEL_MS = 1000;
 const HOLD_START_STEPS_PER_SEC = 2.5;
 const HOLD_MAX_STEPS_PER_SEC = 28;
 
-/** Smallest BC scale beside the digits before BC moves to the unit line. */
-const ERA_MIN_SCALE = 0.4;
-
-/**
- * Scale for an era suffix hanging right of the pinned digits.
- * @param {number} roomPx  space between the digits and the right edge
- * @param {number} eraPx   width of the suffix (with its space) at full size
- * @returns {number} scale in (0, 1], or 0 when it belongs on the unit line
- */
-export function eraFitScale(roomPx, eraPx) {
-  if (!(eraPx > 0) || eraPx <= roomPx) return 1;
-  const scale = Math.floor((roomPx / eraPx) * 100) / 100;
-  return scale >= ERA_MIN_SCALE ? scale : 0;
-}
-
 /**
  * @param {HTMLElement} container
  * @param {{
@@ -110,8 +95,6 @@ export function createSlider(container, opts) {
   let chaseVel = 0;
   /** Cached fit-to-width px for deep-time unit strings (keyed by unit|availWidth). */
   const deepUnitFitCache = new Map();
-  /** Cached BC scale keyed by digit length and suffix. */
-  const eraFitCache = new Map();
 
   container.innerHTML = "";
   container.classList.add("slider");
@@ -323,40 +306,8 @@ export function createSlider(container, opts) {
     deepUnitFitCache.set(cacheKey, best);
   }
 
-  /**
-   * @param {HTMLElement} dig
-   * @param {HTMLElement} era
-   */
-  function fitEra(dig, era) {
-    const key = `${dig.textContent.length}|${era.textContent}`;
-    const cached = eraFitCache.get(key);
-    if (cached != null) return cached;
-    if (!(live.clientWidth > 8)) return 1;
-    const range = document.createRange();
-    range.selectNodeContents(era);
-    const eraPx = range.getBoundingClientRect().width;
-    const viewRight = document.documentElement.clientWidth || window.innerWidth;
-    const appRight =
-      document.getElementById("app")?.getBoundingClientRect().right ?? viewRight;
-    const rightBound =
-      Math.min(viewRight, appRight, mainWrap.getBoundingClientRect().right) -
-      GAME_EDGE_LABEL_BUFFER_PX;
-    const scale = eraFitScale(
-      rightBound - dig.getBoundingClientRect().right,
-      eraPx
-    );
-    eraFitCache.set(key, scale);
-    return scale;
-  }
-
-  function refitEra() {
-    eraFitCache.clear();
-    if (live.isConnected) renderLiveLabel(shownYa());
-  }
-
   function refitDeepUnitOnResize() {
     deepUnitFitCache.clear();
-    refitEra();
     const unitEl = live.querySelector(".slider-live__unit");
     if (
       unitEl &&
@@ -371,8 +322,8 @@ export function createSlider(container, opts) {
   }
 
   /**
-   * Always keep number + unit slots. CSS reserves a fixed unit row so the
-   * digits stay pinned when unit text appears, disappears, or changes size.
+   * Always keep number + unit slots so the year stays pinned at the deep-time
+   * number position; unit text appears underneath when present.
    * @returns {{ num: HTMLElement, unit: HTMLElement }}
    */
   function ensureLiveParts() {
@@ -398,7 +349,7 @@ export function createSlider(container, opts) {
       if (unit.textContent !== unitText) unit.textContent = unitText;
       applyDeepUnitFit(unit, unitText);
     } else {
-      // Row height comes from CSS grid; keep a blank for accessibility.
+      // Keep layout height so calendar / Today numbers stay aligned with deep time.
       unit.hidden = false;
       unit.style.visibility = "hidden";
       unit.style.fontSize = "";
@@ -407,32 +358,22 @@ export function createSlider(container, opts) {
   }
 
   /**
-   * Digits centered on their own; short BC era stays on the number line to the
-   * right (CE is omitted by formatYearsAgoWithFormat). Long unit phrases go on
-   * the line below via setLiveUnit — wording and thresholds are unchanged.
-   * @returns {boolean} false when the era suffix has no room beside the digits
+   * Live label: number always on the top line; unit phrase below for ya/mya/bya
+   * so "164,000" + "years ago" matches "800" + "million years ago" placement.
    */
+  /** Digits get the white outline; era/unit suffixes stay plain. */
   function setLiveDigits(numEl, digits, eraSuffix = "") {
     numEl.replaceChildren();
-    const pair = document.createElement("span");
-    pair.className = "slider-live__pair";
     const dig = document.createElement("span");
     dig.className = "slider-live__digits";
     dig.textContent = digits;
-    pair.append(dig);
-    numEl.append(pair);
-    if (!eraSuffix) return true;
-    const era = document.createElement("span");
-    era.className = "slider-live__era";
-    era.textContent = eraSuffix;
-    pair.append(era);
-    const scale = fitEra(dig, era);
-    if (scale === 0) {
-      era.remove();
-      return false;
+    numEl.append(dig);
+    if (eraSuffix) {
+      const era = document.createElement("span");
+      era.className = "slider-live__era";
+      era.textContent = eraSuffix;
+      numEl.append(era);
     }
-    if (scale < 1) era.style.fontSize = `${scale}em`;
-    return true;
   }
 
   function renderLiveLabel(ya) {
@@ -474,9 +415,8 @@ export function createSlider(container, opts) {
     if (fmt === "calendar") {
       const cal = full.match(/^(.*?)\s*(BC|BCE)\s*$/i);
       if (cal) {
-        const eraText = cal[2].toUpperCase() === "BCE" ? "BC" : cal[2];
-        const beside = setLiveDigits(num, cal[1].trim(), ` ${eraText}`);
-        setLiveUnit(unit, beside ? "" : eraText);
+        setLiveDigits(num, cal[1].trim(), ` ${cal[2].toUpperCase() === "BCE" ? "BC" : cal[2]}`);
+        setLiveUnit(unit, "");
         return full;
       }
       setLiveDigits(num, full);
@@ -755,8 +695,6 @@ export function createSlider(container, opts) {
     rebuildAxisMarks();
   };
   window.addEventListener("resize", onResize);
-  // Refit BC once the pixel font replaces the fallback it was measured with.
-  document.fonts?.addEventListener?.("loadingdone", refitEra);
 
   render(0);
   queueMicrotask(() => onChange(guess));
@@ -778,7 +716,6 @@ export function createSlider(container, opts) {
       mainWrap.removeEventListener("selectstart", blockSelect);
       mainWrap.removeEventListener("contextmenu", blockSelect);
       window.removeEventListener("resize", onResize);
-      document.fonts?.removeEventListener?.("loadingdone", refitEra);
       deepUnitFitCache.clear();
       container.innerHTML = "";
     },
