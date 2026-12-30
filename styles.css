@@ -1178,8 +1178,9 @@ body.is-start-loading .start-random {
 }
 
 .slider-live__pair {
-  position: relative;
-  display: inline-block;
+  display: inline-flex;
+  align-items: baseline;
+  height: 1em;
   line-height: 1;
 }
 
@@ -1187,11 +1188,14 @@ body.is-start-loading .start-random {
   text-shadow: none;
 }
 
+/* Zero-width slot: BC hangs off the digits' right edge on the same baseline.
+   `pre` keeps the leading space. */
 .slider-live__era {
-  position: absolute;
-  left: 100%;
-  top: 0;
-  white-space: nowrap;
+  flex: none;
+  width: 0;
+  overflow: visible;
+  white-space: pre;
+  text-align: left;
   text-shadow: none;
 }
 
