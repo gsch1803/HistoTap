@@ -8,7 +8,7 @@ import {
   ensureBackgroundArt,
   setBackgroundForYearsAgo,
 } from "../climatePlates5.js";
-import { primaryCategoryLabel } from "../categoryLabel.js";
+import { categoryLabelForItem } from "../categoryLabel.js";
 import { answerToYearsAgo, precisionForItem } from "../dates.js";
 import {
   PROMPT_FIT_GAP_PX,
@@ -53,8 +53,8 @@ export function renderRound(root, opts) {
 
   const header = document.createElement("header");
   header.className = "round-header";
-  // Single line: Round · one category · difficulty (never a theme slash-list)
-  const type = primaryCategoryLabel(item.type || item.theme || "");
+  // Single line: Round · one fixed category · difficulty
+  const type = categoryLabelForItem(item);
   const diff = difficultyParts(item.difficulty);
   const diffHtml = diff.multLabel
     ? `<span class="round-label__diff-name">${escapeHtml(
@@ -66,7 +66,7 @@ export function renderRound(root, opts) {
   const parts = tutorial
     ? [
         `<span class="round-label__k">Tutorial</span>`,
-        escapeHtml(type || "War"),
+        escapeHtml(type),
         escapeHtml(diff.name),
       ]
     : [
@@ -75,7 +75,7 @@ export function renderRound(root, opts) {
         }/5</span>`,
       ];
   if (!tutorial) {
-    if (type) parts.push(escapeHtml(type));
+    parts.push(escapeHtml(type));
     parts.push(diffHtml);
   }
   header.innerHTML = `<p class="round-label">${parts

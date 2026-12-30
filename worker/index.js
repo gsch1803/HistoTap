@@ -48,6 +48,7 @@ import {
   maxScheduledPuzzle,
   nextCommitPuzzle,
 } from "./committedSchedule.js";
+import { withFixedCategory } from "../src/categoryLabel.js";
 import {
   ensureGoldDeclinedSchema,
   ensureGoldBankImport,
@@ -2509,7 +2510,8 @@ async function getPuzzleDay(url, env, request) {
     puzzleNumber: day.puzzleNumber,
     source: day.source || "committed",
     eventIds: day.eventIds,
-    items: day.events,
+    // Serve one fixed category per card; stored events keep their source theme.
+    items: (day.events || []).map(withFixedCategory),
     label: committedDayLabel(day),
     unreviewedIds: day.unreviewedIds || [],
     committedAt: day.committedAt,
