@@ -14,6 +14,7 @@ import {
   buildScheduleForecast,
   forecastStartPuzzle,
   puzzleNumberForNow,
+  secondsUntilNextPuzzleRoll,
   normalizeDifficulties,
   primaryDifficulty,
   normalizeDecisionsMap,
@@ -2453,7 +2454,6 @@ async function rebuildAndPersistForecast(env, request, opts = {}) {
  */
 async function getPuzzleDay(url, env, request) {
   if (!env.DB) return json({ error: "db_unavailable" }, 503);
-  await ensurePromptQueueSchema(env);
 
   const raw =
     url.searchParams.get("n") ||
@@ -2478,7 +2478,19 @@ async function getPuzzleDay(url, env, request) {
     });
   }
 
-  let day = await getCommittedDay(env, puzzleNumber);
+  // Fast path: committed day needs only one D1 read — skip schema bootstrap.
+  let day = null;
+  try {
+    day = await getCommittedDay(env, puzzleNumber);
+  } catch {
+    day = null;
+  }
+  if (day) {
+    return jsonPuzzleDay(day, { cacheable: true });
+  }
+
+  await ensurePromptQueueSchema(env);
+  day = await getCommittedDay(env, puzzleNumber);
   if (!day) {
     // Only today may build a locked fallback from approved leftovers + unreviewed.
     const bank = await listEventBank(env);
@@ -2503,9 +2515,19 @@ async function getPuzzleDay(url, env, request) {
         404
       );
     }
+    // Fallback days are built on read — never cache.
+    return jsonPuzzleDay(day, { cacheable: false });
   }
 
-  return json({
+  return jsonPuzzleDay(day, { cacheable: true });
+}
+
+/**
+ * @param {object} day
+ * @param {{ cacheable?: boolean }} [opts]
+ */
+function jsonPuzzleDay(day, opts = {}) {
+  const body = {
     ok: true,
     puzzleNumber: day.puzzleNumber,
     source: day.source || "committed",
@@ -2515,6 +2537,17 @@ async function getPuzzleDay(url, env, request) {
     label: committedDayLabel(day),
     unreviewedIds: day.unreviewedIds || [],
     committedAt: day.committedAt,
+  };
+  if (!opts.cacheable) return json(body);
+  const ttl = Math.min(86_400, secondsUntilNextPuzzleRoll());
+  return new Response(JSON.stringify(body), {
+    status: 200,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      // Edge + browser may reuse today's committed day until Chicago midnight.
+      "cache-control": `public, max-age=${ttl}, s-maxage=${ttl}`,
+      vary: "accept-encoding",
+    },
   });
 }
 
