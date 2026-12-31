@@ -21,6 +21,10 @@ import {
 } from "./overrides.js";
 import { orderItemsByDifficultyPattern } from "./dayOrder.js";
 import {
+  prefetchCommittedPuzzle,
+  takePrefetchedPuzzle,
+} from "./puzzlePrefetch.js";
+import {
   loadPuzzleItems,
   pickRandomPuzzleItems,
   resolvePuzzleContext,
@@ -477,6 +481,9 @@ function showStart(eventsById, schedule) {
   document.documentElement.removeAttribute("data-era");
   const presentYear = new Date().getFullYear();
   setBackgroundForYearsAgo(0, presentYear);
+
+  // Warm today's committed day (and first-round plate) while the title sits idle.
+  warmTodaysQuest(eventsById, schedule);
 
   const resumeToday = dailyQuestResumable();
   view = renderStartScreen(app, {
@@ -982,15 +989,55 @@ function canonicalAnswerYearsAgo(item, presentYear) {
 }
 
 /**
+ * Prefetch today's /api/puzzle (when past the static schedule) and kick the
+ * first round's backdrop decode so Today's Quest is ready before the tap.
+ * @param {Map<string, object>} eventsById
+ * @param {Record<string, string[]>} schedule
+ */
+function warmTodaysQuest(eventsById, schedule) {
+  const { puzzleNumber, presentYear } = resolvePuzzleContext(
+    Number.isFinite(puzzleOverride) ? puzzleOverride : null
+  );
+  const staticIds = schedule[String(puzzleNumber)];
+  if (Array.isArray(staticIds) && staticIds.length >= 5) {
+    const first = eventsById.get(String(staticIds[0]));
+    if (first) {
+      const ya = answerToYearsAgo(first.answer, presentYear);
+      if (Number.isFinite(ya)) setBackgroundForYearsAgo(ya, presentYear);
+    }
+    return;
+  }
+  prefetchCommittedPuzzle(puzzleNumber, fetchCommittedPuzzleNetwork);
+  const pending = takePrefetchedPuzzle(puzzleNumber);
+  pending?.then((remote) => {
+    const first = remote?.items?.[0];
+    if (!first) return;
+    const ya = answerToYearsAgo(first.answer, presentYear);
+    if (Number.isFinite(ya)) setBackgroundForYearsAgo(ya, presentYear);
+  });
+}
+
+/**
  * Load a D1-committed (or today-fallback) puzzle day beyond static schedule.json.
  * @param {number} puzzleNumber
- * @returns {Promise<{ items: object[], source?: string, message?: string } | null>}
+ * @returns {Promise<{ items: object[], source?: string, message?: string }>}
  */
 async function fetchCommittedPuzzle(puzzleNumber) {
+  const prefetched = takePrefetchedPuzzle(puzzleNumber);
+  if (prefetched) return prefetched;
+  return fetchCommittedPuzzleNetwork(puzzleNumber);
+}
+
+/**
+ * @param {number} puzzleNumber
+ * @returns {Promise<{ items: object[], source?: string, message?: string }>}
+ */
+async function fetchCommittedPuzzleNetwork(puzzleNumber) {
   try {
     const url = new URL("/api/puzzle", location.origin);
     url.searchParams.set("n", String(puzzleNumber));
-    const res = await fetch(url.toString(), { cache: "no-store" });
+    // Prefer a cached committed day (Cache-Control until Chicago midnight).
+    const res = await fetch(url.toString(), { cache: "default" });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data?.ok) {
       return {

@@ -1191,6 +1191,42 @@ export function puzzleNumberForNow(
 }
 
 /**
+ * Seconds until the next America/Chicago midnight (puzzle day roll).
+ * Used for public Cache-Control on committed /api/puzzle responses.
+ * @param {Date} [now]
+ * @param {string} [timeZone]
+ * @returns {number}
+ */
+export function secondsUntilNextPuzzleRoll(
+  now = new Date(),
+  timeZone = "America/Chicago"
+) {
+  const parts = new Intl.DateTimeFormat("en-US", {
+    timeZone,
+    year: "numeric",
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "numeric",
+    second: "numeric",
+    hourCycle: "h23",
+  }).formatToParts(now);
+  const num = (type) => Number(parts.find((p) => p.type === type)?.value);
+  const year = num("year");
+  const month = num("month");
+  const day = num("day");
+  const hour = num("hour");
+  const minute = num("minute");
+  const second = num("second");
+  // Approximate: Chicago is UTC-6 (CST) or UTC-5 (CDT). Use the formatter's
+  // offset by comparing local wall time to the instant.
+  const asUtc = Date.UTC(year, month - 1, day, hour, minute, second);
+  const offsetMs = asUtc - now.getTime();
+  const nextMidnightUtc = Date.UTC(year, month - 1, day + 1, 0, 0, 0) - offsetMs;
+  return Math.max(1, Math.floor((nextMidnightUtc - now.getTime()) / 1000));
+}
+
+/**
  * Forecast window starts the day after the current puzzle (plan ahead, don't
  * rewrite today's live day).
  * @param {number} currentPuzzleNumber
