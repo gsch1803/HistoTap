@@ -269,6 +269,66 @@
         line-height: 1.55;
       }
 
+      .wiki-link {
+        margin: 0 0 0.55rem;
+        font-size: 0.95rem;
+        word-break: break-word;
+      }
+
+      .wiki-link a {
+        color: var(--prefer);
+      }
+
+      .wiki-images {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.55rem;
+        margin: 0.35rem 0 0.65rem;
+      }
+
+      @media (min-width: 420px) {
+        .wiki-images {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+      }
+
+      .wiki-image-btn {
+        display: grid;
+        gap: 0.35rem;
+        padding: 0.4rem;
+        text-align: left;
+        min-height: 0;
+        background: var(--soft);
+        border: 2px solid var(--line);
+        color: var(--ink);
+      }
+
+      .wiki-image-btn img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        border-radius: 0.45rem;
+        background: var(--line);
+      }
+
+      .wiki-image-meta {
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--muted);
+        line-height: 1.3;
+      }
+
+      .wiki-image-btn.is-selected {
+        border-color: var(--prefer);
+        background: var(--soft);
+        box-shadow: inset 0 0 0 1px var(--prefer);
+      }
+
+      .wiki-image-btn.is-selected .wiki-image-meta {
+        color: var(--prefer);
+      }
+
       .choice-row {
         display: flex;
         flex-wrap: wrap;

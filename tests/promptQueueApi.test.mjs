@@ -71,6 +71,14 @@ function makeMockDb() {
     ) {
       return { meta: { changes: 0 } };
     }
+    if (
+      /^ALTER TABLE prompt_queue_cards ADD COLUMN wiki_status/i.test(
+        normalized
+      ) ||
+      /^ALTER TABLE event_bank ADD COLUMN wiki_status/i.test(normalized)
+    ) {
+      return { meta: { changes: 0 } };
+    }
     if (/^CREATE TABLE IF NOT EXISTS schedule_forecast_meta/i.test(normalized)) {
       tables.add("schedule_forecast_meta");
       return { meta: { changes: 0 } };
@@ -334,11 +342,80 @@ function makeMockDb() {
       /^CREATE TABLE IF NOT EXISTS prompt_queue_bootstrap_meta/i.test(normalized) ||
       /^CREATE INDEX IF NOT EXISTS idx_declined_events/i.test(normalized) ||
       /^CREATE INDEX IF NOT EXISTS idx_ingest_near_duplicates/i.test(normalized) ||
-      /^ALTER TABLE event_bank ADD COLUMN (source|needs_difficulty|needs_anecdote|normalized_key|traditional_anecdote|modern_significance)/i.test(
+      /^ALTER TABLE event_bank ADD COLUMN (source|needs_difficulty|needs_anecdote|normalized_key|traditional_anecdote|modern_significance|wiki_status)/i.test(
         normalized
       )
     ) {
       return { meta: { changes: 0 } };
+    }
+
+    // Wiki media backfill / persist (keep GET/PUT fast in unit tests).
+    if (
+      /FROM prompt_queue_cards\s+WHERE wiki_status IS NULL/i.test(normalized) ||
+      /FROM event_bank\s+WHERE wiki_status IS NULL/i.test(normalized)
+    ) {
+      return { results: [] };
+    }
+    if (
+      /^UPDATE prompt_queue_cards\s+SET payload_json = \?, wiki_status = \?/i.test(
+        normalized
+      ) ||
+      /^UPDATE event_bank\s+SET payload_json = \?, wiki_status = \?/i.test(
+        normalized
+      )
+    ) {
+      const id = args[args.length - 1];
+      const row = cardRows.get(id) || bankRows.get(id);
+      if (row) {
+        row.payload_json = args[0];
+        row.wiki_status = args[1];
+        row.updated_at = args[2];
+      }
+      return { meta: { changes: row ? 1 : 0 } };
+    }
+    if (
+      /^UPDATE prompt_queue_cards\s+SET wiki_status = 'pending'/i.test(normalized)
+    ) {
+      const row = cardRows.get(args[1]);
+      if (row) {
+        row.wiki_status = "pending";
+        row.updated_at = args[0];
+      }
+      return { meta: { changes: row ? 1 : 0 } };
+    }
+    if (
+      /^SELECT payload_json(?:, wiki_status)? FROM prompt_queue_cards WHERE event_id = \?/i.test(
+        normalized
+      ) ||
+      /^SELECT payload_json FROM event_bank WHERE event_id = \?/i.test(normalized) ||
+      /^SELECT event_id, title, prompt, payload_json FROM prompt_queue_cards WHERE event_id = \?/i.test(
+        normalized
+      ) ||
+      /^SELECT event_id, title, prompt, payload_json FROM event_bank WHERE event_id = \?/i.test(
+        normalized
+      )
+    ) {
+      const row = cardRows.get(args[0]) || bankRows.get(args[0]);
+      return {
+        results: row
+          ? [
+              {
+                event_id: row.event_id,
+                title: row.title,
+                prompt: row.prompt,
+                payload_json: row.payload_json,
+                wiki_status: row.wiki_status,
+              },
+            ]
+          : [],
+      };
+    }
+    if (
+      /^SELECT puzzle_number, events_json FROM committed_schedule\s+WHERE event_ids_json LIKE/i.test(
+        normalized
+      )
+    ) {
+      return { results: [] };
     }
     if (/FROM prompt_queue_bootstrap_meta WHERE key = \?/i.test(normalized)) {
       const row = bootstrapMeta.get(String(args[0]));

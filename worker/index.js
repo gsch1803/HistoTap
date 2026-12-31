@@ -71,6 +71,15 @@ import {
   displayTitle,
   normalizedEventKey,
 } from "./eventNormalize.js";
+import {
+  ensureWikiMediaSchema,
+  ensureCardWiki,
+  selectWikiImage,
+  runWikiMediaBackfillTick,
+  markWikiPending,
+  wikiFromPayload,
+  normalizeWiki,
+} from "./wikiMedia.js";
 
 const HISTOGRAM_BUCKET_SIZE = 50;
 const SCORE_MAX_TOTAL = 1000;
@@ -374,6 +383,7 @@ async function ensurePromptQueueSchema(env) {
       await ensurePromptQueueProcessSchema(env);
       await ensureCommittedScheduleSchema(env);
       await ensureGoldDeclinedSchema(env);
+      await ensureWikiMediaSchema(env);
     })().catch((err) => {
       promptQueueSchemaByDb.delete(env.DB);
       throw err;
@@ -396,7 +406,7 @@ export default {
    *   GENERATE_WEBHOOK_SECRET?: string,
    * }} env
    */
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (!url.pathname.startsWith("/api/")) {
@@ -471,10 +481,22 @@ export default {
         return await exportDualRevealReviewText(url, env);
       }
       if (url.pathname === "/api/prompt-queue" && request.method === "GET") {
-        return await getPromptQueue(url, env, request);
+        return await getPromptQueue(url, env, request, ctx);
       }
       if (url.pathname === "/api/prompt-queue" && request.method === "PUT") {
         return await putPromptQueue(request, url, env);
+      }
+      if (
+        url.pathname === "/api/prompt-queue/wiki-image" &&
+        request.method === "PUT"
+      ) {
+        return await putPromptQueueWikiImage(request, url, env);
+      }
+      if (
+        url.pathname === "/api/prompt-queue/wiki-resolve" &&
+        request.method === "POST"
+      ) {
+        return await postPromptQueueWikiResolve(request, url, env);
       }
       if (url.pathname === "/api/prompt-queue/forecast" && request.method === "GET") {
         return await getPromptQueueForecast(url, env, request);
@@ -486,7 +508,7 @@ export default {
         return await postPromptQueueGenerate(request, url, env);
       }
       if (url.pathname === "/api/prompt-queue/ingest" && request.method === "POST") {
-        return await postPromptQueueIngest(request, url, env);
+        return await postPromptQueueIngest(request, url, env, ctx);
       }
       if (
         (url.pathname === "/api/prompt-queue/generator-context" ||
@@ -1683,7 +1705,7 @@ function parseJsonObject(raw) {
  * @param {{ DB: D1Database, ASSETS?: { fetch: typeof fetch } }} env
  * @param {Request} request
  */
-async function getPromptQueue(url, env, request) {
+async function getPromptQueue(url, env, request, ctx) {
   const denied = requirePromptQueueToken(url);
   if (denied) return denied;
   await ensurePromptQueueSchema(env);
@@ -1772,13 +1794,37 @@ async function getPromptQueue(url, env, request) {
     bankAll: bank,
   });
   // Gold needing difficulty (with reveals) is shown first in the main review flow.
-  const current = resolveCurrentCard(
+  let current = resolveCurrentCard(
     unreviewed,
     bankForPool,
     preferredId,
     goldNeedsDifficulty,
     forecastBundle.shortage
   );
+
+  // Never resolve Wikipedia on the request path (seed-slowdown lesson). Prefer
+  // payload.wiki already stored; resolve current + a few pending rows in waitUntil.
+  if (current && !current.wiki) {
+    const fromPayload = wikiFromPayload(
+      /** @type {{ payload_json?: unknown }} */ (current).payload_json
+    );
+    if (fromPayload) current = { ...current, wiki: fromPayload };
+  }
+  if (ctx && typeof ctx.waitUntil === "function") {
+    const currentCard = current;
+    ctx.waitUntil(
+      (async () => {
+        if (currentCard) {
+          try {
+            await ensureCardWiki(env, currentCard);
+          } catch (err) {
+            console.error("wiki resolve current", err);
+          }
+        }
+        await runWikiMediaBackfillTick(env);
+      })().catch((err) => console.error("wiki backfill", err))
+    );
+  }
 
   return json({
     ok: true,
@@ -1995,6 +2041,16 @@ async function putPromptQueue(request, url, env) {
           )
           .run();
       } else {
+        // Prefer wiki already on the review card; fall back to stored payload.
+        let wiki = normalizeWiki(card.wiki);
+        if (!wiki) {
+          const existingCard = await env.DB.prepare(
+            `SELECT payload_json FROM prompt_queue_cards WHERE event_id = ?`
+          )
+            .bind(eventId)
+            .first();
+          wiki = wikiFromPayload(existingCard?.payload_json);
+        }
         await env.DB.prepare(
           `INSERT INTO event_bank (
             event_id, batch_id, era, title, prompt, anecdote_pick, anecdote_text,
@@ -2035,6 +2091,7 @@ async function putPromptQueue(request, url, env) {
               traditional_anecdote: traditional,
               difficulties,
               card,
+              ...(wiki ? { wiki } : {}),
             }).slice(0, 100_000),
             now,
             now
@@ -2127,13 +2184,19 @@ async function putPromptQueue(request, url, env) {
   const forecastBundle = await rebuildAndPersistForecast(env, request, {
     bankAll: bank,
   });
-  const next = resolveCurrentCard(
+  let next = resolveCurrentCard(
     unreviewed,
     bankForPool,
     null,
     goldNeedsDifficulty,
     forecastBundle.shortage
   );
+  if (next && !next.wiki) {
+    const fromPayload = wikiFromPayload(
+      /** @type {{ payload_json?: unknown }} */ (next).payload_json
+    );
+    if (fromPayload) next = { ...next, wiki: fromPayload };
+  }
   const currentEventId = next ? next.id : null;
 
   await env.DB.prepare(
@@ -2953,7 +3016,7 @@ async function postPromptQueueGenerate(request, url, env) {
  * @param {URL} url
  * @param {{ DB: D1Database, ASSETS?: { fetch: typeof fetch } }} env
  */
-async function postPromptQueueIngest(request, url, env) {
+async function postPromptQueueIngest(request, url, env, ctx) {
   const text = await request.text();
   if (text.length > MAX_PROMPT_QUEUE_BODY_BYTES) {
     return json({ error: "payload_too_large" }, 413);
@@ -3471,6 +3534,21 @@ async function postPromptQueueIngest(request, url, env) {
     }
   }
 
+  const wikiIds = [...inserted, ...replaced.map((e) => {
+    const s = String(e);
+    return s.includes("->") ? s.split("->")[1] : s;
+  }), ...anecdoteFilled].filter(Boolean);
+  if (wikiIds.length) {
+    await markWikiPending(env, wikiIds);
+    if (ctx && typeof ctx.waitUntil === "function") {
+      ctx.waitUntil(
+        runWikiMediaBackfillTick(env, { force: true, limit: 2 }).catch((err) =>
+          console.error("wiki backfill after ingest", err)
+        )
+      );
+    }
+  }
+
   return json({
     ok: true,
     requestId,
@@ -3483,6 +3561,113 @@ async function postPromptQueueIngest(request, url, env) {
     nearDuplicates,
     message: `Ingested ${inserted.length} new card(s); resolved ${replaced.length} rework replacement(s); filled ${anecdoteFilled.length} anecdote(s); held ${nearDuplicates.length} near-duplicate(s)`,
   });
+}
+
+/**
+ * Resolve Wikipedia for a single card (on-demand). Does not touch decisions.
+ * @param {Request} request
+ * @param {URL} url
+ * @param {{ DB: D1Database }} env
+ */
+async function postPromptQueueWikiResolve(request, url, env) {
+  const text = await request.text();
+  if (text.length > 8_192) {
+    return json({ error: "payload_too_large" }, 413);
+  }
+  let body;
+  try {
+    body = JSON.parse(text || "{}");
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+  const denied = requirePromptQueueToken(url, {
+    headerToken: request.headers.get("x-prompt-queue-token"),
+    bodyToken: body?.token,
+  });
+  if (denied) return denied;
+  await ensurePromptQueueSchema(env);
+
+  const eventId = String(body.eventId || body.id || "")
+    .trim()
+    .slice(0, 160);
+  if (!eventId) return json({ error: "event_id_required" }, 400);
+
+  const card = await env.DB.prepare(
+    `SELECT event_id, title, prompt, payload_json FROM prompt_queue_cards WHERE event_id = ?`
+  )
+    .bind(eventId)
+    .first();
+  const bank = card
+    ? null
+    : await env.DB.prepare(
+        `SELECT event_id, title, prompt, payload_json FROM event_bank WHERE event_id = ?`
+      )
+        .bind(eventId)
+        .first();
+  const row = card || bank;
+  if (!row) return json({ error: "not_found" }, 404);
+
+  const existing = wikiFromPayload(row.payload_json);
+  if (
+    existing &&
+    existing.status === "ok" &&
+    !body.force &&
+    (existing.images?.length || existing.articleUrl)
+  ) {
+    return json({ ok: true, eventId, wiki: existing, cached: true });
+  }
+
+  const wiki = await ensureCardWiki(env, {
+    id: eventId,
+    title: String(row.title || eventId),
+    prompt: String(row.prompt || ""),
+    payload_json: row.payload_json,
+  });
+  return json({ ok: true, eventId, wiki, cached: false });
+}
+
+/**
+ * Save the selected Wikipedia candidate image for a card. Does not touch
+ * decisions, current index, or approve/rework/scrap progress.
+ * @param {Request} request
+ * @param {URL} url
+ * @param {{ DB: D1Database }} env
+ */
+async function putPromptQueueWikiImage(request, url, env) {
+  const text = await request.text();
+  if (text.length > 8_192) {
+    return json({ error: "payload_too_large" }, 413);
+  }
+  let body;
+  try {
+    body = JSON.parse(text || "{}");
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+  const denied = requirePromptQueueToken(url, {
+    headerToken: request.headers.get("x-prompt-queue-token"),
+    bodyToken: body?.token,
+  });
+  if (denied) return denied;
+  await ensurePromptQueueSchema(env);
+
+  const eventId = String(body.eventId || body.id || "")
+    .trim()
+    .slice(0, 160);
+  if (!eventId) return json({ error: "event_id_required" }, 400);
+  const selectedIndex = Math.round(Number(body.selectedIndex));
+  if (!Number.isFinite(selectedIndex) || selectedIndex < 0) {
+    return json({ error: "selected_index_required" }, 400);
+  }
+
+  const result = await selectWikiImage(env, eventId, selectedIndex);
+  if (!result.ok) {
+    return json(
+      { error: result.error || "wiki_select_failed", message: "Resolve Wikipedia images before selecting" },
+      409
+    );
+  }
+  return json({ ok: true, eventId, wiki: result.wiki });
 }
 
 /**

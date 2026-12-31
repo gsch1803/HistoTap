@@ -248,7 +248,7 @@ export async function listPromptQueueCards(env, status) {
         `SELECT event_id, batch_id, era, title, date_label, theme, prompt,
                 modern_significance, traditional_anecdote, status, feedback,
                 rework_feedback, used_in_puzzle, used_in_game_date,
-                created_at, updated_at
+                payload_json, created_at, updated_at
          FROM prompt_queue_cards WHERE status = ? ORDER BY event_id ASC`
       )
         .bind(status)
@@ -257,7 +257,7 @@ export async function listPromptQueueCards(env, status) {
         `SELECT event_id, batch_id, era, title, date_label, theme, prompt,
                 modern_significance, traditional_anecdote, status, feedback,
                 rework_feedback, used_in_puzzle, used_in_game_date,
-                created_at, updated_at
+                payload_json, created_at, updated_at
          FROM prompt_queue_cards ORDER BY event_id ASC`
       ).all();
   return (res?.results || []).map(rowToCard);
@@ -276,6 +276,8 @@ function rowToCard(row) {
   /** @type {string[]} */
   let preselectedDifficulties = [];
   let newAnecdote = false;
+  /** @type {unknown} */
+  let wiki = null;
   try {
     const raw = row.payload_json;
     const payload =
@@ -292,6 +294,7 @@ function rowToCard(row) {
           .map((d) => String(d).toLowerCase())
           .filter(Boolean);
       }
+      if (p.wiki && typeof p.wiki === "object") wiki = p.wiki;
     }
   } catch {
     /* ignore */
@@ -317,6 +320,7 @@ function rowToCard(row) {
     reworked: Boolean(reworkFeedback) && !newAnecdote,
     newAnecdote,
     preselectedDifficulties,
+    wiki,
     usedInPuzzle: Number.isFinite(usedInPuzzle) ? usedInPuzzle : null,
     usedInGameDate,
     batch_id: row.batch_id != null ? String(row.batch_id) : null,
