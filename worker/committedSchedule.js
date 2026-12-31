@@ -172,7 +172,7 @@ export function bankRowToPlayableEvent(bankRow, assignedDifficulty, opts = {}) {
   const queueEra = String(bankRow.era || card.era || "");
   const gameEra = gameEraForAnswer(answer);
 
-  return {
+  const playable = {
     id,
     event: prompt,
     title,
@@ -199,6 +199,55 @@ export function bankRowToPlayableEvent(bankRow, assignedDifficulty, opts = {}) {
       alt: title || prompt,
     },
   };
+
+  // Wikipedia article + selected image from queue/bank payload (wiki media picker).
+  try {
+    const wikiRaw =
+      payload.wiki ||
+      (card.wiki && typeof card.wiki === "object" ? card.wiki : null);
+    if (wikiRaw && typeof wikiRaw === "object") {
+      const images = Array.isArray(wikiRaw.images) ? wikiRaw.images : [];
+      const selectedIndex = Math.max(
+        0,
+        Math.min(
+          Math.max(0, images.length - 1),
+          Math.round(Number(wikiRaw.selectedIndex) || 0)
+        )
+      );
+      const picked = images[selectedIndex] || images[0] || null;
+      const articleUrl = String(wikiRaw.articleUrl || "").trim();
+      const articleTitle = String(wikiRaw.articleTitle || "").trim();
+      if (articleUrl) {
+        playable.source = {
+          title: articleTitle
+            ? `${articleTitle} — Wikipedia`
+            : title || id,
+          url: articleUrl,
+        };
+      }
+      if (picked && typeof picked === "object" && String(picked.src || "").trim()) {
+        const creditBits = ["Wikipedia"];
+        if (articleTitle) creditBits.push(articleTitle);
+        if (picked.license) creditBits.push(String(picked.license));
+        playable.image = {
+          src: String(picked.src).trim(),
+          alt: String(picked.caption || articleTitle || title || prompt),
+          credit: creditBits.join(" — "),
+        };
+      }
+      playable.wiki = {
+        articleTitle,
+        articleUrl,
+        images,
+        selectedIndex: images.length ? selectedIndex : 0,
+        status: String(wikiRaw.status || (articleUrl ? "ok" : "")),
+      };
+    }
+  } catch {
+    /* ignore bad wiki payload */
+  }
+
+  return playable;
 }
 
 /**

@@ -68,8 +68,16 @@ const app = document.getElementById("app");
  *   reworkFeedback?: string,
  *   usedInPuzzle?: number | null,
  *   usedInGameDate?: string | null,
+ *   wiki?: {
+ *     articleTitle?: string,
+ *     articleUrl?: string,
+ *     images?: Array<{ src?: string, caption?: string, license?: string, file?: string }>,
+ *     selectedIndex?: number,
+ *     status?: string,
+ *   } | null,
  * } | null} */
 let current = null;
+let wikiSaveSeq = 0;
 /** @type {Record<string, {
  *   choice?: Choice | string,
  *   anecdotePick?: AnecdotePick | null,
@@ -187,6 +195,10 @@ function applyServerState(data) {
       Array.isArray(c.preselectedDifficulties) ? c.preselectedDifficulties : []
     );
     const newAnecdote = Boolean(c.newAnecdote);
+    const wiki =
+      c.wiki && typeof c.wiki === "object"
+        ? /** @type {NonNullable<typeof current>["wiki"]} */ (c.wiki)
+        : null;
     current = {
       id: String(c.id || c.event_id || ""),
       event: String(c.event || c.title || ""),
@@ -204,10 +216,118 @@ function applyServerState(data) {
       reworkFeedback,
       usedInPuzzle: Number.isFinite(usedPuzzle) ? usedPuzzle : null,
       usedInGameDate: String(c.usedInGameDate || c.used_in_game_date || "").trim() || null,
+      wiki,
     };
   } else if (data.current === null) {
     current = null;
   }
+}
+
+/**
+ * Wikipedia link + 3-image picker. Selection saves alone and never resets drafts.
+ * @param {NonNullable<typeof current>} item
+ */
+function renderWikiPicker(item) {
+  const wiki = item.wiki;
+  if (!wiki || (!wiki.articleUrl && !(wiki.images && wiki.images.length))) {
+    if (wiki?.status === "failed") {
+      return `<p class="panel-label">Wikipedia</p>
+        <p class="hint">No matching article found yet — backfill will retry.</p>`;
+    }
+    return `<p class="panel-label">Wikipedia</p>
+      <p class="hint">Resolving article and images…</p>`;
+  }
+  const images = Array.isArray(wiki.images) ? wiki.images : [];
+  const selected = Math.max(
+    0,
+    Math.min(
+      Math.max(0, images.length - 1),
+      Math.round(Number(wiki.selectedIndex) || 0)
+    )
+  );
+  const link = wiki.articleUrl
+    ? `<p class="wiki-link"><a href="${escapeAttr(
+        wiki.articleUrl
+      )}" target="_blank" rel="noopener noreferrer">${escapeHtml(
+        wiki.articleTitle || "Wikipedia article"
+      )}</a></p>`
+    : `<p class="hint">Article URL missing</p>`;
+  const tiles = images.length
+    ? `<div class="wiki-images" role="listbox" aria-label="Choose reveal image">
+        ${images
+          .map((img, i) => {
+            const isSel = i === selected;
+            return `<button type="button" class="wiki-image-btn ${
+              isSel ? "is-selected" : ""
+            }" data-act="wiki-img" data-idx="${i}" role="option" aria-selected="${
+              isSel ? "true" : "false"
+            }">
+              <img src="${escapeAttr(String(img.src || ""))}" alt="${escapeAttr(
+              img.caption || wiki.articleTitle || `Candidate ${i + 1}`
+            )}" loading="lazy" decoding="async" />
+              <span class="wiki-image-meta">${escapeHtml(
+                img.license || "Wikipedia"
+              )}${isSel ? " · selected" : ""}</span>
+            </button>`;
+          })
+          .join("")}
+      </div>`
+    : `<p class="hint">No usable images on this article yet.</p>`;
+  return `<p class="panel-label">Wikipedia image <span class="hint">(tap to select · saves immediately)</span></p>
+    ${link}
+    ${tiles}`;
+}
+
+/**
+ * @param {number} index
+ */
+async function selectWikiImageIndex(index) {
+  if (!current || !token) return;
+  const wiki = current.wiki;
+  if (!wiki?.images?.length) return;
+  const idx = Math.max(0, Math.min(wiki.images.length - 1, index));
+  // Optimistic local update — never touch decisions / drafts.
+  current = {
+    ...current,
+    wiki: { ...wiki, selectedIndex: idx },
+  };
+  render();
+  const seq = ++wikiSaveSeq;
+  try {
+    const res = await fetch(apiUrl("/api/prompt-queue/wiki-image"), {
+      method: "PUT",
+      headers: {
+        "content-type": "application/json",
+        "x-prompt-queue-token": token,
+      },
+      body: JSON.stringify({
+        eventId: current.id,
+        selectedIndex: idx,
+      }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (seq !== wikiSaveSeq) return;
+    if (!res.ok) {
+      throw new Error(data.message || data.error || `Save failed (${res.status})`);
+    }
+    if (data.wiki && current && current.id === String(data.eventId || current.id)) {
+      current = { ...current, wiki: data.wiki };
+    }
+    updateStatus("Image selected", true);
+  } catch (err) {
+    if (seq !== wikiSaveSeq) return;
+    console.error(err);
+    updateStatus(String(err.message || err), false);
+  }
+}
+
+/** @param {string} s */
+function escapeAttr(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
 }
 
 async function loadProgress() {
@@ -217,6 +337,75 @@ async function loadProgress() {
     throw new Error(data.message || data.error || `Load failed (${res.status})`);
   }
   applyServerState(data);
+}
+
+let wikiPollTimer = 0;
+let wikiPollTries = 0;
+
+/**
+ * Soft-refresh Wikipedia media for the current card without resetting drafts
+ * or review decisions. First try a dedicated resolve call, then light polls.
+ */
+function scheduleWikiPoll() {
+  window.clearTimeout(wikiPollTimer);
+  const item = current;
+  if (!item?.id) return;
+  const wiki = item.wiki;
+  if (
+    wiki &&
+    (wiki.status === "ok" ||
+      wiki.status === "failed" ||
+      (wiki.images && wiki.images.length))
+  ) {
+    wikiPollTries = 0;
+    return;
+  }
+  if (wikiPollTries >= 6) return;
+  wikiPollTimer = window.setTimeout(() => {
+    void (async () => {
+      wikiPollTries += 1;
+      const id = current?.id;
+      if (!id || id !== item.id) return;
+      try {
+        if (wikiPollTries <= 2) {
+          const res = await fetch(apiUrl("/api/prompt-queue/wiki-resolve"), {
+            method: "POST",
+            headers: {
+              "content-type": "application/json",
+              "x-prompt-queue-token": token,
+            },
+            body: JSON.stringify({ eventId: id }),
+          });
+          const data = await res.json().catch(() => ({}));
+          if (res.ok && data.wiki && current && current.id === id) {
+            current = { ...current, wiki: data.wiki };
+            render();
+            return;
+          }
+        } else {
+          const res = await fetch(apiUrl("/api/prompt-queue"), {
+            cache: "no-store",
+          });
+          const data = await res.json().catch(() => ({}));
+          const c = data?.current;
+          if (
+            c &&
+            String(c.id || c.event_id || "") === id &&
+            c.wiki &&
+            current &&
+            current.id === id
+          ) {
+            current = { ...current, wiki: c.wiki };
+            render();
+            return;
+          }
+        }
+        scheduleWikiPoll();
+      } catch {
+        scheduleWikiPoll();
+      }
+    })();
+  }, wikiPollTries === 0 ? 200 : 900);
 }
 
 function currentDecision() {
@@ -741,6 +930,8 @@ function render() {
       <p class="panel-label">Traditional anecdote</p>
       <p class="body-text">${escapeHtml(item.traditional_anecdote)}</p>
 
+      ${renderWikiPicker(item)}
+
       <p class="panel-label">Which anecdote?</p>
       <div class="choice-row">
         <button type="button" data-act="pick" data-pick="significance" class="${
@@ -796,6 +987,7 @@ function render() {
   `;
 
   bind();
+  scheduleWikiPoll();
 }
 
 function bind() {
@@ -834,6 +1026,14 @@ function bind() {
     btn.addEventListener("click", () => {
       const id = btn.getAttribute("data-id") || "";
       void releaseNearDuplicate(id);
+    });
+  }
+
+  for (const btn of app.querySelectorAll('[data-act="wiki-img"]')) {
+    btn.addEventListener("click", () => {
+      const idx = Number(btn.getAttribute("data-idx"));
+      if (!Number.isFinite(idx)) return;
+      void selectWikiImageIndex(idx);
     });
   }
 }
@@ -884,6 +1084,7 @@ async function main() {
     ready = true;
     saveStatus = "Loaded from server";
     saveOk = true;
+    wikiPollTries = 0;
     render();
   } catch (err) {
     console.error(err);

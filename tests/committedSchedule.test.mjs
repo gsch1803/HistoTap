@@ -188,6 +188,35 @@ describe("bankRowToPlayableEvent", () => {
     assert.equal(playable.type, "Natural history / disasters / extinctions");
     assert.equal(withFixedCategory(playable).type, "natural_history");
   });
+
+  it("serves Wikipedia url + selected image from payload.wiki", () => {
+    const playable = bankRowToPlayableEvent(
+      bankCard("wiki1", "more_recent", "easy", {
+        date: "1066",
+        payload_json: JSON.stringify({
+          traditional_anecdote: "Norman conquest.",
+          wiki: {
+            articleTitle: "Battle of Hastings",
+            articleUrl: "https://en.wikipedia.org/wiki/Battle_of_Hastings",
+            selectedIndex: 1,
+            status: "ok",
+            images: [
+              { src: "https://example.com/a.jpg", caption: "A" },
+              { src: "https://example.com/b.jpg", caption: "B" },
+              { src: "https://example.com/c.jpg", caption: "C" },
+            ],
+          },
+        }),
+      }),
+      "easy"
+    );
+    assert.equal(
+      playable.source.url,
+      "https://en.wikipedia.org/wiki/Battle_of_Hastings"
+    );
+    assert.equal(playable.image.src, "https://example.com/b.jpg");
+    assert.equal(playable.wiki.selectedIndex, 1);
+  });
 });
 
 describe("fallback day play order", () => {
