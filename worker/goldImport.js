@@ -245,13 +245,21 @@ export function classifyGoldAgainstExisting(gold, existing) {
   return { kind: "new" };
 }
 
+/** @type {WeakMap<object, Promise<void>>} */
+const goldDeclinedSchemaByDb = new WeakMap();
+
 /**
  * Ensure schema columns/tables for gold + declined + near-dup flags.
+ * Cached per isolate+DB so warm prompt-queue loads do not re-run CREATE/ALTER
+ * on every listGold / listNeedsAnecdote / peek call.
  * @param {{ DB: D1Database }} env
  */
 export async function ensureGoldDeclinedSchema(env) {
-  await env.DB.batch([
-    env.DB.prepare(`CREATE TABLE IF NOT EXISTS declined_events (
+  let ready = goldDeclinedSchemaByDb.get(env.DB);
+  if (!ready) {
+    ready = (async () => {
+      await env.DB.batch([
+        env.DB.prepare(`CREATE TABLE IF NOT EXISTS declined_events (
   id TEXT PRIMARY KEY,
   title TEXT NOT NULL,
   date_label TEXT,
@@ -262,16 +270,16 @@ export async function ensureGoldDeclinedSchema(env) {
   declined_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 )`),
-    env.DB.prepare(
-      `CREATE INDEX IF NOT EXISTS idx_declined_events_key ON declined_events (normalized_key)`
-    ),
-    env.DB.prepare(`CREATE TABLE IF NOT EXISTS gold_import_meta (
+        env.DB.prepare(
+          `CREATE INDEX IF NOT EXISTS idx_declined_events_key ON declined_events (normalized_key)`
+        ),
+        env.DB.prepare(`CREATE TABLE IF NOT EXISTS gold_import_meta (
   id INTEGER PRIMARY KEY CHECK (id = 1),
   imported_at TEXT NOT NULL,
   report_json TEXT NOT NULL DEFAULT '{}',
   updated_at TEXT NOT NULL
 )`),
-    env.DB.prepare(`CREATE TABLE IF NOT EXISTS ingest_near_duplicates (
+        env.DB.prepare(`CREATE TABLE IF NOT EXISTS ingest_near_duplicates (
   id TEXT PRIMARY KEY,
   batch_id TEXT,
   title TEXT NOT NULL,
@@ -288,25 +296,32 @@ export async function ensureGoldDeclinedSchema(env) {
   created_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 )`),
-    env.DB.prepare(
-      `CREATE INDEX IF NOT EXISTS idx_ingest_near_duplicates_status ON ingest_near_duplicates (status, created_at)`
-    ),
-  ]);
-  for (const sql of [
-    `ALTER TABLE event_bank ADD COLUMN source TEXT NOT NULL DEFAULT 'queue'`,
-    `ALTER TABLE event_bank ADD COLUMN needs_difficulty INTEGER NOT NULL DEFAULT 0`,
-    `ALTER TABLE event_bank ADD COLUMN needs_anecdote INTEGER NOT NULL DEFAULT 0`,
-    `ALTER TABLE event_bank ADD COLUMN normalized_key TEXT`,
-    `ALTER TABLE event_bank ADD COLUMN traditional_anecdote TEXT`,
-    `ALTER TABLE event_bank ADD COLUMN modern_significance TEXT`,
-  ]) {
-    try {
-      await env.DB.prepare(sql).run();
-    } catch (err) {
-      const msg = String(err?.message || err);
-      if (!/duplicate column name/i.test(msg)) throw err;
-    }
+        env.DB.prepare(
+          `CREATE INDEX IF NOT EXISTS idx_ingest_near_duplicates_status ON ingest_near_duplicates (status, created_at)`
+        ),
+      ]);
+      for (const sql of [
+        `ALTER TABLE event_bank ADD COLUMN source TEXT NOT NULL DEFAULT 'queue'`,
+        `ALTER TABLE event_bank ADD COLUMN needs_difficulty INTEGER NOT NULL DEFAULT 0`,
+        `ALTER TABLE event_bank ADD COLUMN needs_anecdote INTEGER NOT NULL DEFAULT 0`,
+        `ALTER TABLE event_bank ADD COLUMN normalized_key TEXT`,
+        `ALTER TABLE event_bank ADD COLUMN traditional_anecdote TEXT`,
+        `ALTER TABLE event_bank ADD COLUMN modern_significance TEXT`,
+      ]) {
+        try {
+          await env.DB.prepare(sql).run();
+        } catch (err) {
+          const msg = String(err?.message || err);
+          if (!/duplicate column name/i.test(msg)) throw err;
+        }
+      }
+    })().catch((err) => {
+      goldDeclinedSchemaByDb.delete(env.DB);
+      throw err;
+    });
+    goldDeclinedSchemaByDb.set(env.DB, ready);
   }
+  await ready;
 }
 
 /**

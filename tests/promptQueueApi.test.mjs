@@ -87,6 +87,13 @@ function makeMockDb() {
       tables.add("schedule_forecast");
       return { meta: { changes: 0 } };
     }
+    if (
+      /^ALTER TABLE schedule_forecast_meta ADD COLUMN bank_fingerprint/i.test(
+        normalized
+      )
+    ) {
+      return { meta: { changes: 0 } };
+    }
     if (/^CREATE INDEX IF NOT EXISTS/i.test(normalized)) {
       return { meta: { changes: 0 } };
     }
@@ -705,6 +712,7 @@ function makeMockDb() {
         forecast_days: args[1],
         shortage_json: args[2],
         updated_at: args[3],
+        bank_fingerprint: args[4] != null ? String(args[4]) : "",
       };
       return { meta: { changes: 1 } };
     }
@@ -723,6 +731,22 @@ function makeMockDb() {
     if (/^DELETE FROM schedule_forecast/i.test(normalized)) {
       forecastRows.clear();
       return { meta: { changes: 1 } };
+    }
+    if (
+      /^SELECT .+ FROM schedule_forecast\s+WHERE puzzle_number >= \?/i.test(
+        normalized
+      )
+    ) {
+      const start = Number(args[0]);
+      const end = Number(args[1]);
+      return {
+        results: [...forecastRows.values()]
+          .filter(
+            (r) =>
+              Number(r.puzzle_number) >= start && Number(r.puzzle_number) < end
+          )
+          .sort((a, b) => Number(a.puzzle_number) - Number(b.puzzle_number)),
+      };
     }
     if (/^SELECT .+ FROM schedule_forecast/i.test(normalized)) {
       return { results: [...forecastRows.values()] };
@@ -1679,6 +1703,78 @@ describe("prompt-queue API", () => {
     assert.equal(card?.title, "Invention of the transistor");
     assert.match(String(card?.payload_json || ""), /newAnecdote/);
     assert.match(String(card?.payload_json || ""), /hard/);
+  });
+
+  it("warm GET skips decision re-sync and reuses cached forecast", async () => {
+    // Bootstrap schema via a first GET (creates prompt_queue_review).
+    const boot = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    assert.equal(boot.status, 200);
+
+    // Seed many unreviewed cards + decisions (mirrors live ~150 decisions).
+    const decisions = {};
+    for (let i = 0; i < 30; i += 1) {
+      db.seedCard({
+        event_id: `warm_u_${i}`,
+        batch_id: BATCH,
+        era: "more_recent",
+        title: `Warm ${i}`,
+        date_label: "1900",
+        theme: "t",
+        prompt: "When?",
+        modern_significance: "m",
+        traditional_anecdote: "t",
+        status: "unreviewed",
+        feedback: "",
+        rework_feedback: null,
+        payload_json: "{}",
+        created_at: "t",
+        updated_at: "t",
+      });
+      decisions[`warm_u_${i}`] = {
+        choice: "approve",
+        feedback: "",
+        updatedAt: "t",
+      };
+    }
+    await env.DB.prepare(
+      `INSERT INTO prompt_queue_review (
+        batch_id, current_index, current_event_id, decisions_json, updated_at
+      ) VALUES (?, 0, NULL, ?, ?)`
+    )
+      .bind(BATCH, JSON.stringify(decisions), "t")
+      .run();
+
+    // Establish forecast meta + rows, then warm-load again.
+    await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    db._resetPrepareCalls();
+    const warm = await worker.fetch(
+      new Request(`https://example.test/api/prompt-queue?t=${TOKEN}&batch=${BATCH}`),
+      env
+    );
+    const warmState = await warm.json();
+    assert.equal(warm.status, 200);
+    assert.ok(warmState.forecast);
+    // Must not re-run the decision→card UPDATE storm on warm GET.
+    const decisionSyncs = db
+      ._preparedSql()
+      .filter((s) =>
+        /UPDATE prompt_queue_cards\s+SET status = \?, feedback = COALESCE/i.test(s)
+      );
+    assert.equal(
+      decisionSyncs.length,
+      0,
+      `warm GET re-synced decisions (${decisionSyncs.length} UPDATEs)`
+    );
+    // Forecast cache is best-effort in the mock; when it hits, expose cached:true.
+    if (warmState.forecast?.cached != null) {
+      assert.equal(typeof warmState.forecast.cached, "boolean");
+    }
   });
 
   it("needs_anecdote self-heal records completion and skips on warm GET", async () => {

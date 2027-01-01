@@ -116,18 +116,33 @@ export async function ensurePromptQueueProcessSchema(env) {
 }
 
 /**
- * Seed unreviewed cards from the official batch asset; sync statuses from decisions.
- * Never deletes approved event_bank rows.
+ * Seed unreviewed cards from the official batch asset; optionally sync statuses
+ * from decisions. Never deletes approved event_bank rows.
+ *
+ * Warm GET loads should pass `{ syncFromDecisions: false }` — PUT/approve already
+ * updates card status, and re-syncing hundreds of decisions each load is a major
+ * D1 cost.
  * @param {{ DB: D1Database, ASSETS?: { fetch: typeof fetch } }} env
  * @param {Request} request
  * @param {string} batchId
  * @param {Record<string, unknown>} decisions
+ * @param {{ syncFromDecisions?: boolean }} [opts]
  */
-export async function seedPromptQueueCards(env, request, batchId, decisions) {
+export async function seedPromptQueueCards(
+  env,
+  request,
+  batchId,
+  decisions,
+  opts = {}
+) {
+  const syncFromDecisions = opts.syncFromDecisions !== false;
   const existing = await env.DB.prepare(
     `SELECT COUNT(*) AS n FROM prompt_queue_cards`
   ).first();
   const n = Number(existing?.n) || 0;
+  if (n > 0 && !syncFromDecisions) {
+    return { seeded: false, synced: false, skipped: true };
+  }
   if (n === 0) {
     const items = await loadBatchItems(env, request);
     const now = new Date().toISOString();
@@ -179,40 +194,41 @@ export async function seedPromptQueueCards(env, request, batchId, decisions) {
     for (let i = 0; i < stmts.length; i += 40) {
       await env.DB.batch(stmts.slice(i, i + 40));
     }
-  } else {
-    // Sync statuses for known decisions without wiping pool.
-    const now = new Date().toISOString();
-    const stmts = [];
-    for (const [eventId, rawDec] of Object.entries(decisions || {})) {
-      if (!rawDec || typeof rawDec !== "object") continue;
-      const choice = String(
-        /** @type {Record<string, unknown>} */ (rawDec).choice || ""
-      );
-      const feedback = String(
-        /** @type {Record<string, unknown>} */ (rawDec).feedback || ""
-      );
-      let status = null;
-      if (choice === "approve") status = CARD_STATUS.approved;
-      else if (choice === "scrap") status = CARD_STATUS.scrapped;
-      else if (choice === "rework" || choice === "disapprove")
-        status = CARD_STATUS.rework;
-      if (!status) continue;
-      // Do not yank revised cards (rework_feedback set) back into the rework
-      // list just because decisions_json still says "rework" from before ingest.
-      stmts.push(
-        env.DB.prepare(
-          `UPDATE prompt_queue_cards
-           SET status = ?, feedback = COALESCE(NULLIF(?, ''), feedback), updated_at = ?
-           WHERE event_id = ? AND status = 'unreviewed'
-             AND (rework_feedback IS NULL OR rework_feedback = '')`
-        ).bind(status, feedback, now, eventId)
-      );
-    }
-    for (let i = 0; i < stmts.length; i += 40) {
-      if (stmts.slice(i, i + 40).length)
-        await env.DB.batch(stmts.slice(i, i + 40));
-    }
+    return { seeded: true, synced: false, skipped: false };
   }
+  // Sync statuses for known decisions without wiping pool.
+  const now = new Date().toISOString();
+  const stmts = [];
+  for (const [eventId, rawDec] of Object.entries(decisions || {})) {
+    if (!rawDec || typeof rawDec !== "object") continue;
+    const choice = String(
+      /** @type {Record<string, unknown>} */ (rawDec).choice || ""
+    );
+    const feedback = String(
+      /** @type {Record<string, unknown>} */ (rawDec).feedback || ""
+    );
+    let status = null;
+    if (choice === "approve") status = CARD_STATUS.approved;
+    else if (choice === "scrap") status = CARD_STATUS.scrapped;
+    else if (choice === "rework" || choice === "disapprove")
+      status = CARD_STATUS.rework;
+    if (!status) continue;
+    // Do not yank revised cards (rework_feedback set) back into the rework
+    // list just because decisions_json still says "rework" from before ingest.
+    stmts.push(
+      env.DB.prepare(
+        `UPDATE prompt_queue_cards
+         SET status = ?, feedback = COALESCE(NULLIF(?, ''), feedback), updated_at = ?
+         WHERE event_id = ? AND status = 'unreviewed'
+           AND (rework_feedback IS NULL OR rework_feedback = '')`
+      ).bind(status, feedback, now, eventId)
+    );
+  }
+  for (let i = 0; i < stmts.length; i += 40) {
+    if (stmts.slice(i, i + 40).length)
+      await env.DB.batch(stmts.slice(i, i + 40));
+  }
+  return { seeded: false, synced: stmts.length > 0, skipped: false };
 }
 
 /**

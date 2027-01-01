@@ -288,9 +288,15 @@ export function unreviewedToBankLike(card) {
  * Ensure committed_schedule (+ card used-in-game columns) exist.
  * @param {{ DB: D1Database }} env
  */
+/** @type {WeakMap<object, Promise<void>>} */
+const committedSchemaByDb = new WeakMap();
+
 export async function ensureCommittedScheduleSchema(env) {
-  await env.DB.batch([
-    env.DB.prepare(`CREATE TABLE IF NOT EXISTS committed_schedule (
+  let ready = committedSchemaByDb.get(env.DB);
+  if (!ready) {
+    ready = (async () => {
+      await env.DB.batch([
+        env.DB.prepare(`CREATE TABLE IF NOT EXISTS committed_schedule (
   puzzle_number INTEGER PRIMARY KEY,
   event_ids_json TEXT NOT NULL,
   events_json TEXT NOT NULL,
@@ -300,24 +306,31 @@ export async function ensureCommittedScheduleSchema(env) {
   committed_at TEXT NOT NULL,
   updated_at TEXT NOT NULL
 )`),
-    env.DB.prepare(
-      `CREATE INDEX IF NOT EXISTS idx_committed_schedule_committed ON committed_schedule (committed_at)`
-    ),
-  ]);
-  for (const sql of [
-    `ALTER TABLE committed_schedule ADD COLUMN source TEXT NOT NULL DEFAULT 'bank'`,
-    `ALTER TABLE committed_schedule ADD COLUMN unreviewed_ids_json TEXT NOT NULL DEFAULT '[]'`,
-    `ALTER TABLE committed_schedule ADD COLUMN meta_json TEXT NOT NULL DEFAULT '{}'`,
-    `ALTER TABLE prompt_queue_cards ADD COLUMN used_in_puzzle INTEGER`,
-    `ALTER TABLE prompt_queue_cards ADD COLUMN used_in_game_date TEXT`,
-  ]) {
-    try {
-      await env.DB.prepare(sql).run();
-    } catch (err) {
-      const msg = String(err?.message || err);
-      if (!/duplicate column name/i.test(msg)) throw err;
-    }
+        env.DB.prepare(
+          `CREATE INDEX IF NOT EXISTS idx_committed_schedule_committed ON committed_schedule (committed_at)`
+        ),
+      ]);
+      for (const sql of [
+        `ALTER TABLE committed_schedule ADD COLUMN source TEXT NOT NULL DEFAULT 'bank'`,
+        `ALTER TABLE committed_schedule ADD COLUMN unreviewed_ids_json TEXT NOT NULL DEFAULT '[]'`,
+        `ALTER TABLE committed_schedule ADD COLUMN meta_json TEXT NOT NULL DEFAULT '{}'`,
+        `ALTER TABLE prompt_queue_cards ADD COLUMN used_in_puzzle INTEGER`,
+        `ALTER TABLE prompt_queue_cards ADD COLUMN used_in_game_date TEXT`,
+      ]) {
+        try {
+          await env.DB.prepare(sql).run();
+        } catch (err) {
+          const msg = String(err?.message || err);
+          if (!/duplicate column name/i.test(msg)) throw err;
+        }
+      }
+    })().catch((err) => {
+      committedSchemaByDb.delete(env.DB);
+      throw err;
+    });
+    committedSchemaByDb.set(env.DB, ready);
   }
+  await ready;
 }
 
 /**
@@ -710,6 +723,40 @@ export async function commitCompleteDaysFromBank(opts) {
     currentPuzzle + FORECAST_DAYS,
     fillStart + FORECAST_DAYS - 1
   );
+  // Warm path: nothing left to commit in the forecast window.
+  if (next > fillEnd) {
+    return {
+      staticMax,
+      currentPuzzle,
+      nextOpen: next,
+      newlyCommitted: [],
+      committed,
+    };
+  }
+
+  // Cheap unused-bank check before the expensive dual-quota search.
+  /** @type {Set<string>} */
+  const usedIds = new Set();
+  for (const ids of Object.values(staticSchedule || {})) {
+    if (!Array.isArray(ids)) continue;
+    for (const id of ids) if (id) usedIds.add(String(id));
+  }
+  for (const day of committed) {
+    for (const id of day.eventIds) usedIds.add(String(id));
+  }
+  const unusedCount = (bank || []).filter(
+    (row) => !usedIds.has(String(row.event_id || row.id || ""))
+  ).length;
+  if (unusedCount < EVENTS_PER_DAY) {
+    return {
+      staticMax,
+      currentPuzzle,
+      nextOpen: next,
+      newlyCommitted: [],
+      committed,
+    };
+  }
+
   const fillDays = Math.max(1, fillEnd - fillStart + 1);
   const mergedLive = mergeScheduleMaps(staticSchedule, committed);
   const built = buildScheduleForecast({
