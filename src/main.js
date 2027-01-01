@@ -23,6 +23,8 @@ import { orderItemsByDifficultyPattern } from "./dayOrder.js";
 import {
   prefetchCommittedPuzzle,
   takePrefetchedPuzzle,
+  clearPrefetchedPuzzle,
+  puzzleItemsHaveWikiMedia,
 } from "./puzzlePrefetch.js";
 import {
   loadPuzzleItems,
@@ -1024,7 +1026,13 @@ function warmTodaysQuest(eventsById, schedule) {
  */
 async function fetchCommittedPuzzle(puzzleNumber) {
   const prefetched = takePrefetchedPuzzle(puzzleNumber);
-  if (prefetched) return prefetched;
+  if (prefetched) {
+    const result = await prefetched;
+    // Discard a stale title-screen prefetch that still has empty wiki fields
+    // (edge may have cached the pre-#56/#57 empty committed snapshot).
+    if (puzzleItemsHaveWikiMedia(result.items)) return result;
+    clearPrefetchedPuzzle();
+  }
   return fetchCommittedPuzzleNetwork(puzzleNumber);
 }
 
@@ -1036,8 +1044,9 @@ async function fetchCommittedPuzzleNetwork(puzzleNumber) {
   try {
     const url = new URL("/api/puzzle", location.origin);
     url.searchParams.set("n", String(puzzleNumber));
-    // Prefer a cached committed day (Cache-Control until Chicago midnight).
-    const res = await fetch(url.toString(), { cache: "default" });
+    // Bust edge/browser copies of empty pre-wiki responses (long max-age).
+    url.searchParams.set("v", "wiki1");
+    const res = await fetch(url.toString(), { cache: "no-store" });
     const data = await res.json().catch(() => ({}));
     if (!res.ok || !data?.ok) {
       return {
