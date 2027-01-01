@@ -650,3 +650,162 @@ export async function ensureCardWiki(env, card, opts = {}) {
     opts
   );
 }
+
+/**
+ * True when a playable event already has a Wikipedia URL or reveal image.
+ * @param {unknown} event
+ */
+export function playableHasWikiMedia(event) {
+  if (!event || typeof event !== "object") return false;
+  const e = /** @type {Record<string, unknown>} */ (event);
+  const url = String(
+    /** @type {{ url?: string }} */ (e.source || {})?.url || ""
+  ).trim();
+  const src = String(
+    /** @type {{ src?: string }} */ (e.image || {})?.src || ""
+  ).trim();
+  if (url || src) return true;
+  const wiki = normalizeWiki(e.wiki);
+  return Boolean(wiki && (wiki.articleUrl || wiki.images?.length));
+}
+
+/**
+ * @param {unknown[]} events
+ */
+export function dayEventsHaveWikiMedia(events) {
+  if (!Array.isArray(events) || !events.length) return false;
+  return events.every(playableHasWikiMedia);
+}
+
+/**
+ * Load wiki from bank or queue card payload for one event id (D1 only).
+ * @param {{ DB: D1Database }} env
+ * @param {string} eventId
+ */
+export async function loadStoredWikiForEvent(env, eventId) {
+  const id = String(eventId || "").trim();
+  if (!id) return null;
+  const bank = await env.DB.prepare(
+    `SELECT payload_json FROM event_bank WHERE event_id = ?`
+  )
+    .bind(id)
+    .first();
+  const fromBank = wikiFromPayload(bank?.payload_json);
+  if (fromBank && (fromBank.articleUrl || fromBank.images?.length)) {
+    return fromBank;
+  }
+  const card = await env.DB.prepare(
+    `SELECT payload_json FROM prompt_queue_cards WHERE event_id = ?`
+  )
+    .bind(id)
+    .first();
+  return wikiFromPayload(card?.payload_json);
+}
+
+/**
+ * Rehydrate frozen committed/fallback events_json from bank/card wiki payloads.
+ * Cheap D1 only — does not call Wikipedia. Persists the patched snapshot when
+ * anything changes so the next read is already filled.
+ * @param {{ DB: D1Database }} env
+ * @param {{
+ *   puzzleNumber?: number,
+ *   events?: object[],
+ *   eventIds?: string[],
+ *   [k: string]: unknown,
+ * }} day
+ * @returns {Promise<{
+ *   day: typeof day,
+ *   missing: Array<{ id: string, title: string, prompt: string }>,
+ *   patched: number,
+ * }>}
+ */
+export async function enrichDayEventsWikiFromStore(env, day) {
+  const events = Array.isArray(day?.events) ? [...day.events] : [];
+  /** @type {Array<{ id: string, title: string, prompt: string }>} */
+  const missing = [];
+  let patched = 0;
+
+  for (let i = 0; i < events.length; i++) {
+    const ev = events[i];
+    if (!ev || typeof ev !== "object") continue;
+    const event = /** @type {Record<string, unknown>} */ ({ ...ev });
+    const id = String(event.id || "").trim();
+    if (!id) continue;
+
+    if (playableHasWikiMedia(event)) {
+      events[i] = event;
+      continue;
+    }
+
+    const wiki = await loadStoredWikiForEvent(env, id);
+    if (wiki && (wiki.articleUrl || wiki.images?.length)) {
+      applyWikiToPlayableEvent(event, wiki);
+      events[i] = event;
+      patched += 1;
+      continue;
+    }
+
+    missing.push({
+      id,
+      title: String(event.title || event.event || id),
+      prompt: String(event.event || event.prompt || ""),
+    });
+    events[i] = event;
+  }
+
+  const nextDay = { ...day, events };
+
+  if (patched > 0 && Number.isFinite(Number(day.puzzleNumber))) {
+    try {
+      await env.DB.prepare(
+        `UPDATE committed_schedule
+         SET events_json = ?, updated_at = ?
+         WHERE puzzle_number = ?`
+      )
+        .bind(
+          JSON.stringify(events),
+          new Date().toISOString(),
+          Number(day.puzzleNumber)
+        )
+        .run();
+    } catch (err) {
+      console.error("enrichDayEventsWikiFromStore persist", err);
+    }
+  }
+
+  return { day: nextDay, missing, patched };
+}
+
+/**
+ * Resolve a few missing wiki subjects in the background (Wikipedia network).
+ * Caps work per tick so /api/puzzle never waits on many outbound calls.
+ * @param {{ DB: D1Database }} env
+ * @param {Array<{ id: string, title: string, prompt?: string }>} subjects
+ * @param {{ fetchImpl?: typeof fetch, limit?: number }} [opts]
+ */
+export async function resolveMissingWikiSubjects(env, subjects, opts = {}) {
+  const limit = Math.max(1, Math.min(3, Number(opts.limit) || 2));
+  const list = (subjects || []).slice(0, limit);
+  let resolved = 0;
+  for (const subject of list) {
+    if (!subject?.id) continue;
+    await resolveAndStoreWiki(
+      env,
+      {
+        id: subject.id,
+        title: subject.title || subject.id,
+        prompt: subject.prompt || "",
+      },
+      { fetchImpl: opts.fetchImpl }
+    );
+    resolved += 1;
+  }
+  if (list.length) {
+    await writeBackfillMeta(env, {
+      done: false,
+      reopenedAt: new Date().toISOString(),
+      reason: "puzzle_serve",
+    });
+  }
+  return { resolved, attempted: list.length };
+}

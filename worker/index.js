@@ -79,6 +79,9 @@ import {
   markWikiPending,
   wikiFromPayload,
   normalizeWiki,
+  enrichDayEventsWikiFromStore,
+  dayEventsHaveWikiMedia,
+  resolveMissingWikiSubjects,
 } from "./wikiMedia.js";
 
 const HISTOGRAM_BUCKET_SIZE = 50;
@@ -536,7 +539,7 @@ export default {
         return await postReleaseNearDuplicate(request, url, env);
       }
       if (url.pathname === "/api/puzzle" && request.method === "GET") {
-        return await getPuzzleDay(url, env, request);
+        return await getPuzzleDay(url, env, request, ctx);
       }
       if (url.pathname === "/api/health" && request.method === "GET") {
         return json({ ok: true });
@@ -2515,7 +2518,7 @@ async function rebuildAndPersistForecast(env, request, opts = {}) {
  * @param {{ DB: D1Database, ASSETS?: { fetch: typeof fetch } }} env
  * @param {Request} request
  */
-async function getPuzzleDay(url, env, request) {
+async function getPuzzleDay(url, env, request, ctx) {
   if (!env.DB) return json({ error: "db_unavailable" }, 503);
 
   const raw =
@@ -2548,12 +2551,10 @@ async function getPuzzleDay(url, env, request) {
   } catch {
     day = null;
   }
-  if (day) {
-    return jsonPuzzleDay(day, { cacheable: true });
+  if (!day) {
+    await ensurePromptQueueSchema(env);
+    day = await getCommittedDay(env, puzzleNumber);
   }
-
-  await ensurePromptQueueSchema(env);
-  day = await getCommittedDay(env, puzzleNumber);
   if (!day) {
     // Only today may build a locked fallback from approved leftovers + unreviewed.
     const bank = await listEventBank(env);
@@ -2578,18 +2579,49 @@ async function getPuzzleDay(url, env, request) {
         404
       );
     }
-    // Fallback days are built on read — never cache.
-    return jsonPuzzleDay(day, { cacheable: false });
   }
 
-  return jsonPuzzleDay(day, { cacheable: true });
+  // Committed snapshots may predate wiki media. Rehydrate from bank/card
+  // payloads (D1 only), then schedule Wikipedia resolve for still-missing
+  // cards without blocking this request on many outbound calls.
+  let missing = [];
+  try {
+    const enriched = await enrichDayEventsWikiFromStore(env, day);
+    day = enriched.day;
+    missing = enriched.missing;
+  } catch (err) {
+    console.error("puzzle wiki enrich", err);
+  }
+
+  const wikiComplete = dayEventsHaveWikiMedia(day.events || []);
+  if (
+    missing.length &&
+    ctx &&
+    typeof ctx.waitUntil === "function"
+  ) {
+    const subjects = missing;
+    ctx.waitUntil(
+      resolveMissingWikiSubjects(env, subjects, { limit: 2 })
+        .then(() => runWikiMediaBackfillTick(env, { force: true, limit: 2 }))
+        .catch((err) => console.error("puzzle wiki resolve", err))
+    );
+  }
+
+  // Never long-cache a day whose items still lack Wikipedia media (empty
+  // snapshots were getting stuck at the edge until Chicago midnight).
+  const cacheable = wikiComplete && day.source !== "fallback";
+  return jsonPuzzleDay(day, { cacheable, wikiComplete });
 }
 
 /**
  * @param {object} day
- * @param {{ cacheable?: boolean }} [opts]
+ * @param {{ cacheable?: boolean, wikiComplete?: boolean }} [opts]
  */
 function jsonPuzzleDay(day, opts = {}) {
+  const wikiComplete =
+    opts.wikiComplete != null
+      ? Boolean(opts.wikiComplete)
+      : dayEventsHaveWikiMedia(day.events || []);
   const body = {
     ok: true,
     puzzleNumber: day.puzzleNumber,
@@ -2600,8 +2632,18 @@ function jsonPuzzleDay(day, opts = {}) {
     label: committedDayLabel(day),
     unreviewedIds: day.unreviewedIds || [],
     committedAt: day.committedAt,
+    wikiComplete,
   };
-  if (!opts.cacheable) return json(body);
+  if (!opts.cacheable || !wikiComplete) {
+    return new Response(JSON.stringify(body), {
+      status: 200,
+      headers: {
+        "content-type": "application/json; charset=utf-8",
+        // Incomplete wiki must not stick in browser/edge caches.
+        "cache-control": "private, no-store",
+      },
+    });
+  }
   const ttl = Math.min(86_400, secondsUntilNextPuzzleRoll());
   return new Response(JSON.stringify(body), {
     status: 200,
